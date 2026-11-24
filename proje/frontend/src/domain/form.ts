@@ -7,6 +7,7 @@ import type {
   AdimDurumu, Basvuru, BasvuruDurumu, BasvuruKanali, FormAlani, FormDegeri, FormDegerleri, FormTanimi, OnayAdimi,
 } from './tipler';
 import type { Ton } from './talep';
+import { isGunuEkle } from './takvim';
 
 export const METIN_EN_FAZLA = 200;
 export const UZUN_METIN_EN_FAZLA = 3000;
@@ -125,16 +126,6 @@ export function eksikEkler(form: FormTanimi, ekIdleri: string[], kanal: BasvuruK
 
 // ---------- Süre kuralları ----------
 
-function isGunuEkle(t: Date, gun: number) {
-  const s = new Date(t);
-  let kalan = gun;
-  while (kalan > 0) {
-    s.setDate(s.getDate() + 1);
-    if (s.getDay() !== 0 && s.getDay() !== 6) kalan--;
-  }
-  return s;
-}
-
 // Son başvuru günü (YYYY-MM-DD). 'sonra': tarihten itibaren N iş günü; 'once': tarihten N takvim günü önce.
 export function sonTarihHesapla(form: Pick<FormTanimi, 'sure'>, degerler: FormDegerleri): string | undefined {
   const k = form.sure;
@@ -165,14 +156,22 @@ export function adimlariKur(form: FormTanimi): OnayAdimi[] {
   return form.onayZinciri.map((a, i) => ({ sira: i, ad: a.ad, rol: a.rol, durum: i === 0 ? 'bekliyor' : 'sirada' }));
 }
 
-export function kararUygula(b: Basvuru, karar: 'onayla' | 'reddet' | 'iade', yazar: string, not: string, zaman: string, kararNo?: string): Basvuru {
+// Bir önceki adımı bu kişi mi onayladı? Aynı kişi ardışık iki adımı onaylayamaz (ör. danışman
+// aynı zamanda bölüm başkanıysa bölüm adımı fakülte yöneticisine düşer).
+export function oncekiAdimiOnayladiMi(b: Pick<Basvuru, 'adimlar'>, kisiId: string) {
+  const i = b.adimlar.findIndex((a) => a.durum === 'bekliyor');
+  const onceki = i > 0 ? b.adimlar[i - 1] : undefined;
+  return !!onceki && onceki.durum === 'onaylandi' && onceki.karar?.yazarId === kisiId;
+}
+
+export function kararUygula(b: Basvuru, karar: 'onayla' | 'reddet' | 'iade', yazar: string, not: string, zaman: string, kararNo?: string, yazarId?: string): Basvuru {
   if (b.durum !== 'onayda') throw new Error('Yalnızca onay sürecindeki başvuruya karar verilebilir.');
   const adimlar = b.adimlar.map((a) => ({ ...a }));
   const i = adimlar.findIndex((a) => a.durum === 'bekliyor');
   if (i < 0) throw new Error('Onay bekleyen adım yok.');
   if (karar !== 'onayla' && !not.trim()) throw new Error('Ret ve iade için gerekçe yazılmalı.');
   const adim = adimlar[i]!;
-  adim.karar = { yazar, zaman, not: not.trim(), ...(kararNo ? { kararNo } : {}) };
+  adim.karar = { yazar, zaman, not: not.trim(), ...(kararNo ? { kararNo } : {}), ...(yazarId ? { yazarId } : {}) };
   let durum: BasvuruDurumu = b.durum;
   let metin: string;
   if (karar === 'onayla') {

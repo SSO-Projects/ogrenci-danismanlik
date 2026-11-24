@@ -3,7 +3,41 @@
 // .NET'teki HocaServisi aynı kuralları uygular. Birim listesi parametreyle gelir (domain data/'yı bilmez):
 // mock katalogdan, arayüz API'den (useBirimler) verir.
 
-import type { AkademikBirim, Danisman, Hoca, HocaGirdisi, OfisSaati, Unvan } from './tipler';
+import type { AkademikBirim, Danisman, Hoca, HocaGirdisi, OfisSaati, OgrenciStatusu, Unvan, Vekalet } from './tipler';
+import type { Ton } from './talep';
+
+export const STATULER: Record<OgrenciStatusu, { ad: string; ton: Ton; aciklama: string }> = {
+  aktif: { ad: 'Aktif', ton: 'basari', aciklama: 'Kayıtlı ve öğrenim görüyor.' },
+  hazirlik: { ad: 'Hazırlık', ton: 'bilgi', aciklama: 'Yabancı dil hazırlık sınıfında.' },
+  dondurmus: { ad: 'Kayıt dondurmuş', ton: 'notr', aciklama: 'Erken uyarı ve görüşme hatırlatmalarından çıkar.' },
+  degisimde: { ad: 'Değişimde', ton: 'mor', aciklama: 'Erasmus, Farabi ya da Mevlana ile başka üniversitede.' },
+  mezun: { ad: 'Mezun', ton: 'basari', aciklama: 'Danışman listesinden çıkar; açık işleri kapanır.' },
+  ayrildi: { ad: 'Ayrıldı', ton: 'tehlike', aciklama: 'Kaydını sildirdi ya da ilişiği kesildi; açık işleri kapanır.' },
+  ozel: { ad: 'Özel öğrenci', ton: 'notr', aciklama: 'Başka üniversiteden ders almak için gelen öğrenci.' },
+};
+// Kaydı kapanan öğrenciler: danışman listesinde görünmez, yeni başvuru veremez.
+export const KAPALI_STATULER: OgrenciStatusu[] = ['mezun', 'ayrildi'];
+export const statuKapaliMi = (s?: OgrenciStatusu) => !!s && KAPALI_STATULER.includes(s);
+// Risk ve "uzun süredir görüşülmedi" uyarıları yalnızca derse devam edenler için anlamlı.
+export const takipEdilirMi = (s?: OgrenciStatusu) => !s || s === 'aktif';
+
+// Vekâlet bugünü kapsıyor mu (tarihler dahil, yerel gün).
+export function vekaletAktifMi(v: Vekalet | null | undefined, bugun = new Date()) {
+  if (!v) return false;
+  const g = `${bugun.getFullYear()}-${String(bugun.getMonth() + 1).padStart(2, '0')}-${String(bugun.getDate()).padStart(2, '0')}`;
+  return v.bas <= g && g <= v.bit;
+}
+
+// Vekâlet doğrulaması. adaylar: aktif ve danışmanlık yapan diğer öğretim elemanlarının kimlikleri.
+export function vekaletHatasi(v: Vekalet, asilId: string, adaylar: string[]): string | null {
+  if (!v.vekilId) return 'Vekil danışmanı seç.';
+  if (v.vekilId === asilId) return 'Öğretim elemanı kendisine vekil olamaz.';
+  if (!adaylar.includes(v.vekilId)) return 'Vekil, danışmanlık yapan aktif bir öğretim elemanı olmalı.';
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(v.bas) || !/^\d{4}-\d{2}-\d{2}$/.test(v.bit)) return 'Vekâletin başlangıç ve bitiş tarihlerini seç.';
+  if (v.bit < v.bas) return 'Vekâletin bitişi başlangıcından önce olamaz.';
+  if (v.neden.trim().length < 3) return 'Vekâletin nedenini yaz (ör. doğum izni, yurt dışı görevlendirme).';
+  return null;
+}
 
 export const bolumAdi = (birimler: AkademikBirim[], birimId: string, bolumId: string) =>
   birimler.find((b) => b.id === birimId)?.bolumler.find((b) => b.id === bolumId)?.ad ?? '';

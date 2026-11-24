@@ -4,6 +4,7 @@
 // kopya mock adaptör ve "tahmini yanıt tarihi" önizlemesi içindir.
 
 import { sure } from '@/core/format';
+import { isGunuEkle } from './takvim';
 import type { Oncelik, Talep, TalepDurumu } from './tipler';
 import type { YonlendirmeSonucu } from './yonlendirme';
 
@@ -27,17 +28,7 @@ export const ONCELIKLER: Record<Oncelik, { ad: string; ton: Ton }> = {
   acil: { ad: 'Acil', ton: 'tehlike' },
 };
 
-// Hafta sonlarını atlayarak iş günü ekler.
-function isGunuEkle(baslangic: Date, gun: number) {
-  const t = new Date(baslangic);
-  let kalan = gun;
-  while (kalan > 0) {
-    t.setDate(t.getDate() + 1);
-    if (t.getDay() !== 0 && t.getDay() !== 6) kalan--;
-  }
-  return t;
-}
-
+// Yanıt süresi iş günüyle sayılır: hafta sonu ve resmî tatiller atlanır (domain/takvim.ts).
 export function slaBitisHesapla(olusturma: string | Date, slaGun: number, oncelik: Oncelik) {
   const t = new Date(olusturma);
   if (oncelik === 'acil') return new Date(t.getTime() + 4 * 3600e3);

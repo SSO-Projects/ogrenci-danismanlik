@@ -6,8 +6,9 @@
 import { useDeferredValue, useMemo, useState } from 'react';
 import { useSearchParams } from 'react-router';
 import { normallestir } from '@/core/metin';
-import { GUN_ADLARI, UNVANLAR, bolumAdi, hocaDogrula, hocaTamAd, type HocaHatalari } from '@/domain/yonetim';
-import type { AkademikBirim, Hoca, HocaGirdisi, OfisSaati, Unvan } from '@/domain/tipler';
+import { GUN_ADLARI, UNVANLAR, bolumAdi, hocaDogrula, hocaTamAd, vekaletAktifMi, vekaletHatasi, type HocaHatalari } from '@/domain/yonetim';
+import { isoGun } from '@/core/format';
+import type { AkademikBirim, Hoca, HocaGirdisi, OfisSaati, Unvan, Vekalet } from '@/domain/tipler';
 import { useBirimler, useHocaEkle, useHocaGuncelle, useHocalar } from '@/hooks/sorgular';
 import { hataMesaji } from '@/services/hata';
 import { Bos, HataKutusu, Iskelet, NotKutusu, Rozet } from '@/components/GeriBildirim';
@@ -86,7 +87,11 @@ function Liste() {
                     <div className="bekleyen-rozetler">
                       {h.aktif ? <Rozet ton="basari" duz>Aktif</Rozet> : <Rozet ton="notr" duz>Pasif</Rozet>}
                       {h.danismanlik ? <Rozet ton="bilgi" duz>Danışman</Rozet> : null}
+                      {h.bolumBaskani ? <Rozet ton="mor" duz>Bölüm başkanı</Rozet> : null}
                     </div>
+                    {h.vekalet && vekaletAktifMi(h.vekalet) ? (
+                      <div className="tablo__alt uyari-metin">İzinde ({h.vekalet.neden}) · vekil: {hocaTamAd(hocalar.data.find((x) => x.id === h.vekalet!.vekilId) ?? h)} · {h.vekalet.bit.split('-').reverse().join('.')} tarihine kadar</div>
+                    ) : null}
                   </td>
                   <td><button type="button" className="btn btn--cizgi btn--sm" onClick={() => setPencere({ tur: 'duzenle', hoca: h })} aria-label={`${hocaTamAd(h)}: düzenle`}>Düzenle</button></td>
                 </tr>
@@ -113,9 +118,11 @@ interface FormOzellik { birimler: AkademikBirim[]; hocalar: Hoca[]; hoca?: Hoca;
 function HocaFormu({ birimler, hocalar, hoca, varsayilanBolum = '', onBitti }: FormOzellik) {
   const aktifBirimler = birimler.filter((b) => b.aktif);
   const [g, setG] = useState<HocaGirdisi & { aktif: boolean }>(() => hoca
-    ? { unvan: hoca.unvan, ad: hoca.ad, soyad: hoca.soyad, eposta: hoca.eposta, telefon: hoca.telefon ?? '', birimId: hoca.birimId, bolumId: hoca.bolumId, ofis: hoca.ofis, ofisSaatleri: hoca.ofisSaatleri, danismanlik: hoca.danismanlik, aktif: hoca.aktif }
-    : { unvan: 'Dr. Öğr. Üyesi', ad: '', soyad: '', eposta: '', telefon: '', birimId: aktifBirimler[0]?.id ?? '', bolumId: varsayilanBolum, ofis: '', ofisSaatleri: [{ gun: 1, bas: '10:00', bit: '12:00' }], danismanlik: true, aktif: true });
-  const [hatalar, setHatalar] = useState<HocaHatalari>({});
+    ? { unvan: hoca.unvan, ad: hoca.ad, soyad: hoca.soyad, eposta: hoca.eposta, telefon: hoca.telefon ?? '', birimId: hoca.birimId, bolumId: hoca.bolumId, ofis: hoca.ofis, ofisSaatleri: hoca.ofisSaatleri, danismanlik: hoca.danismanlik, bolumBaskani: hoca.bolumBaskani, aktif: hoca.aktif }
+    : { unvan: 'Dr. Öğr. Üyesi', ad: '', soyad: '', eposta: '', telefon: '', birimId: aktifBirimler[0]?.id ?? '', bolumId: varsayilanBolum, ofis: '', ofisSaatleri: [{ gun: 1, bas: '10:00', bit: '12:00' }], danismanlik: true, bolumBaskani: false, aktif: true });
+  const [vekaletAcik, setVekaletAcik] = useState(!!hoca?.vekalet);
+  const [vekalet, setVekalet] = useState<Vekalet>(() => hoca?.vekalet ?? { vekilId: '', bas: isoGun(new Date()), bit: isoGun(new Date(Date.now() + 14 * 86400e3)), neden: '' });
+  const [hatalar, setHatalar] = useState<HocaHatalari & { vekalet?: string }>({});
   const [sunucuHatasi, setSunucuHatasi] = useState('');
   const ekle = useHocaEkle();
   const guncelle = useHocaGuncelle();
@@ -128,11 +135,18 @@ function HocaFormu({ birimler, hocalar, hoca, varsayilanBolum = '', onBitti }: F
   };
   const saatDegis = (i: number, s: Partial<OfisSaati>) => degis('ofisSaatleri', g.ofisSaatleri.map((x, j) => (j === i ? { ...x, ...s } : x)));
   const bolumler = birimler.find((b) => b.id === g.birimId)?.bolumler ?? [];
+  const vekilAdaylari = hocalar.filter((x) => x.id !== hoca?.id && x.aktif && x.danismanlik);
+  const mevcutBaskan = hocalar.find((x) => x.id !== hoca?.id && x.aktif && x.bolumBaskani && x.birimId === g.birimId && x.bolumId === g.bolumId);
+  const vekaletDegis = (v: Partial<Vekalet>) => { setVekalet((x) => ({ ...x, ...v })); setHatalar(({ vekalet: _v, ...k }) => { void _v; return k; }); };
 
   const gonder = (e: React.FormEvent) => {
     e.preventDefault();
     const digerleri = hocalar.filter((h) => h.id !== hoca?.id).map((h) => h.eposta);
-    const h = hocaDogrula(g, birimler, digerleri);
+    const h: HocaHatalari & { vekalet?: string } = hocaDogrula(g, birimler, digerleri);
+    if (hoca && vekaletAcik) {
+      const vh = vekaletHatasi(vekalet, hoca.id, vekilAdaylari.map((x) => x.id));
+      if (vh) h.vekalet = vh;
+    }
     setHatalar(h);
     setSunucuHatasi('');
     const ilk = Object.keys(h)[0];
@@ -141,7 +155,7 @@ function HocaFormu({ birimler, hocalar, hoca, varsayilanBolum = '', onBitti }: F
       onSuccess: () => { toast(hoca ? 'Öğretim elemanı güncellendi' : `${hocaTamAd(g)} kaydedildi`); onBitti(); },
       onError: (err: unknown) => setSunucuHatasi(hataMesaji(err)),
     };
-    if (hoca) guncelle.mutate({ ...g, id: hoca.id }, secenek);
+    if (hoca) guncelle.mutate({ ...g, id: hoca.id, vekalet: vekaletAcik ? vekalet : null }, secenek);
     else { const { aktif: _a, ...yeni } = g; void _a; ekle.mutate(yeni, secenek); }
   };
 
@@ -214,6 +228,40 @@ function HocaFormu({ birimler, hocalar, hoca, varsayilanBolum = '', onBitti }: F
           <Hata id="ofisSaatleri" />
         </div>
       </fieldset>
+
+      <fieldset className="hoca-form__bolum">
+        <legend>İdari görev</legend>
+        <label className="onay">
+          <input type="checkbox" checked={g.bolumBaskani} onChange={(e) => degis('bolumBaskani', e.target.checked)} />
+          <span><b>Bölüm başkanı.</b> Dilekçelerdeki "Bölüm Başkanlığı" onay adımlarını işler. Bölümde en fazla bir başkan olur; başkan önceki adımı kendisi onayladıysa o adım fakülte yöneticisine düşer.</span>
+        </label>
+        {g.bolumBaskani && mevcutBaskan ? <NotKutusu tur="sari" ikon="uyari">Bu bölümün başkanı şu an {hocaTamAd(mevcutBaskan)}. Kaydetmeden önce onun başkanlığını kaldır.</NotKutusu> : null}
+      </fieldset>
+
+      {hoca ? (
+        <fieldset className="hoca-form__bolum">
+          <legend>İzin ve vekâlet</legend>
+          <label className="onay">
+            <input type="checkbox" checked={vekaletAcik} onChange={(e) => { setVekaletAcik(e.target.checked); setHatalar(({ vekalet: _v, ...k }) => { void _v; return k; }); }} />
+            <span><b>Süreli vekil danışman tanımla.</b> Uzun izin, görevlendirme ya da rapor süresince onaylar ve randevular vekilden yürür. Vekil asıl danışmanın notlarını görmez; süre bitince vekâlet kendiliğinden kalkar.</span>
+          </label>
+          {vekaletAcik ? (
+            <div className="form-izgara" id="hf-vekalet" tabIndex={-1}>
+              <div className="alan">
+                <label htmlFor="hf-vekil">Vekil danışman</label>
+                <select className="secim" id="hf-vekil" value={vekalet.vekilId} onChange={(e) => vekaletDegis({ vekilId: e.target.value })}>
+                  <option value="">Seç…</option>
+                  {vekilAdaylari.map((x) => <option key={x.id} value={x.id}>{hocaTamAd(x)} · {bolumAdi(birimler, x.birimId, x.bolumId)}</option>)}
+                </select>
+              </div>
+              <div className="alan"><label htmlFor="hf-vbas">Başlangıç</label><input className="girdi" type="date" id="hf-vbas" value={vekalet.bas} onChange={(e) => vekaletDegis({ bas: e.target.value })} /></div>
+              <div className="alan"><label htmlFor="hf-vbit">Bitiş</label><input className="girdi" type="date" id="hf-vbit" value={vekalet.bit} min={vekalet.bas} onChange={(e) => vekaletDegis({ bit: e.target.value })} /></div>
+              <div className="alan"><label htmlFor="hf-vneden">Neden</label><input className="girdi" id="hf-vneden" placeholder="Doğum izni, yurt dışı görevlendirme…" value={vekalet.neden} onChange={(e) => vekaletDegis({ neden: e.target.value })} /></div>
+            </div>
+          ) : null}
+          {hatalar.vekalet ? <span className="alan__hata" id="hf-vekalet-hata">{hatalar.vekalet}</span> : null}
+        </fieldset>
+      ) : null}
 
       {hoca ? (
         <fieldset className="hoca-form__bolum">

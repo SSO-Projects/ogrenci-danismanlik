@@ -12,16 +12,22 @@ import {
   ornekVeriUret, ornekYoneticiler, type MockBildirim, type MockDosya, type MockDurum, type MockHoca,
 } from '@/data/ornekVeri';
 import { AKADEMIK_BIRIMLER } from '@/data/akademikBirimler';
-import { DANISMAN_DEGISIKLIGI_FORMU, YONETICI_FORMLARI, hocaDogrula, hocaGirdisiniTemizle, hocadanDanisman } from '@/domain/yonetim';
+import {
+  DANISMAN_DEGISIKLIGI_FORMU, STATULER, YONETICI_FORMLARI, bolumAdi, hocaDogrula, hocaGirdisiniTemizle, hocadanDanisman,
+  statuKapaliMi, vekaletAktifMi, vekaletHatasi,
+} from '@/domain/yonetim';
 import { acikTakipler } from '@/domain/danisman';
 import { ACIK_DURUMLAR, DURUMLAR, slaBitisHesapla, talepNoUret } from '@/domain/talep';
 import { slotlariUret } from '@/domain/randevu';
 import {
   DOSYA_EN_FAZLA, DOSYA_TURLERI, acikBasvuruMu, adimlariKur, aktifAdim, basvuruNoUret, degerleriDogrula, dogrulamaKoduUret,
-  eksikEkler, geriCek, kararUygula, sonTarihHesapla, yenidenGonder,
+  eksikEkler, geriCek, kararUygula, oncekiAdimiOnayladiMi, sonTarihHesapla, yenidenGonder,
 } from '@/domain/form';
 import { normallestir } from '@/core/metin';
-import type { AtamaKaydi, AtamaNedeni, Basvuru, BasvuruKanali, Danisman, DanismanlikApi, FormDegerleri, Gorusme, Hoca, Ogrenci, Rol, Talep } from '@/domain/tipler';
+import type {
+  AtamaKaydi, AtamaNedeni, Basvuru, BasvuruKanali, Danisman, DanismanlikApi, DanismanlikIliskisi, FormDegerleri, Gorusme, Hoca,
+  Ogrenci, Oturum, Rol, Talep,
+} from '@/domain/tipler';
 import { ApiHatasi } from '../hata';
 
 const ANAHTAR = 'odm:v3';
@@ -90,14 +96,42 @@ const simdiIso = () => new Date().toISOString();
 
 // ---------- Hocalar ve danışmanlık ilişkisi ----------
 const hocalar = (d: MockDurum): MockHoca[] => d.hocalar ?? [];
+const hocaBul = (d: MockDurum, id: string | undefined) => hocalar(d).find((x) => x.id === id);
+const hocaAdi = (h: MockHoca) => hocadanDanisman(h, AKADEMIK_BIRIMLER).ad;
+const hocaBolumu = (h: MockHoca) => bolumAdi(AKADEMIK_BIRIMLER, h.birimId, h.bolumId);
 const hocaYoneticisi = (d: MockDurum) => (d.yoneticiler ?? ornekYoneticiler()).find((y) => y.id === d.aktifYoneticiId) ?? (d.yoneticiler ?? ornekYoneticiler())[0]!;
-const danisanSayisi = (d: MockDurum, hocaId: string) => d.ogrenciler.filter((o) => o.danismanId === hocaId).length;
-const hocaCikti = (d: MockDurum, h: MockHoca): Hoca => ({ ...h, danisanSayisi: danisanSayisi(d, h.id) });
+// Danışan sayısı: ana danışmanlık + ÇAP/yan dal danışmanlığı; kaydı kapananlar sayılmaz.
+const danisanSayisi = (d: MockDurum, hocaId: string) => d.ogrenciler.filter((o) => !statuKapaliMi(o.statu)
+  && (o.danismanId === hocaId || (o.ekDanismanlar ?? []).some((e) => e.danismanId === hocaId))).length;
+const hocaCikti = (d: MockDurum, h: MockHoca): Hoca => ({ ...h, bolumBaskani: !!h.bolumBaskani, danisanSayisi: danisanSayisi(d, h.id) });
 // Öğrencinin danışmanı hocalar listesinden okunur (yönetici atamayı değiştirince hemen yansır).
 function ogrenciDanismani(d: MockDurum, o: Ogrenci): Danisman {
-  const h = hocalar(d).find((x) => x.id === o.danismanId);
+  const h = hocaBul(d, o.danismanId);
   return h ? hocadanDanisman(h, AKADEMIK_BIRIMLER) : d.danisman;
 }
+// Asıl danışmanın bugün geçerli vekili (varsa).
+function aktifVekil(d: MockDurum, asilId: string | undefined) {
+  const h = hocaBul(d, asilId);
+  return h?.vekalet && vekaletAktifMi(h.vekalet) ? hocaBul(d, h.vekalet.vekilId) : undefined;
+}
+// Randevu ve onaylar için öğrencinin bugünkü muhatabı: danışmanı izindeyse vekili.
+const bugunkuDanisman = (d: MockDurum, o: Ogrenci): Danisman => {
+  const v = aktifVekil(d, o.danismanId);
+  return v ? hocadanDanisman(v, AKADEMIK_BIRIMLER) : ogrenciDanismani(d, o);
+};
+// Oturumdaki danışmanın öğrenciyle ilişkisi.
+function iliski(d: MockDurum, o: Ogrenci): DanismanlikIliskisi | null {
+  const ben = d.danisman.id;
+  if (o.danismanId === ben) return 'asil';
+  const ek = (o.ekDanismanlar ?? []).find((e) => e.danismanId === ben);
+  if (ek) return ek.tur;
+  if (aktifVekil(d, o.danismanId)?.id === ben) return 'vekil';
+  return null;
+}
+const ogrenciBul = (d: MockDurum, no: string) => d.ogrenciler.find((o) => o.no === no);
+// Bölüm başkanı (öğrencinin bölüm adına göre).
+const bolumBaskani = (d: MockDurum, bolum: string) => hocalar(d).find((h) => h.aktif && h.bolumBaskani && hocaBolumu(h) === bolum);
+const BOLUM_ADIMI = 'Bölüm Başkanlığı';
 // ---------- Bildirimler ----------
 // Oturumdaki kişinin bildirim adresi; 'yonetici:*' bütün yöneticilere gider.
 const aliciAnahtari = (d: MockDurum) => d.rol === 'danisman' ? `danisman:${d.danisman.id}` : d.rol === 'yonetici' ? `yonetici:${hocaYoneticisi(d).id}` : `ogrenci:${d.aktifOgrenciNo}`;
@@ -115,10 +149,21 @@ function atamaYap(d: MockDurum, ogrenciler: Ogrenci[], h: MockHoca, s: { neden: 
   let guncellenen = 0;
   for (const o of ogrenciler) {
     if (o.danismanId === h.id) continue;
-    const eski = hocalar(d).find((x) => x.id === o.danismanId);
-    const eskiAd = eski ? hocadanDanisman(eski, AKADEMIK_BIRIMLER).ad : undefined;
+    const eski = hocaBul(d, o.danismanId);
+    const eskiAd = eski ? hocaAdi(eski) : undefined;
     o.danismanId = h.id;
     guncellenen++;
+    // Açık başvuruların ana program danışman adımı yeni danışmana devredilir; verilmiş kararlar
+    // eski danışmanın adıyla kalır (A2.10).
+    const simdi = simdiIso();
+    d.basvurular = d.basvurular.map((b) => {
+      if (b.ogrenci.no !== o.no || !acikBasvuruMu(b) || b.program || (b.danismanId ?? eski?.id) !== eski?.id) return b;
+      const bekleyen = aktifAdim(b)?.rol === 'danisman';
+      return { ...b, danismanId: h.id, guncelleme: simdi, gecmis: [...b.gecmis, { zaman: simdi, yazar: 'Sistem', metin: `Öğrencinin danışmanı değişti; ${bekleyen ? 'danışman onayı' : 'danışman adımı'} ${yeni.ad}'a devredildi.` }] };
+    });
+    // Eski danışmanla alınmış gelecek randevular iptal edilir (A2.11).
+    const iptal = d.randevular.filter((r) => r.ogrenciNo === o.no && r.danismanId === eski?.id && r.durum !== 'iptal' && +new Date(r.bas) > Date.now());
+    for (const r of iptal) r.durum = 'iptal';
     const kayit: AtamaKaydi = {
       id: `A${Date.now().toString(36)}${guncellenen}`, zaman: simdiIso(), ogrenciNo: o.no, ogrenciAd: o.ad,
       ...(eski ? { eskiDanismanId: eski.id, eskiDanismanAd: eskiAd } : {}),
@@ -128,7 +173,7 @@ function atamaYap(d: MockDurum, ogrenciler: Ogrenci[], h: MockHoca, s: { neden: 
     d.atamalar = [kayit, ...(d.atamalar ?? [])];
     bildir(d, `ogrenci:${o.no}`, {
       baslik: 'Danışmanın değişti',
-      metin: `Yeni akademik danışmanın ${yeni.ad}. Ofis: ${yeni.ofis}. Randevu sayfasından yeni ofis saatlerini görebilirsin.`,
+      metin: `Yeni akademik danışmanın ${yeni.ad}. Ofis: ${yeni.ofis}.${iptal.length ? ` Eski danışmanınla alınmış ${iptal.length} randevun iptal edildi;` : ''} Randevu sayfasından yeni ofis saatlerini görebilirsin.`,
       baglanti: '/randevu',
     });
     bildir(d, `danisman:${h.id}`, { baslik: 'Yeni danışan', metin: `${o.ad} (${o.no}) danışanlarına eklendi.`, baglanti: `/ogrenci/${o.no}` });
@@ -137,32 +182,88 @@ function atamaYap(d: MockDurum, ogrenciler: Ogrenci[], h: MockHoca, s: { neden: 
   return guncellenen;
 }
 
-// Danışman yalnızca kendisine atanmış öğrencileri görür.
-const danisanlarim = (d: MockDurum) => d.ogrenciler.filter((o) => o.danismanId === d.danisman.id);
+// Danışman asıl, ÇAP/yan dal ya da vekil olduğu öğrencileri görür; kaydı kapananlar (mezun, ayrıldı) listede yok.
+const danisanlarim = (d: MockDurum) => d.ogrenciler.filter((o) => !statuKapaliMi(o.statu) && iliski(d, o));
 const danisanimMi = (d: MockDurum, no: string) => danisanlarim(d).some((o) => o.no === no);
+// Görüşme notu ve danışman notu: asıl ve program danışmanı; vekil görmez (yalnızca işleri yürütür).
+const notErisimi = (d: MockDurum, no: string) => { const o = ogrenciBul(d, no); const i = o && !statuKapaliMi(o.statu) ? iliski(d, o) : null; return !!i && i !== 'vekil'; };
 
 // ---------- Başvuru yardımcıları (.NET BasvuruServisi'nin davranış şartnamesi) ----------
 const kullaniciKimligi = (d: MockDurum) => (d.rol === 'danisman' ? d.danisman.id : d.rol === 'yonetici' ? hocaYoneticisi(d).id : d.aktifOgrenciNo);
 const kullaniciAdi = (d: MockDurum) => (d.rol === 'danisman' ? d.danisman.ad : d.rol === 'yonetici' ? hocaYoneticisi(d).ad : aktifOgrenci(d).ad);
-// Öğrenci yalnızca kendi başvurularını; danışman danışanlarının GİZLİ OLMAYAN başvurularını görür.
-// Yönetici öğrenci başvurularından yalnızca kendisinin işlediklerini (danışman değişikliği) görür;
-// yönetim yetkisi kişisel veriye genel erişim yetkisi değildir.
-const erisilebilir = (d: MockDurum) => d.rol === 'yonetici' ? d.basvurular.filter((b) => YONETICI_FORMLARI.includes(b.formId))
-  : d.rol === 'danisman'
-    ? d.basvurular.filter((b) => !b.gizli && danisanimMi(d, b.ogrenci.no))
-    : d.basvurular.filter((b) => b.ogrenci.no === d.aktifOgrenciNo);
+// Başvurunun danışman adımını işleyecek danışman (eski kayıtlarda öğrencinin ana danışmanı).
+const basvuruDanismani = (d: MockDurum, b: Basvuru) => b.danismanId ?? ogrenciBul(d, b.ogrenci.no)?.danismanId;
+
+// Bölüm başkanı adımı bölüm başkanınındır; ama başkan önceki adımı kendisi onayladıysa (aynı
+// zamanda danışmansa) ya da danışman değişikliği talebi kendisi hakkındaysa fakülte yöneticisine düşer.
+function bolumAdimiDurumu(d: MockDurum, b: Basvuru) {
+  const bb = bolumBaskani(d, b.ogrenci.bolum);
+  const cakisma = !!bb && (oncekiAdimiOnayladiMi(b, bb.id) || (b.formId === DANISMAN_DEGISIKLIGI_FORMU && basvuruDanismani(d, b) === bb.id));
+  return { bb, cakisma };
+}
+
+// Oturumdaki kişi sıradaki adıma karar verebilir mi; verebilirse hangi sıfatla.
+function kararYetkisi(d: MockDurum, b: Basvuru): { sifat: 'danisman' | 'vekil' | 'bolum-baskani' | 'birim-adina' } | null {
+  const adim = aktifAdim(b);
+  if (b.durum !== 'onayda' || !adim) return null;
+  const ben = kullaniciKimligi(d);
+  const sorumlu = basvuruDanismani(d, b);
+  const sorumluMuyum = d.rol === 'danisman' && (sorumlu === ben || aktifVekil(d, sorumlu)?.id === ben);
+  const vekilMiyim = d.rol === 'danisman' && sorumlu !== ben && aktifVekil(d, sorumlu)?.id === ben;
+  const yoneticiFormu = YONETICI_FORMLARI.includes(b.formId);
+  if (adim.rol === 'danisman') return sorumluMuyum ? { sifat: vekilMiyim ? 'vekil' : 'danisman' } : null;
+  if (adim.ad === BOLUM_ADIMI) {
+    const { bb, cakisma } = bolumAdimiDurumu(d, b);
+    if (bb && !cakisma) return d.rol === 'danisman' && bb.id === ben ? { sifat: 'bolum-baskani' } : null;
+    if (d.rol === 'yonetici') return yoneticiFormu || cakisma ? { sifat: 'birim-adina' } : null;
+    // Başkan tanımlı değilse geçiş dönemi: danışman birim adına işler (yönetici formları hariç)
+    return !bb && !yoneticiFormu && sorumluMuyum ? { sifat: 'birim-adina' } : null;
+  }
+  // Diğer birim adımları (dekanlık, yönetim kurulu…): birim kullanıcıları gelene kadar
+  if (yoneticiFormu) return d.rol === 'yonetici' ? { sifat: 'birim-adina' } : null;
+  return sorumluMuyum ? { sifat: 'birim-adina' } : null;
+}
+
+// Öğrenci yalnızca kendi başvurularını; danışman danışanlarının GİZLİ OLMAYAN başvurularını ve
+// (bölüm başkanıysa) bölüm onayı bekleyenleri görür. Yönetici yalnızca kendi işlediklerini görür:
+// danışman değişikliği talepleri ve bölüm başkanıyla çakışan bölüm onayları. Yönetim yetkisi
+// kişisel veriye genel erişim yetkisi değildir.
+const erisilebilir = (d: MockDurum) => d.basvurular.filter((b) => {
+  if (d.rol === 'ogrenci') return b.ogrenci.no === d.aktifOgrenciNo;
+  const bolumSirasi = b.durum === 'onayda' && aktifAdim(b)?.ad === BOLUM_ADIMI;
+  if (d.rol === 'yonetici') return YONETICI_FORMLARI.includes(b.formId) || (bolumSirasi && bolumAdimiDurumu(d, b).cakisma);
+  if (bolumSirasi && kararYetkisi(d, b)?.sifat === 'bolum-baskani') return true;
+  return !b.gizli && (danisanimMi(d, b.ogrenci.no) || basvuruDanismani(d, b) === d.danisman.id);
+});
+const basvuruCikti = (d: MockDurum, b: Basvuru): Basvuru => ({ ...b, kararYetkim: !!kararYetkisi(d, b) });
 const basvuruBul = (d: MockDurum, no: string) => erisilebilir(d).find((b) => b.no === no);
-const basvuruYaz = (d: MockDurum, yeni: Basvuru) => { d.basvurular = d.basvurular.map((b) => (b.no === yeni.no ? yeni : b)); yaz(d); return bekle(yeni); };
+const basvuruYaz = (d: MockDurum, yeni: Basvuru) => { d.basvurular = d.basvurular.map((b) => (b.no === yeni.no ? yeni : b)); yaz(d); return bekle(basvuruCikti(d, yeni)); };
 
 function ogrenciOzeti(d: MockDurum, o: Ogrenci) {
   return { no: o.no, ad: o.ad, bolum: o.bolum, sinif: o.sinif, gano: o.gano, eposta: o.eposta, danismanAd: ogrenciDanismani(d, o).ad };
 }
 
-function oturumKur(d: MockDurum) {
+function oturumKur(d: MockDurum): Oturum {
   if (d.rol === 'yonetici') return { rol: d.rol, ogrenci: null, yonetici: hocaYoneticisi(d) };
-  if (d.rol === 'danisman') return { rol: d.rol, ogrenci: null, danisman: d.danisman };
+  if (d.rol === 'danisman') {
+    const ben = hocaBul(d, d.danisman.id);
+    const vekaletler = hocalar(d).filter((h) => h.vekalet && vekaletAktifMi(h.vekalet) && h.vekalet.vekilId === d.danisman.id)
+      .map((h) => ({ asilId: h.id, asilAd: hocaAdi(h), bit: h.vekalet!.bit }));
+    return { rol: d.rol, ogrenci: null, danisman: d.danisman, gorevler: { bolumBaskani: !!ben?.bolumBaskani, vekaletler } };
+  }
   const o = aktifOgrenci(d);
-  return { rol: d.rol, ogrenci: o, danisman: ogrenciDanismani(d, o) };
+  const v = aktifVekil(d, o.danismanId);
+  const asil = hocaBul(d, o.danismanId);
+  return {
+    rol: d.rol, ogrenci: o, danisman: ogrenciDanismani(d, o),
+    ...(v && asil?.vekalet ? { vekilDanisman: { ...hocadanDanisman(v, AKADEMIK_BIRIMLER), bit: asil.vekalet.bit } } : {}),
+  };
+}
+
+// Bölümde en fazla bir aktif bölüm başkanı.
+function baskanCakismasi(d: MockDurum, g: Pick<MockHoca, 'birimId' | 'bolumId'>, kendisi: string | undefined) {
+  const diger = hocalar(d).find((h) => h.id !== kendisi && h.aktif && h.bolumBaskani && h.birimId === g.birimId && h.bolumId === g.bolumId);
+  return diger ? `Bu bölümün başkanı zaten ${hocaAdi(diger)}. Önce onun başkanlığını kaldır.` : null;
 }
 
 const yoneticiDegil = (d: MockDurum) => (d.rol !== 'yonetici' ? hata(403, 'Bu işlem yalnızca süper yöneticiye açık.') : null);
@@ -203,10 +304,10 @@ export const mockApi: DanismanlikApi = {
     const d = durum();
     return bekle({
       ogrenciler: d.ogrenciler.map((o) => ({ no: o.no, ad: o.ad, bolum: o.bolum, sinif: o.sinif })),
-      // Yalnızca aktif ve danışmanlık yapan öğretim elemanları danışman olarak giriş yapar.
-      danismanlar: hocalar(d).filter((h) => h.aktif && h.danismanlik).map((h) => {
+      // Aktif ve danışmanlık yapan ya da bölüm başkanı olan öğretim elemanları giriş yapar.
+      danismanlar: hocalar(d).filter((h) => h.aktif && (h.danismanlik || h.bolumBaskani)).map((h) => {
         const dn = hocadanDanisman(h, AKADEMIK_BIRIMLER);
-        return { id: h.id, ad: dn.ad, bolum: dn.bolum, danisanSayisi: danisanSayisi(d, h.id) };
+        return { id: h.id, ad: dn.ad, bolum: dn.bolum, danisanSayisi: danisanSayisi(d, h.id), bolumBaskani: !!h.bolumBaskani };
       }),
       yoneticiler: (d.yoneticiler ?? []).map(({ id, ad, gorev }) => ({ id, ad, gorev })),
     });
@@ -218,7 +319,7 @@ export const mockApi: DanismanlikApi = {
       d.aktifOgrenciNo = kimlik;
     } else if (rol === 'danisman') {
       const h = hocalar(d).find((x) => x.id === kimlik);
-      if (!h || !h.aktif || !h.danismanlik) return hata(401, 'Danışman bulunamadı ya da hesabı pasif.');
+      if (!h || !h.aktif || !(h.danismanlik || h.bolumBaskani)) return hata(401, 'Danışman bulunamadı ya da hesabı pasif.');
       d.danisman = hocadanDanisman(h, AKADEMIK_BIRIMLER);
     } else {
       if (!(d.yoneticiler ?? []).some((y) => y.id === kimlik)) return hata(401, 'Yönetici bulunamadı.');
@@ -354,10 +455,11 @@ export const mockApi: DanismanlikApi = {
   },
 
   // ---------- Randevular ----------
-  // Öğrenci kendi danışmanının ofis saatlerinden randevu alır; dolu slotlar o danışmanın randevularıdır.
+  // Öğrenci kendi danışmanının ofis saatlerinden randevu alır (danışman izindeyse vekilinin);
+  // dolu slotlar o danışmanın randevularıdır.
   randevuSlotlari({ gunSayisi = 10 } = {}) {
     const d = durum();
-    const dn = d.rol === 'ogrenci' ? ogrenciDanismani(d, aktifOgrenci(d)) : d.danisman;
+    const dn = d.rol === 'ogrenci' ? bugunkuDanisman(d, aktifOgrenci(d)) : d.danisman;
     const dolu = new Set(d.randevular.filter((r) => r.durum !== 'iptal' && r.danismanId === dn.id).map((r) => r.bas));
     return bekle({ danisman: dn, gunler: slotlariUret({ ofisSaatleri: dn.ofisSaatleri, gunSayisi, dolu }) });
   },
@@ -365,7 +467,8 @@ export const mockApi: DanismanlikApi = {
   randevuOlustur(girdi) {
     const d = durum();
     const ogr = aktifOgrenci(d);
-    const dn = ogrenciDanismani(d, ogr);
+    if (statuKapaliMi(ogr.statu)) return hata(403, 'Kaydın kapalı olduğu için randevu alınamaz.');
+    const dn = bugunkuDanisman(d, ogr);
     if (d.randevular.some((r) => r.bas === girdi.bas && r.danismanId === dn.id && r.durum !== 'iptal')) return hata(409, 'Bu saat az önce doldu, lütfen başka bir saat seç.');
     const r = {
       id: `R${Date.now()}`, danismanId: dn.id, ogrenciNo: ogr.no, ogrenciAd: ogr.ad,
@@ -400,18 +503,25 @@ export const mockApi: DanismanlikApi = {
     const d = durum();
     const gorusmeler = d.gorusmeler ?? [];
     return bekle(danisanlarim(d).map((o) => {
-      const benim = gorusmeler.filter((g) => g.ogrenciNo === o.no);
+      const rol = iliski(d, o)!;
+      const notGorur = rol !== 'vekil';
+      const benim = notGorur ? gorusmeler.filter((g) => g.ogrenciNo === o.no) : [];
       const son = benim.reduce((m, g) => Math.max(m, +new Date(g.tarih)), 0);
       const sonGun = son ? Math.max(0, Math.floor((Date.now() - son) / 86400e3)) : o.sonGorusmeGun;
       const dk = DERS_KAYDI_TOHUM[o.no] ?? { durum: 'onayli' as const, akts: 30 };
+      const asil = hocaBul(d, o.danismanId);
       return {
         ...o,
+        iliski: rol,
+        ...(rol === 'vekil' && asil?.vekalet ? { vekaletBit: asil.vekalet.bit } : {}),
+        ...(rol !== 'asil' && asil ? { asilDanismanAd: hocaAdi(asil) } : {}),
         sonGorusmeGun: Math.min(o.sonGorusmeGun, sonGun),
         acikTalep: d.talepler.filter((t) => t.ogrenciNo === o.no && ACIK_DURUMLAR.includes(t.durum) && !t.gizli).length,
         dersKaydi: dk.durum,
         kayitliAkts: dk.akts,
         takipBekleyen: acikTakipler(benim).length,
-        danismanNotu: d.danismanNotlari?.[o.no],
+        // Vekil, asıl danışmanın kişisel notlarını görmez.
+        ...(notGorur && d.danismanNotlari?.[o.no] ? { danismanNotu: d.danismanNotlari[o.no] } : {}),
       };
     }));
   },
@@ -421,6 +531,7 @@ export const mockApi: DanismanlikApi = {
     const d = durum();
     if (d.rol !== 'danisman') return hata(403, 'Notu yalnızca danışman tutar.');
     if (!danisanimMi(d, ogrenciNo)) return hata(404, 'Öğrenci bulunamadı.');
+    if (!notErisimi(d, ogrenciNo)) return hata(403, 'Vekil danışman, asıl danışmanın notunu düzenleyemez.');
     if (metin.length > 4000) return hata(422, 'Not en fazla 4000 karakter olabilir.');
     d.danismanNotlari ??= {};
     if (!metin.trim()) { delete d.danismanNotlari[ogrenciNo]; yaz(d); return bekle(null); }
@@ -434,7 +545,7 @@ export const mockApi: DanismanlikApi = {
   gorusmeListele({ ogrenciNo } = {}) {
     const d = durum();
     if (d.rol !== 'danisman') return hata(403, 'Görüşme kayıtlarını yalnızca danışman görür.');
-    const liste = (d.gorusmeler ?? []).filter((g) => danisanimMi(d, g.ogrenciNo) && (!ogrenciNo || g.ogrenciNo === ogrenciNo));
+    const liste = (d.gorusmeler ?? []).filter((g) => notErisimi(d, g.ogrenciNo) && (!ogrenciNo || g.ogrenciNo === ogrenciNo));
     return bekle(liste.sort((a, b) => +new Date(b.tarih) - +new Date(a.tarih)));
   },
 
@@ -443,6 +554,7 @@ export const mockApi: DanismanlikApi = {
     if (d.rol !== 'danisman') return hata(403, 'Görüşme kaydını yalnızca danışman girer.');
     const o = danisanlarim(d).find((x) => x.no === g.ogrenciNo);
     if (!o) return hata(404, 'Öğrenci bulunamadı.');
+    if (!notErisimi(d, o.no)) return hata(403, 'Vekil danışman görüşme kaydı girmez; görüşmeyi talep yazışmasına ekleyebilirsin.');
     if (g.not.trim().length < 5) return hata(422, 'Görüşme notu en az 5 karakter olmalı.');
     const kayit: Gorusme = {
       id: `G-${Date.now().toString(36)}`, ogrenciNo: o.no, ogrenciAd: o.ad, tarih: g.tarih ?? new Date().toISOString(),
@@ -460,7 +572,7 @@ export const mockApi: DanismanlikApi = {
     const d = durum();
     if (d.rol !== 'danisman') return hata(403, 'Görüşme kaydını yalnızca danışman günceller.');
     const kayit = (d.gorusmeler ?? []).find((x) => x.id === id);
-    if (!kayit) return hata(404, 'Görüşme kaydı bulunamadı.');
+    if (!kayit || !notErisimi(d, kayit.ogrenciNo)) return hata(404, 'Görüşme kaydı bulunamadı.');
     if (g.takipTamam !== undefined) kayit.takipTamam = g.takipTamam;
     if (g.yonlendirmeSonuc !== undefined && kayit.yonlendirme) kayit.yonlendirme = { ...kayit.yonlendirme, durum: 'sonuclandi', sonuc: g.yonlendirmeSonuc.trim() };
     yaz(d);
@@ -497,24 +609,30 @@ export const mockApi: DanismanlikApi = {
     if (filtre.ogrenciNo) liste = liste.filter((b) => b.ogrenci.no === filtre.ogrenciNo);
     if (filtre.durum === 'acik') liste = liste.filter(acikBasvuruMu);
     else if (filtre.durum === 'kapali') liste = liste.filter((b) => !acikBasvuruMu(b));
-    else if (filtre.durum === 'onayimda') liste = liste.filter((b) => b.durum === 'onayda' && aktifAdim(b)?.rol === 'danisman');
+    else if (filtre.durum === 'onayimda') liste = liste.filter((b) => !!kararYetkisi(d, b));
     else if (filtre.durum) liste = liste.filter((b) => b.durum === filtre.durum);
-    return bekle([...liste].sort((a, b) => +new Date(b.guncelleme) - +new Date(a.guncelleme)));
+    return bekle([...liste].sort((a, b) => +new Date(b.guncelleme) - +new Date(a.guncelleme)).map((b) => basvuruCikti(d, b)));
   },
 
   basvuruGetir(no) {
-    const b = basvuruBul(durum(), no);
-    return b ? bekle(b) : hata(404, 'Başvuru bulunamadı.');
+    const d = durum();
+    const b = basvuruBul(d, no);
+    return b ? bekle(basvuruCikti(d, b)) : hata(404, 'Başvuru bulunamadı.');
   },
 
   basvuruOlustur(girdi) {
     const d = durum();
     const danisman = d.rol === 'danisman';
+    if (d.rol === 'yonetici') return hata(403, 'Yönetici öğrenci adına başvuru açmaz.');
     const kanal: BasvuruKanali = danisman ? (girdi.kanal === 'eposta' ? 'eposta' : 'kagit') : 'sistem';
     const ogrenci = danisman
       ? d.ogrenciler.find((o) => o.no === girdi.ogrenciNo && o.danismanId === d.danisman.id)
       : aktifOgrenci(d);
     if (!ogrenci) return hata(400, 'Öğrenci danışanların arasında bulunamadı.');
+    if (statuKapaliMi(ogrenci.statu)) return hata(403, `Öğrencinin kaydı kapalı (${STATULER[ogrenci.statu!].ad}); yeni başvuru açılamaz.`);
+    // ÇAP/yan dal programına ait başvuruda danışman adımı o programın danışmanına gider.
+    const ek = girdi.program ? (ogrenci.ekDanismanlar ?? []).find((e) => e.program === girdi.program) : undefined;
+    if (girdi.program && !ek) return hata(400, 'Bu programda kaydın görünmüyor.');
     const s = basvuruDenetle(d, girdi.formId, girdi.degerler, girdi.ekler, kanal);
     if ('hata' in s) return hata(400, s.hata!);
     const simdi = simdiIso();
@@ -523,6 +641,7 @@ export const mockApi: DanismanlikApi = {
     const b: Basvuru = {
       no: basvuruNoUret(d.sonBasvuruSira), formId: s.form.id, formAd: s.form.ad, ogrenci: ogrenciOzeti(d, ogrenci),
       degerler: girdi.degerler, ekler: s.ekListe, adimlar: adimlariKur(s.form), durum: 'onayda', kanal, gizli: !!s.form.gizli,
+      danismanId: ek?.danismanId ?? ogrenci.danismanId, ...(ek ? { program: ek.program } : {}),
       sonTarih: sonTarihHesapla(s.form, girdi.degerler), dogrulamaKodu: dogrulamaKoduUret(), olusturma: simdi, guncelleme: simdi,
       gecmis: [{ zaman: simdi, yazar, metin: danisman
         ? `Danışman ${kanal === 'eposta' ? 'e-postayla' : 'kâğıtla'} gelen başvuruyu sisteme kaydetti; ${s.form.onayZinciri[0]?.ad} onayına iletildi.`
@@ -530,10 +649,13 @@ export const mockApi: DanismanlikApi = {
     };
     d.basvurular.unshift(b);
     if (b.formId === DANISMAN_DEGISIKLIGI_FORMU) {
+      // Bölüm başkanı varsa ve talep onun hakkında değilse ilk adım ona; yönetici her durumda haberdar.
+      const { bb, cakisma } = bolumAdimiDurumu(d, b);
+      if (bb && !cakisma) bildir(d, `danisman:${bb.id}`, { baslik: 'Danışman değişikliği talebi', metin: `${ogrenci.ad} (${ogrenci.no}) danışman değişikliği istedi; bölüm başkanlığı görüşün bekleniyor.`, baglanti: `/basvurular/${b.no}` });
       bildir(d, 'yonetici:*', { baslik: 'Yeni danışman değişikliği talebi', metin: `${ogrenci.ad} (${ogrenci.no}) danışman değişikliği istedi.`, baglanti: '/danisman-degisikligi' });
     }
     yaz(d);
-    return bekle(b);
+    return bekle(basvuruCikti(d, b));
   },
 
   basvuruGuncelle(no, girdi) {
@@ -554,12 +676,19 @@ export const mockApi: DanismanlikApi = {
     const b = basvuruBul(d, no); // yönetici yalnızca kendi işlediği formları bulur
     if (!b) return hata(404, 'Başvuru bulunamadı.');
     const adim = aktifAdim(b);
-    // Birim adımlarını (bölüm, dekanlık, yönetim kurulu…) birim kullanıcıları gelene kadar
-    // danışman ya da (danışman değişikliğinde) yönetici "birim adına" işler.
+    const yetki = kararYetkisi(d, b);
+    if (!yetki) {
+      if (adim?.ad === BOLUM_ADIMI && bolumAdimiDurumu(d, b).bb) return hata(403, 'Bu adımı bölüm başkanı onaylar.');
+      return hata(403, b.durum === 'onayda' ? 'Bu adımda karar yetkin yok.' : 'Yalnızca onay sürecindeki başvuruya karar verilebilir.');
+    }
+    // Kararı verenin sıfatı geçmişe yazılır: vekil, bölüm başkanı ya da birim adına kaydeden.
     const kaydeden = kullaniciAdi(d);
-    const yazar = adim?.rol === 'birim' ? `${adim.ad} (kaydeden: ${kaydeden})` : kaydeden;
+    const asil = hocaBul(d, basvuruDanismani(d, b));
+    const yazar = yetki.sifat === 'vekil' ? `${kaydeden} (vekâleten, ${asil ? hocaAdi(asil) : 'danışman'} yerine)`
+      : yetki.sifat === 'bolum-baskani' ? `${adim!.ad} (${kaydeden})`
+      : yetki.sifat === 'birim-adina' ? `${adim!.ad} (kaydeden: ${kaydeden})` : kaydeden;
     let sonuc: Basvuru;
-    try { sonuc = kararUygula(b, girdi.karar, yazar, girdi.not, simdiIso(), girdi.kararNo?.trim() || undefined); }
+    try { sonuc = kararUygula(b, girdi.karar, yazar, girdi.not, simdiIso(), girdi.kararNo?.trim() || undefined, kullaniciKimligi(d)); }
     catch (e) { return hata(400, (e as Error).message); }
 
     // Danışman değişikliğinin son onayı atamayı değiştirir: yeni danışman zorunlu.
@@ -600,7 +729,7 @@ export const mockApi: DanismanlikApi = {
       d.sonBasvuruSira += 1;
       const b: Basvuru = {
         no: basvuruNoUret(d.sonBasvuruSira), formId: s.form.id, formAd: s.form.ad, ogrenci: ogrenciOzeti(d, ogrenci),
-        degerler: r.degerler, ekler: [], adimlar: adimlariKur(s.form), durum: 'onayda', kanal: 'ice-aktarim', gizli: !!s.form.gizli,
+        degerler: r.degerler, ekler: [], adimlar: adimlariKur(s.form), durum: 'onayda', kanal: 'ice-aktarim', gizli: !!s.form.gizli, danismanId: ogrenci.danismanId,
         sonTarih: sonTarihHesapla(s.form, r.degerler), dogrulamaKodu: dogrulamaKoduUret(), olusturma: simdi, guncelleme: simdi,
         gecmis: [{ zaman: simdi, yazar: d.danisman.ad, metin: 'Toplu içe aktarımla sisteme alındı.' }],
       };
@@ -654,6 +783,8 @@ export const mockApi: DanismanlikApi = {
     const g = hocaGirdisiniTemizle(girdi);
     const hatalar = Object.values(hocaDogrula(g, AKADEMIK_BIRIMLER, hocalar(d).map((h) => h.eposta)));
     if (hatalar.length) return hata(400, hatalar[0]!);
+    const baskan = g.bolumBaskani ? baskanCakismasi(d, g, undefined) : null;
+    if (baskan) return hata(400, baskan);
     const h: MockHoca = { ...g, id: `h${Date.now().toString(36)}${Math.random().toString(36).slice(2, 5)}`, aktif: true, olusturma: simdiIso() };
     d.hocalar = [...hocalar(d), h];
     yaz(d);
@@ -672,11 +803,104 @@ export const mockApi: DanismanlikApi = {
     // Danışanı olan hoca pasife alınamaz ya da danışmanlıktan çıkarılamaz: öğrenciler danışmansız kalmasın.
     const n = danisanSayisi(d, id);
     if (n && (!g.aktif || !g.danismanlik)) return hata(400, `Önce ${n} danışan öğrencisini başka bir danışmana ata.`);
-    const h: MockHoca = { ...mevcut, ...g, id, olusturma: mevcut.olusturma };
+    const baskan = g.bolumBaskani && g.aktif ? baskanCakismasi(d, g, id) : null;
+    if (baskan) return hata(400, baskan);
+    // Vekâlet: undefined → değişmez, null → kaldırılır.
+    if (g.vekalet) {
+      const adaylar = hocalar(d).filter((x) => x.aktif && x.danismanlik && x.id !== id).map((x) => x.id);
+      const vh = vekaletHatasi(g.vekalet, id, adaylar);
+      if (vh) return hata(400, vh);
+      if (hocaBul(d, g.vekalet.vekilId)?.vekalet && vekaletAktifMi(hocaBul(d, g.vekalet.vekilId)!.vekalet)) return hata(400, 'Seçilen vekil şu an kendisi izinde.');
+    }
+    const { vekalet, ...kalan } = g;
+    const h: MockHoca = { ...mevcut, ...kalan, id, olusturma: mevcut.olusturma };
+    if (vekalet === null) delete h.vekalet;
+    else if (vekalet) h.vekalet = { ...vekalet, neden: vekalet.neden.trim() };
     d.hocalar = hocalar(d).map((x) => (x.id === id ? h : x));
     if (d.danisman.id === id) d.danisman = hocadanDanisman(h, AKADEMIK_BIRIMLER);
+    // Yeni ya da değişen vekâlette vekil, asıl danışman ve danışanlar bilgilendirilir (A3.1).
+    const onceki = mevcut.vekalet;
+    if (vekalet && (onceki?.vekilId !== vekalet.vekilId || onceki.bas !== vekalet.bas || onceki.bit !== vekalet.bit)) {
+      const vekil = hocaBul(d, vekalet.vekilId)!;
+      const asilAd = hocaAdi(h);
+      const tarih = (s: string) => s.split('-').reverse().join('.');
+      bildir(d, `danisman:${vekil.id}`, { baslik: 'Danışmanlık vekâleti', metin: `${tarih(vekalet.bas)}–${tarih(vekalet.bit)} arasında ${asilAd} yerine danışmanlık vekâleti sana verildi. Onayları sen verirsin; asıl danışmanın notlarını göremezsin.`, baglanti: '/ogrencilerim' });
+      bildir(d, `danisman:${id}`, { baslik: 'Vekilin atandı', metin: `${tarih(vekalet.bas)}–${tarih(vekalet.bit)} arasında vekilin ${hocaAdi(vekil)}.` });
+      for (const o of d.ogrenciler.filter((x) => x.danismanId === id && !statuKapaliMi(x.statu))) {
+        bildir(d, `ogrenci:${o.no}`, { baslik: 'Danışmanın izinde', metin: `${tarih(vekalet.bas)}–${tarih(vekalet.bit)} arasında onay ve randevular için muhatabın ${hocaAdi(vekil)}.`, baglanti: '/randevu' });
+      }
+    }
     yaz(d);
     return bekle(hocaCikti(d, h));
+  },
+
+  // Statü OBİS'ten gelir; pilotta yönetici işler. Kaydı kapanan öğrencinin açık işleri kapanır.
+  ogrenciStatusuGuncelle(no, { statu, aciklama }) {
+    const d = durum();
+    const yetki = yoneticiDegil(d);
+    if (yetki) return yetki;
+    const o = ogrenciBul(d, no);
+    if (!o) return hata(404, 'Öğrenci bulunamadı.');
+    if (!STATULER[statu]) return hata(400, 'Geçersiz statü.');
+    if (aciklama.trim().length < 3) return hata(400, 'Statü değişikliğinin gerekçesini ya da karar bilgisini yaz.');
+    const eski = o.statu ?? 'aktif';
+    if (eski === statu) return bekle(o);
+    o.statu = statu;
+    const simdi = simdiIso();
+    if (statuKapaliMi(statu)) {
+      const metin = `Öğrencinin kaydı kapandı (${STATULER[statu].ad}); açık işlem sistem tarafından kapatıldı.`;
+      d.basvurular = d.basvurular.map((b) => b.ogrenci.no === no && acikBasvuruMu(b)
+        ? { ...b, durum: 'geri-cekildi' as const, guncelleme: simdi, gecmis: [...b.gecmis, { zaman: simdi, yazar: 'Sistem', metin }] } : b);
+      for (const t of d.talepler.filter((x) => x.ogrenciNo === no && ACIK_DURUMLAR.includes(x.durum))) {
+        t.durum = 'kapandi';
+        t.guncelleme = simdi;
+        t.gecmis.push({ zaman: simdi, tur: 'durum', durum: 'kapandi', metin, yazar: 'Sistem' });
+      }
+      for (const r of d.randevular.filter((x) => x.ogrenciNo === no && x.durum !== 'iptal' && +new Date(x.bas) > Date.now())) r.durum = 'iptal';
+    }
+    const danismanlar = [o.danismanId, ...(o.ekDanismanlar ?? []).map((e) => e.danismanId)];
+    for (const id of danismanlar) bildir(d, `danisman:${id}`, { baslik: 'Öğrenci statüsü değişti', metin: `${o.ad} (${o.no}): ${STATULER[eski].ad} → ${STATULER[statu].ad}.` });
+    yaz(d);
+    return bekle(o);
+  },
+
+  // ÇAP / yan dal danışmanları (program başına bir danışman). Değişen her satır geçmişe yazılır.
+  ekDanismanlarGuncelle(no, ekler) {
+    const d = durum();
+    const yetki = yoneticiDegil(d);
+    if (yetki) return yetki;
+    const o = ogrenciBul(d, no);
+    if (!o) return hata(404, 'Öğrenci bulunamadı.');
+    const programlar = new Set<string>();
+    for (const e of ekler) {
+      const h = hocaBul(d, e.danismanId);
+      if (!e.program.trim()) return hata(400, 'Program adını yaz.');
+      if (programlar.has(e.program.trim())) return hata(400, `${e.program} iki kez yazılmış.`);
+      programlar.add(e.program.trim());
+      if (e.tur !== 'cap' && e.tur !== 'yandal') return hata(400, 'Tür çift ana dal ya da yan dal olmalı.');
+      if (!h || !h.aktif || !h.danismanlik) return hata(400, `${e.program}: seçilen öğretim elemanı danışmanlık yapmıyor ya da pasif.`);
+      if (e.danismanId === o.danismanId) return hata(400, `${e.program}: ana program danışmanı ayrıca program danışmanı olamaz.`);
+    }
+    const onceki = o.ekDanismanlar ?? [];
+    const yeni = ekler.map((e) => ({ ...e, program: e.program.trim() }));
+    o.ekDanismanlar = yeni;
+    const yapan = hocaYoneticisi(d).ad;
+    for (const e of yeni) {
+      const eskisi = onceki.find((x) => x.program === e.program);
+      if (eskisi?.danismanId === e.danismanId) continue;
+      const h = hocaBul(d, e.danismanId)!;
+      const eh = hocaBul(d, eskisi?.danismanId);
+      d.atamalar = [{
+        id: `A${Date.now().toString(36)}${Math.random().toString(36).slice(2, 5)}`, zaman: simdiIso(), ogrenciNo: o.no, ogrenciAd: o.ad,
+        ...(eh ? { eskiDanismanId: eh.id, eskiDanismanAd: hocaAdi(eh) } : {}),
+        yeniDanismanId: h.id, yeniDanismanAd: hocaAdi(h), neden: 'yonetici', yapan,
+        aciklama: `${e.tur === 'cap' ? 'Çift ana dal' : 'Yan dal'} danışmanı: ${e.program}`,
+      }, ...(d.atamalar ?? [])];
+      bildir(d, `danisman:${h.id}`, { baslik: 'Yeni program danışanı', metin: `${o.ad} (${o.no}) için ${e.program} ${e.tur === 'cap' ? 'çift ana dal' : 'yan dal'} danışmanı oldun.`, baglanti: `/ogrenci/${o.no}` });
+      bildir(d, `ogrenci:${o.no}`, { baslik: 'Program danışmanın atandı', metin: `${e.program} programı için danışmanın ${hocaAdi(h)}.` });
+    }
+    yaz(d);
+    return bekle(o);
   },
 
   yonetimOgrencileri() {

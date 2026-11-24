@@ -111,6 +111,8 @@ export const httpApi: DanismanlikApi = {
   yonetimOgrencileri: () => istek('/yonetim/ogrenciler'),
   danismanAta: (girdi) => istek('/yonetim/danisman-atama', { method: 'POST', govde: girdi }),
   atamaGecmisi: (filtre = {}) => istek('/yonetim/atama-gecmisi', { sorgu: filtre }),
+  ogrenciStatusuGuncelle: (no, girdi) => istek(`/yonetim/ogrenciler/${kodla(no)}/statu`, { method: 'PUT', govde: girdi }),
+  ekDanismanlarGuncelle: (no, ekDanismanlar) => istek(`/yonetim/ogrenciler/${kodla(no)}/ek-danismanlar`, { method: 'PUT', govde: { ekDanismanlar } }),
   bildirimler: () => istek('/bildirimler'),
   bildirimleriOku: async (idler) => { await istek('/bildirimler/okundu', { method: 'POST', govde: { idler } }); },
 

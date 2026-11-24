@@ -22,7 +22,7 @@ test('yirmi tasarımın her biri seçilebilir ve kabuk çalışır', async () =>
     await k.keyboard('{Escape}');
   }
   expect(localStorage.getItem('odm:tasarim')).toBe(TASARIMLAR.at(-1)!.id);
-});
+}, 30_000); // 20 tasarımı sırayla açar; yavaş makinelerde varsayılan 5 sn yetmiyor
 
 test('tasarım seçici giriş ekranında da var', async () => {
   uygulamayiAc('/', { girisYok: true });

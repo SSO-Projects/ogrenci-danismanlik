@@ -47,6 +47,13 @@ export interface Duyuru {
   ozet: string;
 }
 
+// Öğrencinin kayıt statüsü (gerçekte OBİS'ten okunur). Yoksa 'aktif' sayılır.
+// mezun / ayrildi: danışman listesinden çıkar, açık işleri kapanır, yeni başvuru veremez.
+export type OgrenciStatusu = 'aktif' | 'hazirlik' | 'dondurmus' | 'degisimde' | 'mezun' | 'ayrildi' | 'ozel';
+
+// Çift ana dal / yan dal: her program için ayrı danışman (Yönerge Md. 6).
+export interface EkDanisman { tur: 'cap' | 'yandal'; program: string; danismanId: string }
+
 export interface Ogrenci {
   no: string;
   ad: string;
@@ -59,12 +66,21 @@ export interface Ogrenci {
   sonGorusmeGun: number;
   danismanId: string;
   eposta: string;
+  statu?: OgrenciStatusu;
+  ekDanismanlar?: EkDanisman[];
 }
 
 // OBİS'ten okunan bu dönemin ders kaydı durumu (danışman onayı OBİS'te verilir).
 export type DersKaydiDurumu = 'onayli' | 'onay-bekliyor' | 'kayit-yok';
 
+// Danışmanın öğrenciyle ilişkisi: asıl danışman, ÇAP/yan dal danışmanı ya da süreli vekil.
+// Vekil onay verir, talepleri yanıtlar; görüşme notlarını ve danışman notunu görmez.
+export type DanismanlikIliskisi = 'asil' | 'cap' | 'yandal' | 'vekil';
+
 export interface DanisanOgrenci extends Ogrenci {
+  iliski: DanismanlikIliskisi;
+  vekaletBit?: string; // iliski = 'vekil' ise vekâletin son günü (YYYY-MM-DD)
+  asilDanismanAd?: string; // vekil ya da ÇAP danışmanı için öğrencinin ana danışmanı
   acikTalep: number;
   dersKaydi: DersKaydiDurumu;
   kayitliAkts: number;      // bu dönem kayıtlı AKTS (OBİS)
@@ -151,9 +167,16 @@ export interface HocaGirdisi {
   ofis: string;
   ofisSaatleri: OfisSaati[];
   danismanlik: boolean;
+  bolumBaskani: boolean; // bölümde en fazla bir aktif başkan; "Bölüm Başkanlığı" onay adımlarını işler
 }
 
-export interface HocaGuncelleGirdisi extends HocaGirdisi { aktif: boolean }
+// İzin ya da görevlendirme süresince danışmanlık vekâleti. Tarihler dahil (YYYY-MM-DD).
+export interface Vekalet { vekilId: string; bas: string; bit: string; neden: string }
+
+export interface HocaGuncelleGirdisi extends HocaGirdisi {
+  aktif: boolean;
+  vekalet?: Vekalet | null; // null: vekâleti kaldır
+}
 
 export interface Hoca extends HocaGuncelleGirdisi {
   id: string;
@@ -193,11 +216,19 @@ export interface Bildirim {
   okundu: boolean;
 }
 
+export interface StatuGirdisi { statu: OgrenciStatusu; aciklama: string }
+
 // Giriş ekranındaki demo hesaplar. Gerçek sistemde giriş Selçuk Merkezi Giriş (SSO) ile yapılır.
 export interface GirisSecenekleri {
   ogrenciler: { no: string; ad: string; bolum: string; sinif: number }[];
-  danismanlar: { id: string; ad: string; bolum: string; danisanSayisi: number }[];
+  danismanlar: { id: string; ad: string; bolum: string; danisanSayisi: number; bolumBaskani?: boolean }[];
   yoneticiler: { id: string; ad: string; gorev: string }[];
+}
+
+// Danışman oturumunun ek görevleri.
+export interface DanismanGorevleri {
+  bolumBaskani: boolean;
+  vekaletler: { asilId: string; asilAd: string; bit: string }[]; // şu an vekâlet ettiği danışmanlar
 }
 
 export interface GirisGirdisi {
@@ -210,6 +241,9 @@ export interface Oturum {
   ogrenci?: Ogrenci | null; // yalnızca öğrenci oturumunda
   danisman?: Danisman;      // öğrencide kendi danışmanı, danışmanda kendisi; yöneticide yok
   yonetici?: Yonetici;      // yalnızca yönetici oturumunda
+  gorevler?: DanismanGorevleri; // yalnızca danışman oturumunda
+  // Öğrencide: danışmanı izindeyse vekili (randevu ve onaylar vekilden yürür)
+  vekilDanisman?: Danisman & { bit: string };
 }
 
 export interface Ek {
@@ -410,6 +444,7 @@ export type BasvuruKanali = 'sistem' | 'kagit' | 'eposta' | 'ice-aktarim';
 
 export interface OnayKarari {
   yazar: string;
+  yazarId?: string; // kararı veren kişinin kimliği: aynı kişinin ardışık iki adımı onaylaması engellenir
   zaman: string;
   not: string;
   kararNo?: string;
@@ -456,6 +491,11 @@ export interface Basvuru {
   olusturma: string;
   guncelleme: string;
   gecmis: BasvuruGecmisi[];
+  // Danışman adımını işleyecek danışman (programın danışmanı). Danışman değişince açık
+  // başvurularda yeni danışmana devredilir. Eski kayıtlarda yoksa öğrencinin ana danışmanıdır.
+  danismanId?: string;
+  program?: string; // ÇAP/yan dal programı; yoksa ana program
+  kararYetkim?: boolean; // sunucu hesaplar: oturumdaki kişi sıradaki adıma karar verebilir mi
 }
 
 export interface BasvuruFiltresi {
@@ -470,6 +510,7 @@ export interface BasvuruOlusturGirdisi {
   // Yalnızca danışman: kâğıtla ya da e-postayla gelmiş başvuruyu öğrenci adına kaydeder.
   ogrenciNo?: string;
   kanal?: BasvuruKanali;
+  program?: string; // ÇAP/yan dal programı adı; boş: ana program
 }
 
 export interface BasvuruGuncelleGirdisi {
@@ -541,6 +582,8 @@ export interface DanismanlikApi {
   yonetimOgrencileri(): Promise<Ogrenci[]>;
   danismanAta(girdi: DanismanAtamaGirdisi): Promise<{ guncellenen: number }>;
   atamaGecmisi(filtre?: { ogrenciNo?: string }): Promise<AtamaKaydi[]>;
+  ogrenciStatusuGuncelle(ogrenciNo: string, girdi: StatuGirdisi): Promise<Ogrenci>;
+  ekDanismanlarGuncelle(ogrenciNo: string, ekDanismanlar: EkDanisman[]): Promise<Ogrenci>;
   // Bildirimler (her rol yalnızca kendisininkini görür)
   bildirimler(): Promise<Bildirim[]>;
   bildirimleriOku(idler?: string[]): Promise<void>; // idler yoksa hepsi

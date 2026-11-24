@@ -10,7 +10,7 @@ import { uygulamayiAc } from './yardimci';
 
 const yeniHoca = (x: Partial<HocaGirdisi> = {}): HocaGirdisi => ({
   unvan: 'Doç. Dr.', ad: 'Leyla', soyad: 'Karaca', eposta: 'leyla.karaca@selcuk.edu.tr', birimId: PILOT_BIRIM_ID, bolumId: 'bilgisayar',
-  ofis: 'Teknoloji Fakültesi B Blok, Oda 301', ofisSaatleri: [{ gun: 2, bas: '10:00', bit: '12:00' }], danismanlik: true, ...x,
+  ofis: 'Teknoloji Fakültesi B Blok, Oda 301', ofisSaatleri: [{ gun: 2, bas: '10:00', bit: '12:00' }], danismanlik: true, bolumBaskani: false, ...x,
 });
 
 test('akademik birim kataloğu selcuk.edu.tr listesini ve pilot fakülteyi içerir', () => {

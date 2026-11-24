@@ -67,13 +67,15 @@ export const DANISMAN: Danisman = {
 // Teknoloji Fakültesi (pilot) öğretim elemanları. Kurgusal kişiler; bölümler gerçek.
 // d1 yukarıdaki demo danışmanıdır; diğerlerini süper yönetici panelden düzenleyebilir.
 const kayit = '2026-09-01T09:00:00+03:00';
-export const ornekHocalar = (): MockHoca[] => [
-  { id: 'd1', unvan: 'Dr. Öğr. Üyesi', ad: 'Murat', soyad: 'Demir', eposta: DANISMAN.eposta, birimId: PILOT_BIRIM_ID, bolumId: 'bilgisayar', ofis: DANISMAN.ofis, ofisSaatleri: DANISMAN.ofisSaatleri, danismanlik: true, aktif: true, olusturma: kayit },
-  { id: 'd2', unvan: 'Doç. Dr.', ad: 'Ayşe', soyad: 'Yıldız', eposta: 'ayse.yildiz@universite.edu.tr', birimId: PILOT_BIRIM_ID, bolumId: 'elektrik-elektronik', ofis: 'Teknoloji Fakültesi A Blok, Oda 108', ofisSaatleri: [{ gun: 2, bas: '10:00', bit: '12:00' }, { gun: 4, bas: '13:30', bit: '15:30' }], danismanlik: true, aktif: true, olusturma: kayit },
-  { id: 'd3', unvan: 'Prof. Dr.', ad: 'Hasan', soyad: 'Tekin', eposta: 'hasan.tekin@universite.edu.tr', birimId: PILOT_BIRIM_ID, bolumId: 'makine', ofis: 'Teknoloji Fakültesi C Blok, Oda 301', ofisSaatleri: [{ gun: 1, bas: '14:00', bit: '16:00' }], danismanlik: true, aktif: true, olusturma: kayit },
-  { id: 'd4', unvan: 'Dr. Öğr. Üyesi', ad: 'Fatma', soyad: 'Ergün', eposta: 'fatma.ergun@universite.edu.tr', birimId: PILOT_BIRIM_ID, bolumId: 'mekatronik', ofis: 'Teknoloji Fakültesi B Blok, Oda 122', ofisSaatleri: [{ gun: 3, bas: '09:30', bit: '11:30' }, { gun: 5, bas: '10:00', bit: '11:00' }], danismanlik: true, aktif: true, olusturma: kayit },
-  { id: 'd5', unvan: 'Doç. Dr.', ad: 'Kemal', soyad: 'Aksoy', eposta: 'kemal.aksoy@universite.edu.tr', birimId: PILOT_BIRIM_ID, bolumId: 'metalurji-malzeme', ofis: 'Teknoloji Fakültesi D Blok, Oda 015', ofisSaatleri: [{ gun: 2, bas: '14:00', bit: '16:00' }], danismanlik: true, aktif: true, olusturma: kayit },
-  { id: 'd6', unvan: 'Öğr. Gör.', ad: 'Serkan', soyad: 'Uçar', eposta: 'serkan.ucar@universite.edu.tr', birimId: PILOT_BIRIM_ID, bolumId: 'bilgisayar', ofis: 'Teknoloji Fakültesi Laboratuvar Binası, Oda 4', ofisSaatleri: [], danismanlik: false, aktif: true, olusturma: kayit },
+// d3: Makine bölüm başkanı. d4: doğum izninde, vekili d3 (bugünden 3 gün önce başladı, 30 gün sonra biter).
+export const ornekHocalar = (simdi = new Date()): MockHoca[] => [
+  { id: 'd1', unvan: 'Dr. Öğr. Üyesi', ad: 'Murat', soyad: 'Demir', eposta: DANISMAN.eposta, birimId: PILOT_BIRIM_ID, bolumId: 'bilgisayar', ofis: DANISMAN.ofis, ofisSaatleri: DANISMAN.ofisSaatleri, danismanlik: true, bolumBaskani: false, aktif: true, olusturma: kayit },
+  { id: 'd2', unvan: 'Doç. Dr.', ad: 'Ayşe', soyad: 'Yıldız', eposta: 'ayse.yildiz@universite.edu.tr', birimId: PILOT_BIRIM_ID, bolumId: 'elektrik-elektronik', ofis: 'Teknoloji Fakültesi A Blok, Oda 108', ofisSaatleri: [{ gun: 2, bas: '10:00', bit: '12:00' }, { gun: 4, bas: '13:30', bit: '15:30' }], danismanlik: true, bolumBaskani: false, aktif: true, olusturma: kayit },
+  { id: 'd3', unvan: 'Prof. Dr.', ad: 'Hasan', soyad: 'Tekin', eposta: 'hasan.tekin@universite.edu.tr', birimId: PILOT_BIRIM_ID, bolumId: 'makine', ofis: 'Teknoloji Fakültesi C Blok, Oda 301', ofisSaatleri: [{ gun: 1, bas: '14:00', bit: '16:00' }], danismanlik: true, bolumBaskani: true, aktif: true, olusturma: kayit },
+  { id: 'd4', unvan: 'Dr. Öğr. Üyesi', ad: 'Fatma', soyad: 'Ergün', eposta: 'fatma.ergun@universite.edu.tr', birimId: PILOT_BIRIM_ID, bolumId: 'mekatronik', ofis: 'Teknoloji Fakültesi B Blok, Oda 122', ofisSaatleri: [{ gun: 3, bas: '09:30', bit: '11:30' }, { gun: 5, bas: '10:00', bit: '11:00' }], danismanlik: true, bolumBaskani: false, aktif: true, olusturma: kayit,
+    vekalet: { vekilId: 'd3', bas: isoGun(new Date(simdi.getTime() - 3 * 86400e3)), bit: isoGun(new Date(simdi.getTime() + 30 * 86400e3)), neden: 'Doğum izni' } },
+  { id: 'd5', unvan: 'Doç. Dr.', ad: 'Kemal', soyad: 'Aksoy', eposta: 'kemal.aksoy@universite.edu.tr', birimId: PILOT_BIRIM_ID, bolumId: 'metalurji-malzeme', ofis: 'Teknoloji Fakültesi D Blok, Oda 015', ofisSaatleri: [{ gun: 2, bas: '14:00', bit: '16:00' }], danismanlik: true, bolumBaskani: false, aktif: true, olusturma: kayit },
+  { id: 'd6', unvan: 'Öğr. Gör.', ad: 'Serkan', soyad: 'Uçar', eposta: 'serkan.ucar@universite.edu.tr', birimId: PILOT_BIRIM_ID, bolumId: 'bilgisayar', ofis: 'Teknoloji Fakültesi Laboratuvar Binası, Oda 4', ofisSaatleri: [], danismanlik: false, bolumBaskani: false, aktif: true, olusturma: kayit },
 ];
 
 export const ornekYoneticiler = (): Yonetici[] => [
@@ -92,13 +94,17 @@ const OGRENCILER: Ogrenci[] = ([
   { no: '2023010284', ad: 'Emre Koç', sinif: 3, gano: 2.48, akts: 118, basarisizDers: 1, devamsizlikUyari: 0, sonGorusmeGun: 30 },
   { no: '2023010299', ad: 'Deniz Kurt', sinif: 3, gano: 2.05, akts: 108, basarisizDers: 2, devamsizlikUyari: 2, sonGorusmeGun: 50 },
   { no: '2023010305', ad: 'Canan Polat', sinif: 3, gano: 3.67, akts: 134, basarisizDers: 0, devamsizlikUyari: 0, sonGorusmeGun: 10 },
-] satisfies OgrenciTohum[]).map((o) => ({ ...o, bolum: 'Bilgisayar Mühendisliği', danismanId: 'd1', eposta: eposta(o.ad) }));
+] satisfies OgrenciTohum[]).map((o): Ogrenci => ({
+  ...o, bolum: 'Bilgisayar Mühendisliği', danismanId: 'd1', eposta: eposta(o.ad),
+  // Zeynep: Elektrik-Elektronik'te çift ana dal; o programın danışmanı d2
+  ...(o.no === '2023010187' ? { ekDanismanlar: [{ tur: 'cap' as const, program: 'Elektrik-Elektronik Mühendisliği', danismanId: 'd2' }] } : {}),
+}));
 
 // Teknoloji Fakültesi'nin diğer bölümlerinden öğrenciler; her biri kendi bölümündeki hocaya atanmış.
 export const EK_OGRENCILER: Ogrenci[] = ([
   { no: '2024020131', ad: 'Yusuf Erdem', sinif: 2, gano: 2.67, akts: 60, basarisizDers: 0, devamsizlikUyari: 0, sonGorusmeGun: 35, bolum: 'Elektrik-Elektronik Mühendisliği', danismanId: 'd2' },
   { no: '2024030147', ad: 'Merve Güneş', sinif: 2, gano: 3.22, akts: 62, basarisizDers: 0, devamsizlikUyari: 0, sonGorusmeGun: 12, bolum: 'Makine Mühendisliği', danismanId: 'd3' },
-  { no: '2023040158', ad: 'Onur Bulut', sinif: 3, gano: 1.92, akts: 98, basarisizDers: 2, devamsizlikUyari: 1, sonGorusmeGun: 80, bolum: 'Mekatronik Mühendisliği', danismanId: 'd4' },
+  { no: '2023040158', ad: 'Onur Bulut', sinif: 3, gano: 1.92, akts: 98, basarisizDers: 2, devamsizlikUyari: 1, sonGorusmeGun: 80, bolum: 'Mekatronik Mühendisliği', danismanId: 'd4', statu: 'dondurmus' },
   { no: '2025050163', ad: 'İrem Taş', sinif: 1, gano: 2.90, akts: 30, basarisizDers: 0, devamsizlikUyari: 0, sonGorusmeGun: 25, bolum: 'Metalurji ve Malzeme Mühendisliği', danismanId: 'd5' },
 ] satisfies Omit<Ogrenci, 'eposta'>[]).map((o) => ({ ...o, eposta: eposta(o.ad) }));
 
@@ -221,7 +227,7 @@ export function ornekVeriUret(simdi = new Date()): MockDurum {
     surum: 3, sonTalepSira: 45, sonBasvuruSira: 14, talepler, basvurular, dosyalar, randevular, duyurular,
     // Kopya: atama öğrenci nesnesini değiştirir; modül sabitleri bozulmasın (demo sıfırlama ve testler).
     ogrenciler: structuredClone([...OGRENCILER, ...EK_OGRENCILER]), danisman: DANISMAN, rol: 'ogrenci', aktifOgrenciNo: '2023010245', gorusmeler: ornekGorusmeler(simdi), danismanNotlari: ornekDanismanNotlari(simdi),
-    hocalar: ornekHocalar(), yoneticiler: ornekYoneticiler(), atamalar: [], bildirimler: ornekBildirimler(simdi),
+    hocalar: ornekHocalar(simdi), yoneticiler: ornekYoneticiler(), atamalar: [], bildirimler: ornekBildirimler(simdi),
   };
 }
 
@@ -275,7 +281,7 @@ function ornekBasvurular(simdi: Date): { basvurular: Basvuru[]; dosyalar: MockDo
     return {
       no: basvuruNoUret(sira, simdi.getFullYear()), formId, formAd: form.ad,
       ogrenci: { no: o.no, ad: o.ad, bolum: o.bolum, sinif: o.sinif, gano: o.gano, eposta: o.eposta, danismanAd: DANISMAN.ad },
-      degerler, ekler: ekListe, adimlar: adimlariKur(form), durum: 'onayda', kanal: 'sistem', gizli: !!form.gizli,
+      degerler, ekler: ekListe, adimlar: adimlariKur(form), durum: 'onayda', kanal: 'sistem', gizli: !!form.gizli, danismanId: o.danismanId,
       sonTarih: sonTarihHesapla(form, degerler), dogrulamaKodu: `DEMO-${String(sira).padStart(4, '0')}`,
       olusturma: z, guncelleme: z, gecmis: [{ zaman: z, metin: `Başvuru gönderildi; ${form.onayZinciri[0]?.ad} onayına iletildi.`, yazar: o.ad }],
     };

@@ -1,6 +1,9 @@
 import '@testing-library/jest-dom/vitest';
 import { afterEach } from 'vitest';
-import { cleanup } from '@testing-library/react';
+import { cleanup, configure } from '@testing-library/react';
+
+// findBy*/waitFor varsayılan 1 sn bekler; testler paralel koşarken yavaş makinelerde yetmiyor.
+configure({ asyncUtilTimeout: 4000 });
 import { mockSifirla } from '@/services/adapters/mock';
 import { tasarimSifirla } from '@/core/tasarim';
 

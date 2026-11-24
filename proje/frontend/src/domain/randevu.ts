@@ -3,6 +3,7 @@
 
 import { isoGun } from '@/core/format';
 import type { GorusmeTuru, OfisSaati, SlotGunu } from './tipler';
+import { isGunuMu } from './takvim';
 
 interface SlotSecenek {
   ofisSaatleri: OfisSaati[];
@@ -20,7 +21,7 @@ export function slotlariUret({ ofisSaatleri, baslangic = new Date(), gunSayisi =
 
   while (gunler.length < gunSayisi) {
     const hafta = t.getDay();
-    if (hafta !== 0 && hafta !== 6) {
+    if (isGunuMu(t)) { // hafta sonu ve resmî tatilde ofis saati yok
       const slotlar: SlotGunu['slotlar'] = [];
       for (const aralik of ofisSaatleri.filter((o) => o.gun === hafta)) {
         const [bs = 0, bd = 0] = aralik.bas.split(':').map(Number);

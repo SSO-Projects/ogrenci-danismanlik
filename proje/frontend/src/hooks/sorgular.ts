@@ -6,7 +6,7 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { api } from '@/services/api';
 import type {
-  DanismanAtamaGirdisi, HocaGirdisi, HocaGuncelleGirdisi,
+  DanismanAtamaGirdisi, EkDanisman, HocaGirdisi, HocaGuncelleGirdisi, StatuGirdisi,
   GirisGirdisi, GorusmeGirdisi, GorusmeGuncelleGirdisi,
   BasvuruFiltresi, BasvuruGuncelleGirdisi, BasvuruOlusturGirdisi, IceAktarimSatiri, KararGirdisi,
   RandevuOlusturGirdisi, Rol, TalepDurumu, TalepFiltresi, TalepOlusturGirdisi,
@@ -258,6 +258,14 @@ export function useHocaGuncelle() {
 export function useDanismanAta() {
   const tazele = useYonetimTazele();
   return useMutation({ mutationFn: (g: DanismanAtamaGirdisi) => api.danismanAta(g), onSuccess: tazele });
+}
+export function useStatuGuncelle() {
+  const tazele = useYonetimTazele();
+  return useMutation({ mutationFn: ({ no, ...g }: StatuGirdisi & { no: string }) => api.ogrenciStatusuGuncelle(no, g), onSuccess: tazele });
+}
+export function useEkDanismanlar() {
+  const tazele = useYonetimTazele();
+  return useMutation({ mutationFn: ({ no, ekler }: { no: string; ekler: EkDanisman[] }) => api.ekDanismanlarGuncelle(no, ekler), onSuccess: tazele });
 }
 
 export function useDanismanNotu(ogrenciNo: string) {

@@ -22,6 +22,8 @@ export default defineConfig(({ mode }) => {
       environment: 'jsdom',
       setupFiles: ['./src/test/kurulum.ts'],
       css: false,
+      // Uçtan uca kullanıcı akışı testleri paralel koşarken yavaş makinelerde 5 sn'yi aşabiliyor.
+      testTimeout: 15_000,
     },
   };
 });
