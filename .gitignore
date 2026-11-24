@@ -1,0 +1,12 @@
+.DS_Store
+node_modules/
+
+# üçüncü taraf depo (github.com/metinturgay/DersKayitKontrol), kendi kaynağından çekilir
+arastirma/ham-veri/dkk/
+
+# tarama sırasında oluşan oturum çerezleri
+arastirma/ham-veri/cj.txt
+
+# tarama betiklerinin kurduğu Python kitaplıkları
+arastirma/ham-veri/arsiv/pylib/
+__pycache__/

@@ -1,0 +1,383 @@
+{
+  "openapi": "3.0.1",
+  "info": {
+    "title": "Selçuk Üniversitesi Mobil Uygulama Servisi v1.1",
+    "description": "Bu API'nin v1.1 sürümü, opsiyonel konum bilgisi desteği sunmaktadır.",
+    "contact": {
+      "name": "Onur Karagedik",
+      "email": "onur.karagedik@selcuk.edu.tr"
+    },
+    "version": "1.1"
+  },
+  "paths": {
+    "/api/v1.1/Geography/Kambus/ring-vehicles": {
+      "get": {
+        "tags": [
+          "Geography"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/v1.1/PersonalTracking/TrackingPass": {
+      "post": {
+        "tags": [
+          "PersonalTracking"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PersonalTrackingPassV1_1RequestDTO"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PersonalTrackingPassV1_1RequestDTO"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/PersonalTrackingPassV1_1RequestDTO"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/v1.1/PersonalTracking/TrackingPassIn": {
+      "post": {
+        "tags": [
+          "PersonalTracking"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PersonalTrackingPassV1_1RequestDTO"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PersonalTrackingPassV1_1RequestDTO"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/PersonalTrackingPassV1_1RequestDTO"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/v1.1/PersonalTracking/TrackingPassOut": {
+      "post": {
+        "tags": [
+          "PersonalTracking"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PersonalTrackingPassV1_1RequestDTO"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PersonalTrackingPassV1_1RequestDTO"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/PersonalTrackingPassV1_1RequestDTO"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/v1.1/PersonalTracking/NoLocationTrackingPassIn": {
+      "post": {
+        "tags": [
+          "PersonalTracking"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/NoLocationTrackingPassInRequestDTO"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "$ref": "#/components/schemas/NoLocationTrackingPassInRequestDTO"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/NoLocationTrackingPassInRequestDTO"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/v1.1/PersonalTracking/NoLocationTrackingPassOut": {
+      "post": {
+        "tags": [
+          "PersonalTracking"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/NoLocationTrackingPassOutRequestDTO"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "$ref": "#/components/schemas/NoLocationTrackingPassOutRequestDTO"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/NoLocationTrackingPassOutRequestDTO"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/v1.1/PersonalTracking/TrackingPassDynamic": {
+      "post": {
+        "tags": [
+          "PersonalTracking"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PersonalTrackingPassV1_1RequestDTO"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PersonalTrackingPassV1_1RequestDTO"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/PersonalTrackingPassV1_1RequestDTO"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/v1.1/PersonalTracking/TrackingActions": {
+      "post": {
+        "tags": [
+          "PersonalTracking"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PersonalTrackingActionsRequestDTO"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PersonalTrackingActionsRequestDTO"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/PersonalTrackingActionsRequestDTO"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "NoLocationTrackingPassInRequestDTO": {
+        "required": [
+          "deviceKey",
+          "localTime",
+          "placeGuid",
+          "userKey"
+        ],
+        "type": "object",
+        "properties": {
+          "deviceKey": {
+            "maxLength": 128,
+            "minLength": 128,
+            "pattern": "^[0-9A-Fa-f]+$",
+            "type": "string"
+          },
+          "userKey": {
+            "maxLength": 128,
+            "minLength": 128,
+            "pattern": "^[0-9A-Fa-f]+$",
+            "type": "string"
+          },
+          "localTime": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "placeGuid": {
+            "minLength": 1,
+            "type": "string"
+          }
+        },
+        "additionalProperties": false
+      },
+      "NoLocationTrackingPassOutRequestDTO": {
+        "required": [
+          "deviceKey",
+          "localTime",
+          "placeGuid",
+          "userKey"
+        ],
+        "type": "object",
+        "properties": {
+          "deviceKey": {
+            "maxLength": 128,
+            "minLength": 128,
+            "pattern": "^[0-9A-Fa-f]+$",
+            "type": "string"
+          },
+          "userKey": {
+            "maxLength": 128,
+            "minLength": 128,
+            "pattern": "^[0-9A-Fa-f]+$",
+            "type": "string"
+          },
+          "localTime": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "placeGuid": {
+            "minLength": 1,
+            "type": "string"
+          }
+        },
+        "additionalProperties": false
+      },
+      "PersonalTrackingActionsRequestDTO": {
+        "required": [
+          "deviceKey",
+          "userKey"
+        ],
+        "type": "object",
+        "properties": {
+          "deviceKey": {
+            "maxLength": 128,
+            "minLength": 128,
+            "pattern": "^[0-9A-Fa-f]+$",
+            "type": "string"
+          },
+          "userKey": {
+            "maxLength": 128,
+            "minLength": 128,
+            "pattern": "^[0-9A-Fa-f]+$",
+            "type": "string"
+          }
+        },
+        "additionalProperties": false
+      },
+      "PersonalTrackingPassV1_1RequestDTO": {
+        "required": [
+          "actionId",
+          "deviceKey",
+          "localTime",
+          "placeGuid",
+          "type",
+          "userKey"
+        ],
+        "type": "object",
+        "properties": {
+          "deviceKey": {
+            "maxLength": 128,
+            "minLength": 128,
+            "pattern": "^[0-9A-Fa-f]+$",
+            "type": "string"
+          },
+          "userKey": {
+            "maxLength": 128,
+            "minLength": 128,
+            "pattern": "^[0-9A-Fa-f]+$",
+            "type": "string"
+          },
+          "latitude": {
+            "type": "number",
+            "format": "double"
+          },
+          "longitude": {
+            "type": "number",
+            "format": "double"
+          },
+          "localTime": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "placeGuid": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "actionId": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "type": {
+            "minLength": 1,
+            "type": "string"
+          }
+        },
+        "additionalProperties": false
+      }
+    }
+  }
+}

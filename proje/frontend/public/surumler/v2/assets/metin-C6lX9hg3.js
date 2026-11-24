@@ -1,0 +1,2 @@
+var e={ç:`c`,ğ:`g`,ı:`i`,ö:`o`,ş:`s`,ü:`u`,â:`a`,î:`i`,û:`u`};function t(t){return String(t??``).toLocaleLowerCase(`tr`).replace(/[çğıöşüâîû]/g,t=>e[t]??t).replace(/[^a-z0-9\s-]/g,` `).replace(/\s+/g,` `).trim()}var n=e=>t(e).split(/[\s-]+/).filter(e=>e.length>1),r=e=>e.replace(/^(Prof\.|Doç\.|Dr\.|Öğr\.|Üyesi|\s)+/g,``).split(` `).map(e=>e[0]??``).slice(0,2).join(``);export{n,t as r,r as t};
+//# sourceMappingURL=metin-C6lX9hg3.js.map

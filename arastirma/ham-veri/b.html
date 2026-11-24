@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="">
+    <meta name="author" content="">
+    <title>Selçuk Üniversitesi</title>
+    <link rel="shortcut icon" href="/Content/img/Amblem-xs.png" sizes="16x16" />
+    <link href="/Content/assets/node_modules/morrisjs/morris.css" rel="stylesheet">
+    <link href="/Content/themefront/dist/css/style.min.css" rel="stylesheet">
+    <link href="/Content/themefront/dist/css/pages/other-pages.css" rel="stylesheet">
+    <script src="/Content/assets/node_modules/sticky-kit-master/dist/sticky-kit.min.js"></script>
+    <script src="/Content/assets/node_modules/sparkline/jquery.sparkline.min.js"></script>
+    <script src="/Content/themefront/dist/js/custom.min.js"></script>
+    <link href="/Content/assets/node_modules/morrisjs/morris.css" rel="stylesheet">
+    <link href="/Content/themefront/dist/css/style.min.css" rel="stylesheet">
+    <link href="/Content/themefront/dist/css/pages/dashboard1.css" rel="stylesheet">
+    <link href="/Content/assets/node_modules/icheck/skins/all.css" rel="stylesheet">
+    <link href="/Content/themefront/dist/css/pages/form-icheck.css" rel="stylesheet">
+    <link href="/Content/assets/node_modules/toast-master/css/jquery.toast.css" rel="stylesheet">
+    <!-- HTML5 Shim and Respond.js IE8 support of HTML5 elements and media queries -->
+    <!-- WARNING: Respond.js doesn't work if you view the page via file:// -->
+    <!--[if lt IE 9]>
+        <script src="https://oss.maxcdn.com/libs/html5shiv/3.7.0/html5shiv.js"></script>
+        <script src="https://oss.maxcdn.com/libs/respond.js/1.4.2/respond.min.js"></script>
+    <![endif]-->
+    <style>
+        .footer, .page-wrapper {
+            margin-left: 0 !important;
+        }
+    </style>
+    <style>
+        .page-titles {
+            background: #fff;
+            padding: 14px 10px;
+            margin: 0 -45px 25px -45px;
+        }
+    </style>
+
+    
+    <style>
+        @media (min-width: 992px) {
+            .modal-lg, .modal-xl {
+                max-width: 1100px !important;
+            }
+        }
+    </style>
+
+</head>
+<body class="skin-blue fixed-layout">
+    <div class="preloader">
+        <div class="loader">
+            <div class="loader__figure"></div>
+            <p class="loader__label">Selçuk Üniversitesi</p>
+        </div>
+    </div>
+    <div id="main-wrapper">
+        <header class="topbar" style="background: #2b2b2b;">
+            <nav class="navbar top-navbar navbar-expand-md navbar-dark">
+                <div class="navbar-header" align="center" style="width:100%;background: black">
+                    <a class="navbar-brand" href="/Home/Index">
+                        <img src="/Content/img/Amblem-xs.png" />
+                        <br />
+                        <span class="hidden-xs" style="font-size:25px;"><span class="font-bold text-center">SelçukÜniversitesi</span> Ders İçerik Görüntüleme Sistemi</span>
+                    </a>
+                </div>
+                <div class="navbar-collapse">
+                    <ul class="navbar-nav mr-auto"></ul>
+                    <ul class="navbar-nav my-lg-0"></ul>
+                </div>
+                <div class="text-right">
+                </div>
+            </nav>
+        </header>
+        
+<div class="page-wrapper">
+    <div class="container-fluid">
+        <div class="container-fluid">
+
+
+            <div class="row" style="margin-top: 100px;">
+
+
+                <div class="col-md-5">
+                    <div class="form-group">
+                        <label class="control-label">Fakülte</label>
+                        <select class="form-control custom-select" data-placeholder="Choose a Category" id="ustbirim" tabindex="1" onchange="birimGetir()">
+                                <option value="041">AKŞEHİR İKTİSADİ VE İDARİ BİLİMLER FAK&#220;LTESİ</option>
+                                <option value="357">AKŞEHİR M&#220;HENDİSLİK VE MİMARLIK FAK&#220;LTESİ</option>
+                                <option value="040">BEYŞEHİR ALİ AKKANAT İŞLETME FAK&#220;LTESİ</option>
+                                <option value="094">BEYŞEHİR ALİ AKKANAT TURİZM FAK&#220;LTESİ</option>
+                                <option value="097">ECZACILIK FAK&#220;LTESİ</option>
+                                <option value="030">EDEBİYAT FAK&#220;LTESİ</option>
+                                <option value="365">EĞİTİM FAK&#220;LTESİ</option>
+                                <option value="029">FEN FAK&#220;LTESİ</option>
+                                <option value="366">HEMŞİRELİK FAK&#220;LTESİ</option>
+                                <option value="004">HUKUK FAK&#220;LTESİ</option>
+                                <option value="006">İKTİSADİ VE İDARİ BİLİMLER FAK&#220;LTESİ</option>
+                                <option value="007">İLAHİYAT FAK&#220;LTESİ</option>
+                                <option value="009">İLETİŞİM FAK&#220;LTESİ</option>
+                                <option value="098">KULU SAĞLIK BİLİMLERİ FAK&#220;LTESİ</option>
+                                <option value="032">MİMARLIK VE TASARIM FAK&#220;LTESİ</option>
+                                <option value="001">NEZAHAT KELEŞOĞLU DİŞ HEKİMLİĞİ FAK&#220;LTESİ</option>
+                                <option value="039">SAĞLIK BİLİMLERİ FAK&#220;LTESİ</option>
+                                <option value="095">SPOR BİLİMLERİ FAK&#220;LTESİ</option>
+                                <option value="033">TEKNOLOJİ FAK&#220;LTESİ</option>
+                                <option value="090">TIP FAK&#220;LTESİ</option>
+                                <option value="093">TURİZM FAK&#220;LTESİ</option>
+                                <option value="014">VETERİNER FAK&#220;LTESİ</option>
+                                <option value="015">ZİRAAT FAK&#220;LTESİ</option>
+                                <option value="301">FEN BİLİMLERİ ENSTİT&#220;S&#220;</option>
+                                <option value="323">MEVLANA ARAŞTIRMALARI ENSTİT&#220;S&#220;</option>
+                                <option value="302">SAĞLIK BİLİMLERİ ENSTİT&#220;S&#220;</option>
+                                <option value="300">SOSYAL BİLİMLER ENSTİT&#220;S&#220;</option>
+                                <option value="303">T&#220;RKİYAT ARAŞTIRMALARI ENSTİT&#220;S&#220;</option>
+                                <option value="304">ADALET MESLEK Y&#220;KSEKOKULU</option>
+                                <option value="074">AK&#214;REN ALİ RIZA ERCAN MESLEK Y&#220;KSEKOKULU</option>
+                                <option value="052">AKŞEHİR MESLEK Y&#220;KSEKOKULU</option>
+                                <option value="085">BEYŞEHİR ALİ AKKANAT MESLEK Y&#220;KSEKOKULU</option>
+                                <option value="054">BOZKIR MESLEK Y&#220;KSEKOKULU</option>
+                                <option value="072">CİHANBEYLİ MESLEK Y&#220;KSEKOKULU</option>
+                                <option value="055">&#199;UMRA MESLEK Y&#220;KSEKOKULU</option>
+                                <option value="075">DOĞANHİSAR MESLEK Y&#220;KSEKOKULU</option>
+                                <option value="057">G&#220;NEYSINIR MESLEK Y&#220;KSEKOKULU</option>
+                                <option value="058">HADİM MESLEK Y&#220;KSEKOKULU</option>
+                                <option value="059">HUĞLU MESLEK Y&#220;KSEKOKULU</option>
+                                <option value="060">ILGIN MESLEK Y&#220;KSEKOKULU</option>
+                                <option value="087">KADINHANI FAİK İ&#199;İL MESLEK Y&#220;KSEKOKULU</option>
+                                <option value="063">KARAPINAR AYDOĞANLAR MESLEK Y&#220;KSEKOKULU</option>
+                                <option value="066">KULU MESLEK Y&#220;KSEKOKULU</option>
+                                <option value="067">SAĞLIK HİZMETLERİ MESLEK Y&#220;KSEKOKULU</option>
+                                <option value="068">SARAY&#214;N&#220; MESLEK Y&#220;KSEKOKULU</option>
+                                <option value="070">SİLİFKE TAŞUCU MESLEK Y&#220;KSEKOKULU</option>
+                                <option value="051">SOSYAL BİLİMLER MESLEK Y&#220;KSEKOKULU</option>
+                                <option value="368">TASARIM MESLEK Y&#220;KSEKOKULU</option>
+                                <option value="071">TAŞKENT MESLEK Y&#220;KSEKOKULU</option>
+                                <option value="092">YUNAK MESLEK Y&#220;KSEKOKULU</option>
+                                <option value="088">AKŞEHİR KADİR YALLAG&#214;Z SAĞLIK Y&#220;KSEKOKULU</option>
+                                <option value="045">BEYŞEHİR ALİ AKKANAT UYGULAMALI BİLİMLER Y.O.</option>
+                                <option value="089">&#199;UMRA UYGULAMALI BİLİMLER Y&#220;KSEKOKULU</option>
+                                <option value="047">SİVİL HAVACILIK Y&#220;KSEKOKULU</option>
+                                <option value="099">YABANCI DİLLER Y&#220;KSEKOKULU</option>
+                                <option value="034">DİLEK SABANCI DEVLET KONSERVATUVARI</option>
+                                <option value="024">G&#220;ZEL SANATLAR FAK&#220;LTESİ</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="form-group">
+                        <label class="control-label">Bölüm</label>
+                        <select class="form-control custom-select" data-placeholder="Choose a Category" id="birim" tabindex="1">
+                        </select>
+                    </div>
+                </div>
+                <div class="col-md-1">
+                    <div class="form-group">
+                        <button style="margin-top: 30px" class="btn waves-effect waves-light btn-primary" onclick="getir()">Listele</button>
+                    </div>
+                </div>
+                <!--/span-->
+
+                <div id="cnt"  style="width: 100%"></div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+        <footer class="footer">
+            Copyright © Selçuk Üniversitesi Bilgi İşlem Daire Başkanlığı
+        </footer>
+    </div>
+    <script src="/Content/assets/node_modules/jquery/jquery-3.2.1.min.js"></script>
+    <script src="/Content/assets/node_modules/popper/popper.min.js"></script>
+    <script src="/Content/assets/node_modules/bootstrap/dist/js/bootstrap.min.js"></script>
+    <script src="/Content/themefront/dist/js/perfect-scrollbar.jquery.min.js"></script>
+    <script src="/Content/themefront/dist/js/waves.js"></script>
+    <script src="/Content/themefront/dist/js/sidebarmenu.js"></script>
+    <script src="/Content/themefront/dist/js/custom.min.js"></script>
+    <script src="/Content/assets/node_modules/raphael/raphael-min.js"></script>
+    <script src="/Content/assets/node_modules/morrisjs/morris.min.js"></script>
+    <script src="/Content/assets/node_modules/jquery-sparkline/jquery.sparkline.min.js"></script>
+    <script src="/Content/themefront/dist/js/dashboard1.js"></script>
+    <script src="/Content/themefront/dist/js/pages/validation.js"></script>
+    <script src="/Content/assets/node_modules/icheck/icheck.min.js"></script>
+    <script src="/Content/assets/node_modules/icheck/icheck.init.js"></script>
+    <script src="/Content/assets/node_modules/toast-master/js/jquery.toast.js"></script>
+    <script>
+        ! function (window, document, $) {
+            "use strict";
+            $("input,select,textarea").not("[type=submit]").jqBootstrapValidation();
+        }(window, document, jQuery);
+    </script>
+
+    
+
+    <script>
+        birimGetir();
+        function birimGetir() {
+            var x = document.getElementById("ustbirim");
+            var value = x.options[x.selectedIndex].value;
+            var xhr = new XMLHttpRequest();
+            xhr.open("GET", "/api/birim/" + value);
+            xhr.send();
+            xhr.onreadystatechange = function () {
+                if (this.readyState === 4) {
+                    if ((this.status == 200) && (this.status < 300)) {
+                        var result = JSON.parse(this.responseText);
+                        $("#birim").empty();
+                        for (var i = 0; i < result.length; i++) {
+                            var user = result[i];
+                            optionekle("birim", user.BIRIMNO, user.AD.toUpperCase());
+                        }
+                    }
+                }
+            }
+        }
+        function optionekle(slcid, val, txt) {
+            var x = document.getElementById(slcid);
+            var option = document.createElement("option");
+            option.text = txt;
+            option.value = val;
+            x.add(option);
+        }
+        function getir() {
+            var x = document.getElementById("birim");
+            var value = x.options[x.selectedIndex].value;
+            var xhr = new XMLHttpRequest();
+            xhr.open("GET", "/home/PartialListESonuc/" + value);
+            xhr.send();
+            xhr.onreadystatechange = function () {
+                if (this.readyState === 4) {
+                    if ((this.status == 200) && (this.status < 300)) {
+                        var result = this.responseText;
+                        $("#cnt").empty();
+                        $("#cnt").html(result);
+                    }
+                }
+            }
+        }
+    </script>
+
+    <script>
+            </script>
+</body>
+</html>

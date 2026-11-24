@@ -1,0 +1,1881 @@
+== icerik_5350_ders-kaydi-ve-danisman-onaylari-hakkinda-duyuru-43169.html
+   Anasayfa | /
+   Akşehir İktisadi ve İdari Bilimler Fakültesi | /birim/aksehir_iktisadi_ve_idari_bilimler_fakultesi-fakulte/5350
+   Anasayfa | /
+   Akşehir İktisadi ve İdari Bilimler Fakültesi | /birim/aksehir_iktisadi_ve_idari_bilimler_fakultesi-fakulte/5350
+   Yönetim | /birim/yonetim/5350/
+   Akademik Personel | /birim/personel/5350/0
+   İdari Personel | /birim/personel/5350/1
+   İşletme | /birim/aksehir_iktisadi_ve_idari_bilimler_fakultesi-isletme/6478
+   Maliye | /birim/aksehir_iktisadi_ve_idari_bilimler_fakultesi-maliye/6479
+   Hakkında | /birim/sayfa/5350/hakkinda-168
+   Yönetim | /birim/sayfa/5350/yonetim-12926
+   Personel Not Sistemi | https://obis.selcuk.edu.tr/Home/PerIndex
+   Personel E-Posta | https://eposta.selcuk.edu.tr/
+   Personel Bordro Sistemi | https://bordro.selcuk.edu.tr/
+   BAP Otomasyon | http://bapotomasyon.selcuk.edu.tr/
+   Personel Bilgi Sistemi | http://perbis.selcuk.edu.tr/
+   Akademik Takvim | https://webadmin.selcuk.edu.tr/uploads/Contents/kurumsal-iletisim/Dosyalar/85/2026_2027_Akademik_Takvim_29072026140909.pdf
+   Ön Lisans Ve Lisans Eğitim-Öğretim ve Sınav Yönetmeliği | https://webadmin.selcuk.edu.tr/uploads/contents//ogrenci_isleri/icerik/42766/%C3%96N%20LISANS%20ve%20LISANS%20EGITIM-%C3%96GRETIM%20ve%20SINAV%20Y%C3%96NETMELIGI_638315797062424191.pdf
+   Öğrenci Danışmanlığı Yönergesi | https://webadmin.selcuk.edu.tr/uploads/contents/aksehir_iktisadi_ve_idari_bilimler_fakultesi-fakulte/icerik/61325/selçuk_ogrencı_ danışmanlık yönergesi_08_07_2025 pdf _638935411619932886_639016651150776773.pdf
+   Bologna Ders İçerikleri | https://bologna.selcuk.edu.tr/tr/Birimler/lisans
+   Öğrenci Girişi | https://obis.selcuk.edu.tr/
+   Uzaktan Eğitime Giriş | https://uzaktanegitim.selcuk.edu.tr/
+   Öğrenci E-Posta | https://ogrposta.selcuk.edu.tr/
+   Öğrenci Memnuniyet Anketi | https://anketler.selcuk.edu.tr/ogrenci-memnuniyet-anketi/moduller/giris/
+   Etik Kurul | /birim/sayfa/5350/etik-kurul-166
+   Akreditasyon | /birim/sayfa/5350/akreditasyon-3075
+   Anketler | /birim/sayfa/5350/anketler-3076
+   Birim Kalite Komisyonu | https://webadmin.selcuk.edu.tr/uploads/contents/aksehir_iktisadi_ve_idari_bilimler_fakultesi-fakulte/icerik/44303/Birim Kalite Komisyonu_638621766234734433.pdf
+   Paydaşlar | /birim/sayfa/5350/paydaslar-3077
+   Politikalar | /birim/sayfa/5350/politikalar-3078
+   Raporlar | /birim/sayfa/5350/raporlar-3079
+   Organizasyon Şeması | https://webadmin.selcuk.edu.tr/uploads/Contents/aksehir_iktisadi_ve_idari_bilimler_fakultesi-fakulte/icerik-serbest/75790/Organizasyon Şeması_30042026144728.pdf
+   Vizyon ve Misyon | https://webadmin.selcuk.edu.tr/uploads/Contents/aksehir_iktisadi_ve_idari_bilimler_fakultesi-fakulte/icerik-serbest/75793/Vizyon ve Misyon_30042026145639.png
+   Birim Hedefleri | https://webadmin.selcuk.edu.tr/uploads/Contents/aksehir_iktisadi_ve_idari_bilimler_fakultesi-fakulte/icerik-serbest/75796/Birim Hedefleri_30042026150324.pdf
+   Görev Tanımları | https://webadmin.selcuk.edu.tr/uploads/Contents/aksehir_iktisadi_ve_idari_bilimler_fakultesi-fakulte/icerik-serbest/75797/Görev Tanımları 29.05.2023_30042026150445.pdf
+   İş Akış Şemaları | /birim/sayfa/5350/is-akis-semalari-13419
+   Risk Yönetimi | /birim/sayfa/5350/risk-yonetimi-13420
+   Prosedürler ve Dokümanlar | /birim/sayfa/5350/prosedurler-ve-dokumanlar-13421
+   Öğrenci Genel Amaçlı Dilekçe Formu | /birim/sayfa/5350/ogrenci-genel-amacli-dilekce-formu-11317
+   Kendi İsteği ile Kayıt Silme Dilekçesi (E-DEVLET) Formu | /birim/sayfa/5350/kendi-istegi-ile-kayit-silme-dilekcesi-e-devlet-formu-3059
+   Af Kanunu Dilekçesi | /birim/sayfa/5350/af-kanunu-dilekcesi-3060
+   Mezuniyet (İlişik Kesme) Belgesi | /birim/sayfa/5350/mezuniyet-ilisik-kesme-belgesi-3061
+   Sınav Yoklama Tutanağı Formu | /birim/sayfa/5350/sinav-yoklama-tutanagi-formu-3062
+   Maddi Hata Dilekçeleri Tutanağı Formu | /birim/sayfa/5350/maddi-hata-dilekceleri-tutanagi-formu-3063
+   Açıklanmayan Nota İtiraz Dilekçe Formu | /birim/sayfa/5350/aciklanmayan-nota-itiraz-dilekce-formu-3064
+   Sınav Evrakı Teslim Formu | /birim/sayfa/5350/sinav-evraki-teslim-formu-3065
+   Ders Telafi Formu | /birim/sayfa/5350/ders-telafi-formu-3066
+   Sınıf Temsilcisi Seçimi | /birim/sayfa/5350/sinif-temsilcisi-secimi-3067
+   Bilimsel Etik Formu | /birim/sayfa/5350/bilimsel-etik-formu-3068
+   Proje Öneri Formu | /birim/sayfa/5350/proje-oneri-formu-3069
+   Yaz Okulu Dilekçesi (Başka Üniversitelerin Yaz Okulundan Ders Almak İsteyenler için) | /birim/sayfa/5350/yaz-okulu-dilekcesi-baska-universitelerin-yaz-okulundan-ders-almak-isteyenler-icin-3070
+   Telafi Dersi Dilekçesi | /birim/sayfa/5350/telafi-dersi-dilekcesi-3071
+   Üstten Ders Alma Dilekçesi | /contents/aksehir_iktisadi_ve_idari_bilimler_fakultesi/icerik/50455/Üstten ders alma dilekçesi_638119737891794220.docx
+   Ek Sınav Ders Dilekçesi | /birim/sayfa/5350/ek-sinav-ders-dilekcesi-3073
+   Harç İade Dilekçesi | /birim/sayfa/5350/harc-iade-dilekcesi-3049
+   Maddi Hata Dilekçesi | /birim/sayfa/5350/maddi-hata-dilekcesi-3050
+   Kayıp Diploma Dilekçesi | /birim/sayfa/5350/kayip-diploma-dilekcesi-3051
+   Kayıp Kimlik Dilekçesi | /birim/sayfa/5350/kayip-kimlik-dilekcesi-3052
+   Kayıt Dondurma Dilekçesi | /birim/sayfa/5350/kayit-dondurma-dilekcesi-3053
+   Mazeretli Ders Kaydı Dilekçesi | /birim/sayfa/5350/mazeretli-ders-kaydi-dilekcesi-3054
+   Mazeretli Sınav Hakkı Dilekçesi | /birim/sayfa/5350/mazeretli-sinav-hakki-dilekcesi-3055
+   Tek Ders Sınavı Dilekçesi | /birim/sayfa/5350/tek-ders-sinavi-dilekcesi-3056
+   Yatay Geçiş Dilekçesi | /birim/sayfa/5350/yatay-gecis-dilekcesi-3057
+   Kendi İsteği ile Kayıt Silme Dilekçesi | /birim/sayfa/5350/kendi-istegi-ile-kayit-silme-dilekcesi-3058
+   Yeni Kayıt Dilekçe Formu | /contents/041/icerik/42963/FRM01 Yeni Kayıt Dilekçe Formu (23.09.2021)_637944348997028560.doc
+   Ders Ekleme Bırakma Dilekçesi | /birim/sayfa/5350/ders-ekleme-birakma-dilekcesi-3042
+   Ders Muafiyet Dilekçesi | /birim/sayfa/5350/ders-muafiyet-dilekcesi-3043
+   Ek-1 Madde Yatay Geçiş Dilekçesi | /birim/sayfa/5350/ek-1-madde-yatay-gecis-dilekcesi-3044
+   Özel Öğrenci Dilekçesi (Giden Öğrenci) | /birim/sayfa/5350/ozel-ogrenci-dilekcesi-giden-ogrenci-3045
+   Öğrenci İstek ve Öneri Formu | /birim/sayfa/5350/ogrenci-istek-ve-oneri-formu-3046
+   Erasmus Başvuru Dilekçesi | /birim/sayfa/5350/erasmus-basvuru-dilekcesi-3047
+   Erasmus Ders Dilekçesi | /birim/sayfa/5350/erasmus-ders-dilekcesi-3048
+   Etkinlikler | /birim/sayfa/5350/etkinlikler-170
+   Mezuniyet-Ayrılış-İlişik Kesme Otomasyonu | /birim/sayfa/5350/mezuniyet-ayrilis-ilisik-kesme-otomasyonu-3089
+   Mezun Bilgi Sistemi | https://mezun.selcuk.edu.tr/
+   Kariyer Kapısı | https://kariyerkapisi.gov.tr/
+   S.Ü. Kariyer Planlama Uygulama ve Araştırma Merkezi | https://selcuk.edu.tr/birim/kariyer_planlama_uyg_ve_ars_mrkz/5435
+   Etkinlikler | /birim/sayfa/5350/etkinlikler-3088
+   Ulusal Staj Programı Uygulama Yönergesi | https://webadmin.selcuk.edu.tr/uploads/Contents/aksehir_iktisadi_ve_idari_bilimler_fakultesi-fakulte/icerik-serbest/81180/Ulusal Staj Programı Uygulama Yönergesi_23072026090906.pdf
+   SİMER | https://simer.selcuk.edu.tr/
+   İletişim | /birim/sayfa/5350/iletisim-12381
+   tıklayınız. | https://webadmin.selcuk.edu.tr/uploads/contents//041/duyuruG/5798/Üst%20Yarıyıldan%20Ders%20Alma%20Dilekçesi_637982433625900803.doc
+   tıklayınız. | https://webadmin.selcuk.edu.tr/uploads/contents//041/duyuruG/5798/Başarılı%20Olduğu%20Dersi%20Alttan%20Tekrar%20Alma%20Dilekçesi_637982434709116694.doc
+   tıklayınız. | https://webadmin.selcuk.edu.tr/uploads/contents//041/duyuruG/5798/Başarılı%20Olunan%20Dersi%20Tekrar%20Alma%20ve%20Bir%20Üst%20Yarıyıldan%20Ders%20Alma%20Hakkında_637982434944357062.pdf
+   tıklayınız. | https://webadmin.selcuk.edu.tr/uploads/contents//041/duyuruG/5798/İşletme%20Bölümü%20Danışman%20Bilgileri_637982435118193999.pdf
+   tıklayınız. | https://webadmin.selcuk.edu.tr/uploads/contents//041/duyuruG/5798/Maliye Bölümü Danışman Bilgileri_637982435038501027.pdf
+   tıklayınız. | https://webadmin.selcuk.edu.tr/uploads/contents//041/duyuruG/5798/Ders%20Kaydı%20ve%20Tarihleri%20Duyurusu%20(GÜZ%20DÖNEMİ)_637982435264058326.pdf
+   Üst Yarıyıldan Ders Alma Dilekçesi | https://webadmin.selcuk.edu.tr/uploads/Contents/041/duyuruG/5798/Üst Yarıyıldan Ders Alma Dilekçesi_637982433625900803.doc
+   Başarılı Olduğu Dersi Alttan Tekrar Alma Dilekçesi | https://webadmin.selcuk.edu.tr/uploads/Contents/041/duyuruG/5798/Başarılı Olduğu Dersi Alttan Tekrar Alma Dilekçesi_637982434709116694.doc
+   Başarılı Olunan Dersi Tekrar Alma ve Bir Üst Yarıyıldan Ders Alma Hakkında | https://webadmin.selcuk.edu.tr/uploads/Contents/041/duyuruG/5798/Başarılı Olunan Dersi Tekrar Alma ve Bir Üst Yarıyıldan Ders Alma Hakkında_637982434944357062.pdf
+   Maliye Bölümü Danışman Bilgileri | https://webadmin.selcuk.edu.tr/uploads/Contents/041/duyuruG/5798/Maliye Bölümü Danışman Bilgileri_637982435038501027.pdf
+   İşletme Bölümü Danışman Bilgileri | https://webadmin.selcuk.edu.tr/uploads/Contents/041/duyuruG/5798/İşletme Bölümü Danışman Bilgileri_637982435118193999.pdf
+   Ders Kaydı ve Tarihleri Duyurusu (GÜZ DÖNEMİ) | https://webadmin.selcuk.edu.tr/uploads/Contents/041/duyuruG/5798/Ders Kaydı ve Tarihleri Duyurusu (GÜZ DÖNEMİ)_637982435264058326.pdf
+    | https://europa.eu/europass/tr
+    | https://uni-foundation.eu/
+    | https://www.ilan.gov.tr/
+    | https://selcuk.edu.tr/birim/sayfa/5428/radyo-universite-915-5175
+    | https://biltek.sanayi.gov.tr/
+    | https://selcukbakis.selcuk.edu.tr/
+    | https://simer.selcuk.edu.tr
+    | https://www.tarimorman.gov.tr/TAGEM
+    | https://www.teknofestistanbul.org/
+    | http://www.tubitak.gov.tr/
+    | https://selcuk.edu.tr/birim/sayfa/5428/universite-televizyonu-untv-5174
+    | http://bologna.selcuk.edu.tr/
+    | https://www.cimer.gov.tr/
+    | http://www.eduroam.org.tr/
+    | https://selcuk.edu.tr/Birim/koordinatorlukler/erasmus/2117
+    | http://www.euras-edu.org/
+    | https://europa.eu/europass/tr
+    | https://uni-foundation.eu/
+    | https://www.ilan.gov.tr/
+    | https://selcuk.edu.tr/birim/sayfa/5428/radyo-universite-915-5175
+    | https://biltek.sanayi.gov.tr/
+    | https://selcukbakis.selcuk.edu.tr/
+    | https://simer.selcuk.edu.tr
+    | https://www.tarimorman.gov.tr/TAGEM
+    | https://www.teknofestistanbul.org/
+    | http://www.tubitak.gov.tr/
+    | https://selcuk.edu.tr/birim/sayfa/5428/universite-televizyonu-untv-5174
+    | http://bologna.selcuk.edu.tr/
+    | https://www.cimer.gov.tr/
+    | http://www.eduroam.org.tr/
+    | https://selcuk.edu.tr/Birim/koordinatorlukler/erasmus/2117
+    | http://www.euras-edu.org/
+== icerik_6465_2026---2027-ders-kaydi-duyurusu-82447.html
+   Anasayfa | /
+   Teknoloji Fakültesi | /birim/teknoloji/5348
+   Bilgisayar Mühendisliği | /birim/teknoloji-bilgisayar_muhendisligi/6465
+   Anasayfa | /
+   Teknoloji Fakültesi | /birim/teknoloji/5348
+   Bilgisayar Mühendisliği | /birim/teknoloji-bilgisayar_muhendisligi/6465
+   Yönetim | /birim/yonetim/6465/
+   Akademik Personel | /birim/personel/6465/0
+   İdari Personel | /birim/personel/6465/1
+   Bologna Ders Paketi | https://bologna.selcuk.edu.tr/home/selcukweb/icerik/tr
+   Bölüm Başkanının Mesajı | /birim/sayfa/6465/bolum-baskaninin-mesaji-8799
+   Tanıtım Yazısı | /birim/sayfa/6465/tanitim-yazisi-8800
+   Anabilim Dalları | /birim/sayfa/6465/anabilim-dallari-17693
+   Bölüm Laboratuvarları | /birim/sayfa/6465/bolum-laboratuvarlari-8802
+   Kalite Yönetimi | /birim/sayfa/6465/kalite-yonetimi-8804
+   Öğrenci Toplulukları | /birim/sayfa/6465/ogrenci-topluluklari-8803
+   İdari Yönetim Yapısı | /birim/sayfa/6465/idari-yonetim-17695
+   Bölüm Kurulu | /birim/sayfa/6465/bolum-kurulu-13188
+   Bölüm Danışma Kurulu | /birim/sayfa/6465/bolum-danisma-kurulu-12350
+   Bölüm Öğrenci Temsilcisi | /birim/sayfa/6465/bolum-ogrenci-temsilcisi-12351
+   # Komisyon ve Koordinatörlükler | /birim/sayfa/6465/komisyon-ve-koordinatorlukler-2515
+   Haftalık Ders Programı | /birim/sayfa/6465/haftalik-ders-programi-8805
+   Lisans Müfredatı | /birim/sayfa/6465/lisans-mufredati-8806
+   Lisansüstü Müfredatı | /birim/sayfa/6465/lisansustu-mufredati-8807
+   Laboratuvar Dokümanları | /birim/sayfa/6465/laboratuvar-dokumanlari-8808
+   Bölüm Tanıtım Kataloğu | /birim/sayfa/6465/bolum-tanitim-katalogu-8817
+   Bölüm Tanıtım Videosu | /birim/sayfa/6465/bolum-tanitim-videosu-8818
+   Neden Bilgisayar Mühendisliği? | /birim/sayfa/6465/neden-bilgisayar-muhendisligi-8819
+   » Akış Diyagramları | /birim/sayfa/6465/akis-diyagramlari-2523
+   Akreditasyon Nedir? | /birim/sayfa/6465/akreditasyon-nedir-8820
+   Akreditasyon Kuruluşları | /birim/sayfa/6465/akreditasyon-kuruluslari-8821
+   Bölüm Akreditasyon Komisyonu | /birim/sayfa/6465/bolum-akreditasyon-komisyonu-8822
+   Program Öğretim Amaçları | /birim/sayfa/6465/program-ogretim-amaclari-8823
+   Program Çıktıları | /birim/sayfa/6465/program-ciktilari-8824
+   Bölüm Akreditasyon Kontrol Listesi | /birim/sayfa/6465/bolum-akreditasyon-kontrol-listesi-8825
+   » Bağımlılıkla Mücadele | /birim/sayfa/6465/bagimlilikla-mucadele-10143
+   » Çift Anadal | /birim/sayfa/6465/cift-anadal-2525
+   » Ders Kayıt Rehberi | /birim/sayfa/6465/ders-kayit-rehberi-2522
+   Arge İşbirlikleri | /birim/sayfa/6465/arge-isbirlikleri-8812
+   Arge Konuları | /birim/sayfa/6465/arge-konulari-8815
+   Girişimcilik Saati | /birim/sayfa/6465/girisimcilik-saati-8811
+   İşbirliği Yapılan Kuruluşlar | /birim/sayfa/6465/isbirligi-yapilan-kuruluslar-8809
+   Kariyer Planlama ve Takibi Ofisi | /birim/sayfa/6465/kariyer-planlama-ve-takibi-ofisi-8810
+   Konya Teknokent | /birim/sayfa/6465/konya-teknokent-8814
+   Meslek Odaları | /birim/sayfa/6465/meslek-odalari-8816
+   » Erasmus | /birim/sayfa/6465/erasmus-2524
+   » Hesaplama Sunucusu | /birim/sayfa/6465/hesaplama-sunucusu-10142
+   » İntibak (Yatay Geçiş, Yaz Okulu) | /birim/sayfa/6465/intibak-2520
+   » İşletmede Mesleki Eğitim | /birim/sayfa/6465/isletmede-mesleki-egitim-13356
+   » Mühendislik Tamamlama | /birim/sayfa/6465/muhendislik-tamamlama-2517
+   » Oryantasyon Eğitimleri | /birim/sayfa/6465/oryantasyon-egitimleri-10144
+   » Öğrenci Danışmanlık Listesi | /birim/sayfa/6465/ogrenci-danismanlik-listesi-2521
+   » Proje Dersleri | /birim/sayfa/6465/proje-dersleri-2518
+   » Staj | /birim/sayfa/6465/staj-13359
+   İletişim | /birim/sayfa/6465/iletisim-2513
+   Ders Kaydı Danışman Onay Formu | https://webadmin.selcuk.edu.tr/uploads/Contents/teknoloji-bilgisayar_muhendisligi/duyuruO/82447/Ders Kaydı Danışman Onay Formu_04092026174008.docx
+   Ögrenci Bilgi Formu | https://webadmin.selcuk.edu.tr/uploads//Contents/teknoloji/icerik-serbest/81554/TF-%C3%96%C4%B0%C5%9EL-13%20%C3%96grenci%20Bilgi%20Formu_02082026232014.docx
+   burada | https://selcuk.edu.tr/birim/sayfa/6465/ogrenci-danismanlik-listesi-2521
+   Ders Kayıt rehberine buradan ulaşabilirsiniz. | https://selcuk.edu.tr/birim/sayfa/6465/ders-kayit-rehberi-2522
+   Üniversite Akademik Takvimine buradan ulaşabilirsiniz. | https://webadmin.selcuk.edu.tr/uploads/Contents/kurumsal-iletisim/Dosyalar/85/2026_2027_Akademik_Takvim_29072026140909.pdf
+   Müfredata buradan ulaşabilirsiniz. | https://selcuk.edu.tr/birim/sayfa/6465/lisans-mufredati-8806
+   3. ve 4. Sınıf Seçmeli Dersler ile ilgili duyuruya buradan ulaşabilirsiniz. | https://webadmin.selcuk.edu.tr/uploads/Contents/teknoloji-bilgisayar_muhendisligi/duyuruO/82313/se%C3%A7meli_ders_duyuru_02092026161714.pdf
+   Haftalık Ders Programına buradan ulaşabilirsiniz. | https://selcuk.edu.tr/birim/sayfa/6465/haftalik-ders-programi-8805
+   Ders Kaydı Danışman Onay Formu.docx | https://webadmin.selcuk.edu.tr/uploads/Contents/teknoloji-bilgisayar_muhendisligi/duyuruO/82447/Ders Kaydı Danışman Onay Formu_04092026174008.docx
+    | https://europa.eu/europass/tr
+    | https://uni-foundation.eu/
+    | https://www.ilan.gov.tr/
+    | https://selcuk.edu.tr/birim/sayfa/5428/radyo-universite-915-5175
+    | https://biltek.sanayi.gov.tr/
+    | https://selcukbakis.selcuk.edu.tr/
+    | https://simer.selcuk.edu.tr
+    | https://www.tarimorman.gov.tr/TAGEM
+    | https://www.teknofestistanbul.org/
+    | http://www.tubitak.gov.tr/
+    | https://selcuk.edu.tr/birim/sayfa/5428/universite-televizyonu-untv-5174
+    | http://bologna.selcuk.edu.tr/
+    | https://www.cimer.gov.tr/
+    | http://www.eduroam.org.tr/
+    | https://selcuk.edu.tr/Birim/koordinatorlukler/erasmus/2117
+    | http://www.euras-edu.org/
+    | https://europa.eu/europass/tr
+    | https://uni-foundation.eu/
+    | https://www.ilan.gov.tr/
+    | https://selcuk.edu.tr/birim/sayfa/5428/radyo-universite-915-5175
+    | https://biltek.sanayi.gov.tr/
+    | https://selcukbakis.selcuk.edu.tr/
+    | https://simer.selcuk.edu.tr
+    | https://www.tarimorman.gov.tr/TAGEM
+    | https://www.teknofestistanbul.org/
+    | http://www.tubitak.gov.tr/
+    | https://selcuk.edu.tr/birim/sayfa/5428/universite-televizyonu-untv-5174
+    | http://bologna.selcuk.edu.tr/
+    | https://www.cimer.gov.tr/
+    | http://www.eduroam.org.tr/
+    | https://selcuk.edu.tr/Birim/koordinatorlukler/erasmus/2117
+    | http://www.euras-edu.org/
+== sayfa_5331_ogrenci-icin-5229.html
+   Anasayfa | /
+   Akşehir Mühendislik ve Mimarlık Fakültesi | /birim/aksehir_muhendislik_ve_mimarlik_fakultesi/5331
+   Anasayfa | /
+   Akşehir Mühendislik ve Mimarlık Fakültesi | /birim/aksehir_muhendislik_ve_mimarlik_fakultesi/5331
+   Yönetim | /birim/yonetim/5331/
+   Akademik Personel | /birim/personel/5331/0
+   İdari Personel | /birim/personel/5331/1
+   Gıda Mühendisliği | /birim/aksehir_muhendislik_ve_mimarlik-gida_muhendisligi/6387
+   Makine Mühendisliği | /birim/aksehir_muhendislik_ve_mimarlik-makine_muhendisligi/6386
+   Hakkında | /birim/sayfa/5331/hakkinda-1134
+   Yönetim | /birim/sayfa/5331/yonetim-13008
+   Akademik Kurullar | /birim/sayfa/5331/akademik-kurullar-12173
+   Organizasyon Şeması | /birim/sayfa/5331/organizasyon-semasi-5242
+   İdari Birimler | /birim/sayfa/5331/idari-birimler-5243
+   Genel Bakış | /birim/sayfa/5331/genel-bakis-5227
+   Fakültenin Tarihi | /birim/sayfa/5331/fakultenin-tarihi-5225
+   Lisans Öğrenimi | /birim/sayfa/5331/lisans-ogrenimi-5226
+   Tanıtım Kataloğu | /contents/357/icerik/42868/Tanıtım Kataloğu_637962590249589265.pdf
+   Görsel Kimlik | /birim/sayfa/5331/gorsel-kimlik-5228
+   Akademik Personel için | https://www.selcuk.edu.tr/Birim/daire-baskanliklari/personel/1955/dokumanlar-(standart-formlar)/39610
+   Öğrenci İçin | /birim/sayfa/5331/ogrenci-icin-5229
+   AKREDİTASYON | /birim/sayfa/5331/akreditasyon-5238
+   ANKETLER | /birim/sayfa/5331/anketler-11494
+   BİRİM KALİTE KOMİSYONU | /birim/sayfa/5331/birim-kalite-komisyonu-5231
+   PAYDAŞLAR | /birim/sayfa/5331/paydaslar-11495
+   POLİTİKALAR | /birim/sayfa/5331/politikalar-11496
+   RAPORLAR | /birim/sayfa/5331/raporlar-5236
+   Öz Değerlendirme | /birim/sayfa/5331/oz-degerlendirme-5235
+   Stratejik Plan | /birim/sayfa/5331/stratejik-plan-5232
+   Misyon/Vizyon | /birim/sayfa/5331/misyonvizyon-5233
+   Dış Paydaş Anketi | /birim/sayfa/5331/dis-paydas-anketi-5234
+   Risk Analizi | /birim/sayfa/5331/risk-analizi-5237
+   Görev Tanımları | /birim/sayfa/5331/gorev-tanimlari-5244
+   İş Akış Şeması | /birim/sayfa/5331/is-akis-semasi-5246
+   Organizasyon Şeması | /contents/357/icerik/46640/swis0/Organizasyon Şeması_637971076652840821.jpg
+   Araştırma Dekanlığı | https://ardek.selcuk.edu.tr/
+   Yayınlar | /birim/sayfa/5331/yayinlar-5254
+   Projeler | /birim/sayfa/5331/projeler-5255
+   Yayın Teşvik | /birim/sayfa/5331/yayin-tesvik-5256
+   Akademik Takvim | https://webadmin.selcuk.edu.tr/uploads/contents/main/icerik/3252/2025-2026%20E%C4%9Fitim-%C3%96%C4%9Fretim%20Y%C4%B1l%C4%B1%20Genel%20Akademik%20Takvimi_638895488876249013.pdf
+   Yönerge ve Yönetmelikler | /birim/sayfa/5331/yonerge-ve-yonetmelikler-1132
+   Etik Kurul | /birim/sayfa/5331/etik-kurul-1136
+   Komisyonlar | https://webadmin.selcuk.edu.tr/uploads/contents/aksehir_muhendislik_ve_mimarlik_fakultesi/icerik/47219/Fakülte Komisyon ve Görev Dağılımları_638665999739850507.pdf
+   Öğrenci Girişi | https://obis.selcuk.edu.tr/
+   Öğrenci E-Posta | https://ogrposta.selcuk.edu.tr/
+   Yüksek Onur/Onur Belgesi | /birim/sayfa/5331/yuksek-onuronur-belgesi-5251
+   GANO'ya Göre Ders Alma | /birim/sayfa/5331/ganoya-gore-ders-alma-5247
+   Öğrenci Araştırma Projeleri | /birim/sayfa/5331/ogrenci-arastirma-projeleri-5249
+   Öğrenci Belgesi | /birim/sayfa/5331/ogrenci-belgesi-5248
+   Yatay Geçiş | /birim/sayfa/5331/yatay-gecis-5250
+   Mezun | /birim/sayfa/5331/mezun-9868
+   Basında Fakültemiz | /birim/sayfa/5331/basinda-fakultemiz-1125
+   İletişim | /birim/sayfa/5331/iletisim-1126
+   Engelli Öğrenci Başvuru Formu | https://www.selcuk.edu.tr/Birim/coordinatorships/engelli_ogrenci/2116/engelli-ogrenci-basvuru-formu/38710
+   Üç Ders Sinav Basvuru Dilekçesi_637943617404874533 | https://webadmin.selcuk.edu.tr/uploads//contents/aksehir_muhendislik_ve_mimarlik_fakultesi/icerik/42890/Üç Ders Sinav Basvuru Dilekçesi_637943617404874533_638878208059164106.docx
+   Mezuniyet Formu | https://webadmin.selcuk.edu.tr/uploads//contents/aksehir_muhendislik_ve_mimarlik_fakultesi/icerik/42890/Mezuniyet Formu_638880999916852255.doc
+   Ders Ekleme Çıkarma Dilekçesi | https://webadmin.selcuk.edu.tr/uploads//contents/357/icerik/42890/Ders Ekleme Çıkarma Dilekçesi_637943605693656062.doc
+   Mazeretli Vize Sınav Dilekçesi | https://webadmin.selcuk.edu.tr/uploads//contents/357/icerik/42890/Mazeretli Vize Sınav Dilekçesi_637943606132477645.doc
+   Mazeretli Ders Kaydı Dilekçesi | https://webadmin.selcuk.edu.tr/uploads//contents/357/icerik/42890/Mazeretli Ders Kaydı Dilekçesi_637943611313336482.doc
+   Ders Muafiyet Dilekçesi | https://webadmin.selcuk.edu.tr/uploads//contents/357/icerik/42890/Ders Muafiyet Dilekçesi_637943612632838348.doc
+   Kayıt Dondurma Dilekçesi | https://webadmin.selcuk.edu.tr/uploads//contents/357/icerik/42890/Kayıt Dondurma Dilekçesi_637943613072894486.doc
+   Kayıt Sildirme Dilekçesi | https://webadmin.selcuk.edu.tr/uploads//contents/357/icerik/42890/Kayıt Sildirme Dilekçesi_637943613767480716.doc
+   Harç İade Dilekçesi | https://webadmin.selcuk.edu.tr/uploads//contents/357/icerik/42890/Harç İade Dilekçesi_637943614186413296.doc
+   Maddi Hata Dilekçesi | https://webadmin.selcuk.edu.tr/uploads//contents/357/icerik/42890/Maddi Hata Dilekçesi_637943614644906310.doc
+   Kayıp Diploma Dilekçesi | https://webadmin.selcuk.edu.tr/uploads//contents/357/icerik/42890/Kayıp Diploma Dilekçesi_637943614934126525.doc
+   Yatay Geçiş Dilekçesi | https://webadmin.selcuk.edu.tr/uploads//contents/357/icerik/42890/Yatay Geçiş Dilekçesi_637943615656335966.docx
+   Yatay Geçiş Yapmasında Sakınca Yoktur Dilekçesi | https://webadmin.selcuk.edu.tr/uploads//contents/357/icerik/42890/Yatay Geçiş Yapmasında Sakınca Yoktur Dilekçesi_637943616187352675.doc
+   Vekaletname Öğrenci belgesi Transkript | https://webadmin.selcuk.edu.tr/uploads//contents/357/icerik/42890/Vekaletname Öğrenci belgesi Transkript_637943616757627440.docx
+   Ögrenci Bilgi Formu | https://webadmin.selcuk.edu.tr/uploads//contents/357/icerik/42890/Ögrenci Bilgi Formu_637943618370526778.docx
+   Öğrenci Toplulukları Formu | https://webadmin.selcuk.edu.tr/uploads//contents/357/icerik/42890/Öğrenci Toplulukları Formu_637943618738034931.docx
+   Yeni Kayıt_Dilekçe_Formu | https://webadmin.selcuk.edu.tr/uploads//contents/357/icerik/42890/Yeni Kayıt_Dilekçe_Formu_637943620364501074.doc
+    | https://europa.eu/europass/tr
+    | https://uni-foundation.eu/
+    | https://www.ilan.gov.tr/
+    | https://selcuk.edu.tr/birim/sayfa/5428/radyo-universite-915-5175
+    | https://biltek.sanayi.gov.tr/
+    | https://selcukbakis.selcuk.edu.tr/
+    | https://simer.selcuk.edu.tr
+    | https://www.tarimorman.gov.tr/TAGEM
+    | https://www.teknofestistanbul.org/
+    | http://www.tubitak.gov.tr/
+    | https://selcuk.edu.tr/birim/sayfa/5428/universite-televizyonu-untv-5174
+    | http://bologna.selcuk.edu.tr/
+    | https://www.cimer.gov.tr/
+    | http://www.eduroam.org.tr/
+    | https://selcuk.edu.tr/Birim/koordinatorlukler/erasmus/2117
+    | http://www.euras-edu.org/
+    | https://europa.eu/europass/tr
+    | https://uni-foundation.eu/
+    | https://www.ilan.gov.tr/
+    | https://selcuk.edu.tr/birim/sayfa/5428/radyo-universite-915-5175
+    | https://biltek.sanayi.gov.tr/
+    | https://selcukbakis.selcuk.edu.tr/
+    | https://simer.selcuk.edu.tr
+    | https://www.tarimorman.gov.tr/TAGEM
+    | https://www.teknofestistanbul.org/
+    | http://www.tubitak.gov.tr/
+    | https://selcuk.edu.tr/birim/sayfa/5428/universite-televizyonu-untv-5174
+    | http://bologna.selcuk.edu.tr/
+    | https://www.cimer.gov.tr/
+    | http://www.eduroam.org.tr/
+    | https://selcuk.edu.tr/Birim/koordinatorlukler/erasmus/2117
+    | http://www.euras-edu.org/
+== sayfa_5337_formlar-12672.html
+   Anasayfa | /
+   Edebiyat Fakültesi | /birim/edebiyat/5337
+   Anasayfa | /
+   Edebiyat Fakültesi | /birim/edebiyat/5337
+   Yönetim | /birim/yonetim/5337/
+   Akademik Personel | /birim/personel/5337/0
+   İdari Personel | /birim/personel/5337/1
+   Alman Dili ve Edebiyatı | /birim/edebiyat-alman_dili_ve_edebiyati/6406
+   Arap Dili ve Edebiyatı | /birim/edebiyat-arap_dili_ve_edebiyati/6413
+   Arkeoloji | /birim/edebiyat-arkeoloji/6415
+   Fars Dili ve Edebiyatı | /birim/edebiyat-fars_dili_ve_edebiyati/6421
+   Felsefe | /birim/edebiyat-felsefe/6417
+   Fransız Dili ve Edebiyatı | /birim/edebiyat-fransiz_dili_ve_edebiyati/6407
+   İngiliz Dili ve Edebiyatı | /birim/edebiyat-ingiliz_dili_ve_edebiyati/6405
+   Japon Dili ve Edebiyatı | /birim/edebiyat-japon_dili_ve_edebiyati/6410
+   Karşılaştırmalı Edebiyat | /birim/edebiyat-karsilastirmali_edebiyat/6418
+   Kültür Varlıklarını Koruma ve Onarım | /birim/edebiyat-kultur_varliklarini_koruma_ve_onarim/6419
+   Mütercim Tercümanlık | /birim/edebiyat-mutercim_tercumanlik/6416
+   Psikoloji | /birim/edebiyat-psikoloji/6422
+   Rus Dili ve Edebiyatı | /birim/edebiyat-rus_dili_ve_edebiyati/6411
+   Sanat Tarihi | /birim/edebiyat-sanat_tarihi/6412
+   Sosyoloji | /birim/edebiyat-sosyoloji/6408
+   Tarih | /birim/edebiyat-tarih/6409
+   Türk Dili ve Edebiyatı | /birim/edebiyat-turk_dili_ve_edebiyati/6414
+   Urdu Dili ve Edebiyatı | /birim/edebiyat-urdu_dili_ve_edebiyati/6420
+   Birim Misyon, Vizyon, Değerler ve Hedefleri | /birim/sayfa/5337/birim-misyon-vizyon-degerler-ve-hedefleri-3206
+   Tarihsel Gelişimi | /birim/sayfa/5337/tarihsel-gelisimi-3207
+   Fakülte Kurulu | /birim/sayfa/5337/fakulte-kurulu-12934
+   Fakülte Yönetim Kurulu | /birim/sayfa/5337/fakulte-yonetim-kurulu-12935
+   Etik Kurul | /birim/sayfa/5337/etik-kurul-13230
+   Etik Kurul Başvuru Tarihleri | /birim/sayfa/5337/etik-kurul-basvuru-tarihleri-13744
+   Kütüphane | https://selcuk.edu.tr/birim/index/5356
+   Bölüm Danışmanları | https://arsivadmin.selcuk.edu.tr/BirimDosyalar/Dosyalar/edebiyat/Danisman.pdf
+   Akademik Takvim | https://webadmin.selcuk.edu.tr/uploads/Contents/edebiyat/icerik-serbest/29382/2026_2027_Akademik_Takvim_29072026140930_13082026155810.pdf
+   Öğrenci Dilekçe Örnekleri | /birim/sayfa/5337/ogrenci-dilekce-ornekleri-13745
+   Formlar | /birim/sayfa/5337/formlar-12672
+   Selçuk Üniversitesi Muafiyet ve İntibak Yönergesi | https://webadmin.selcuk.edu.tr/uploads/Contents/edebiyat/icerik-serbest/81815/S.Ü. Muafiyet ve İntibak Yönergesi_17082026091442.pdf
+   Öğrenci Temsilcileri | /birim/sayfa/5337/ogrenci-temsilcileri-3204
+   Öğrenci Bilgi Sistemi | https://obis2.selcuk.edu.tr/
+   Bölüm Koordinatörleri | /birim/sayfa/5337/bolum-koordinatorleri-3198
+   Yüksek Onur/ Onur Listesi | /birim/sayfa/5337/yuksek-onur-onur-listesi-13246
+   Kaydı Silinenlerin Listesi | /birim/sayfa/5337/kaydi-silinenlerin-listesi-13232
+   Pedagojik Formasyon | https://webadmin.selcuk.edu.tr/uploads/contents/edebiyat/icerik/53026/PedagojikFormasyonogretmenlikUygulamasıDersiKlavuzu_638356439553272111.docx
+   Maaş-Tahakkuk | /birim/sayfa/5337/maas-tahakkuk-13224
+   Misyon,Vizyon,Değerler ve Hedefler | /birim/sayfa/5337/misyonvizyondegerler-ve-hedefler-18126
+   Görev Tanımları | /birim/sayfa/5337/gorev-tanimlari-13236
+   Hassas Görev Tespit Formu | /birim/sayfa/5337/hassas-gorev-tespit-formu-13238
+   Hassas Görev Envanteri | /birim/sayfa/5337/hassas-gorev-envanteri-12470
+   Risk Analiz Uygulama Formları | /birim/sayfa/5337/risk-analiz-uygulama-formlari-13239
+   Organizasyon Şeması | /birim/sayfa/5337/organizasyon-semasi-3224
+   Prosedürler ve dokümanlar | /birim/sayfa/5337/prosedurler-ve-dokumanlar-18140
+   İş Akış Şeması | https://webadmin.selcuk.edu.tr/uploads/Contents/edebiyat/icerik-serbest/83472/4__İŞ_AKIŞ_ŞEMASI_01102026150237.pdf
+   İş Güvenliği | /birim/sayfa/5337/is-guvenligi-9691
+   Akreditasyon | /birim/sayfa/5337/akreditasyon-18134
+   Öz Değerlendirme Formu | /birim/sayfa/5337/oz-degerlendirme-formu-3208
+   Kalite Temsilcileri Kurulu | https://webadmin.selcuk.edu.tr/uploads/Contents/edebiyat/icerik-serbest/29395/kalite_tEMSİLCİLERİ_30.09.2026_30092026155947.pdf
+   Selçuk Üniversitesi Kalite Komisyonu Çalışma Usul ve Esasları | https://webadmin.selcuk.edu.tr/uploads//pressFiles/42026/0b87864d-804a-4f74-90ef-7b242d8710da.pdf
+   Danışma Kurulu ( İç-Dış Paydaş ) | https://webadmin.selcuk.edu.tr/uploads/Contents/edebiyat/icerik-serbest/29396/İÇ-DIŞ PAYDAŞ-15.05.2026_15052026104440.pdf
+   Faaliyet Raporları | /birim/sayfa/5337/faaliyet-raporlari-13568
+   İyileştirmeler ve Raporlar | /birim/sayfa/5337/iyilestirmeler-ve-raporlar-13220
+   Politikalar | /birim/sayfa/5337/politikalar-13218
+   Toplantı Tutanakları | /birim/sayfa/5337/toplanti-tutanaklari-13755
+   Liderlik, Yönetim, Kalite | /birim/sayfa/5337/liderlik-yonetim-kalite-11323
+   Kalite Komisyonu Birim İç Değerlendirme Raporları | /birim/sayfa/5337/kalite-komisyonu-birim-ic-degerlendirme-raporlari-13713
+   Akademik Teşvik Listesi | /birim/sayfa/5337/akademik-tesvik-listesi-13282
+   Eğitim-Öğretim İçin Fiziki ve Teknolojik İmkanlar | /birim/sayfa/5337/egitim-ogretim-icin-fiziki-ve-teknolojik-imkanlar-3215
+   Eğitim Öğretim | /birim/sayfa/5337/egitim-ogretim-3212
+   Araştırma Geliştirme | /birim/sayfa/5337/arastirma-gelistirme-3213
+   Toplumsal Katkı | /birim/sayfa/5337/toplumsal-katki-3214
+   Telefon Rehberi | https://webadmin.selcuk.edu.tr/uploads/Contents/edebiyat/telefonrehberi/mobile/index.html
+   Görsel Kimlik | /birim/sayfa/5337/gorsel-kimlik-13197
+   Edebiyat Dergisi | https://dergipark.org.tr/tr/pub/sefad
+   Mezun Bilgi Sistemi | https://mezun.selcuk.edu.tr/
+   Kariyer Kapısı | https://kariyerkapisi.cbiko.gov.tr/
+   S.Ü Kariyer Planlama Uygulama ve Araştırma Merkezi | https://selcuk.edu.tr/Birim/arastirma-ve-uygulama-merkezleri/kariyer_planlama_uyg_ve_ars_mrkz/2074
+   Mezun Komisyonu | /birim/sayfa/5337/mezun-komisyonu-3238
+   Faaliyetler | /birim/sayfa/5337/faaliyetler-11333
+   SPSS-Statistics-31 Kurulumu | https://guvenlik.selcuk.edu.tr/SPSS_ANSYS/
+   Dış Erişim Vpn Kurulumu | https://agerisimi.selcuk.edu.tr/vpn/index.html
+   EBYS Girişi | https://ebys.selcuk.edu.tr/enVision/Login.aspx
+   Akademik Not Sistemi | https://obis3.selcuk.edu.tr/Home/PerIndex
+   Akademik E-Posta | https://eposta.selcuk.edu.tr/
+   Öğrenci E-Posta | https://ogrposta.selcuk.edu.tr/
+   İnternet Kullanımı | https://agerisimi.selcuk.edu.tr/
+   Optik Form Okuyucu Linki | https://optikokuyucu.selcuk.edu.tr/
+   📄 Devamsızlık Düzeltme Dilekçe Örneği | https://webadmin.selcuk.edu.tr/uploads/contents//edebiyat/icerik/60299/DEVAMSIZLIK%20DÜZELTME%20DİLEKÇE%20ÖRNEĞİ_639080729923725118.doc
+   📊 Ek Sınav Sonuç Yazma Listesi | https://webadmin.selcuk.edu.tr/uploads/contents//edebiyat/icerik/60299/EK%20SINAV%20SONUÇ%20YAZMA%20LİSTESİ_639080729991484662.xls
+   📄 Maddi Hata Tutanak Dilekçe Örneği | https://webadmin.selcuk.edu.tr/uploads/contents//edebiyat/icerik/60299/MADDİ%20HATA%20TUTANAK%20DİLEKÇE%20ÖRNEĞİ_639080730054092100.doc
+   📊 Muafiyet Tablosu | https://webadmin.selcuk.edu.tr/uploads/contents//edebiyat/icerik/60299/MUAFİYET%20TABLOSU_639080730113316837.xls
+   📄 Not Düzeltme Örneği | https://webadmin.selcuk.edu.tr/uploads/contents//edebiyat/icerik/60299/NOT%20DÜZELTME%20ÖRNEĞİ_639080730177870369.doc
+   📄 Okutulacak Dersler Şablonu | https://webadmin.selcuk.edu.tr/uploads/contents//edebiyat/icerik/60299/OKUTULACAK%20DERSLER%20ŞABLONU_639080730305559671.docx
+   📑 Özel Öğrenci Başvuru Formu | https://webadmin.selcuk.edu.tr/uploads/contents//edebiyat/icerik/60299/ÖZEL%20ÖĞRENCİ%20BAŞVURU%20FORMU_639080730389946946.pdf
+   📊 Sınav Evrakları Teslim Tutanağı (Bölümler İçin) | https://webadmin.selcuk.edu.tr/uploads/contents//edebiyat/icerik/60299/SINAV%20EVRAKLARI%20TESLİM%20TUTANAĞI(BÖLÜMLER%20İÇİN)_639080730445483739.xls
+   📑 Staj Beyan ve Taahhütname (Sağlık Hizmeti Alan) | https://webadmin.selcuk.edu.tr/uploads/contents//edebiyat/icerik/60299/STAJ%20BEYAN%20VE%20TAAHHÜTNAME%20(SAĞLIK%20HİZMETİ%20ALAN)_639080730534595218.pdf
+   📊 Tek Ders Sonuç Yazma Listesi | https://webadmin.selcuk.edu.tr/uploads/contents//edebiyat/icerik/60299/TEK%20DERS%20SONUÇ%20YAZMA%20LİSTESİ_639080730584499921.xls
+   📊 Yatay Geçiş İntibak Tablosu | https://webadmin.selcuk.edu.tr/uploads/contents//edebiyat/icerik/60299/YATAY%20GEÇİŞ%20İNTİBAK%20TABLOSU_639080730696380952.xls
+    | https://europa.eu/europass/tr
+    | https://uni-foundation.eu/
+    | https://www.ilan.gov.tr/
+    | https://selcuk.edu.tr/birim/sayfa/5428/radyo-universite-915-5175
+    | https://biltek.sanayi.gov.tr/
+    | https://selcukbakis.selcuk.edu.tr/
+    | https://simer.selcuk.edu.tr
+    | https://www.tarimorman.gov.tr/TAGEM
+    | https://www.teknofestistanbul.org/
+    | http://www.tubitak.gov.tr/
+    | https://selcuk.edu.tr/birim/sayfa/5428/universite-televizyonu-untv-5174
+    | http://bologna.selcuk.edu.tr/
+    | https://www.cimer.gov.tr/
+    | http://www.eduroam.org.tr/
+    | https://selcuk.edu.tr/Birim/koordinatorlukler/erasmus/2117
+    | http://www.euras-edu.org/
+    | https://europa.eu/europass/tr
+    | https://uni-foundation.eu/
+    | https://www.ilan.gov.tr/
+    | https://selcuk.edu.tr/birim/sayfa/5428/radyo-universite-915-5175
+    | https://biltek.sanayi.gov.tr/
+    | https://selcukbakis.selcuk.edu.tr/
+    | https://simer.selcuk.edu.tr
+    | https://www.tarimorman.gov.tr/TAGEM
+    | https://www.teknofestistanbul.org/
+    | http://www.tubitak.gov.tr/
+    | https://selcuk.edu.tr/birim/sayfa/5428/universite-televizyonu-untv-5174
+    | http://bologna.selcuk.edu.tr/
+    | https://www.cimer.gov.tr/
+    | http://www.eduroam.org.tr/
+    | https://selcuk.edu.tr/Birim/koordinatorlukler/erasmus/2117
+    | http://www.euras-edu.org/
+== sayfa_5337_ogrenci-dilekce-ornekleri-13745.html
+   Anasayfa | /
+   Edebiyat Fakültesi | /birim/edebiyat/5337
+   Anasayfa | /
+   Edebiyat Fakültesi | /birim/edebiyat/5337
+   Yönetim | /birim/yonetim/5337/
+   Akademik Personel | /birim/personel/5337/0
+   İdari Personel | /birim/personel/5337/1
+   Alman Dili ve Edebiyatı | /birim/edebiyat-alman_dili_ve_edebiyati/6406
+   Arap Dili ve Edebiyatı | /birim/edebiyat-arap_dili_ve_edebiyati/6413
+   Arkeoloji | /birim/edebiyat-arkeoloji/6415
+   Fars Dili ve Edebiyatı | /birim/edebiyat-fars_dili_ve_edebiyati/6421
+   Felsefe | /birim/edebiyat-felsefe/6417
+   Fransız Dili ve Edebiyatı | /birim/edebiyat-fransiz_dili_ve_edebiyati/6407
+   İngiliz Dili ve Edebiyatı | /birim/edebiyat-ingiliz_dili_ve_edebiyati/6405
+   Japon Dili ve Edebiyatı | /birim/edebiyat-japon_dili_ve_edebiyati/6410
+   Karşılaştırmalı Edebiyat | /birim/edebiyat-karsilastirmali_edebiyat/6418
+   Kültür Varlıklarını Koruma ve Onarım | /birim/edebiyat-kultur_varliklarini_koruma_ve_onarim/6419
+   Mütercim Tercümanlık | /birim/edebiyat-mutercim_tercumanlik/6416
+   Psikoloji | /birim/edebiyat-psikoloji/6422
+   Rus Dili ve Edebiyatı | /birim/edebiyat-rus_dili_ve_edebiyati/6411
+   Sanat Tarihi | /birim/edebiyat-sanat_tarihi/6412
+   Sosyoloji | /birim/edebiyat-sosyoloji/6408
+   Tarih | /birim/edebiyat-tarih/6409
+   Türk Dili ve Edebiyatı | /birim/edebiyat-turk_dili_ve_edebiyati/6414
+   Urdu Dili ve Edebiyatı | /birim/edebiyat-urdu_dili_ve_edebiyati/6420
+   Birim Misyon, Vizyon, Değerler ve Hedefleri | /birim/sayfa/5337/birim-misyon-vizyon-degerler-ve-hedefleri-3206
+   Tarihsel Gelişimi | /birim/sayfa/5337/tarihsel-gelisimi-3207
+   Fakülte Kurulu | /birim/sayfa/5337/fakulte-kurulu-12934
+   Fakülte Yönetim Kurulu | /birim/sayfa/5337/fakulte-yonetim-kurulu-12935
+   Etik Kurul | /birim/sayfa/5337/etik-kurul-13230
+   Etik Kurul Başvuru Tarihleri | /birim/sayfa/5337/etik-kurul-basvuru-tarihleri-13744
+   Kütüphane | https://selcuk.edu.tr/birim/index/5356
+   Bölüm Danışmanları | https://arsivadmin.selcuk.edu.tr/BirimDosyalar/Dosyalar/edebiyat/Danisman.pdf
+   Akademik Takvim | https://webadmin.selcuk.edu.tr/uploads/Contents/edebiyat/icerik-serbest/29382/2026_2027_Akademik_Takvim_29072026140930_13082026155810.pdf
+   Öğrenci Dilekçe Örnekleri | /birim/sayfa/5337/ogrenci-dilekce-ornekleri-13745
+   Formlar | /birim/sayfa/5337/formlar-12672
+   Selçuk Üniversitesi Muafiyet ve İntibak Yönergesi | https://webadmin.selcuk.edu.tr/uploads/Contents/edebiyat/icerik-serbest/81815/S.Ü. Muafiyet ve İntibak Yönergesi_17082026091442.pdf
+   Öğrenci Temsilcileri | /birim/sayfa/5337/ogrenci-temsilcileri-3204
+   Öğrenci Bilgi Sistemi | https://obis2.selcuk.edu.tr/
+   Bölüm Koordinatörleri | /birim/sayfa/5337/bolum-koordinatorleri-3198
+   Yüksek Onur/ Onur Listesi | /birim/sayfa/5337/yuksek-onur-onur-listesi-13246
+   Kaydı Silinenlerin Listesi | /birim/sayfa/5337/kaydi-silinenlerin-listesi-13232
+   Pedagojik Formasyon | https://webadmin.selcuk.edu.tr/uploads/contents/edebiyat/icerik/53026/PedagojikFormasyonogretmenlikUygulamasıDersiKlavuzu_638356439553272111.docx
+   Maaş-Tahakkuk | /birim/sayfa/5337/maas-tahakkuk-13224
+   Misyon,Vizyon,Değerler ve Hedefler | /birim/sayfa/5337/misyonvizyondegerler-ve-hedefler-18126
+   Görev Tanımları | /birim/sayfa/5337/gorev-tanimlari-13236
+   Hassas Görev Tespit Formu | /birim/sayfa/5337/hassas-gorev-tespit-formu-13238
+   Hassas Görev Envanteri | /birim/sayfa/5337/hassas-gorev-envanteri-12470
+   Risk Analiz Uygulama Formları | /birim/sayfa/5337/risk-analiz-uygulama-formlari-13239
+   Organizasyon Şeması | /birim/sayfa/5337/organizasyon-semasi-3224
+   Prosedürler ve dokümanlar | /birim/sayfa/5337/prosedurler-ve-dokumanlar-18140
+   İş Akış Şeması | https://webadmin.selcuk.edu.tr/uploads/Contents/edebiyat/icerik-serbest/83472/4__İŞ_AKIŞ_ŞEMASI_01102026150237.pdf
+   İş Güvenliği | /birim/sayfa/5337/is-guvenligi-9691
+   Akreditasyon | /birim/sayfa/5337/akreditasyon-18134
+   Öz Değerlendirme Formu | /birim/sayfa/5337/oz-degerlendirme-formu-3208
+   Kalite Temsilcileri Kurulu | https://webadmin.selcuk.edu.tr/uploads/Contents/edebiyat/icerik-serbest/29395/kalite_tEMSİLCİLERİ_30.09.2026_30092026155947.pdf
+   Selçuk Üniversitesi Kalite Komisyonu Çalışma Usul ve Esasları | https://webadmin.selcuk.edu.tr/uploads//pressFiles/42026/0b87864d-804a-4f74-90ef-7b242d8710da.pdf
+   Danışma Kurulu ( İç-Dış Paydaş ) | https://webadmin.selcuk.edu.tr/uploads/Contents/edebiyat/icerik-serbest/29396/İÇ-DIŞ PAYDAŞ-15.05.2026_15052026104440.pdf
+   Faaliyet Raporları | /birim/sayfa/5337/faaliyet-raporlari-13568
+   İyileştirmeler ve Raporlar | /birim/sayfa/5337/iyilestirmeler-ve-raporlar-13220
+   Politikalar | /birim/sayfa/5337/politikalar-13218
+   Toplantı Tutanakları | /birim/sayfa/5337/toplanti-tutanaklari-13755
+   Liderlik, Yönetim, Kalite | /birim/sayfa/5337/liderlik-yonetim-kalite-11323
+   Kalite Komisyonu Birim İç Değerlendirme Raporları | /birim/sayfa/5337/kalite-komisyonu-birim-ic-degerlendirme-raporlari-13713
+   Akademik Teşvik Listesi | /birim/sayfa/5337/akademik-tesvik-listesi-13282
+   Eğitim-Öğretim İçin Fiziki ve Teknolojik İmkanlar | /birim/sayfa/5337/egitim-ogretim-icin-fiziki-ve-teknolojik-imkanlar-3215
+   Eğitim Öğretim | /birim/sayfa/5337/egitim-ogretim-3212
+   Araştırma Geliştirme | /birim/sayfa/5337/arastirma-gelistirme-3213
+   Toplumsal Katkı | /birim/sayfa/5337/toplumsal-katki-3214
+   Telefon Rehberi | https://webadmin.selcuk.edu.tr/uploads/Contents/edebiyat/telefonrehberi/mobile/index.html
+   Görsel Kimlik | /birim/sayfa/5337/gorsel-kimlik-13197
+   Edebiyat Dergisi | https://dergipark.org.tr/tr/pub/sefad
+   Mezun Bilgi Sistemi | https://mezun.selcuk.edu.tr/
+   Kariyer Kapısı | https://kariyerkapisi.cbiko.gov.tr/
+   S.Ü Kariyer Planlama Uygulama ve Araştırma Merkezi | https://selcuk.edu.tr/Birim/arastirma-ve-uygulama-merkezleri/kariyer_planlama_uyg_ve_ars_mrkz/2074
+   Mezun Komisyonu | /birim/sayfa/5337/mezun-komisyonu-3238
+   Faaliyetler | /birim/sayfa/5337/faaliyetler-11333
+   SPSS-Statistics-31 Kurulumu | https://guvenlik.selcuk.edu.tr/SPSS_ANSYS/
+   Dış Erişim Vpn Kurulumu | https://agerisimi.selcuk.edu.tr/vpn/index.html
+   EBYS Girişi | https://ebys.selcuk.edu.tr/enVision/Login.aspx
+   Akademik Not Sistemi | https://obis3.selcuk.edu.tr/Home/PerIndex
+   Akademik E-Posta | https://eposta.selcuk.edu.tr/
+   Öğrenci E-Posta | https://ogrposta.selcuk.edu.tr/
+   İnternet Kullanımı | https://agerisimi.selcuk.edu.tr/
+   Optik Form Okuyucu Linki | https://optikokuyucu.selcuk.edu.tr/
+   Ders ekleme-bırakma dilekçesi | https://webadmin.selcuk.edu.tr/uploads/contents//edebiyat/icerik/61670/DERS%20EKLEME-BIRAKMA%20DİLEKÇESİ_639083985546385438.doc
+   Diploma (zayi) dilekçesi | https://webadmin.selcuk.edu.tr/uploads/contents//edebiyat/icerik/61670/DİPLOMA%20(ZAYİ)%20DİLEKÇESİ_639083985604041761.doc
+   Ek sınav başvuru dilekçesi | https://webadmin.selcuk.edu.tr/uploads/contents//edebiyat/icerik/61670/EK%20SINAV%20BAŞVURU%20DİLEKÇESİ_639083985650550336.doc
+   Harç iade dilekçesi (%10) | https://webadmin.selcuk.edu.tr/uploads/contents//edebiyat/icerik/61670/on_639083992175484277.doc
+   Harç iadesi dilekçesi (fazla harç) | https://webadmin.selcuk.edu.tr/uploads/contents//edebiyat/icerik/61670/HARÇ%20İADESİ%20DİLEKÇESİ%20(Fazla%20Harç)_639083985735293089.doc
+   Kayıt sildirme dilekçesi | https://webadmin.selcuk.edu.tr/uploads/contents//edebiyat/icerik/61670/Kayıt%20Sildirme_639083985898660604.doc
+   Maddi hata dilekçesi | https://webadmin.selcuk.edu.tr/uploads/contents//edebiyat/icerik/61670/Maddi%20Hata_639083985970676179.doc
+   Mazeret sınavı dilekçesi | https://webadmin.selcuk.edu.tr/uploads/contents//edebiyat/icerik/61436/MAZERET%20SINAVI%20DİLEKÇESİ_639080782753744728.doc
+   Mazeretli ders kaydı dilekçesi | https://webadmin.selcuk.edu.tr/uploads/contents//edebiyat/icerik/61670/Mazereret%20Ders%20Kaydı%20Dilekçesi_639083986025069118.doc
+   Muafiyet dilekçesi | https://webadmin.selcuk.edu.tr/uploads/contents//edebiyat/icerik/61670/Muafiyet%20dilekçesi_639083986073447151.doc
+   Not yükseltmek için alttan ders alma dilekçesi | https://webadmin.selcuk.edu.tr/uploads/contents//edebiyat/icerik/61670/Not%20Yükseltmek%20İçin%20Alttan%20Ders%20Alma_639083986122449746.doc
+   Stajyer öğrenci beyan ve taahhütnamesi | https://webadmin.selcuk.edu.tr/uploads/contents//edebiyat/icerik/61436/STAJYER%20ÖĞRENCİ%20BEYAN%20VE%20TAAHHÜTNAMESİ_639080783268775409.pdf
+   Staj Başvuru Forma (Psikoloji) | https://webadmin.selcuk.edu.tr/uploads/Contents/edebiyat/icerik-serbest/76898/Staj%20Başvuru%20Forma%20(Psikoloji)_04062026145947.docx
+   Staj Seferberliği için Mesleki Staj Sözleşmesi | https://webadmin.selcuk.edu.tr/uploads/pressFiles/42026/aeeb3f19-436b-407d-b289-d1abea418acd.docx
+   2 Staj Seferberliği için Mesleki Staj Sözleşmesi | https://webadmin.selcuk.edu.tr/uploads/Contents/edebiyat/icerik-serbest/75186/2%20Staj%20Seferberliği%20için%20Mesleki%20Staj%20Sözleşmesi_22052026104451.docx
+   Üç Ders Sınav Dilekçesi | https://webadmin.selcuk.edu.tr/uploads/contents//edebiyat/icerik/61670/ÜÇ%20DERS%20SINAV%20DİLEKÇESİ_639083986208931491.docx
+   Üst sınıftan ders alma dilekçesi | https://webadmin.selcuk.edu.tr/uploads/contents//edebiyat/icerik/61436/ÜST%20SINIFTAN%20DERS%20ALMA%20DİLEKÇESİ_639080783405750261.doc
+   Yatay geçiş ek madde 1 (ÖSYM taban puanına göre) | https://webadmin.selcuk.edu.tr/uploads/contents//edebiyat/icerik/61436/YATAY%20GEÇİŞ%20EK%20MADDE%201%20(OSYM%20TABAN%20PUANINA%20GÖRE)_639080783600018561.docx
+   Yaz okulu 2020 (diğer üniversitelerden alınacak ders) | https://webadmin.selcuk.edu.tr/uploads/contents//edebiyat/icerik/61436/YAZ%20OKULU%202020%20(Diğer%20Üniversitelerden%20Alınacak%20Ders)_639080783683549423.doc
+    | https://europa.eu/europass/tr
+    | https://uni-foundation.eu/
+    | https://www.ilan.gov.tr/
+    | https://selcuk.edu.tr/birim/sayfa/5428/radyo-universite-915-5175
+    | https://biltek.sanayi.gov.tr/
+    | https://selcukbakis.selcuk.edu.tr/
+    | https://simer.selcuk.edu.tr
+    | https://www.tarimorman.gov.tr/TAGEM
+    | https://www.teknofestistanbul.org/
+    | http://www.tubitak.gov.tr/
+    | https://selcuk.edu.tr/birim/sayfa/5428/universite-televizyonu-untv-5174
+    | http://bologna.selcuk.edu.tr/
+    | https://www.cimer.gov.tr/
+    | http://www.eduroam.org.tr/
+    | https://selcuk.edu.tr/Birim/koordinatorlukler/erasmus/2117
+    | http://www.euras-edu.org/
+    | https://europa.eu/europass/tr
+    | https://uni-foundation.eu/
+    | https://www.ilan.gov.tr/
+    | https://selcuk.edu.tr/birim/sayfa/5428/radyo-universite-915-5175
+    | https://biltek.sanayi.gov.tr/
+    | https://selcukbakis.selcuk.edu.tr/
+    | https://simer.selcuk.edu.tr
+    | https://www.tarimorman.gov.tr/TAGEM
+    | https://www.teknofestistanbul.org/
+    | http://www.tubitak.gov.tr/
+    | https://selcuk.edu.tr/birim/sayfa/5428/universite-televizyonu-untv-5174
+    | http://bologna.selcuk.edu.tr/
+    | https://www.cimer.gov.tr/
+    | http://www.eduroam.org.tr/
+    | https://selcuk.edu.tr/Birim/koordinatorlukler/erasmus/2117
+    | http://www.euras-edu.org/
+== sayfa_5340_dilekce-ornekleri-6579.html
+   Anasayfa | /
+   Ziraat Fakültesi | /birim/ziraat_fakultesi/5340
+   Anasayfa | /
+   Ziraat Fakültesi | /birim/ziraat_fakultesi/5340
+   Yönetim | /birim/yonetim/5340/
+   Akademik Personel | /birim/personel/5340/0
+   İdari Personel | /birim/personel/5340/1
+   Bahçe Bitkileri | /birim/ziraat-bahce_bitkileri/6432
+   Bitki Koruma | /birim/ziraat-bitki_koruma/6427
+   Gıda Mühendisliği | /birim/ziraat-gida_muhendisligi/6433
+   Tarım Ekonomisi | /birim/ziraat-tarim_ekonomisi/6431
+   Tarım Makineleri ve Teknolojileri Mühendisliği | /birim/ziraat_fakultesi-tarim_makineleri_ve_teknolojileri_muhendisligi-fakulte_bolum/6428
+   Tarımsal Yapılar ve Sulama | /birim/ziraat-tarimsal_yapilar_ve_sulama/6426
+   Tarla Bitkileri | /birim/ziraat-tarla_bitkileri/6425
+   Toprak Bilimi ve Bitki Besleme | /birim/ziraat-toprak_bilimi_ve_bitki_besleme/6430
+   Zootekni | /birim/ziraat-zootekni/6429
+   Hakkında | /birim/sayfa/5340/hakkinda-1586
+   Görev Tanımları | /birim/sayfa/5340/gorev-tanimlari-6565
+   Organizasyon Şeması | https://webadmin.selcuk.edu.tr/uploads/contents/ziraat_fakultesi/icerik/23440/Organizasyon Şeması1_638624468200721341.pdf
+   İş Akış Şeması | https://webadmin.selcuk.edu.tr/uploads/contents/ziraat_fakultesi/icerik/23460/Hassas Görev4_638678679217509319.pdf
+   Hassas Görev Tespit Formu | /contents/ziraat_fakultesi/icerik/52033/ek-1%20form_638231121063226477.pdf
+   Hassas Görev Envanteri | https://webadmin.selcuk.edu.tr/uploads/contents/ziraat_fakultesi/icerik/52034/EK-2 FORM_638725270614447825.pdf
+   Akreditasyon | /birim/sayfa/5340/akreditasyon-6573
+   Akreditasyon Kontrol Listesi | /birim/sayfa/5340/akreditasyon-kontrol-listesi-6576
+   Anketler | /birim/sayfa/5340/anketler-6575
+   Birim Kalite Komisyonu | https://webadmin.selcuk.edu.tr/uploads/contents/ziraat_fakultesi/icerik/53887/Ziraat Fakültesi Kalite Komisyonu Üst Grup_638623330191103903.pdf
+   Politikalar | /birim/sayfa/5340/politikalar-6571
+   Paydaşlar | /birim/sayfa/5340/paydaslar-6570
+   Raporlar | /birim/sayfa/5340/raporlar-12544
+   Performans Göstergeleri | https://webadmin.selcuk.edu.tr/uploads/contents/ziraat_fakultesi/icerik/59198/PERFORMANS GÖSTERGELERİ_638739183527074672.pdf
+   Fakülte Yönetim Kurulu | /birim/sayfa/5340/fakulte-yonetim-kurulu-6577
+   Fakülte Kurulu | /birim/sayfa/5340/fakulte-kurulu-6578
+   Etik Kurul Komisyonu | /birim/sayfa/5340/etik-kurul-komisyonu-6625
+   S.Ü. Bilimsel Araştırma ve Yayın Etiği Yönergesi | https://webadmin.selcuk.edu.tr/uploads/contents/ziraat_fakultesi/icerik/58589/2) S.Ü. Bilimsel Araştırma ve Yayın Etiği Yönergesi (2017)_638664183704811101.pdf
+   Etik Kurul ile İlgili Bilgiler | https://webadmin.selcuk.edu.tr/uploads/contents/ziraat_fakultesi/icerik/58590/Açıklayıcı Bilgiler_638664185057712380.pdf
+   Etik Kurul Onay Belgesini Alma Aşamaları | https://webadmin.selcuk.edu.tr/uploads/contents/ziraat_fakultesi/icerik/58591/Etik Kurul Onay Belgesini Alma Aşamaları_638664189038487673.pdf
+   Etik Kurul Dilekçe Örneği (YL-Doktora) | https://webadmin.selcuk.edu.tr/uploads/contents/ziraat_fakultesi/icerik/58593/Etik Kurul Dilekçe Örneği (YL-Doktora)_638664189983195555.pdf
+   Etik Kurul Dilekçe Örneği (Proje) | https://webadmin.selcuk.edu.tr/uploads/contents/ziraat_fakultesi/icerik/58594/Etik Kurul Dilekçe Örneği (Proje)_638664191302444965.pdf
+   Etik Kurul Dilekçe Örneği (Genel Çalışma) | https://webadmin.selcuk.edu.tr/uploads/contents/ziraat_fakultesi/icerik/58595/Etik Kurul Dilekçe Örneği (Genel Çalışma)_638664192341206031.pdf
+   Dilekçe Örnekleri | /birim/sayfa/5340/dilekce-ornekleri-6579
+   Selçuk Üniversitesi Ön Lisans ve Lisans Eğitim-Öğretim ve Sınav Yönetmeliği | https://webadmin.selcuk.edu.tr/uploads/contents/ogrenci_isleri/icerik/42766/%C3%96N%20LISANS%20ve%20LISANS%20EGITIM-%C3%96GRETIM%20ve%20SINAV%20Y%C3%96NETMELIGI_638315797062424191.pdf
+   Staj Belgeleri | /birim/sayfa/5340/staj-belgeleri-6581
+   Ders Eşleştirmeleri ve Müfredat | /birim/sayfa/5340/ders-eslestirmleri-ve-mufredat-18073
+   Yeni Müfredat (7+1) | /birim/sayfa/5340/71-ders-mufredati-ve-ders-eslestirmeleri-6582
+   Ders İçerikleri | /birim/sayfa/5340/ders-icerikleri-6583
+   Özel Öğrencilik Formları | /birim/sayfa/5340/ozel-ogrencilik-formlari-6585
+   İlişik Kesme Otomasyonu | /birim/sayfa/5340/ilisik-kesme-otomasyonu-6586
+   Fakülte Ders Programı | https://webadmin.selcuk.edu.tr/uploads/Contents/ziraat_fakultesi/icerik-serbest/27795/2026_2027_Güz_Yarıyılı_Ders_Programı_14092026162833.pdf
+   Bölüm Sınav Programları | /birim/sayfa/5340/bolum-sinav-programlari-1603
+   Mezun Bilgi Sistemi | https://mezun.selcuk.edu.tr/
+   Kariyer Kapısı | https://kariyerkapisi.cbiko.gov.tr/
+   S.Ü. Kariyer Planlama Uygulama ve Araştırma Merkezi | https://webadmin.selcuk.edu.tr/uploads/Birim/arastirma-ve-uygulama-merkezleri/kariyer_planlama_uyg_ve_ars_mrkz/2074
+   Faaliyetler | /birim/sayfa/5340/faaliyetler-6624
+   Akreditasyon Komisyonu | /birim/sayfa/5340/akreditasyon-komisyonu-11632
+   Medya Yönetimi ve Tanıtım Komisyonu | /birim/sayfa/5340/medya-yonetimi-ve-tanitim-komisyonu-6587
+   Yayım ve İletişim Komisyonu | /birim/sayfa/5340/yayim-ve-iletisim-komisyonu-6588
+   Sarıcalar Çiftliği Komisyonu | /birim/sayfa/5340/saricalar-ciftligi-komisyonu-6589
+   Fakültemiz Dekanlık Kalite Komisyonu | /birim/sayfa/5340/fakultemiz-dekanlik-kalite-komisyonu-6602
+   Eğitim ve Öğretim Komisyonu | /birim/sayfa/5340/egitim-ve-ogretim-komisyonu-6590
+   Sınav ve Ders Programları Komisyonu | /birim/sayfa/5340/sinav-ve-ders-programlari-komisyonu-6591
+   Disiplin Komisyonu | /birim/sayfa/5340/disiplin-komisyonu-6592
+   Muafiyet ve Yatay Geçiş Komisyonu | /birim/sayfa/5340/muafiyet-ve-yatay-gecis-komisyonu-6593
+   Staj Komisyonu | /birim/sayfa/5340/staj-komisyonu-6594
+   Mezuniyet Komisyonu | /birim/sayfa/5340/mezuniyet-komisyonu-6595
+   Burs Müracaatları Değerlendirme Komisyonu | /birim/sayfa/5340/burs-muracaatlari-degerlendirme-komisyonu-6596
+   Değişim Programları (Erasmus, Farabi vb.) Komisyonu | /birim/sayfa/5340/degisim-programlari-erasmus-farabi-vb-komisyonu-6597
+   Sosyal ve Sportif Etkinlikler Komisyonu | /birim/sayfa/5340/sosyal-ve-sportif-etkinlikler-komisyonu-6598
+   Obruk Oluşumunun Tarıma Etkileri Araştırma Komisyonu | /birim/sayfa/5340/obruk-olusumunun-tarima-etkileri-arastirma-komisyonu-6599
+   Proje Geliştirme Komisyonu | /birim/sayfa/5340/proje-gelistirme-komisyonu-6600
+   Laboratuvar Organizasyon Komisyonu | /birim/sayfa/5340/laboratuvar-organizasyon-komisyonu-6601
+   Sera Komisyonu | /birim/sayfa/5340/ser-17929
+   Laboratuvarlar | https://arsivadmin.selcuk.edu.tr/BirimDosyalar/Dosyalar/ziraat_fakultesi/Laboratuvar%20Katalogu.pdf
+   Bahçelerimiz | /birim/sayfa/5340/bahcelerimiz-6603
+   Seralarımız | /birim/sayfa/5340/seralarimiz-6604
+   Gıda Üniteleri | /birim/sayfa/5340/gida-uniteleri-6605
+   Sarıcalar Araştırma ve Uygulama Çiftliği | /birim/sayfa/5340/saricalar-arastirma-ve-uygulama-ciftligi-6606
+   Tarım Makineleri Uygulama ve Araştırma Merkezi | /birim/sayfa/5340/tarim-makineleri-uygulama-ve-arastirma-merkezi-6607
+   Prof. Dr. Orhan DÜZGÜNEŞ Hayvancılık Araştırma ve Uygulama Tesisleri | /birim/sayfa/5340/prof-dr-orhan-duzgunes-hayvancilik-arastirma-ve-uygulama-tesisleri-11633
+   Devam Eden Projeler | https://webadmin.selcuk.edu.tr/uploads/contents/ziraat_fakultesi/icerik/23870/proje devam eden 2025_638859226537121081.pdf
+   Biten Projeler | https://webadmin.selcuk.edu.tr/uploads/contents/ziraat_fakultesi/icerik/23880/proje tamamlanan 2025_638859229109554415.pdf
+   Tescil ve Patentler | https://webadmin.selcuk.edu.tr/uploads/contents/ziraat_fakultesi/icerik/23890/proje patent 2025_638859230274225199.pdf
+   Selcuk Journal of Agriculture and Food Sciences | https://dergipark.org.tr/en/pub/selcukjafsci
+   Diğer Yayınlar | /birim/sayfa/5340/diger-yayinlar-6618
+   Ürünlerimiz | /birim/sayfa/5340/urunlerimiz-6614
+   Sosyal Ağlar | /birim/sayfa/5340/sosyal-aglar-6615
+   Görsel Kimlik | /birim/sayfa/5340/gorsel-kimlik-6616
+   Öğrenci Yazıları Yazım Kuralları | /birim/sayfa/5340/ogrenci-yazilari-yazim-kurallari-6619
+   Örnek Öğrenci Yazılarımız | /birim/sayfa/5340/ornek-ogrenci-yazilarimiz-6620
+   Aday Öğrenci | /birim/sayfa/5340/aday-ogrenci-1593
+   İş Güvenliği | /birim/sayfa/5340/is-guvenligi-1595
+   Ziraat Fakültesi Öğrenci İşleri İletişim | /birim/sayfa/5340/ogrenci-isleri-iletisim-1592
+   Alo Ziraat Çiftçi Danışma Hattı | https://aloziraat.selcuk.edu.tr/
+   İletişim | /birim/sayfa/5340/iletisim-6613
+   Personel İletişim | https://webadmin.selcuk.edu.tr/uploads/Contents/ziraat_fakultesi/icerik-serbest/32798/Telefon_Rehberi__son_düzenlenen_17092026092206.pdf
+   01-Ders Muafiyet İntibak Dilekçesi | https://webadmin.selcuk.edu.tr/uploads//contents/ziraat_fakultesi/icerik/23750/01-Ders Muafiyet İntibak Dilekçesi_639044144462491740.pdf
+   02-Kayıt Dondurma Dilekçesi | https://webadmin.selcuk.edu.tr/uploads//contents/ziraat_fakultesi/icerik/23750/02-Kayıt Dondurma Dilekçesi_639044144526791222.pdf
+   03-Genel Amaçlı Ögrenci Dilekçesi | https://webadmin.selcuk.edu.tr/uploads//contents/ziraat_fakultesi/icerik/23750/03-Genel Amaçlı Ögrenci Dilekçesi_639044144640781495.pdf
+   04-Ders Ekleme Çikarma Dilekçesi | https://webadmin.selcuk.edu.tr/uploads//contents/ziraat_fakultesi/icerik/23750/04-Ders Ekleme Çikarma Dilekçesi_639044144713654002.pdf
+   05-Mazeretli Ders Kaydı Dilekçesi | https://webadmin.selcuk.edu.tr/uploads//contents/ziraat_fakultesi/icerik/23750/05-Mazeretli Ders Kaydı Dilekçesi_639044144907547070.pdf
+   06-Not Yükseltmek İçin Dersi Tekrar Alma Dilekçesi | https://webadmin.selcuk.edu.tr/uploads//contents/ziraat_fakultesi/icerik/23750/06-Not Yükseltmek İçin Dersi Tekrar Alma Dilekçesi_639044144967956404.pdf
+   07-Sınav Sonucu Maddi Hata Değerlendirme Dilekçesi | https://webadmin.selcuk.edu.tr/uploads//contents/ziraat_fakultesi/icerik/23750/07-Sınav Sonucu Maddi Hata Değerlendirme Dilekçesi_639044145025076030.pdf
+   08-Mazeret Sınavına Başvuru Dilekçesi | https://webadmin.selcuk.edu.tr/uploads//contents/ziraat_fakultesi/icerik/23750/08-Mazeret Sınavına Başvuru Dilekçesi_639044145086910705.pdf
+   09-Harç İade Dilekçesi | https://webadmin.selcuk.edu.tr/uploads//contents/ziraat_fakultesi/icerik/23750/09-Harç İade Dilekçesi_639044145156368646.pdf
+   10-Yatay Geçiş Başvuru Dilekçesi | https://webadmin.selcuk.edu.tr/uploads//contents/ziraat_fakultesi/icerik/23750/10-Yatay Geçiş Başvuru Dilekçesi_639044145232801865.pdf
+   11-İlişik Kesme Dilekeçesi (Kayıt Sildirme) | https://webadmin.selcuk.edu.tr/uploads//contents/ziraat_fakultesi/icerik/23750/11-İlişik Kesme Dilekeçesi (Kayıt Sildirme)_639044145300372391.pdf
+   12-İlişik Kesme Dilekçesi (Mezuniyet) | https://webadmin.selcuk.edu.tr/uploads//contents/ziraat_fakultesi/icerik/23750/12-İlişik Kesme Dilekçesi (Mezuniyet)_639044145358699687.pdf
+   13-Diploma Kaybı Dilekçesi | https://webadmin.selcuk.edu.tr/uploads//contents/ziraat_fakultesi/icerik/23750/13-Diploma Kaybı Dilekçesi_639044145632771896.pdf
+   14-Çakışan Dersler Dilekçesi | https://webadmin.selcuk.edu.tr/uploads//contents/ziraat_fakultesi/icerik/23750/14-Çakışan Dersler Dilekçesi_639044145966515529.pdf
+   15-Yatay Geçiş Engeli Yoktur Dilekçesi | https://webadmin.selcuk.edu.tr/uploads//contents/ziraat_fakultesi/icerik/23750/15-Yatay Geçiş Engeli Yoktur Dilekçesi_639044146079834356.pdf
+   16- Üç Ders Sınavı Başvuru Dilekçesi | https://webadmin.selcuk.edu.tr/uploads//contents/ziraat_fakultesi/icerik/23750/16- Üç Ders Sınavı Başvuru Dilekçesi_639044146273232024.pdf
+   17-Danışman Onaylı Genel Amaçlı Öğrenci Dilekçesi | https://webadmin.selcuk.edu.tr/uploads//contents/ziraat_fakultesi/icerik/23750/17-Danışman Onaylı Genel Amaçlı Öğrenci Dilekçesi_639044146335015208.pdf
+   18-Kod Değişikliği Sebebiyle Devam Durumunun Düzeltilmesi Dilekçesi | https://webadmin.selcuk.edu.tr/uploads//contents/ziraat_fakultesi/icerik/23750/18-Kod Değişikliği Sebebiyle Devam Durumunun Düzeltilmesi Dilekçesi_639044342209983936.pdf
+   19-Öğrenci Kimliğinin Kaybedilmesi Dilekçesi (Kayıt Sildirme) | https://webadmin.selcuk.edu.tr/uploads//contents/ziraat_fakultesi/icerik/23750/19-Öğrenci Kimliğinin Kaybedilmesi Dilekçesi (Kayıt Sildirme)_639044146547033240.pdf
+   20-Öğrenci Kimliğinin Kaybedilmesi Dilekçesi (Mezun Öğrenci) | https://webadmin.selcuk.edu.tr/uploads//contents/ziraat_fakultesi/icerik/23750/20-Öğrenci Kimliğinin Kaybedilmesi Dilekçesi (Mezun Öğrenci)_639044146684731045.pdf
+   21-Üst Yarıyıldan Ders Alma Dilekçesi | https://webadmin.selcuk.edu.tr/uploads//contents/ziraat_fakultesi/icerik/23750/21-Üst Yarıyıldan Ders Alma Dilekçesi_639044146785447135.pdf
+   22-Ek Sınav Başvuru Dilekçesi | https://webadmin.selcuk.edu.tr/uploads//contents/ziraat_fakultesi/icerik/23750/22-Ek Sınav Başvuru Dilekçesi_639044146895370941.pdf
+   23-Özel Öğrenci Dilekçesi (Giden Öğrenci) (1) | https://webadmin.selcuk.edu.tr/uploads//contents/ziraat_fakultesi/icerik/23750/23-Özel Öğrenci Dilekçesi (Giden Öğrenci) (1)_639044147078828761.pdf
+   24-Özel Öğrenci Dilekçesi (Gelen Öğrenci) | https://webadmin.selcuk.edu.tr/uploads//contents/ziraat_fakultesi/icerik/23750/24-Özel Öğrenci Dilekçesi (Gelen Öğrenci)_639044146979197923.pdf
+   25-Yaz Okulu Başvuru Dilekçesi | https://webadmin.selcuk.edu.tr/uploads//contents/ziraat_fakultesi/icerik/23750/25-Yaz Okulu Başvuru Dilekçesi_639044147238759763.pdf
+   26- Yan Dal Programına Başvuru Dilekçesi.pdf | https://webadmin.selcuk.edu.tr/uploads//Contents/ziraat_fakultesi/icerik-serbest/32765/26- Yan Dal Programına Başvuru Dilekçesi_12082026100646.pdf
+   27-Çift Ana Dal Programına Başvuru Dilekçesi (1).pdf | https://webadmin.selcuk.edu.tr/uploads//Contents/ziraat_fakultesi/icerik-serbest/32765/27-Çift Ana Dal Programına Başvuru Dilekçesi (1)_24082026163632.pdf
+    | https://europa.eu/europass/tr
+    | https://uni-foundation.eu/
+    | https://www.ilan.gov.tr/
+    | https://selcuk.edu.tr/birim/sayfa/5428/radyo-universite-915-5175
+    | https://biltek.sanayi.gov.tr/
+    | https://selcukbakis.selcuk.edu.tr/
+    | https://simer.selcuk.edu.tr
+    | https://www.tarimorman.gov.tr/TAGEM
+    | https://www.teknofestistanbul.org/
+    | http://www.tubitak.gov.tr/
+    | https://selcuk.edu.tr/birim/sayfa/5428/universite-televizyonu-untv-5174
+    | http://bologna.selcuk.edu.tr/
+    | https://www.cimer.gov.tr/
+    | http://www.eduroam.org.tr/
+    | https://selcuk.edu.tr/Birim/koordinatorlukler/erasmus/2117
+    | http://www.euras-edu.org/
+    | https://europa.eu/europass/tr
+    | https://uni-foundation.eu/
+    | https://www.ilan.gov.tr/
+    | https://selcuk.edu.tr/birim/sayfa/5428/radyo-universite-915-5175
+    | https://biltek.sanayi.gov.tr/
+    | https://selcukbakis.selcuk.edu.tr/
+    | https://simer.selcuk.edu.tr
+    | https://www.tarimorman.gov.tr/TAGEM
+    | https://www.teknofestistanbul.org/
+    | http://www.tubitak.gov.tr/
+    | https://selcuk.edu.tr/birim/sayfa/5428/universite-televizyonu-untv-5174
+    | http://bologna.selcuk.edu.tr/
+    | https://www.cimer.gov.tr/
+    | http://www.eduroam.org.tr/
+    | https://selcuk.edu.tr/Birim/koordinatorlukler/erasmus/2117
+    | http://www.euras-edu.org/
+== sayfa_5344_ogrenci-isleri-form-dilekceler-5989.html
+   Anasayfa | /
+   Tıp Fakültesi | /birim/tip/5344
+   Anasayfa | /
+   Tıp Fakültesi | /birim/tip/5344
+   Yönetim | /birim/yonetim/5344/
+   Akademik Personel | /birim/personel/5344/0
+   İdari Personel | /birim/personel/5344/1
+   Cerrahi Tıp Bilimleri | /birim/tip-cerrahi_tip_bilimleri/6450
+   Dahili Tıp Bilimleri | /birim/tip-dahili_tip_bilimleri/6452
+   Temel Tıp Bilimleri | /birim/tip-temel_tip_bilimleri/6451
+   Hakkında | /birim/sayfa/5344/hakkinda-5916
+   Vizyonumuz | /birim/sayfa/5344/vizyonumuz-5917
+   Misyonumuz | /birim/sayfa/5344/misyonumuz-5918
+   Tarihçe | /birim/sayfa/5344/tarihce-5919
+   Yönetim Şemaları | /birim/sayfa/5344/yonetim-semalari-5920
+   Kurumsal Politikalar | https://drive.google.com/file/d/1cmPlLzDVbFZXSWXpQoFsfwj3N9FWetBj/view?usp=sharing
+   UEYS Kullanım Rehberi | https://drive.google.com/file/d/1kfju56p8VJEGR_JCvmI9vGkLYDlRCn3Z/view?usp=sharing
+   2026-2027 Akademik Takvim | https://drive.google.com/file/d/1L_CCDcya6QVXASobf7FEpBcnhQ2IKDDZ/view?usp=sharing
+   2026-2027 Ders Programları | /birim/sayfa/5344/2026-2027-ders-programlari-5922
+   Seçmeli Ders Formları | /birim/sayfa/5344/secmeli-ders-formlari-5924
+   Yıllara Göre Ders Programları | /birim/sayfa/5344/yillara-gore-ders-programlari-5923
+   AKTS Klavuzu | /contents/090/icerik/SÜTF AKTS Kılavuzu 2018_637937591960926034.pdf
+   Ders İçerik | /birim/sayfa/5344/ders-icerik-11578
+   Öğrenci Föyleri | /birim/sayfa/5344/ogrenci-foyleri-5926
+   Rehberler ve Raporlar | /birim/sayfa/5344/rehberler-ve-raporlar-5927
+   Ulusal Çekirdek Eğitim Programı - 2020 | /contents/090/icerik/25450/mezuniyet-oncesi-tip-egitimi-cekirdek-egitimi-programi_637938155585757148.pdf
+   Fakültemiz Yönetmelik ve Yönergeler | /birim/sayfa/5344/fakultemiz-yonetmelik-ve-yonergeler-5930
+   Eğitim Koordinatörleri | /birim/sayfa/5344/egitim-koordinatorleri-5931
+   Emekli Öğretim Üyelerimiz | /birim/sayfa/5344/emekli-ogretim-uyelerimiz-5932
+   Hekimlik Yemini Yaptıran Öğretim Üyeleri | /birim/sayfa/5344/hekimlik-yemini-yaptiran-ogretim-uyeleri-5933
+   Tez Yazım Klavuzu | /birim/sayfa/5344/tez-yazim-klavuzu-5934
+   14 Mart İnceleme Komisyonu | /birim/sayfa/5344/14-mart-inceleme-komisyonu-5967
+   Akreditasyon Özdeğerlendirme Kurulu | /birim/sayfa/5344/akreditasyon-ozdegerlendirme-kurulu-5941
+   Akademik Teşvik İnceleme Komisyonu | /birim/sayfa/5344/akademik-tesvik-inceleme-komisyonu-5961
+   Bilimsel Araştırma ve Proje Geliştirme Kurulu | /birim/sayfa/5344/bilimsel-arastirma-ve-proje-gelistirme-kurulu-5938
+   Bologna Eşgüdüm Temsilcisi | /birim/sayfa/5344/bologna-esgudum-temsilcisi-5943
+   C Puanı İnceleme Komisyonu | /birim/sayfa/5344/c-puani-inceleme-komisyonu-5962
+   D Puanı İnceleme Komisyonu | /birim/sayfa/5344/d-puani-inceleme-komisyonu-5963
+   Erasmus Kurulu | /birim/sayfa/5344/erasmus-kurulu-5942
+   Eğitim Acil Eylem Komisyonu | /birim/sayfa/5344/egitim-acil-eylem-komisyonu-5959
+   Fakülte Kurulu | /birim/sayfa/5344/fakulte-kurulu-5935
+   Fakülte Yönetim Kurulu | /birim/sayfa/5344/fakulte-yonetim-kurulu-5936
+   Fakülte Disiplin Kurulu | /birim/sayfa/5344/fakulte-disiplin-kurulu-5957
+   Gelişim Sınavı Yürütme Komisyonu | /birim/sayfa/5344/gelisim-sinavi-yurutme-komisyonu-5956
+   Hekimlik Uygulamaları Kurulu | /birim/sayfa/5344/hekimlik-uygulamalari-kurulu-5947
+   İş Sağlığı ve Güvenliği Kurulu | /birim/sayfa/5344/is-sagligi-ve-guvenligi-kurulu-5952
+   İsg Risk Değerlendirme Ekibi | /birim/sayfa/5344/isg-risk-degerlendirme-ekibi-5954
+   Kanıta Dayalı Tıp Uygulamaları Kurulu | /birim/sayfa/5344/kanita-dayali-tip-uygulamalari-kurulu-5948
+   Kalite Danışma Kurulu | https://www.selcuk.edu.tr/Birim/fakulte/tip/1831/kalite-danisma-kurulu/32580
+   Kalite Komisyonu | /birim/sayfa/5344/kalite-komisyonu-5953
+   Koordinatörler Kurulu | /birim/sayfa/5344/koordinatorler-kurulu-5955
+   Kurumsal Risk Yönetimi Komisyonu | /birim/sayfa/5344/kurumsal-risk-yonetimi-komisyonu-5969
+   Kurum Dışı Eğitim Koordinasyon Kurulu | /birim/sayfa/5344/kurum-disi-egitim-koordinasyon-kurulu-5960
+   Mezuniyet Sonrası Tıp Eğitimi Kurulu | /birim/sayfa/5344/mezuniyet-sonrasi-tip-egitimi-kurulu-5937
+   Mezuniyet Öncesi Eğitim Komisyonu | /birim/sayfa/5344/mezuniyet-oncesi-egitim-komisyonu-5939
+   Mezuniyet Töreni Düzenleme Komisyonu | /birim/sayfa/5344/mezuniyet-toreni-duzenleme-komisyonu-5964
+   Mezuniyet Öncesi Öğrenci Eğitim Komisyonu | /birim/sayfa/5344/mezuniyet-oncesi-ogrenci-egitim-komisyonu-5966
+   Öğrenci Laboratuvarlarının Kullanımını Düzenleme ve Denetleme Komisyonu | /birim/sayfa/5344/ogrenci-laboratuvarlarinin-kullanimini-duzenleme-ve-denetleme-komisyonu-5965
+   Öğrenci Sağlığı Koruma ve Geliştirme Komisyonu | /birim/sayfa/5344/ogrenci-sagligi-koruma-ve-gelistirme-komisyonu-5958
+   Program ve Ölçe Değerlendirme Kurulu | /birim/sayfa/5344/program-ve-olce-degerlendirme-kurulu-5946
+   Sürekli Mesleksel Gelişim Komisyonu | /birim/sayfa/5344/surekli-mesleksel-gelisim-komisyonu-5940
+   Stratejik Plan Hazırlama Komisyonu | /birim/sayfa/5344/stratejik-plan-hazirlama-komisyonu-5945
+   Seçmeli Ders Kurulu | /birim/sayfa/5344/secmeli-ders-kurulu-5949
+   Senaryo Kurulu | /birim/sayfa/5344/senaryo-kurulu-5950
+   Topluma Dayalı Tıp Uygulamaları Kurulu | /birim/sayfa/5344/topluma-dayali-tip-uygulamalari-kurulu-5951
+   Yerel Etik Kurulu | /birim/sayfa/5344/yerel-etik-kurulu-5944
+   Genel Tıp Dergisi | https://dergipark.org.tr/tr/pub/geneltip
+   Fiili Hizmet | /contents/tip/icerik/31860/FHT310523_638211464577395696.xlsx
+   Ders İçeriği | http://dersicerik.selcuk.edu.tr/
+   Uzaktan Eğitim | https://uzaktanegitim.selcuk.edu.tr/
+   D Puanı | /contents/090/icerik/2021 YILI D PUANI(1) (1)_637937584260983693.doc
+   EndNote Kurulum Dosyası | http://endnoteegitim.selcuk.edu.tr/
+   Başvuru Formu | /birim/sayfa/5344/basvuru-formu-5977
+   Başvuru Ücreti | /birim/sayfa/5344/basvuru-ucreti-5978
+   Yerel Etik Kurul Başvuru Şekli | /birim/sayfa/5344/yerel-etik-kurul-basvuru-sekli-5979
+   Toplantı Takvimi | /birim/sayfa/5344/toplanti-takvimi-5980
+   Yönerge | /contents/090/icerik/31960/Yerel Etik Kurul YÖNERGESİ 2021 (1)_637938165265818028.pdf
+   Örnek Olur Formu | /birim/sayfa/5344/ornek-olur-formu-5982
+   Klinik Araştırmalar Etik Kurul | /birim/sayfa/5344/klinik-arastirmalar-etik-kurul-1386
+   Yönetmelik | https://www.resmigazete.gov.tr/eskiler/2023/05/20230527-5.htm
+   Başvuru Formları | /birim/sayfa/5344/basvuru-formlari-11580
+   Başvuru Ücreti | https://www.titck.gov.tr/faaliyetalanlari/ilac/klinik-arastirmalar
+   Başvuru Şekli | /birim/sayfa/5344/basvuru-sekli-5985
+   Toplantı Tarihleri | /birim/sayfa/5344/toplanti-tarihleri-11582
+   Kurul Üyeleri | /birim/sayfa/5344/kurul-uyeleri-11583
+   Maaş Form ve Dilekçeler | /birim/sayfa/5344/maas-form-ve-dilekceler-5988
+   Personel İşleri Form Dilekçeler | /birim/sayfa/5344/personel-isleri-form-dilekceler-5990
+   Öğrenci İşleri Form Dilekçeler | /birim/sayfa/5344/ogrenci-isleri-form-dilekceler-5989
+   Ders Değişikliği Talep Formu | https://drive.google.com/file/d/1yHqX_xACr1E0xG9RehqdelvYY3lnqJD0/view?usp=sharing
+   Akreditasyon | https://www.selcuk.edu.tr/Birim/fakulte/tip/1831/akreditasyon/55671
+   Anketler | https://www.selcuk.edu.tr/Birim/fakulte/tip/1831/anketler/55676
+   RAPORLAR | /birim/sayfa/5344/raporlar-11585
+   Birim Kalite Kurulu | https://www.selcuk.edu.tr/Birim/fakulte/tip/1831/kalite_kurulu/55673
+   Paydaşlar | https://www.selcuk.edu.tr/Birim/fakulte/tip/1831/paydaslar/55674
+   Politikalar | https://www.selcuk.edu.tr/Birim/fakulte/tip/1831/politikalar/55672
+   Raporlar | https://www.selcuk.edu.tr/Birim/fakulte/tip/1831/raporlar/55675
+   PUKÖ Döngüleri | https://www.selcuk.edu.tr/Birim/fakulte/tip/1831/puko_donguleri̇/55677
+   Stratejik Plan 2024-2028 | https://webadmin.selcuk.edu.tr/uploads/contents/tip/icerik/56960/0-SÜTF-24-28 Stratejik Plan taslak 25.06.2024_638550165509724595.pdf
+   Hastanemiz | https://hastane.selcuk.edu.tr/
+   Akredite Olan Bölümler | /birim/sayfa/5344/akredite-olan-bolumler-6018
+   Sürekli Mesleksel Gelişim (SMG) | /birim/sayfa/5344/surekli-mesleksel-gelisim-smg-6015
+   İdari Personel Memnuniyet Anketi | https://forms.gle/9tu8yJVVfsDRp4EX6
+   Hassas Görevler | /contents/tip/icerik/51653/SÜTF-Hassas Görevleri-Tüm 12.6.23_638222441987464339.pdf
+   Akademik Personel Memnuniyet Anketi | https://forms.gle/oPaP4GXsDPKXWdrh9
+   Birim İç Değerlendirme Raporu | /birim/sayfa/5344/birim-ic-degerlendirme-raporu-6011
+   Kurumsal Politikalar | https://drive.google.com/file/d/1cmPlLzDVbFZXSWXpQoFsfwj3N9FWetBj/view?usp=sharing
+   Organizasyon Şeması | https://www.selcuk.edu.tr/Birim/fakulte/tip/1831/yonetim-semalari/25180
+   Kalite Komisyonu | /birim/sayfa/5344/kalite-komisyonu-5993
+   Kalite Danışma Kurulu | /birim/sayfa/5344/kalite-danisma-kurulu-5994
+   Kalite Kurul Listesi | https://docs.google.com/document/d/1lBgB7XpekWSJ4cbbMAZGubAOUReF9LKh/edit?usp=sharing&ouid=104568511535296601670&rtpof=true&sd=true
+   Kalite Öz Değerlendirme Raporları | /contents/090/icerik/32590/SÜTF 2021 KALİTE ÖZ DEĞ.RAP-24.11.21_637938455098997092.pdf
+   Kurumsal Risk Yönetimi Raporu | /birim/sayfa/5344/kurumsal-risk-yonetimi-raporu-6016
+   Görev Tanımları | /birim/sayfa/5344/gorev-tanimlari-5996
+   Doküman-Birim Kod Listesi | #
+   Formlar | http://10.10.40.62/
+   Doküman Listeleri | #
+   Dış Doküman Listeleri | #
+   İç Doküman Listeleri | #
+   Kamu Hizmet Envanteri Tablosu | #
+   Kamu Hizmet Standartları Tablosu | #
+   İş Akış Şemaları | #
+   Prosedür ve Talimatlar | #
+   Birim Faaliyet Raporu | #
+   İSG Raporları | #
+   Anketler | /birim/sayfa/5344/anketler-6009
+   SWOT Analizi | #
+   Toplantı Takvimi | /birim/sayfa/5344/toplanti-takvimi-6010
+   Kalite SÜREÇ PUKÖ Döngüsü | /birim/sayfa/5344/kalite-surec-puko-dongusu-6017
+   Mezunlarımız | https://mezun.selcuk.edu.tr/
+   İş Güvenliği | /birim/sayfa/5344/is-guvenligi-12421
+   PUKÖ Uygulamaları | /birim/sayfa/5344/puko-uygulamalari-6036
+   Kurumsal Amaç ve Hedeflerimiz | /birim/sayfa/5344/kurumsal-amac-ve-hedeflerimiz-6021
+   Dönemlerin Eğitim Amaç ve Hedefleri | /birim/sayfa/5344/donemlerin-egitim-amac-ve-hedefleri-6022
+   Dönemlerin Öğrenim Hedefleri ve Program Yeterlilikleri | /birim/sayfa/5344/donemlerin-ogrenim-hedefleri-ve-program-yeterlilikleri-6023
+   SÜTF Uçep 2020 Uyum Raporu 2022 | /birim/sayfa/5344/sutf-ucep-2020-uyum-raporu-2022-6024
+   İç ve Dış Paydaşlar | /birim/sayfa/5344/ic-ve-dis-paydaslar-6025
+   Öğrenci Görev Tanımları | /birim/sayfa/5344/ogrenci-gorev-tanimlari-6026
+   Akreditasyon Kurulu | /birim/sayfa/5344/akreditasyon-kurulu-6027
+   Akreditasyon Belgelerimiz | /birim/sayfa/5344/akreditasyon-belgelerimiz-6028
+   Akredite Olan Bölümler | /birim/sayfa/5344/akredite-olan-bolumler-6029
+   Akreditasyon Raporları | /birim/sayfa/5344/akreditasyon-raporlari-6030
+   Akreditasyon Verileri | /birim/sayfa/5344/akreditasyon-verileri-6031
+   Akreditasyon Bilgilendirme | /birim/sayfa/5344/akreditasyon-bilgilendirme-6032
+   Akreditasyon Süreç Şeması | /birim/sayfa/5344/akreditasyon-surec-semasi-6033
+   Sürekli Yenilenme ve Gelişim | /birim/sayfa/5344/surekli-yenilenme-ve-gelisim-6034
+   Tepdad Akreditasyonu | /birim/sayfa/5344/tepdad-akreditasyonu-6035
+   PUKÖ Döngüleri | /birim/sayfa/5344/puko-donguleri-12420
+   Organizasyon Şeması | https://drive.google.com/drive/folders/1JfAaruZ4OZDFn7UjPXFomUlhkVMjqkvK?usp=sharing
+   Misyon ve Vizyon | https://drive.google.com/drive/folders/1QwNVcDwu356x3pX0vKUv1FB0002LUZMm?usp=sharing
+   Hedefleri ve Politikaları | https://drive.google.com/drive/folders/1yvuR9O5CUYm5-uEqTTvP2Q0LjN0dHVLT?usp=sharing
+   Görev Tanımları | https://drive.google.com/drive/folders/1HxpgBXE97pEudWy11x43u1sgecbj_6Fi?usp=sharing
+   Hassas Görevler | https://drive.google.com/drive/folders/1U_jFUTQMt144dco6fAuFaATZzy9MSo81?usp=sharing
+   İş Akış Şeması | https://drive.google.com/drive/folders/11Xio5D8gqV7WvO6DS5hpX13XpD8qzYel?usp=sharing
+   Risk Yönetimi | https://drive.google.com/drive/folders/1XMk4w-ZIUO2ALh4VqzLz1uHR57oCWyWY?usp=sharing
+   Kamu Hizmet Standartları | https://drive.google.com/drive/folders/1vqPHGvsgmMN-yRsA2UN4tdnyz4UBKV3o?usp=sharing
+   Kamu Hizmet Envanteri | https://drive.google.com/drive/folders/1eXQFA7obkAJP0h9fWZhVA-g8nQz_b3pj?usp=sharing
+   Prosedürler | https://drive.google.com/drive/folders/18A7qaxIQEmaNmTlgcCG4GCSERtM3R3VK?usp=sharing
+   Talimatlar | https://drive.google.com/drive/folders/1tp8ZFH10yjFvx35lGmrRUK01xSvzrb5E?usp=sharing
+   Formlar | https://drive.google.com/drive/folders/1CFYRDXHsp0nXuYGqf6UhzGjUnLioD78L?usp=sharing
+   Dış Kaynaklı Dokümanlar | https://drive.google.com/drive/folders/1oolYo-D9ErMI3SFm5o1hqdTaGFg2GkZ3?usp=sharing
+   Diğer Dokümanlar | https://drive.google.com/drive/folders/1iqksMa2NSWviY_0mJ-cWzDamQ6hgchuT?usp=sharing
+   İletişim | /birim/sayfa/5344/iletisim-1390
+   BİLKAR Giriş | http://10.10.40.136/Manage
+   EDUSAD Giriş | https://edusad.selcuk.edu.tr/manage/login/index
+   Öğretim Elemanlarının Vermiş Oldukları Dersler | https://drive.google.com/file/d/1AzO6pJib5R7jmZTkmtwhH70dCcFuSo3u/view?usp=sharing
+   Kayıt Bilgi Formu | https://docs.google.com/document/d/1GYa1HhTDJV4k9JNDEfrWOLUN8M3tb3d5/edit?usp=sharing&ouid=104568511535296601670&rtpof=true&sd=true
+   Genel Öğrenci Dilekçesi | https://docs.google.com/document/d/1qFGfs825e6CF30tXRM1Vk5PJlZbh7UTO/edit?usp=sharing&ouid=104568511535296601670&rtpof=true&sd=true
+   Vize Mazeret Sınavı Talebi Dilekçesi | https://docs.google.com/document/d/1UC29fSJgvxmdMgvXK6mjsI5OXJr3EA6S/edit?usp=sharing&ouid=104568511535296601670&rtpof=true&sd=true
+   Mazeretli Ders Kaydı | https://docs.google.com/document/d/1vp_ChtLKpmmeWBnAiB5AqkwjiwBRsvDD/edit?usp=sharing&ouid=104568511535296601670&rtpof=true&sd=true
+   Tek Ders Dilekçesi | https://docs.google.com/document/d/1dcKj6LGAYi8ro9M42HAhNV9ZD5dCkelH/edit?usp=sharing&ouid=104568511535296601670&rtpof=true&sd=true
+   Kayıt Dondurma Dilekçesi | https://docs.google.com/document/d/1VQQqO41tPMGuWKaYOGhLJi0nA4bp8_It/edit?usp=sharing&ouid=104568511535296601670&rtpof=true&sd=true
+   Ara Bütünleme Talep Dilekçesi | https://docs.google.com/document/d/1wRheU94fOjFqEwDoW3pIDBbHE7jpQaA4/edit?usp=sharing&ouid=104568511535296601670&rtpof=true&sd=true
+   Harç İadesi | https://docs.google.com/document/d/1KtjK9di80JL1q2mOLhk-NUqs2cxgJ3pC/edit?usp=sharing&ouid=104568511535296601670&rtpof=true&sd=true
+   Diploma Kaybı | https://docs.google.com/document/d/17pSnD61AbIXQgGzpX93VPDvNNQCVeLFi/edit?usp=sharing&ouid=104568511535296601670&rtpof=true&sd=true
+   Muafiyet Talep Dilekçesi | https://docs.google.com/document/d/15weDTE1hqcdkJmAsq05YtW0Q6lND28nT/edit?usp=sharing&ouid=104568511535296601670&rtpof=true&sd=true
+   Kayıt Sildirme Formu | https://docs.google.com/document/d/1Dk6GzIIEaS9bim1Ak0V_-T-7QGvvIEis/edit?usp=sharing&ouid=104568511535296601670&rtpof=true&sd=true
+   İntörnlüğe Başlama Dilekçesi | https://docs.google.com/document/d/1faFzoecXSPDY5LAZY1ZTGxzDwTQc6FqJ/edit?usp=sharing&ouid=104568511535296601670&rtpof=true&sd=true
+   Toplantı Katılım İzin Formu | https://docs.google.com/document/d/1DT65FS5GaYEGkSJzrb3dBCPLVu0lzj0s/edit?usp=sharing&ouid=104568511535296601670&rtpof=true&sd=true
+   Yatay Geçiş Kesin Kayıt Dilekçesi | https://docs.google.com/document/d/13kMA9BXgSM2CkxJDblLepjj1D2s_yhxr/edit?usp=sharing&ouid=104568511535296601670&rtpof=true&sd=true
+   Kurumlararası Yatay Geçiş Başvuru Dilekçesi | https://docs.google.com/document/d/1Bwdm-qh1f9tOKA6ZlOXDMjV7DOl_u2dA/edit?usp=sharing&ouid=104568511535296601670&rtpof=true&sd=true
+   Ek Madde 1 Yatay Geçiş Başvuru Dilekçesi | https://docs.google.com/document/d/1LZtJpFbFc5I2IuyKxmqw9peFnGGdOIGJ/edit?usp=sharing&ouid=104568511535296601670&rtpof=true&sd=true
+   Özel Öğrenci Başvuru Dilekçesi | https://docs.google.com/document/d/1-vsaq7l5A6XqLuA_ryxqmIcdf3ZUaC9S/edit?usp=sharing&ouid=104568511535296601670&rtpof=true&sd=true
+   Mezuniyet İlişik Kesme Formu | https://docs.google.com/document/d/13hES6rnXGtp0u5FFj0p9845ZbRwr0c70/edit?usp=sharing&ouid=104568511535296601670&rtpof=true&sd=true
+   Mezuniyet İlişik Kesme Formu 2 | https://docs.google.com/document/d/1SCC3-MqMdo1FBSSx70dsAYtSfqPXJv5Z/edit?usp=sharing&ouid=104568511535296601670&rtpof=true&sd=true
+   Mezuniyet Beyannamesi (2 Adet Alınacak) | https://docs.google.com/document/d/17lUnQCQ2YBGrV3V1cPiosWpelPgkDpfB/edit?usp=sharing&ouid=104568511535296601670&rtpof=true&sd=true
+   Mezuniyet Adres Bilgi Formu | https://docs.google.com/document/d/1roTu6MEjgyOhMSi1wRRMr_Mcc2CS4ET9/edit?usp=sharing&ouid=104568511535296601670&rtpof=true&sd=true
+   Mezun Kimlik Bilgileri Formu | https://docs.google.com/document/d/17r1fRJ-SwKTX1OtPgV9iqhpYsMmkp_us/edit?usp=sharing&ouid=104568511535296601670&rtpof=true&sd=true
+    | https://europa.eu/europass/tr
+    | https://uni-foundation.eu/
+    | https://www.ilan.gov.tr/
+    | https://selcuk.edu.tr/birim/sayfa/5428/radyo-universite-915-5175
+    | https://biltek.sanayi.gov.tr/
+    | https://selcukbakis.selcuk.edu.tr/
+    | https://simer.selcuk.edu.tr
+    | https://www.tarimorman.gov.tr/TAGEM
+    | https://www.teknofestistanbul.org/
+    | http://www.tubitak.gov.tr/
+    | https://selcuk.edu.tr/birim/sayfa/5428/universite-televizyonu-untv-5174
+    | http://bologna.selcuk.edu.tr/
+    | https://www.cimer.gov.tr/
+    | http://www.eduroam.org.tr/
+    | https://selcuk.edu.tr/Birim/koordinatorlukler/erasmus/2117
+    | http://www.euras-edu.org/
+    | https://europa.eu/europass/tr
+    | https://uni-foundation.eu/
+    | https://www.ilan.gov.tr/
+    | https://selcuk.edu.tr/birim/sayfa/5428/radyo-universite-915-5175
+    | https://biltek.sanayi.gov.tr/
+    | https://selcukbakis.selcuk.edu.tr/
+    | https://simer.selcuk.edu.tr
+    | https://www.tarimorman.gov.tr/TAGEM
+    | https://www.teknofestistanbul.org/
+    | http://www.tubitak.gov.tr/
+    | https://selcuk.edu.tr/birim/sayfa/5428/universite-televizyonu-untv-5174
+    | http://bologna.selcuk.edu.tr/
+    | https://www.cimer.gov.tr/
+    | http://www.eduroam.org.tr/
+    | https://selcuk.edu.tr/Birim/koordinatorlukler/erasmus/2117
+    | http://www.euras-edu.org/
+== sayfa_5348_ogrenci-dilekceleri-17967.html
+   Anasayfa | /
+   Teknoloji Fakültesi | /birim/teknoloji/5348
+   Anasayfa | /
+   Teknoloji Fakültesi | /birim/teknoloji/5348
+   Yönetim | /birim/yonetim/5348/
+   Akademik Personel | /birim/personel/5348/0
+   İdari Personel | /birim/personel/5348/1
+   Bilgisayar Mühendisliği | /birim/teknoloji-bilgisayar_muhendisligi/6465
+   Elektrik-Elektronik Mühendisliği | /birim/teknoloji-elektrik_elektronik_muhendisligi/6467
+   Makine Mühendisliği | /birim/teknoloji-makine_muhendisligi/6469
+   Mekatronik Mühendisliği | /birim/teknoloji-mekatronik_muhendisligi/6466
+   Metalurji ve Malzeme Mühendisliği | /birim/teknoloji-metalurji_ve_malzeme_muhendisligi-fakulte_bolum/6468
+   Vizyon & Misyon | /birim/sayfa/5348/vizyonmisyon-5054
+   Genel Bakış | /birim/sayfa/5348/fakulte-hakkinda-5048
+   Tanıtım Filmi | /birim/sayfa/5348/tanitim-filmi-5050
+   Fakülte Katalogu | /birim/sayfa/5348/fakulte-katalogu-5051
+   Laboratuvarlarımız | /birim/sayfa/5348/laboratuvarlarimiz-11483
+   Kurumsal/Görsel Kimlik | /birim/sayfa/5348/kurumsalgorsel-kimlik-5049
+   Dergiler/Yayınlar | /birim/sayfa/5348/dergileryayinlar-5052
+   Spor Faaliyetleri | /birim/sayfa/5348/spor-faaliyetleri-5053
+   Akademisyen Uzmanlık Alanı Veritabanı | /birim/sayfa/5348/akademisyen-uzmanlik-alani-veritabani-17994
+   Yönerge ve Yönetmelikler | /birim/sayfa/5348/yonerge-ve-yonetmelikler-17993
+   Teknoloji Fakültesi Mezunu Mühendislerin Hakları ve Yetkileri | /birim/sayfa/5348/teknoloji-fakultesi-mezunu-muhendislerin-haklari-ve-yetkileri-17995
+   Fakülte Kurulu | /birim/sayfa/5348/fakulte-kurulu-12740
+   Fakülte Yönetim Kurulu | /birim/sayfa/5348/fakulte-yonetim-kurulu-12741
+   Etik Kurul | /birim/sayfa/5348/etik-kurul-5066
+   İdari Birimler | /birim/sayfa/5348/idari-birimler-12148
+   Öğrenci Dilekçeleri | /birim/sayfa/5348/ogrenci-dilekceleri-17967
+   Akademisyen Formları | /birim/sayfa/5348/akademisyen-formlari-17968
+   Disiplin Soruşturması Formları | /birim/sayfa/5348/disiplin-sorusturmasi-formlari-17969
+   Sınav Kuralları | /birim/sayfa/5348/sinav-kurallari-17999
+   Üç Ders ve Ek Sınav Hakları | /birim/sayfa/5348/uc-ders-ve-ek-sinav-haklari-12507
+   Öğrenci Belgesi | /birim/sayfa/5348/ogrenci-belgesi-5081
+   Öğrenci Temsilcileri | /birim/sayfa/5348/ogrenci-temsilcileri-5082
+   Öğrenci Toplulukları | /birim/sayfa/5348/ogrenci-topluluklari-5094
+   Muafiyet ve İntibak İşlemleri | /birim/sayfa/5348/muafiyet-ve-intibak-islemleri-5083
+   Girişimcilik ve Proje Yönetimi Dersi | /birim/sayfa/5348/girisimcilik-ve-proje-yonetimi-dersi-5084
+   Staj Uygulama Takvimi | /birim/sayfa/5348/staj-uygulama-takvimi-5086
+   Teknogirişim Dersi | /birim/sayfa/5348/teknogirisim-dersi-5087
+   Yatay Geçiş | /birim/sayfa/5348/yatay-gecis-5088
+   Mühendislik Tamamlama | /birim/sayfa/5348/muhendislik-tamamlama-5089
+   Harç, Kredi ve Burs İmkanları | /birim/sayfa/5348/harc-kredi-ve-burs-imkanlari-5091
+   Yabancı Öğrenciler Bilgilendirme | /birim/sayfa/5348/yabanci-ogrenciler-bilgilendirme-5093
+   Diğer Bilgiler | /birim/sayfa/5348/diger-bilgiler-5092
+   İşletmede Mesleki Eğitim Nedir? | /birim/sayfa/5348/isletmede-mesleki-egitim-nedir-5095
+   İME Uygulama Takvimi | /birim/sayfa/5348/ime-uygulama-takvimi-5096
+   İME Öğrenci Dökümanları | /birim/sayfa/5348/ime-ogrenci-dokumanlari-5098
+   İME Protokol | /birim/sayfa/5348/ime-protokol-5097
+   İME Yönergesi | /birim/sayfa/5348/ime-yonergesi-5101
+   Protokol Yapılan İşletmeler | /birim/sayfa/5348/protokol-yapilan-isletmeler-5099
+   İŞKUR İEP | /birim/sayfa/5348/iskur-iep-5100
+   İME İletişim | /birim/sayfa/5348/ime-iletisim-5102
+   Önemli Linkler | /birim/sayfa/5348/onemli-linkler-5103
+   Bilgilendirme Sayfası | /birim/sayfa/5348/bilgilendirme-sayfasi-5104
+   Bilimsel Etkinlikler ve Yayım Komisyonu | /birim/sayfa/5348/bilimsel-etkinlikler-ve-yayim-komisyonu-5064
+   Değişim Programları Komisyonu | /birim/sayfa/5348/degisim-programlari-komisyonu-5065
+   Fakülte Staj Komisyonu | /birim/sayfa/5348/fakulte-staj-komisyonu-5067
+   Girişimcilik ve Proje Yönetimi Komisyonu | /birim/sayfa/5348/girisimcilik-ve-proje-yonetimi-komisyonu-5068
+   İşletmede Mesleki Eğitim Uygulama Kurulu | /birim/sayfa/5348/isletmede-mesleki-egitim-uygulama-kurulu-5069
+   Kalite Komisyonu | https://selcuk.edu.tr/Birim/fakulteler/teknoloji/1830/kalite-komisyonu/51655
+   Sportif ve Sosyal Etkinlikler Komisyonu | /birim/sayfa/5348/sportif-ve-sosyal-etkinlikler-komisyonu-5071
+   Tanıtım ve İletişim Komisyonu | /birim/sayfa/5348/tanitim-ve-iletisim-komisyonu-5072
+   Strateji Planı | /birim/sayfa/5348/strateji-plani-5062
+   Akreditasyon Komisyonu | /birim/sayfa/5348/akreditasyon-komisyonu-5057
+   Akreditasyon Kontrol Listeleri | /birim/sayfa/5348/akreditasyon-kontrol-listeleri-5110
+   Kalite Üst Komisyonu | /birim/sayfa/5348/kalite-ust-komisyonu-12746
+   Görev Dağılımları | /birim/sayfa/5348/gorev-dagilimlari-11485
+   Danışma Kurulu | /birim/sayfa/5348/danisma-kurulu-5058
+   Dış Paydaşlar | /birim/sayfa/5348/dis-paydaslar-11484
+   Anketler | /birim/sayfa/5348/anketler-5061
+   Raporlar | /birim/sayfa/5348/raporlar-5059
+   Politikalar | /birim/sayfa/5348/politikalar-5060
+   Kalite Politikamız | /birim/sayfa/5348/kalite-politikamiz-5063
+   Organizasyon Şeması | /birim/sayfa/5348/organizasyon-semasi-5106
+   Misyon/Vizyon/Birim Hedefleri | /birim/sayfa/5348/misyonvizyonbirim-hedefleri-5105
+   Görev Tanımları | https://selcuk.edu.tr/birim/icerik/5348/gorev-tanimlari-73859
+   İş Akış Şeması | https://selcuk.edu.tr/birim/icerik/5348/is-akis-semasi-73861
+   Risk Yönetimi | /birim/sayfa/5348/risk-yonetimi-13468
+   Prosedürler ve Dokümanlar | /birim/sayfa/5348/prosedurler-ve-dokumanlar-13469
+   İş Güvenliği | /birim/sayfa/5348/is-guvenligi-1045
+   Mezun Bilgi Sistemi | https://mezun.selcuk.edu.tr/
+   Sıkça Sorulan Sorular | https://selcuk.edu.tr/birim/teknoloji/5348
+   Dekanlık | /birim/sayfa/5348/iletisim-5056
+   Öğrenci İşleri | /birim/sayfa/5348/ogrenci-isleri-17970
+   Telefon Rehberi | /birim/sayfa/5348/telefon-rehberi-5055
+   TF-ÖİŞL-01 Genel Ögrenci Dilekçesi.docx | https://webadmin.selcuk.edu.tr/uploads//Contents/teknoloji/icerik-serbest/81554/TF-ÖİŞL-01 Genel Ögrenci Dilekçesi_02082026232014.docx
+   TF-ÖİŞL-02 Ders Ekleme Çıkarma Dilekçesi.docx | https://webadmin.selcuk.edu.tr/uploads//Contents/teknoloji/icerik-serbest/81554/TF-ÖİŞL-02 Ders Ekleme Çıkarma Dilekçesi_02082026232014.docx
+   TF-ÖİŞL-03 İntibak - Ders Muafiyet Talep Dilekçesi.docx | https://webadmin.selcuk.edu.tr/uploads//Contents/teknoloji/icerik-serbest/81554/TF-ÖİŞL-03 İntibak - Ders Muafiyet Talep Dilekçesi_10082026230623.docx
+   TF-ÖİŞL-04 Mazertli Ders Kaydı Dilekçesi.docx | https://webadmin.selcuk.edu.tr/uploads//Contents/teknoloji/icerik-serbest/81554/TF-ÖİŞL-04 Mazertli Ders Kaydı Dilekçesi_02082026232014.docx
+   TF-ÖİŞL-05 Not Yükseltme İçin Ders Alma Dilekçesi.docx | https://webadmin.selcuk.edu.tr/uploads//Contents/teknoloji/icerik-serbest/81554/TF-ÖİŞL-05 Not Yükseltme İçin Ders Alma Dilekçesi_02082026232014.docx
+   TF-ÖİŞL-06 Üst Yarıyıldan Ders alma Dilekçesi.docx | https://webadmin.selcuk.edu.tr/uploads//Contents/teknoloji/icerik-serbest/81554/TF-ÖİŞL-06 Üst Yarıyıldan Ders alma Dilekçesi_02082026232014.docx
+   TF-ÖİŞL-07 Sınav Soncuna Maddi Hata İtirazı Dilekçesi.docx | https://webadmin.selcuk.edu.tr/uploads//Contents/teknoloji/icerik-serbest/81554/TF-ÖİŞL-07 Sınav Soncuna Maddi Hata İtirazı Dilekçesi_02082026232014.docx
+   TF-ÖİŞL-08 Üç Ders Sinav Başvuru Dilekçesi.docx | https://webadmin.selcuk.edu.tr/uploads//Contents/teknoloji/icerik-serbest/81554/TF-ÖİŞL-08 Üç Ders Sinav Başvuru Dilekçesi_02082026232014.docx
+   TF-ÖİŞL-09 Mazeret Sınavı Dilekçesi Dilekçesi.docx | https://webadmin.selcuk.edu.tr/uploads//Contents/teknoloji/icerik-serbest/81554/TF-ÖİŞL-09 Mazeret Sınavı Dilekçesi Dilekçesi_02082026232014.docx
+   TF-ÖİŞL-10 Harç İade Talebi Dilekçesi.docx | https://webadmin.selcuk.edu.tr/uploads//Contents/teknoloji/icerik-serbest/81554/TF-ÖİŞL-10 Harç İade Talebi Dilekçesi_10082026225626.docx
+   TF-ÖİŞL-11 İlişik Kesme Dilekçesi.docx | https://webadmin.selcuk.edu.tr/uploads//Contents/teknoloji/icerik-serbest/81554/TF-ÖİŞL-11 İlişik Kesme Dilekçesi_02082026232014.docx
+   TF-ÖİŞL-12 Zayi Diploma Talebi.docx | https://webadmin.selcuk.edu.tr/uploads//Contents/teknoloji/icerik-serbest/81554/TF-ÖİŞL-12 Zayi Diploma Talebi_10082026225226.docx
+   TF-ÖİŞL-13 Ögrenci Bilgi Formu.docx | https://webadmin.selcuk.edu.tr/uploads//Contents/teknoloji/icerik-serbest/81554/TF-ÖİŞL-13 Ögrenci Bilgi Formu_02082026232014.docx
+   TF-ÖİŞL-14 Bölum Dışı Ders Alma Dilekçesi.docx | https://webadmin.selcuk.edu.tr/uploads//Contents/teknoloji/icerik-serbest/81554/TF-ÖİŞL-14 Bölum Dışı Ders Alma Dilekçesi_02082026232014.docx
+   TF-ÖİŞL-15 Kayıt Dondurma Dilekçesi.docx | https://webadmin.selcuk.edu.tr/uploads//Contents/teknoloji/icerik-serbest/81554/TF-ÖİŞL-15 Kayıt Dondurma Dilekçesi_02082026232014.docx
+   TF-ÖİŞL-16 Stajyer Ücretlerine İşsizlik Katkı Dilekçesi.docx | https://webadmin.selcuk.edu.tr/uploads//Contents/teknoloji/icerik-serbest/81554/TF-ÖİŞL-16 Stajyer Ücretlerine İşsizlik Katkı Dilekçesi_02082026232014.docx
+   TF-ÖİŞL-17 Ek Sınav Başvuru Dilekçesi.docx | https://webadmin.selcuk.edu.tr/uploads//Contents/teknoloji/icerik-serbest/81554/TF-ÖİŞL-17 Ek Sınav Başvuru Dilekçesi_02082026232014.docx
+    | https://europa.eu/europass/tr
+    | https://uni-foundation.eu/
+    | https://www.ilan.gov.tr/
+    | https://selcuk.edu.tr/birim/sayfa/5428/radyo-universite-915-5175
+    | https://biltek.sanayi.gov.tr/
+    | https://selcukbakis.selcuk.edu.tr/
+    | https://simer.selcuk.edu.tr
+    | https://www.tarimorman.gov.tr/TAGEM
+    | https://www.teknofestistanbul.org/
+    | http://www.tubitak.gov.tr/
+    | https://selcuk.edu.tr/birim/sayfa/5428/universite-televizyonu-untv-5174
+    | http://bologna.selcuk.edu.tr/
+    | https://www.cimer.gov.tr/
+    | http://www.eduroam.org.tr/
+    | https://selcuk.edu.tr/Birim/koordinatorlukler/erasmus/2117
+    | http://www.euras-edu.org/
+    | https://europa.eu/europass/tr
+    | https://uni-foundation.eu/
+    | https://www.ilan.gov.tr/
+    | https://selcuk.edu.tr/birim/sayfa/5428/radyo-universite-915-5175
+    | https://biltek.sanayi.gov.tr/
+    | https://selcukbakis.selcuk.edu.tr/
+    | https://simer.selcuk.edu.tr
+    | https://www.tarimorman.gov.tr/TAGEM
+    | https://www.teknofestistanbul.org/
+    | http://www.tubitak.gov.tr/
+    | https://selcuk.edu.tr/birim/sayfa/5428/universite-televizyonu-untv-5174
+    | http://bologna.selcuk.edu.tr/
+    | https://www.cimer.gov.tr/
+    | http://www.eduroam.org.tr/
+    | https://selcuk.edu.tr/Birim/koordinatorlukler/erasmus/2117
+    | http://www.euras-edu.org/
+== sayfa_5350_kendi-istegi-ile-kayit-silme-dilekcesi-e-devlet-formu-3059.html
+   Anasayfa | /
+   Akşehir İktisadi ve İdari Bilimler Fakültesi | /birim/aksehir_iktisadi_ve_idari_bilimler_fakultesi-fakulte/5350
+   Anasayfa | /
+   Akşehir İktisadi ve İdari Bilimler Fakültesi | /birim/aksehir_iktisadi_ve_idari_bilimler_fakultesi-fakulte/5350
+   Yönetim | /birim/yonetim/5350/
+   Akademik Personel | /birim/personel/5350/0
+   İdari Personel | /birim/personel/5350/1
+   İşletme | /birim/aksehir_iktisadi_ve_idari_bilimler_fakultesi-isletme/6478
+   Maliye | /birim/aksehir_iktisadi_ve_idari_bilimler_fakultesi-maliye/6479
+   Hakkında | /birim/sayfa/5350/hakkinda-168
+   Yönetim | /birim/sayfa/5350/yonetim-12926
+   Personel Not Sistemi | https://obis.selcuk.edu.tr/Home/PerIndex
+   Personel E-Posta | https://eposta.selcuk.edu.tr/
+   Personel Bordro Sistemi | https://bordro.selcuk.edu.tr/
+   BAP Otomasyon | http://bapotomasyon.selcuk.edu.tr/
+   Personel Bilgi Sistemi | http://perbis.selcuk.edu.tr/
+   Akademik Takvim | https://webadmin.selcuk.edu.tr/uploads/Contents/kurumsal-iletisim/Dosyalar/85/2026_2027_Akademik_Takvim_29072026140909.pdf
+   Ön Lisans Ve Lisans Eğitim-Öğretim ve Sınav Yönetmeliği | https://webadmin.selcuk.edu.tr/uploads/contents//ogrenci_isleri/icerik/42766/%C3%96N%20LISANS%20ve%20LISANS%20EGITIM-%C3%96GRETIM%20ve%20SINAV%20Y%C3%96NETMELIGI_638315797062424191.pdf
+   Öğrenci Danışmanlığı Yönergesi | https://webadmin.selcuk.edu.tr/uploads/contents/aksehir_iktisadi_ve_idari_bilimler_fakultesi-fakulte/icerik/61325/selçuk_ogrencı_ danışmanlık yönergesi_08_07_2025 pdf _638935411619932886_639016651150776773.pdf
+   Bologna Ders İçerikleri | https://bologna.selcuk.edu.tr/tr/Birimler/lisans
+   Öğrenci Girişi | https://obis.selcuk.edu.tr/
+   Uzaktan Eğitime Giriş | https://uzaktanegitim.selcuk.edu.tr/
+   Öğrenci E-Posta | https://ogrposta.selcuk.edu.tr/
+   Öğrenci Memnuniyet Anketi | https://anketler.selcuk.edu.tr/ogrenci-memnuniyet-anketi/moduller/giris/
+   Etik Kurul | /birim/sayfa/5350/etik-kurul-166
+   Akreditasyon | /birim/sayfa/5350/akreditasyon-3075
+   Anketler | /birim/sayfa/5350/anketler-3076
+   Birim Kalite Komisyonu | https://webadmin.selcuk.edu.tr/uploads/contents/aksehir_iktisadi_ve_idari_bilimler_fakultesi-fakulte/icerik/44303/Birim Kalite Komisyonu_638621766234734433.pdf
+   Paydaşlar | /birim/sayfa/5350/paydaslar-3077
+   Politikalar | /birim/sayfa/5350/politikalar-3078
+   Raporlar | /birim/sayfa/5350/raporlar-3079
+   Organizasyon Şeması | https://webadmin.selcuk.edu.tr/uploads/Contents/aksehir_iktisadi_ve_idari_bilimler_fakultesi-fakulte/icerik-serbest/75790/Organizasyon Şeması_30042026144728.pdf
+   Vizyon ve Misyon | https://webadmin.selcuk.edu.tr/uploads/Contents/aksehir_iktisadi_ve_idari_bilimler_fakultesi-fakulte/icerik-serbest/75793/Vizyon ve Misyon_30042026145639.png
+   Birim Hedefleri | https://webadmin.selcuk.edu.tr/uploads/Contents/aksehir_iktisadi_ve_idari_bilimler_fakultesi-fakulte/icerik-serbest/75796/Birim Hedefleri_30042026150324.pdf
+   Görev Tanımları | https://webadmin.selcuk.edu.tr/uploads/Contents/aksehir_iktisadi_ve_idari_bilimler_fakultesi-fakulte/icerik-serbest/75797/Görev Tanımları 29.05.2023_30042026150445.pdf
+   İş Akış Şemaları | /birim/sayfa/5350/is-akis-semalari-13419
+   Risk Yönetimi | /birim/sayfa/5350/risk-yonetimi-13420
+   Prosedürler ve Dokümanlar | /birim/sayfa/5350/prosedurler-ve-dokumanlar-13421
+   Öğrenci Genel Amaçlı Dilekçe Formu | /birim/sayfa/5350/ogrenci-genel-amacli-dilekce-formu-11317
+   Kendi İsteği ile Kayıt Silme Dilekçesi (E-DEVLET) Formu | /birim/sayfa/5350/kendi-istegi-ile-kayit-silme-dilekcesi-e-devlet-formu-3059
+   Af Kanunu Dilekçesi | /birim/sayfa/5350/af-kanunu-dilekcesi-3060
+   Mezuniyet (İlişik Kesme) Belgesi | /birim/sayfa/5350/mezuniyet-ilisik-kesme-belgesi-3061
+   Sınav Yoklama Tutanağı Formu | /birim/sayfa/5350/sinav-yoklama-tutanagi-formu-3062
+   Maddi Hata Dilekçeleri Tutanağı Formu | /birim/sayfa/5350/maddi-hata-dilekceleri-tutanagi-formu-3063
+   Açıklanmayan Nota İtiraz Dilekçe Formu | /birim/sayfa/5350/aciklanmayan-nota-itiraz-dilekce-formu-3064
+   Sınav Evrakı Teslim Formu | /birim/sayfa/5350/sinav-evraki-teslim-formu-3065
+   Ders Telafi Formu | /birim/sayfa/5350/ders-telafi-formu-3066
+   Sınıf Temsilcisi Seçimi | /birim/sayfa/5350/sinif-temsilcisi-secimi-3067
+   Bilimsel Etik Formu | /birim/sayfa/5350/bilimsel-etik-formu-3068
+   Proje Öneri Formu | /birim/sayfa/5350/proje-oneri-formu-3069
+   Yaz Okulu Dilekçesi (Başka Üniversitelerin Yaz Okulundan Ders Almak İsteyenler için) | /birim/sayfa/5350/yaz-okulu-dilekcesi-baska-universitelerin-yaz-okulundan-ders-almak-isteyenler-icin-3070
+   Telafi Dersi Dilekçesi | /birim/sayfa/5350/telafi-dersi-dilekcesi-3071
+   Üstten Ders Alma Dilekçesi | /contents/aksehir_iktisadi_ve_idari_bilimler_fakultesi/icerik/50455/Üstten ders alma dilekçesi_638119737891794220.docx
+   Ek Sınav Ders Dilekçesi | /birim/sayfa/5350/ek-sinav-ders-dilekcesi-3073
+   Harç İade Dilekçesi | /birim/sayfa/5350/harc-iade-dilekcesi-3049
+   Maddi Hata Dilekçesi | /birim/sayfa/5350/maddi-hata-dilekcesi-3050
+   Kayıp Diploma Dilekçesi | /birim/sayfa/5350/kayip-diploma-dilekcesi-3051
+   Kayıp Kimlik Dilekçesi | /birim/sayfa/5350/kayip-kimlik-dilekcesi-3052
+   Kayıt Dondurma Dilekçesi | /birim/sayfa/5350/kayit-dondurma-dilekcesi-3053
+   Mazeretli Ders Kaydı Dilekçesi | /birim/sayfa/5350/mazeretli-ders-kaydi-dilekcesi-3054
+   Mazeretli Sınav Hakkı Dilekçesi | /birim/sayfa/5350/mazeretli-sinav-hakki-dilekcesi-3055
+   Tek Ders Sınavı Dilekçesi | /birim/sayfa/5350/tek-ders-sinavi-dilekcesi-3056
+   Yatay Geçiş Dilekçesi | /birim/sayfa/5350/yatay-gecis-dilekcesi-3057
+   Kendi İsteği ile Kayıt Silme Dilekçesi | /birim/sayfa/5350/kendi-istegi-ile-kayit-silme-dilekcesi-3058
+   Yeni Kayıt Dilekçe Formu | /contents/041/icerik/42963/FRM01 Yeni Kayıt Dilekçe Formu (23.09.2021)_637944348997028560.doc
+   Ders Ekleme Bırakma Dilekçesi | /birim/sayfa/5350/ders-ekleme-birakma-dilekcesi-3042
+   Ders Muafiyet Dilekçesi | /birim/sayfa/5350/ders-muafiyet-dilekcesi-3043
+   Ek-1 Madde Yatay Geçiş Dilekçesi | /birim/sayfa/5350/ek-1-madde-yatay-gecis-dilekcesi-3044
+   Özel Öğrenci Dilekçesi (Giden Öğrenci) | /birim/sayfa/5350/ozel-ogrenci-dilekcesi-giden-ogrenci-3045
+   Öğrenci İstek ve Öneri Formu | /birim/sayfa/5350/ogrenci-istek-ve-oneri-formu-3046
+   Erasmus Başvuru Dilekçesi | /birim/sayfa/5350/erasmus-basvuru-dilekcesi-3047
+   Erasmus Ders Dilekçesi | /birim/sayfa/5350/erasmus-ders-dilekcesi-3048
+   Etkinlikler | /birim/sayfa/5350/etkinlikler-170
+   Mezuniyet-Ayrılış-İlişik Kesme Otomasyonu | /birim/sayfa/5350/mezuniyet-ayrilis-ilisik-kesme-otomasyonu-3089
+   Mezun Bilgi Sistemi | https://mezun.selcuk.edu.tr/
+   Kariyer Kapısı | https://kariyerkapisi.gov.tr/
+   S.Ü. Kariyer Planlama Uygulama ve Araştırma Merkezi | https://selcuk.edu.tr/birim/kariyer_planlama_uyg_ve_ars_mrkz/5435
+   Etkinlikler | /birim/sayfa/5350/etkinlikler-3088
+   Ulusal Staj Programı Uygulama Yönergesi | https://webadmin.selcuk.edu.tr/uploads/Contents/aksehir_iktisadi_ve_idari_bilimler_fakultesi-fakulte/icerik-serbest/81180/Ulusal Staj Programı Uygulama Yönergesi_23072026090906.pdf
+   SİMER | https://simer.selcuk.edu.tr/
+   İletişim | /birim/sayfa/5350/iletisim-12381
+   FRM22 Kendi İsteği İle Kayıt Silme Dilekçesi (E-DEVLET)(23.09.2021) | https://webadmin.selcuk.edu.tr/uploads//contents/041/icerik/43104/FRM22 Kendi İsteği İle Kayıt Silme Dilekçesi (E-DEVLET)(23.09.2021)_637946894448741525.doc
+    | https://europa.eu/europass/tr
+    | https://uni-foundation.eu/
+    | https://www.ilan.gov.tr/
+    | https://selcuk.edu.tr/birim/sayfa/5428/radyo-universite-915-5175
+    | https://biltek.sanayi.gov.tr/
+    | https://selcukbakis.selcuk.edu.tr/
+    | https://simer.selcuk.edu.tr
+    | https://www.tarimorman.gov.tr/TAGEM
+    | https://www.teknofestistanbul.org/
+    | http://www.tubitak.gov.tr/
+    | https://selcuk.edu.tr/birim/sayfa/5428/universite-televizyonu-untv-5174
+    | http://bologna.selcuk.edu.tr/
+    | https://www.cimer.gov.tr/
+    | http://www.eduroam.org.tr/
+    | https://selcuk.edu.tr/Birim/koordinatorlukler/erasmus/2117
+    | http://www.euras-edu.org/
+    | https://europa.eu/europass/tr
+    | https://uni-foundation.eu/
+    | https://www.ilan.gov.tr/
+    | https://selcuk.edu.tr/birim/sayfa/5428/radyo-universite-915-5175
+    | https://biltek.sanayi.gov.tr/
+    | https://selcukbakis.selcuk.edu.tr/
+    | https://simer.selcuk.edu.tr
+    | https://www.tarimorman.gov.tr/TAGEM
+    | https://www.teknofestistanbul.org/
+    | http://www.tubitak.gov.tr/
+    | https://selcuk.edu.tr/birim/sayfa/5428/universite-televizyonu-untv-5174
+    | http://bologna.selcuk.edu.tr/
+    | https://www.cimer.gov.tr/
+    | http://www.eduroam.org.tr/
+    | https://selcuk.edu.tr/Birim/koordinatorlukler/erasmus/2117
+    | http://www.euras-edu.org/
+== sayfa_5355_ogrenci-asistanlik-atamasi-5458.html
+   Anasayfa | /
+   Sağlık, Kültür ve Spor Daire Başkanlığı | /birim/saglik_kultur/5355
+   Anasayfa | /
+   Sağlık, Kültür ve Spor Daire Başkanlığı | /birim/saglik_kultur/5355
+   Yönetim | /birim/yonetim/5355/
+   Akademik Personel | /birim/personel/5355/0
+   İdari Personel | /birim/personel/5355/1
+   Daire Başkanı | /birim/sayfa/5355/daire-baskani-5428
+   Atatürk Öğrenci Yurdu Yönetim Kurulu Üyeleri | /birim/sayfa/5355/ataturk-ogrenci-yurdu-yonetim-kurulu-uyeleri-5482
+   Beslenme Hizmetleri Yönetim Kurulu Üyeleri | /birim/sayfa/5355/beslenme-hizmetleri-yonetim-kurulu-uyeleri-5483
+   Personel Dairesi Başkanlığı İş Sağlığı ve Güvenliği Kurulu | /birim/sayfa/5355/personel-dairesi-baskanligi-is-sagligi-ve-guvenligi-kurulu-5484
+   Misyon-Vizyon | /birim/sayfa/5355/misyon-vizyon-5430
+   Kalite Politikamız | /birim/sayfa/5355/kalite-politikamiz-5441
+   Organizasyon Şeması | /contents/103/icerik/42839/swis0/organizasyon şeması_637943425344676527.jpg
+   Danışma Kurulu | /contents/103/icerik/42841/swis0/DANIŞMA-KURULU (1)_637943436178053845.jpg
+   Birim İçi Değerlendirme Raporu (2024) | https://webadmin.selcuk.edu.tr/uploads/contents/saglik_kultur/icerik/56302/bidr raporu SKSDB_638491137718713549.pdf
+   Birim İçi Değerlendirme Raporu (2025) | https://webadmin.selcuk.edu.tr/uploads/contents/saglik_kultur/icerik/59214/bidr raporu SKSDB_638491137718713549 SON 28.01.2026_639052730982663126.pdf
+   Görev Tanımları | /birim/sayfa/5355/gorev-tanimlari-5433
+   - Barınma Hizmetleri Şube Müdürlüğü | /birim/sayfa/5355/barinma-hizmetleri-sube-mudurlugu-5434
+   - Beslenme Hizmetleri Şube Müdürlüğü | /birim/sayfa/5355/beslenme-hizmetleri-sube-mudurlugu-5435
+   - Kültür Şube Müdürlüğü | /birim/sayfa/5355/kultur-sube-mudurlugu-5436
+   - Personel ve Öğrenci İşleri | /birim/sayfa/5355/personel-ve-ogrenci-isleri-5437
+   - Satınalma Şube Müdürlüğü | /birim/sayfa/5355/satinalma-sube-mudurlugu-5438
+   - Sosyal Tesisler Şube Müdürlüğü | /birim/sayfa/5355/sosyal-tesisler-sube-mudurlugu-5439
+   - Spor Şube Müdürlüğü | /birim/sayfa/5355/spor-sube-mudurlugu-5440
+   İş Sağlığı ve Güvenliği | /birim/sayfa/5355/is-sagligi-ve-guvenligi-12706
+   İSG Kurulu | https://webadmin.selcuk.edu.tr/uploads/Contents/saglik_kultur/icerik-serbest/77084/İş Sağlığı ve Güvenliği Kurulu Listesi_17082026084802.pdf
+   İSG Yönetim Şeması | https://webadmin.selcuk.edu.tr/uploads/Contents/saglik_kultur/icerik-serbest/77096/Y%C3%96NET%C4%B0M%20%C5%9EEMASI_03062026142345.pdf
+   Standart Formlar ve Belgeler | /birim/sayfa/5355/standart-formlar-ve-belgeler-13570
+   İSG Eğitimleri | /birim/sayfa/5355/isg-egitimleri-13725
+   İSG Görev Tanımları | https://selcuk.edu.tr/birim/icerik/5355/isg-gorev-tanimlari-77082
+   İSG Acil Durum Ekipleri | /birim/sayfa/5355/isg-acil-durum-ekipleri-13728
+   Hakkında | /birim/sayfa/5355/hakkinda-5429
+   Sultan Alparslan Kültür Merkezi (SAKM) | /birim/sayfa/5355/sultan-alparslan-kultur-merkezi-sakm-5461
+   Atatürk Öğrenci Yurtları | https://www.selcuk.edu.tr/Birim/hizmetler/ataturk_ogrenci_yurtlari/2832
+   Merkez Yemekhane | /birim/sayfa/5355/merkez-yemekhane-5462
+   Kutalmışoğlu Süleymanşah Sosyal Tesisleri | /birim/sayfa/5355/kutalmisoglu-suleymansah-sosyal-tesisleri-5463
+   15 Temmuz Stadyumu | /birim/sayfa/5355/15-temmuz-stadyumu-5464
+   19 Mayıs Kapalı Spor Salonu | /birim/sayfa/5355/19-mayis-kapali-spor-salonu-5465
+   75. Yıl Spor Salonu | /birim/sayfa/5355/75-yil-spor-salonu-5466
+   Yüzme Havuzu | /birim/sayfa/5355/yuzme-havuzu-11525
+   Binicilik Tesisleri | /birim/sayfa/5355/binicilik-tesisleri-11526
+   Beyşehir Anamas Konukevi | /birim/sayfa/5355/beysehir-anamas-konukevi-5467
+   Erasmus Konukevi | /birim/sayfa/5355/erasmus-konukevi-5470
+   Selçuk Üniversitesi Konukevi | /birim/sayfa/5355/selcuk-universitesi-konukevi-5471
+   Keykubad Köşkü | /birim/sayfa/5355/keykubad-kosku-5472
+   Belgeler ve Formlar | /birim/sayfa/5355/belgeler-ve-formlar-11524
+   Standart Form ve Belgeler (Personel İşleri) | /birim/sayfa/5355/standart-form-ve-belgeler-personel-isleri-5455
+   Selçuk Üniversitesi Ticari Reklam, İlan, Afiş, Stant ve Tanıtım Araçları ile Üniversite Fi | /birim/sayfa/5355/selcuk-universitesi-ticari-reklam-ilan-afis-stant-ve-tanitim-araclari-ile-universite-fiziki-mekanlarinin-kullanimi-ve-tanitimina-iliskin-geziler-ile-ilgili-uygulamalar-5454
+   Selçuk Üniversitesi SAKM Konferans Salonları Süreli Kullanım Tahsis Sözleşmesi | /birim/sayfa/5355/selcuk-universitesi-sakm-konferans-salonlari-sureli-kullanim-tahsis-sozlesmesi-5459
+   Tanıtım Gezisi | /birim/sayfa/5355/tanitim-gezisi-5456
+   Gençlik Ofisi Protokolü | https://webadmin.selcuk.edu.tr/uploads/pressFiles/32026/20df19bb-a8b3-4541-8b93-b091a7c81367.pdf
+   Yemek Ücreti Listesi | /birim/sayfa/5355/yemek-ucreti-listesi-5457
+   Aylık Yemek Listesi | https://yemek.selcuk.edu.tr/
+   Kısmi Zamanlı Öğrenci Çalıştırma | /birim/sayfa/5355/kismi-zamanli-ogrenci-calistirma-5453
+   Öğrenci Asistanlık Ataması | /birim/sayfa/5355/ogrenci-asistanlik-atamasi-5458
+   Barınma Şube Müdürlüğü | /birim/sayfa/5355/barinma-sube-mudurlugu-5443
+   Beslenme Şube Müdürlüğü | /birim/sayfa/5355/beslenme-sube-mudurlugu-5444
+   İdari İşler Şube Müdürlüğü | /birim/sayfa/5355/idari-isler-sube-mudurlugu-5445
+   Kültür Şube Müdürlüğü | /birim/sayfa/5355/kultur-sube-mudurlugu-5446
+   Personel ve Öğrenci İşleri Şube Müdürlüğü | /birim/sayfa/5355/personel-ve-ogrenci-isleri-sube-mudurlugu-5447
+   Satın Alma Şube Müdürlüğü | /birim/sayfa/5355/satin-alma-sube-mudurlugu-5448
+   Sosyal Tesisler Şube Müdürlüğü | /birim/sayfa/5355/sosyal-tesisler-sube-mudurlugu-5449
+   Spor Şube Müdürlüğü | /birim/sayfa/5355/spor-sube-mudurlugu-5450
+   Müze Müdürlüğü | /birim/sayfa/5355/muze-mudurlugu-17703
+   Nasreddin Hoca Uygulama Anaokulu Müdürlüğü | /birim/sayfa/5355/httpswwwgooglecommapsplaceselc3a7ukc39cniversitesinasreddinhocauygulamaanaokulu3801142623251671651156mdata3m11e34m63m51s0x14d08d8e5e74c74f0xf1b689d48facabaa8m23d3801164814d32516562916s2fg2f11rn8b7p4zhltrentryttugepegoymdi2mdcwns4wikxmdsoasafqaw3d3d-17776
+   İlan, Afiş, Stant, Tanıtım Yönergesi (Kültür Şube) | /contents/saglik_kultur/icerik/42947/Yönergeler_12.12.2022_638223407368692613.pdf
+   Selçuk Üniversitesi Öğrenci Yurtları Yönergesi | https://webadmin.selcuk.edu.tr/uploads/contents/saglik_kultur/icerik/57376/(17680403)SELCUK UNIVERSITESI ATATURK OGRENCI YURTLARI YONERGESI YENI 2022_638612135436252672.pdf
+   Beslenme Hizmetleri Yönergesi (Beslenme Şube) | /contents/103/icerik/42953/03 Beslenme Hizmetleri Yönergesi2021_637944335959011873.pdf
+   Sosyal Tesisler Yönergesi | /contents/103/icerik/42950/02 Selçuk Üniversitesi Sosyal Tesisler Yönergesi_637944334513414619.pdf
+   Ücretsiz Yemek Bursu Yönergesi (Beslenme Şube) | https://webadmin.selcuk.edu.tr/uploads/contents/saglik_kultur/icerik/42956/ücretsiz yemek bursu yönergesi_24.11.2023_638366767989907406.pdf
+   Yükseköğretim Kurumları Kısmi Zamanlı Öğrenci Çalıştırma Usul ve Esasları | https://webadmin.selcuk.edu.tr/uploads/contents/saglik_kultur/icerik/52955/YOK.KIS.ZAM.OGR.CAL.USUL VE ESASLARI (2)_638345129655635499.pdf
+   Selçuk Üniversitesi Öğrenci Asistanlık Yönergesi | https://webadmin.selcuk.edu.tr/uploads/contents/saglik_kultur/icerik/53011/Öğrenci Asistanlık Yönergesi_638351225087282259.pdf
+   Selçuk Üniversitesi Konukevi Yönergesi | https://webadmin.selcuk.edu.tr/uploads/contents/saglik_kultur/icerik/53224/Selçuk Üniversitesi Konuk Evleri Yönerge_638391192397363141.pdf
+   Selçuk Üniversitesi Müzesi Yönergesi | https://webadmin.selcuk.edu.tr/uploads/Contents/saglik_kultur/icerik-serbest/76901/doc20260522170059_22052026110144.pdf
+   Aylık Yemek Listesi | https://yemek.selcuk.edu.tr/Menu/MenuGetir
+   Personel İletişim | /birim/sayfa/5355/personel-iletisim-1224
+   “İş Başvuru Formu” | https://webadmin.selcuk.edu.tr/uploads/contents/103/icerik/42924/FORM-1 YENİ KISMİ ZAMANLI ISE BASVURU FORMU_19.10.2022_638017709471139987.xls
+   FORM-1 YENİ KISMİ ZAMANLI ISE BASVURU FORMU_19.10.2022 | https://webadmin.selcuk.edu.tr/uploads//contents/103/icerik/42924/FORM-1 YENİ KISMİ ZAMANLI ISE BASVURU FORMU_19.10.2022_638017709471139987.xls
+    | https://europa.eu/europass/tr
+    | https://uni-foundation.eu/
+    | https://www.ilan.gov.tr/
+    | https://selcuk.edu.tr/birim/sayfa/5428/radyo-universite-915-5175
+    | https://biltek.sanayi.gov.tr/
+    | https://selcukbakis.selcuk.edu.tr/
+    | https://simer.selcuk.edu.tr
+    | https://www.tarimorman.gov.tr/TAGEM
+    | https://www.teknofestistanbul.org/
+    | http://www.tubitak.gov.tr/
+    | https://selcuk.edu.tr/birim/sayfa/5428/universite-televizyonu-untv-5174
+    | http://bologna.selcuk.edu.tr/
+    | https://www.cimer.gov.tr/
+    | http://www.eduroam.org.tr/
+    | https://selcuk.edu.tr/Birim/koordinatorlukler/erasmus/2117
+    | http://www.euras-edu.org/
+    | https://europa.eu/europass/tr
+    | https://uni-foundation.eu/
+    | https://www.ilan.gov.tr/
+    | https://selcuk.edu.tr/birim/sayfa/5428/radyo-universite-915-5175
+    | https://biltek.sanayi.gov.tr/
+    | https://selcukbakis.selcuk.edu.tr/
+    | https://simer.selcuk.edu.tr
+    | https://www.tarimorman.gov.tr/TAGEM
+    | https://www.teknofestistanbul.org/
+    | http://www.tubitak.gov.tr/
+    | https://selcuk.edu.tr/birim/sayfa/5428/universite-televizyonu-untv-5174
+    | http://bologna.selcuk.edu.tr/
+    | https://www.cimer.gov.tr/
+    | http://www.eduroam.org.tr/
+    | https://selcuk.edu.tr/Birim/koordinatorlukler/erasmus/2117
+    | http://www.euras-edu.org/
+== sayfa_5371_formlar-211.html
+   Anasayfa | /
+   Sarayönü Meslek Yüksekokulu | /birim/sarayonu_myo/5371
+   Anasayfa | /
+   Sarayönü Meslek Yüksekokulu | /birim/sarayonu_myo/5371
+   Yönetim | /birim/yonetim/5371/
+   Akademik Personel | /birim/personel/5371/0
+   İdari Personel | /birim/personel/5371/1
+   Bilgisayar Teknolojileri | /birim/sarayonu_myo-bilgisayar_teknolojileri/6523
+   Bitkisel ve Hayvansal Üretim | /birim/sarayonu_myo-bitkisel_ve_hayvansal_uretim/6522
+   Çevre Koruma Teknolojileri | /birim/sarayonu_myo-cevre_koruma_teknolojileri/6526
+   Gıda İşleme | /birim/sarayonu_myo-gida_isleme/6521
+   Yönetim Kurulu | /birim/sayfa/5371/yonetim-kurulu-9681
+   Misyon | /birim/sayfa/5371/misyon-3170
+   Vizyon | /birim/sayfa/5371/vizyon-3172
+   Birim Hedefleri | /birim/sayfa/5371/birim-hedefleri-3174
+   Organizasyon Şeması | /birim/sayfa/5371/organizasyon-semasi-3175
+   Görev Tanımları | /birim/sayfa/5371/gorev-tanimlari-3173
+   İş Akış Şeması | /birim/sayfa/5371/is-akis-semasi-3171
+   Anketler | /birim/sayfa/5371/anketler-3154
+   Birim Kalite Komisyonu | /birim/sayfa/5371/birim-kalite-komisyonu-3155
+   Paydaşlar | /birim/sayfa/5371/paydaslar-3156
+   Politikalar | /birim/sayfa/5371/politikalar-3151
+   Raporlar | /birim/sayfa/5371/raporlar-3153
+   Kurullar | /birim/sayfa/5371/kurullar-3152
+   Öğrenci İşleri | /birim/sayfa/5371/ogrenci-isleri-212
+   Staj İşlemleri | /birim/sayfa/5371/staj-islemleri-213
+   Formlar | /birim/sayfa/5371/formlar-3167
+   Staj Takvimi | /birim/sayfa/5371/staj-takvimi-3168
+   İşletmede Mesleki Eğitim Usul ve Esasları | /birim/sayfa/5371/isletmede-mesleki-egitim-usul-ve-esaslari-17956
+   İşletmede Mesleki Eğitim İş Birliği Protokolü | /birim/sayfa/5371/isletmede-mesleki-egitim-is-birligi-protokolu-17957
+   14 Haftalık İME Uygulama Planı | /birim/sayfa/5371/14-haftalik-ime-uygulama-plani-17958
+   İşletme Ziyareti Raporu | /birim/sayfa/5371/isletme-ziyareti-raporu-17959
+   İME Öğrenme Kazanımı Takip Formu | /birim/sayfa/5371/ime-ogrenme-kazanimi-takip-formu-17960
+   İşletme Geri Bildirim Formu (Sorumlu Öğretim Elemanı) | /birim/sayfa/5371/isletme-geri-bildirim-formu-sorumlu-ogretim-elemani-17961
+   İşletme Geri Bildirim Formu (Öğrenci) | /birim/sayfa/5371/isletme-geri-bildirim-formu-ogrenci-17962
+   Formlar | /birim/sayfa/5371/formlar-211
+   Genel Bilgiler | /birim/sayfa/5371/genel-bilgiler-3158
+   Tanıtım Video | /birim/sayfa/5371/tanitim-video-3166
+   Bölüm Tanıtımları | /birim/sayfa/5371/bolum-tanitimlari-3159
+   Kütüphane | /birim/sayfa/5371/kutuphane-3160
+   Laboratuvar | /birim/sayfa/5371/laboratuvar-3161
+   Tarımsal Üretim Alanı | /birim/sayfa/5371/tarimsal-uretim-alani-3162
+   Sosyal ve Sportif Alanlar | /birim/sayfa/5371/sosyal-ve-sportif-alanlar-3163
+   Ulaşım ve Barınma | /birim/sayfa/5371/ulasim-ve-barinma-3164
+   Öğrenci Topluluğu | /birim/sayfa/5371/ogrenci-toplulugu-3165
+   Komisyonlar | /birim/sayfa/5371/komisyonlar-3169
+   İletişim Bilgileri | /birim/sayfa/5371/iletisim-bilgileri-3149
+   Telefon Rehberi | /birim/sayfa/5371/telefon-rehberi-3150
+   tıklayınız | https://webadmin.selcuk.edu.tr/uploads/contents/068/icerik/43947/FORM02-Mazeretli Ders Kaydı_637959781283081161.pdf
+   tıklayınız | https://webadmin.selcuk.edu.tr/uploads/contents/068/icerik/43947/FORM03-Mazeret%20Sınavına%20Başvuru_637959781738236347.pdf
+   tıklayınız | https://webadmin.selcuk.edu.tr/uploads/contents/068/icerik/43947/FORM06-Zorunlu%20Staj%20Formu_637959782997569719.pdf
+   tıklayınız | https://webadmin.selcuk.edu.tr/uploads/contents/068/icerik/43947/FORM07-Öğrenci%20İlişik%20Kesme_637959784554221865.pdf
+   tıklayınız | https://webadmin.selcuk.edu.tr/uploads/contents/068/icerik/43947/FORM08-STAJYER%20ÜCRETLERİNE%20İŞSİSZLİK%20FONU%20KATKISI%20BİLGİ%20FORMU_637959787045325834.doc
+   tıklayınız | https://webadmin.selcuk.edu.tr/uploads/Contents/sarayonu_myo/icerik-serbest/26415/FORM09-TekUcDersSinavBasvuru_23062026092720.docx
+   tıklayınız | https://webadmin.selcuk.edu.tr/uploads/contents/068/icerik/43947/form%2010%20ek%20madde%201_637959788262744605.docx
+   tıklayınız | https://webadmin.selcuk.edu.tr/uploads/contents/068/icerik/43947/FORM11-ek sınav dilekçe örneği_637959787159357171_637975518110263962.pdf
+   tıklayınız | https://webadmin.selcuk.edu.tr/uploads/contents/068/icerik/43947/Form14-öğrenci%20istek%20ve%20öneri%20formu_637959790821509459.pdf
+   tıklayınız | https://webadmin.selcuk.edu.tr/uploads/contents/068/icerik/43947/Form15-Diploma%20kayıp%20dilekçe%20formu_637959790933703190.pdf
+   tıklayınız | https://webadmin.selcuk.edu.tr/uploads/contents/068/icerik/43947/Form16-Kayıt%20dondurma%20dilekçe%20formu_637959791035645119.pdf
+   tıklayınız | https://webadmin.selcuk.edu.tr/uploads/contents/068/icerik/43947/Form17-Kimlik%20kaybetme%20dilekçe%20formu_637959791782345850.pdf
+   tıklayınız | https://webadmin.selcuk.edu.tr/uploads/contents/068/icerik/43947/Form18-Muafiyet%20dilekçe%20formu_637959791866987750.pdf
+   tıklayınız | https://webadmin.selcuk.edu.tr/uploads/contents/068/icerik/43947/Form19-Sınav%20notuna%20itiraz%20dilekçe%20formu_637959791967025051.pdf
+   tıklayınız | https://webadmin.selcuk.edu.tr/uploads/contents/068/icerik/43947/FORM20-Yeni%20Kayıt%20Dilekçe%20Formu_637959792111831775.pdf
+   tıklayınız | https://webadmin.selcuk.edu.tr/uploads/contents/068/icerik/43947/Form24-Yatay%20geçiş%20dilekçe%20formu_637959793925487007.pdf
+   tıklayınız | https://webadmin.selcuk.edu.tr/uploads/contents/068/icerik/43947/FORM01-Not%20Girisi%20Düzeltme_637959780594804807.pdf
+   tıklayınız | https://webadmin.selcuk.edu.tr/uploads/contents/sarayonu_myo/icerik/43947/SMYO_FRM-4 Sınav Evrakı Teslim Formu_638742749694281453.doc
+   tıklayınız | https://webadmin.selcuk.edu.tr/uploads/contents/068/icerik/43947/izin%20formu-2022_637970982437815571.docx
+   tıklayınız | https://webadmin.selcuk.edu.tr/uploads/contents/068/icerik/43947/Form21-GÖREV_SÜRESİ_UZATMA_DİLEKÇESİ_637959793597132041.docx
+   tıklayınız | https://webadmin.selcuk.edu.tr/uploads/contents/068/icerik/43947/form22-Görev_Süresi_Uzatma_Faaliyet_Raporu_637959793715947769.doc
+   tıklayınız | https://webadmin.selcuk.edu.tr/uploads/contents/sarayonu_myo/icerik/43947/ETKİNLİK%20TALEP%20FORMU_638774567321954466.docx
+   tıklayınız | https://webadmin.selcuk.edu.tr/uploads/contents/sarayonu_myo/icerik/43947/BİNA%20İÇİ%20VE%20BİNA%20DIŞI%20İMKANLARIN%20KULLANIM%20İZİN%20FORMU_638774627090570742.docx
+   ETKİNLİK TALEP FORMU | https://webadmin.selcuk.edu.tr/uploads//contents/sarayonu_myo/icerik/43947/ETKİNLİK TALEP FORMU_638774567321954466.docx
+   BİNA İÇİ VE BİNA DIŞI İMKANLARIN KULLANIM İZİN FORMU | https://webadmin.selcuk.edu.tr/uploads//contents/sarayonu_myo/icerik/43947/BİNA İÇİ VE BİNA DIŞI İMKANLARIN KULLANIM İZİN FORMU_638774627090570742.docx
+   FORM01-Not Girisi Düzeltme | https://webadmin.selcuk.edu.tr/uploads//contents/068/icerik/43947/FORM01-Not Girisi Düzeltme_637959780594804807.pdf
+   FORM02-Mazeretli Ders Kaydı | https://webadmin.selcuk.edu.tr/uploads//contents/068/icerik/43947/FORM02-Mazeretli Ders Kaydı_637959781283081161.pdf
+   FORM03-Mazeret Sınavına Başvuru | https://webadmin.selcuk.edu.tr/uploads//contents/068/icerik/43947/FORM03-Mazeret Sınavına Başvuru_637959781738236347.pdf
+   SMYO_FRM-4 Sınav Evrakı Teslim Formu | https://webadmin.selcuk.edu.tr/uploads//contents/sarayonu_myo/icerik/43947/SMYO_FRM-4 Sınav Evrakı Teslim Formu_638742749694281453.doc
+   FORM06-Zorunlu Staj Formu | https://webadmin.selcuk.edu.tr/uploads//contents/068/icerik/43947/FORM06-Zorunlu Staj Formu_637959782997569719.pdf
+   FORM07-Öğrenci İlişik Kesme | https://webadmin.selcuk.edu.tr/uploads//contents/068/icerik/43947/FORM07-Öğrenci İlişik Kesme_637959784554221865.pdf
+   FORM08-STAJYER ÜCRETLERİNE İŞSİSZLİK FONU KATKISI BİLGİ FORMU | https://webadmin.selcuk.edu.tr/uploads//contents/068/icerik/43947/FORM08-STAJYER ÜCRETLERİNE İŞSİSZLİK FONU KATKISI BİLGİ FORMU_637959787045325834.doc
+   form 10 ek madde 1 | https://webadmin.selcuk.edu.tr/uploads//contents/068/icerik/43947/form 10 ek madde 1_637959788262744605.docx
+   Form14-öğrenci istek ve öneri formu | https://webadmin.selcuk.edu.tr/uploads//contents/068/icerik/43947/Form14-öğrenci istek ve öneri formu_637959790821509459.pdf
+   Form15-Diploma kayıp dilekçe formu | https://webadmin.selcuk.edu.tr/uploads//contents/068/icerik/43947/Form15-Diploma kayıp dilekçe formu_637959790933703190.pdf
+   Form16-Kayıt dondurma dilekçe formu | https://webadmin.selcuk.edu.tr/uploads//contents/068/icerik/43947/Form16-Kayıt dondurma dilekçe formu_637959791035645119.pdf
+   Form17-Kimlik kaybetme dilekçe formu | https://webadmin.selcuk.edu.tr/uploads//contents/068/icerik/43947/Form17-Kimlik kaybetme dilekçe formu_637959791782345850.pdf
+   Form18-Muafiyet dilekçe formu | https://webadmin.selcuk.edu.tr/uploads//contents/068/icerik/43947/Form18-Muafiyet dilekçe formu_637959791866987750.pdf
+   Form19-Sınav notuna itiraz dilekçe formu | https://webadmin.selcuk.edu.tr/uploads//contents/068/icerik/43947/Form19-Sınav notuna itiraz dilekçe formu_637959791967025051.pdf
+   FORM20-Yeni Kayıt Dilekçe Formu | https://webadmin.selcuk.edu.tr/uploads//contents/068/icerik/43947/FORM20-Yeni Kayıt Dilekçe Formu_637959792111831775.pdf
+   Form21-GÖREV_SÜRESİ_UZATMA_DİLEKÇESİ | https://webadmin.selcuk.edu.tr/uploads//contents/068/icerik/43947/Form21-GÖREV_SÜRESİ_UZATMA_DİLEKÇESİ_637959793597132041.docx
+   form22-Görev_Süresi_Uzatma_Faaliyet_Raporu | https://webadmin.selcuk.edu.tr/uploads//contents/068/icerik/43947/form22-Görev_Süresi_Uzatma_Faaliyet_Raporu_637959793715947769.doc
+   form23-DERS_TELAFİ_FORMU | https://webadmin.selcuk.edu.tr/uploads//contents/068/icerik/43947/form23-DERS_TELAFİ_FORMU_637959793815294756.docx
+   Form24-Yatay geçiş dilekçe formu | https://webadmin.selcuk.edu.tr/uploads//contents/068/icerik/43947/Form24-Yatay geçiş dilekçe formu_637959793925487007.pdf
+   izin formu-2022 | https://webadmin.selcuk.edu.tr/uploads//contents/068/icerik/43947/izin formu-2022_637970982437815571.docx
+   FORM11-ek sınav dilekçe örneği_637959787159357171 | https://webadmin.selcuk.edu.tr/uploads//contents/068/icerik/43947/FORM11-ek sınav dilekçe örneği_637959787159357171_637975518110263962.pdf
+   FORM09-TekUcDersSinavBasvuru.docx | https://webadmin.selcuk.edu.tr/uploads//Contents/sarayonu_myo/icerik-serbest/26415/FORM09-TekUcDersSinavBasvuru_23062026092720.docx
+    | https://europa.eu/europass/tr
+    | https://uni-foundation.eu/
+    | https://www.ilan.gov.tr/
+    | https://selcuk.edu.tr/birim/sayfa/5428/radyo-universite-915-5175
+    | https://biltek.sanayi.gov.tr/
+    | https://selcukbakis.selcuk.edu.tr/
+    | https://simer.selcuk.edu.tr
+    | https://www.tarimorman.gov.tr/TAGEM
+    | https://www.teknofestistanbul.org/
+    | http://www.tubitak.gov.tr/
+    | https://selcuk.edu.tr/birim/sayfa/5428/universite-televizyonu-untv-5174
+    | http://bologna.selcuk.edu.tr/
+    | https://www.cimer.gov.tr/
+    | http://www.eduroam.org.tr/
+    | https://selcuk.edu.tr/Birim/koordinatorlukler/erasmus/2117
+    | http://www.euras-edu.org/
+    | https://europa.eu/europass/tr
+    | https://uni-foundation.eu/
+    | https://www.ilan.gov.tr/
+    | https://selcuk.edu.tr/birim/sayfa/5428/radyo-universite-915-5175
+    | https://biltek.sanayi.gov.tr/
+    | https://selcukbakis.selcuk.edu.tr/
+    | https://simer.selcuk.edu.tr
+    | https://www.tarimorman.gov.tr/TAGEM
+    | https://www.teknofestistanbul.org/
+    | http://www.tubitak.gov.tr/
+    | https://selcuk.edu.tr/birim/sayfa/5428/universite-televizyonu-untv-5174
+    | http://bologna.selcuk.edu.tr/
+    | https://www.cimer.gov.tr/
+    | http://www.eduroam.org.tr/
+    | https://selcuk.edu.tr/Birim/koordinatorlukler/erasmus/2117
+    | http://www.euras-edu.org/
+== sayfa_5473_belgeler-7506.html
+   Anasayfa | /
+   Erasmus+ Kurum Koordinatörlüğü | /birim/erasmus/5473
+   Anasayfa | /
+   Erasmus+ Kurum Koordinatörlüğü | /birim/erasmus/5473
+   Yönetim | /birim/yonetim/5473/
+   İdari Personel | /birim/personel/5473/1
+   Hakkında | /birim/sayfa/5473/hakkinda-1997
+   Faaliyetler | /birim/sayfa/5473/faaliyetler-2014
+   Dersler | /birim/sayfa/5473/erasmus-dersleri-13689
+   Gelen Öğrenciler | /birim/sayfa/5473/gelen-ogrenciler-2008
+   Gelen Personel | /birim/sayfa/5473/gelen-personel-2009
+   Gelen Öğrenci-Akademisyen Rehberi | /birim/sayfa/5473/gelen-ogrenci-akademisyen-rehberi-10011
+   Belgeler | /birim/sayfa/5473/belgeler-7531
+   Genel Bilgiler | /birim/sayfa/5473/genel-bilgiler-7532
+   Sigortalar | /birim/sayfa/5473/sigortalar-7533
+   Sıkça Sorulan Sorular | /birim/sayfa/5473/sikca-sorulan-sorular-7534
+   Genel Bilgiler | /birim/sayfa/5473/genel-bilgiler-7507
+   Unikop Staj Konsorsiyumu | /birim/sayfa/5473/unikop-staj-konsorsiyumu-7508
+   Staj Yeri İmkanları | /birim/sayfa/5473/staj-yeri-imkanlari-7510
+   Sigortalar | /birim/sayfa/5473/sigortalar-7509
+   Belgeler | /birim/sayfa/5473/belgeler-7506
+   Staj Hareketliliği Broşürü | /birim/sayfa/5473/staj-hareketliligi-brosuru-7511
+   Genel Bilgiler | /birim/sayfa/5473/genel-bilgiler-7514
+   Belgeler | /birim/sayfa/5473/belgeler-7512
+   Sıkça Sorulan Sorular | /birim/sayfa/5473/sikca-sorulan-sorular-7515
+   2020-2022 | /birim/sayfa/5473/2020-2022-7513
+   İçerme Desteği | /birim/sayfa/5473/icerme-destegi-2015
+   Belgeler | /birim/sayfa/5473/belgeler-7543
+   KA171 2025 Teklif Çağrısı Başvurusu | /birim/sayfa/5473/ka171-2025-teklif-cagrisi-basvurusu-7517
+   Belgeler | /birim/sayfa/5473/belgeler-7516
+   Genç Girişimciler İçin Avrupa Fırsatı | /birim/sayfa/5473/genc-girisimciler-icin-avrupa-firsati-10013
+   Swiss-European Mobility Programme (SEMP) | https://www.movetia.ch/en/
+   Program Ülkeleri | /birim/sayfa/5473/program-ulkeleri-7491
+   Ortak Ülkeler | /birim/sayfa/5473/ortak-ulkeler-7492
+   Aktif Anlaşmalarımız | https://exchange.selcuk.edu.tr/KION.UI.Web.ExchangeProgram/Public/AgreementList.aspx?pId=7317&language=tr-TR
+   Gerekli Belgeler | /birim/sayfa/5473/gerekli-belgeler-7494
+   Bölüm Erasmus Koordinatörleri | /birim/sayfa/5473/bolum-erasmus-koordinatorleri-7518
+   Koordinatörler Rehberi | /birim/sayfa/5473/koordinatorler-rehberi-7519
+   Akademik Tanınma | /birim/sayfa/5473/akademik-taninma-7520
+   Not Dönüşüm Tablosu | /birim/sayfa/5473/not-donusum-tablosu-7521
+   Erasmus+ Uygulama Yönergesi | /birim/sayfa/5473/erasmus-uygulama-yonergesi-12298
+   Erasmus+ Uygulama El Kitabı | /birim/sayfa/5473/erasmus-uygulama-el-kitabi-12299
+   PIC&OID Kodu | /birim/sayfa/5473/picoid-kodu-12300
+   Kalite Yönetimi | /birim/sayfa/5473/kalite-yonetimi-1999
+   SUDTE KA2 | https://sudte.iyte.edu.tr/tr/ana-sayfa/
+   MEGA KA2 | https://uni-foundation.eu/project/mega/
+   Unikop Staj Konsorsiyumu | /birim/sayfa/5473/unikop-staj-konsorsiyumu-7541
+   Sürdürülebilir Kalkınma ve Yeşil Kampüs Projesi | /birim/sayfa/5473/surdurulebilir-kalkinma-ve-yesil-kampus-projesi-7537
+   Partner Identification Form | /birim/sayfa/5473/partner-identification-form-7542
+   ESC | /birim/sayfa/5473/esc-7495
+   Eurodesk | /birim/sayfa/5473/eurodesk-7496
+   Otomasyon Sistemi | https://exchange.selcuk.edu.tr/Account/Login.aspx?pId=2035
+   İletişim | /birim/sayfa/5473/iletisim-2006
+   Info Sheet | /birim/sayfa/5473/info-sheet-12555
+   Koordinatörlük Konum | /birim/sayfa/5473/koordinatorluk-konum-7526
+   Dijital Broşür | /birim/sayfa/5473/dijital-brosur-7527
+   Dijital Kimlik | /birim/sayfa/5473/dijital-kimlik-7528
+   Kurum Profilimiz | /birim/sayfa/5473/kurum-profilimiz-7530
+   Ek Hibe Talep Formu | https://arsivadmin.selcuk.edu.tr/BirimDosyalar/Dosyalar/erasmus/%C3%B6zel-ihtiya%C3%A7-deste%C4%9Fi-ek-hibe-talep-formu-(%C3%B6%C4%9Frenci)-(1).doc
+   Örnek Davet mektubu | https://arsivadmin.selcuk.edu.tr/BirimDosyalar/Dosyalar/erasmus/Sample%20Letter%20of%20Invitation_Internship.doc
+   Bölüm Uygunluk Yazısı | https://webadmin.selcuk.edu.tr/uploads//pressFiles/42026/0571a700-a51b-4d8d-9264-2fb6bfb6b935.docx
+   Learning Agreement for Traineeships | https://ua.gov.tr/media/15xa4pjp/2019-staj-i%C3%A7in-%C3%B6%C4%9Frenim-anla%C5%9Fmas%C4%B1-learning-agreement-for-traineeships.docx
+   (Guidlines) | https://arsivadmin.selcuk.edu.tr/BirimDosyalar/Dosyalar/erasmus/03-4-learning-agreement_traineesh_guidelines_final_2020.docx
+   ( | http://www.selcuk.edu.tr/dosyalar/files/325/STAJ%20HAREKETL%C4%B0L%C4%B0%C4%9E%C4%B0/Kodlar.pdf
+   Kodlar) | https://arsivadmin.selcuk.edu.tr/BirimDosyalar/Dosyalar/erasmus/Kodlar.pdf
+   Erasmus Öğrenci Beyannamesi | https://webadmin.selcuk.edu.tr/uploads/Contents/erasmus/icerik-serbest/33692/erasmus_öğrenci_beyannamesi_NC0126062TRN_11092026110119.pdf
+   Hesap Bildirim Dilekçesi (Avro) | https://webadmin.selcuk.edu.tr/uploads//pressFiles/42026/a3a55f6a-2b6d-4b17-abeb-b42dd49fb63c.doc
+   TIKLAYINIZ | https://selcuk.edu.tr/erasmus/Ayrinti/357-sigortalar
+   Feragat Dilekçesi | https://arsivadmin.selcuk.edu.tr/BirimDosyalar/Dosyalar/erasmus/Feragat%20Dilek%C3%A7esi(1).docx
+   Yurt Dilekçesi | https://arsivadmin.selcuk.edu.tr/BirimDosyalar/Dosyalar/erasmus/Yurt%20Dilek%C3%A7esi.doc
+   Europass CV Template | https://www.eea.europa.eu/about-us/jobs/application-documents/europass_cv_template.doc
+   Taahhütname | https://webadmin.selcuk.edu.tr/uploads/Contents/erasmus/icerik-serbest/33717/taahhütname_11092026105605.doc
+   Ek hibe talep formu | https://webadmin.selcuk.edu.tr/uploads//contents/325/icerik/47100/Ek hibe talep formu_637977157005796297.doc
+   Europass CV template | https://webadmin.selcuk.edu.tr/uploads//contents/325/icerik/47100/Europass CV template_637977163631522021.doc
+   erasmus öğrenci beyannamesi-NC0126062TRN.pdf | https://webadmin.selcuk.edu.tr/uploads//Contents/erasmus/icerik-serbest/33692/erasmus_öğrenci_beyannamesi_NC0126062TRN_11092026110119.pdf
+    | https://europa.eu/europass/tr
+    | https://uni-foundation.eu/
+    | https://www.ilan.gov.tr/
+    | https://selcuk.edu.tr/birim/sayfa/5428/radyo-universite-915-5175
+    | https://biltek.sanayi.gov.tr/
+    | https://selcukbakis.selcuk.edu.tr/
+    | https://simer.selcuk.edu.tr
+    | https://www.tarimorman.gov.tr/TAGEM
+    | https://www.teknofestistanbul.org/
+    | http://www.tubitak.gov.tr/
+    | https://selcuk.edu.tr/birim/sayfa/5428/universite-televizyonu-untv-5174
+    | http://bologna.selcuk.edu.tr/
+    | https://www.cimer.gov.tr/
+    | http://www.eduroam.org.tr/
+    | https://selcuk.edu.tr/Birim/koordinatorlukler/erasmus/2117
+    | http://www.euras-edu.org/
+    | https://europa.eu/europass/tr
+    | https://uni-foundation.eu/
+    | https://www.ilan.gov.tr/
+    | https://selcuk.edu.tr/birim/sayfa/5428/radyo-universite-915-5175
+    | https://biltek.sanayi.gov.tr/
+    | https://selcukbakis.selcuk.edu.tr/
+    | https://simer.selcuk.edu.tr
+    | https://www.tarimorman.gov.tr/TAGEM
+    | https://www.teknofestistanbul.org/
+    | http://www.tubitak.gov.tr/
+    | https://selcuk.edu.tr/birim/sayfa/5428/universite-televizyonu-untv-5174
+    | http://bologna.selcuk.edu.tr/
+    | https://www.cimer.gov.tr/
+    | http://www.eduroam.org.tr/
+    | https://selcuk.edu.tr/Birim/koordinatorlukler/erasmus/2117
+    | http://www.euras-edu.org/
+== sayfa_5473_belgeler-7531.html
+   Anasayfa | /
+   Erasmus+ Kurum Koordinatörlüğü | /birim/erasmus/5473
+   Anasayfa | /
+   Erasmus+ Kurum Koordinatörlüğü | /birim/erasmus/5473
+   Yönetim | /birim/yonetim/5473/
+   İdari Personel | /birim/personel/5473/1
+   Hakkında | /birim/sayfa/5473/hakkinda-1997
+   Faaliyetler | /birim/sayfa/5473/faaliyetler-2014
+   Dersler | /birim/sayfa/5473/erasmus-dersleri-13689
+   Gelen Öğrenciler | /birim/sayfa/5473/gelen-ogrenciler-2008
+   Gelen Personel | /birim/sayfa/5473/gelen-personel-2009
+   Gelen Öğrenci-Akademisyen Rehberi | /birim/sayfa/5473/gelen-ogrenci-akademisyen-rehberi-10011
+   Belgeler | /birim/sayfa/5473/belgeler-7531
+   Genel Bilgiler | /birim/sayfa/5473/genel-bilgiler-7532
+   Sigortalar | /birim/sayfa/5473/sigortalar-7533
+   Sıkça Sorulan Sorular | /birim/sayfa/5473/sikca-sorulan-sorular-7534
+   Genel Bilgiler | /birim/sayfa/5473/genel-bilgiler-7507
+   Unikop Staj Konsorsiyumu | /birim/sayfa/5473/unikop-staj-konsorsiyumu-7508
+   Staj Yeri İmkanları | /birim/sayfa/5473/staj-yeri-imkanlari-7510
+   Sigortalar | /birim/sayfa/5473/sigortalar-7509
+   Belgeler | /birim/sayfa/5473/belgeler-7506
+   Staj Hareketliliği Broşürü | /birim/sayfa/5473/staj-hareketliligi-brosuru-7511
+   Genel Bilgiler | /birim/sayfa/5473/genel-bilgiler-7514
+   Belgeler | /birim/sayfa/5473/belgeler-7512
+   Sıkça Sorulan Sorular | /birim/sayfa/5473/sikca-sorulan-sorular-7515
+   2020-2022 | /birim/sayfa/5473/2020-2022-7513
+   İçerme Desteği | /birim/sayfa/5473/icerme-destegi-2015
+   Belgeler | /birim/sayfa/5473/belgeler-7543
+   KA171 2025 Teklif Çağrısı Başvurusu | /birim/sayfa/5473/ka171-2025-teklif-cagrisi-basvurusu-7517
+   Belgeler | /birim/sayfa/5473/belgeler-7516
+   Genç Girişimciler İçin Avrupa Fırsatı | /birim/sayfa/5473/genc-girisimciler-icin-avrupa-firsati-10013
+   Swiss-European Mobility Programme (SEMP) | https://www.movetia.ch/en/
+   Program Ülkeleri | /birim/sayfa/5473/program-ulkeleri-7491
+   Ortak Ülkeler | /birim/sayfa/5473/ortak-ulkeler-7492
+   Aktif Anlaşmalarımız | https://exchange.selcuk.edu.tr/KION.UI.Web.ExchangeProgram/Public/AgreementList.aspx?pId=7317&language=tr-TR
+   Gerekli Belgeler | /birim/sayfa/5473/gerekli-belgeler-7494
+   Bölüm Erasmus Koordinatörleri | /birim/sayfa/5473/bolum-erasmus-koordinatorleri-7518
+   Koordinatörler Rehberi | /birim/sayfa/5473/koordinatorler-rehberi-7519
+   Akademik Tanınma | /birim/sayfa/5473/akademik-taninma-7520
+   Not Dönüşüm Tablosu | /birim/sayfa/5473/not-donusum-tablosu-7521
+   Erasmus+ Uygulama Yönergesi | /birim/sayfa/5473/erasmus-uygulama-yonergesi-12298
+   Erasmus+ Uygulama El Kitabı | /birim/sayfa/5473/erasmus-uygulama-el-kitabi-12299
+   PIC&OID Kodu | /birim/sayfa/5473/picoid-kodu-12300
+   Kalite Yönetimi | /birim/sayfa/5473/kalite-yonetimi-1999
+   SUDTE KA2 | https://sudte.iyte.edu.tr/tr/ana-sayfa/
+   MEGA KA2 | https://uni-foundation.eu/project/mega/
+   Unikop Staj Konsorsiyumu | /birim/sayfa/5473/unikop-staj-konsorsiyumu-7541
+   Sürdürülebilir Kalkınma ve Yeşil Kampüs Projesi | /birim/sayfa/5473/surdurulebilir-kalkinma-ve-yesil-kampus-projesi-7537
+   Partner Identification Form | /birim/sayfa/5473/partner-identification-form-7542
+   ESC | /birim/sayfa/5473/esc-7495
+   Eurodesk | /birim/sayfa/5473/eurodesk-7496
+   Otomasyon Sistemi | https://exchange.selcuk.edu.tr/Account/Login.aspx?pId=2035
+   İletişim | /birim/sayfa/5473/iletisim-2006
+   Info Sheet | /birim/sayfa/5473/info-sheet-12555
+   Koordinatörlük Konum | /birim/sayfa/5473/koordinatorluk-konum-7526
+   Dijital Broşür | /birim/sayfa/5473/dijital-brosur-7527
+   Dijital Kimlik | /birim/sayfa/5473/dijital-kimlik-7528
+   Kurum Profilimiz | /birim/sayfa/5473/kurum-profilimiz-7530
+   (Erasmus ID Kodları) | https://ec.europa.eu/assets/eac/education/tools/iscedf/codes_en.htm
+   Online Learning Agreement (OLA) Doldurma Klavuzu | https://webadmin.selcuk.edu.tr/uploads/contents/erasmus/icerik/47366/OLA_KLAVUZ_638352102361977384.pdf
+   Hesap Bildirim Dilekçesi | https://webadmin.selcuk.edu.tr/uploads/contents/325/icerik/47366/Hesap%20Bildirim%20Dilek%C3%A7esi_637988343898932936.doc
+   Feragat Dilekçesi | https://webadmin.selcuk.edu.tr/uploads/contents/325/icerik/47366/Feragat%20Dilek%C3%A7esi_637992734414115113.docx
+   Yurt Dilekçesi | https://webadmin.selcuk.edu.tr/uploads/contents/325/icerik/47366/Yurt%20Dilek%C3%A7esi_638067146021334837.doc
+   Bölüm Uygunluk Yazısı | https://webadmin.selcuk.edu.tr/uploads/contents/erasmus/icerik/47366/Bölüm Uygunluk Yazısı_638368657843540847.docx
+   Taahhütname | https://webadmin.selcuk.edu.tr/uploads/Contents/erasmus/icerik-serbest/33717/taahhütname_11092026105605.doc
+   Bölüm Onay Yazısı | https://webadmin.selcuk.edu.tr/uploads/contents/erasmus/icerik/47366/Bölüm Onay Yazısı_638332205505873276.docx
+   Ek Hibe Talep Formu | https://arsivadmin.selcuk.edu.tr/BirimDosyalar/Dosyalar/erasmus/%C3%B6zel-ihtiya%C3%A7-deste%C4%9Fi-ek-hibe-talep-formu-(%C3%B6%C4%9Frenci)-.doc
+   Katılım Sertifikası | https://webadmin.selcuk.edu.tr/uploads/contents/325/icerik/47366/Kat%C4%B1l%C4%B1m%20Sertifikas%C4%B1_637986650720064789.docx
+   After the Mobility | https://webadmin.selcuk.edu.tr/uploads/contents/325/icerik/47366/After%20the%20Mobility%20(Sending)_637986650824456350.docx
+   Katılım Sertifikası | https://webadmin.selcuk.edu.tr/uploads//contents/325/icerik/47366/Katılım Sertifikası_637986650720064789.docx
+   After the Mobility (Sending) | https://webadmin.selcuk.edu.tr/uploads//contents/325/icerik/47366/After the Mobility (Sending)_637986650824456350.docx
+   Hesap Bildirim Dilekçesi | https://webadmin.selcuk.edu.tr/uploads//contents/325/icerik/47366/Hesap Bildirim Dilekçesi_637988343898932936.doc
+   During the Mobility sending | https://webadmin.selcuk.edu.tr/uploads//contents/325/icerik/47366/During the Mobility sending_637992734303765145.docx
+   Feragat Dilekçesi | https://webadmin.selcuk.edu.tr/uploads//contents/325/icerik/47366/Feragat Dilekçesi_637992734414115113.docx
+   Yurt Dilekçesi | https://webadmin.selcuk.edu.tr/uploads//contents/325/icerik/47366/Yurt Dilekçesi_638067146021334837.doc
+   Bölüm Onay Yazısı | https://webadmin.selcuk.edu.tr/uploads//contents/erasmus/icerik/47366/Bölüm Onay Yazısı_638332205505873276.docx
+   OLA_KLAVUZ | https://webadmin.selcuk.edu.tr/uploads//contents/erasmus/icerik/47366/OLA_KLAVUZ_638352102361977384.pdf
+   Bölüm Uygunluk Yazısı | https://webadmin.selcuk.edu.tr/uploads//contents/erasmus/icerik/47366/Bölüm Uygunluk Yazısı_638368657843540847.docx
+   Öğrenci Değişimi Not Değişim Tablosu | https://webadmin.selcuk.edu.tr/uploads//contents/erasmus/icerik/47366/Öğrenci Değişimi Not Değişim Tablosu_638487717688550982.pdf
+   taahhütname.doc | https://webadmin.selcuk.edu.tr/uploads//Contents/erasmus/icerik-serbest/33717/taahhütname_11092026105605.doc
+    | https://europa.eu/europass/tr
+    | https://uni-foundation.eu/
+    | https://www.ilan.gov.tr/
+    | https://selcuk.edu.tr/birim/sayfa/5428/radyo-universite-915-5175
+    | https://biltek.sanayi.gov.tr/
+    | https://selcukbakis.selcuk.edu.tr/
+    | https://simer.selcuk.edu.tr
+    | https://www.tarimorman.gov.tr/TAGEM
+    | https://www.teknofestistanbul.org/
+    | http://www.tubitak.gov.tr/
+    | https://selcuk.edu.tr/birim/sayfa/5428/universite-televizyonu-untv-5174
+    | http://bologna.selcuk.edu.tr/
+    | https://www.cimer.gov.tr/
+    | http://www.eduroam.org.tr/
+    | https://selcuk.edu.tr/Birim/koordinatorlukler/erasmus/2117
+    | http://www.euras-edu.org/
+    | https://europa.eu/europass/tr
+    | https://uni-foundation.eu/
+    | https://www.ilan.gov.tr/
+    | https://selcuk.edu.tr/birim/sayfa/5428/radyo-universite-915-5175
+    | https://biltek.sanayi.gov.tr/
+    | https://selcukbakis.selcuk.edu.tr/
+    | https://simer.selcuk.edu.tr
+    | https://www.tarimorman.gov.tr/TAGEM
+    | https://www.teknofestistanbul.org/
+    | http://www.tubitak.gov.tr/
+    | https://selcuk.edu.tr/birim/sayfa/5428/universite-televizyonu-untv-5174
+    | http://bologna.selcuk.edu.tr/
+    | https://www.cimer.gov.tr/
+    | http://www.eduroam.org.tr/
+    | https://selcuk.edu.tr/Birim/koordinatorlukler/erasmus/2117
+    | http://www.euras-edu.org/
+== sayfa_5477_sesli-betimleme-hizmeti-talep-formu-3375.html
+   Anasayfa | /
+   Engelli Öğrenci Birimi Koord. | /birim/engelli_ogrenci/5477
+   Anasayfa | /
+   Engelli Öğrenci Birimi Koord. | /birim/engelli_ogrenci/5477
+   Yönetim | /birim/yonetim/5477/
+   İdari Personel | /birim/personel/5477/1
+   İletişim | /birim/sayfa/5477/iletisim-298
+   Vizyon | /birim/sayfa/5477/vizyon-3346
+   Misyon | /birim/sayfa/5477/misyon-3347
+   Değerler | /birim/sayfa/5477/degerler-3356
+   Hedefler | /birim/sayfa/5477/hedefler-3357
+   Kalite Politikamız | /birim/sayfa/5477/kalite-politikamiz-3348
+   Çalışma Politikamız | /birim/sayfa/5477/calisma-politikamiz-3349
+   Engelli Öğrenci Birimi Koordinatörlüğü Yönergesi | /birim/sayfa/5477/engelli-ogrenci-birimi-koordinatorlugu-yonergesi-3350
+   Hizmet Prosesi | /birim/sayfa/5477/hizmet-prosesi-3351
+   Burslar | /birim/sayfa/5477/burslar-3352
+   Akran Desteği | /birim/sayfa/5477/akran-destegi-3353
+   Oryantasyon ve Akran Danışma Programı | /birim/sayfa/5477/oryantasyon-ve-akran-danisma-programi-3354
+   Engelsiz Bilgi Merkezi | /birim/sayfa/5477/engelsiz-bilgi-merkezi-3355
+   Hizmetlerimiz | /birim/sayfa/5477/hizmetlerimiz-296
+   Organizasyon Şeması | /birim/sayfa/5477/organizasyon-semasi-12013
+   Yönetim Kurulu | /birim/sayfa/5477/yonetim-kurulu-12014
+   Danışma Kurulu | /birim/sayfa/5477/danisma-kurulu-12015
+   Birim Toplantıları Takvimi | /birim/sayfa/5477/birim-toplantilari-takvimi-12018
+   Görev Tanımları | /birim/sayfa/5477/gorev-tanimlari-12016
+   İş Akış Şemaları | /birim/sayfa/5477/is-akis-semalari-12017
+   2024 Yılı Engelli Öğrenci İstatistiği | /birim/sayfa/5477/2024-yili-ozel-gereksinimli-ogrenci-istatistigi-3381
+   2023 Yılı Engelli Öğrenci İstatistiği | /birim/sayfa/5477/2023-yili-ozel-gereksinimli-ogrenci-istatistigi-3380
+   2022 Yılı Engelli Öğrenci Dağılımı | /birim/sayfa/5477/2022-yili-ozel-gereksinimli-ogrenci-dagilimi-3379
+   2022 Fakülte ve Yüksekokul Engelli Öğrenci İstatistiği | /birim/sayfa/5477/2022-fakulte-ve-yuksekokul-engelli-ogrenci-istatistigi-3376
+   2022 Meslek Yüksekokulları Engelli Öğrenci İstatistiği | /birim/sayfa/5477/2022-meslek-yuksekokullari-engelli-ogrenci-istatistigi-3377
+   2022 Enstitüler Engelli Öğrenci İstatistiği | /birim/sayfa/5477/2022-enstituler-engelli-ogrenci-istatistigi-3378
+   Üniversiteye Girecek ve Üniversitede Okumakta Olan Engelli Öğrencilerin Hakları | https://www.engelsizkariyer.com/Yazi.aspx?id=336
+   Güncel Düzenlemeler | /birim/sayfa/5477/guncel-duzenlemeler-3358
+   Ulusal Mevzuat | /birim/sayfa/5477/ulusal-mevzuat-3359
+   Kararlar | /birim/sayfa/5477/kararlar-3360
+   Uluslararası Mevzuat | /birim/sayfa/5477/uluslararasi-mevzuat-3361
+   ENGELSİZ ÜNİVERSİTELER ÇALIŞTAY RAPORLARI | /birim/sayfa/5477/engelsiz-universiteler-calistay-raporlari-3362
+   Engelli Rehberi | /birim/sayfa/5477/engelli-rehberi-3363
+   Özel Gereksinimli Öğrenciler İçin Fırsat Eşitliği Uygulamalı El Kitabı | /birim/sayfa/5477/ozel-gereksinimli-ogrenciler-icin-firsat-esitligi-uygulamali-el-kitabi-3364
+   Sınav Ek Süre Uygulamaları | /birim/sayfa/5477/sina-ek-sure-uygulamalari-13412
+   Erişilebilir Kitap Uygulamaları | /birim/sayfa/5477/erisilebilir-kitap-uygulamalari-290
+   Kitap Seslendirme Bilgi Notu | /birim/sayfa/5477/kitap-seslendirme-bilgi-notu-3367
+   Engelli Öğrenci Bilgi Formu | /birim/sayfa/5477/engelli-ogrenci-bilgi-formu-3368
+   Akademisyen Bilgilendirme Formu | /birim/sayfa/5477/akademisyen-bilgilendirme-formu-3369
+   Etkinlik ve Eğitim Değerlendirme Formu | /birim/sayfa/5477/etkinlik-ve-egitim-degerlendirme-formu-3370
+   Etkinlik ve Eğitim Katılım Formu | /birim/sayfa/5477/etkinlik-ve-egitim-katilim-formu-3371
+   Kitap Talep Formu | /birim/sayfa/5477/kitap-talep-formu-3372
+   Akran Desteği Başvuru Formu | /birim/sayfa/5477/akran-destegi-basvuru-formu-3373
+   İşaret Dili Tercümanı Talep Formu | /birim/sayfa/5477/isaret-dili-tercumani-talep-formu-3374
+   Sesli Betimleme Hizmeti Talep Formu | /birim/sayfa/5477/sesli-betimleme-hizmeti-talep-formu-3375
+   Engelsiz Erişim Haritası | /birim/sayfa/5477/engelsiz-erisim-haritasi-293
+   2024 Yılı | /birim/sayfa/5477/2024-yili-3385
+   2023 Yılı | /birim/sayfa/5477/2023-yili-3383
+   2022 Yılı | /birim/sayfa/5477/2022-yili-3382
+   2021 Yılı | /birim/sayfa/5477/2021-yili-3384
+   Faydalı Linkler | /birim/sayfa/5477/faydali-linkler-294
+   Görev Tanımları | https://www.selcuk.edu.tr/Birim/koordinatorlukler/engelli_ogrenci/2116/gorev-tanimlari/33480
+   Engelli Öğrenci Koordinatörlüğü Hizmet Prosesi | https://www.selcuk.edu.tr/Birim/koordinatorlukler/engelli_ogrenci/2116/hizmet-prosesi/33340
+   Organizasyon Şeması | https://www.selcuk.edu.tr/Birim/koordinatorlukler/engelli_ogrenci/2116/organizasyon--semasi/33390
+   İş Planı | /birim/sayfa/5477/is-plani-3386
+   Kalite Politikamız | https://www.selcuk.edu.tr/Birim/koordinatorlukler/engelli_ogrenci/2116/kalite-politikamiz/33170
+   PUKO Döngüsü | /birim/sayfa/5477/puko-dongusu-3391
+   Birim İç Değerlendirme Raporu | /birim/sayfa/5477/birim-ic-degerlendirme-raporu-3392
+   MEZUN MEMNUNİYET ÖLÇEĞİ | https://docs.google.com/forms/d/e/1FAIpQLSf2oASyqV0SkEEmIV8sMPcohP8WjKi0fwGOaMUI_WXcvfBevA/viewform
+   DIŞ PAYDAŞ MEMNUNİYET ÖLÇEĞİ | https://docs.google.com/forms/d/e/1FAIpQLSeNM3-dmHuSLrtJ6g-WJTsijWW1HtBsAYLIJ6ypAmbAg_enNQ/viewform
+   ÖĞRENCİ ANKETİ | /birim/sayfa/5477/ogrenci-anketi-3395
+   Genel Anketler | https://anket.selcuk.edu.tr/ziyaretci/anket/302
+   YÖK Engelsiz Üniversite Ödülleri | /birim/sayfa/5477/yok-engelsiz-universite-odulleri-302
+   Etkinlik -Eğitim İçin Sesli Betimleme Hizmeti Talep Formu | https://webadmin.selcuk.edu.tr/uploads//contents/engelli_ogrenci/icerik/49315/Etkinlik -Eğitim İçin Sesli Betimleme Hizmeti Talep Formu_638082721247633627.docx
+    | https://europa.eu/europass/tr
+    | https://uni-foundation.eu/
+    | https://www.ilan.gov.tr/
+    | https://selcuk.edu.tr/birim/sayfa/5428/radyo-universite-915-5175
+    | https://biltek.sanayi.gov.tr/
+    | https://selcukbakis.selcuk.edu.tr/
+    | https://simer.selcuk.edu.tr
+    | https://www.tarimorman.gov.tr/TAGEM
+    | https://www.teknofestistanbul.org/
+    | http://www.tubitak.gov.tr/
+    | https://selcuk.edu.tr/birim/sayfa/5428/universite-televizyonu-untv-5174
+    | http://bologna.selcuk.edu.tr/
+    | https://www.cimer.gov.tr/
+    | http://www.eduroam.org.tr/
+    | https://selcuk.edu.tr/Birim/koordinatorlukler/erasmus/2117
+    | http://www.euras-edu.org/
+    | https://europa.eu/europass/tr
+    | https://uni-foundation.eu/
+    | https://www.ilan.gov.tr/
+    | https://selcuk.edu.tr/birim/sayfa/5428/radyo-universite-915-5175
+    | https://biltek.sanayi.gov.tr/
+    | https://selcukbakis.selcuk.edu.tr/
+    | https://simer.selcuk.edu.tr
+    | https://www.tarimorman.gov.tr/TAGEM
+    | https://www.teknofestistanbul.org/
+    | http://www.tubitak.gov.tr/
+    | https://selcuk.edu.tr/birim/sayfa/5428/universite-televizyonu-untv-5174
+    | http://bologna.selcuk.edu.tr/
+    | https://www.cimer.gov.tr/
+    | http://www.eduroam.org.tr/
+    | https://selcuk.edu.tr/Birim/koordinatorlukler/erasmus/2117
+    | http://www.euras-edu.org/
+== sayfa_6465_staj-13359.html
+   Anasayfa | /
+   Teknoloji Fakültesi | /birim/teknoloji/5348
+   Bilgisayar Mühendisliği | /birim/teknoloji-bilgisayar_muhendisligi/6465
+   Anasayfa | /
+   Teknoloji Fakültesi | /birim/teknoloji/5348
+   Bilgisayar Mühendisliği | /birim/teknoloji-bilgisayar_muhendisligi/6465
+   Yönetim | /birim/yonetim/6465/
+   Akademik Personel | /birim/personel/6465/0
+   İdari Personel | /birim/personel/6465/1
+   Bologna Ders Paketi | https://bologna.selcuk.edu.tr/home/selcukweb/sayfa/tr
+   Bölüm Başkanının Mesajı | /birim/sayfa/6465/bolum-baskaninin-mesaji-8799
+   Tanıtım Yazısı | /birim/sayfa/6465/tanitim-yazisi-8800
+   Anabilim Dalları | /birim/sayfa/6465/anabilim-dallari-17693
+   Bölüm Laboratuvarları | /birim/sayfa/6465/bolum-laboratuvarlari-8802
+   Kalite Yönetimi | /birim/sayfa/6465/kalite-yonetimi-8804
+   Öğrenci Toplulukları | /birim/sayfa/6465/ogrenci-topluluklari-8803
+   İdari Yönetim Yapısı | /birim/sayfa/6465/idari-yonetim-17695
+   Bölüm Kurulu | /birim/sayfa/6465/bolum-kurulu-13188
+   Bölüm Danışma Kurulu | /birim/sayfa/6465/bolum-danisma-kurulu-12350
+   Bölüm Öğrenci Temsilcisi | /birim/sayfa/6465/bolum-ogrenci-temsilcisi-12351
+   # Komisyon ve Koordinatörlükler | /birim/sayfa/6465/komisyon-ve-koordinatorlukler-2515
+   Haftalık Ders Programı | /birim/sayfa/6465/haftalik-ders-programi-8805
+   Lisans Müfredatı | /birim/sayfa/6465/lisans-mufredati-8806
+   Lisansüstü Müfredatı | /birim/sayfa/6465/lisansustu-mufredati-8807
+   Laboratuvar Dokümanları | /birim/sayfa/6465/laboratuvar-dokumanlari-8808
+   Bölüm Tanıtım Kataloğu | /birim/sayfa/6465/bolum-tanitim-katalogu-8817
+   Bölüm Tanıtım Videosu | /birim/sayfa/6465/bolum-tanitim-videosu-8818
+   Neden Bilgisayar Mühendisliği? | /birim/sayfa/6465/neden-bilgisayar-muhendisligi-8819
+   » Akış Diyagramları | /birim/sayfa/6465/akis-diyagramlari-2523
+   Akreditasyon Nedir? | /birim/sayfa/6465/akreditasyon-nedir-8820
+   Akreditasyon Kuruluşları | /birim/sayfa/6465/akreditasyon-kuruluslari-8821
+   Bölüm Akreditasyon Komisyonu | /birim/sayfa/6465/bolum-akreditasyon-komisyonu-8822
+   Program Öğretim Amaçları | /birim/sayfa/6465/program-ogretim-amaclari-8823
+   Program Çıktıları | /birim/sayfa/6465/program-ciktilari-8824
+   Bölüm Akreditasyon Kontrol Listesi | /birim/sayfa/6465/bolum-akreditasyon-kontrol-listesi-8825
+   » Bağımlılıkla Mücadele | /birim/sayfa/6465/bagimlilikla-mucadele-10143
+   » Çift Anadal | /birim/sayfa/6465/cift-anadal-2525
+   » Ders Kayıt Rehberi | /birim/sayfa/6465/ders-kayit-rehberi-2522
+   Arge İşbirlikleri | /birim/sayfa/6465/arge-isbirlikleri-8812
+   Arge Konuları | /birim/sayfa/6465/arge-konulari-8815
+   Girişimcilik Saati | /birim/sayfa/6465/girisimcilik-saati-8811
+   İşbirliği Yapılan Kuruluşlar | /birim/sayfa/6465/isbirligi-yapilan-kuruluslar-8809
+   Kariyer Planlama ve Takibi Ofisi | /birim/sayfa/6465/kariyer-planlama-ve-takibi-ofisi-8810
+   Konya Teknokent | /birim/sayfa/6465/konya-teknokent-8814
+   Meslek Odaları | /birim/sayfa/6465/meslek-odalari-8816
+   » Erasmus | /birim/sayfa/6465/erasmus-2524
+   » Hesaplama Sunucusu | /birim/sayfa/6465/hesaplama-sunucusu-10142
+   » İntibak (Yatay Geçiş, Yaz Okulu) | /birim/sayfa/6465/intibak-2520
+   » İşletmede Mesleki Eğitim | /birim/sayfa/6465/isletmede-mesleki-egitim-13356
+   » Mühendislik Tamamlama | /birim/sayfa/6465/muhendislik-tamamlama-2517
+   » Oryantasyon Eğitimleri | /birim/sayfa/6465/oryantasyon-egitimleri-10144
+   » Öğrenci Danışmanlık Listesi | /birim/sayfa/6465/ogrenci-danismanlik-listesi-2521
+   » Proje Dersleri | /birim/sayfa/6465/proje-dersleri-2518
+   » Staj | /birim/sayfa/6465/staj-13359
+   İletişim | /birim/sayfa/6465/iletisim-2513
+   01 Yönerge.pdf | https://webadmin.selcuk.edu.tr/uploads//Contents/teknoloji-bilgisayar_muhendisligi/icerik-serbest/73908/6b6f356f-f2c7-481b-b7ce-9b8878b65d4f.pdf
+   02 Uygulama Esasları.pdf | https://webadmin.selcuk.edu.tr/uploads//Contents/teknoloji-bilgisayar_muhendisligi/icerik-serbest/73908/22919a2f-300e-4bad-a2e1-e23273f568b5.pdf
+   03 Akış Diyagramı.pdf | https://webadmin.selcuk.edu.tr/uploads//Contents/teknoloji-bilgisayar_muhendisligi/icerik-serbest/73908/448cca21-bb17-4afc-a614-dc65b7bec4e6.pdf
+   04 Rehber.pdf | https://webadmin.selcuk.edu.tr/uploads//Contents/teknoloji-bilgisayar_muhendisligi/icerik-serbest/73908/76d04734-c876-413b-b571-ac1d98a90a20.pdf
+   05 Sıkça Sorulan Sorular.pdf | https://webadmin.selcuk.edu.tr/uploads//Contents/teknoloji-bilgisayar_muhendisligi/icerik-serbest/73908/ae750b15-fa52-476a-9713-35358e60f431.pdf
+   FORM1 Staj Başvuru Formu.docx | https://webadmin.selcuk.edu.tr/uploads//Contents/teknoloji-bilgisayar_muhendisligi/icerik-serbest/73908/20cc07d5-2b6d-4d06-bf49-bc75137e0e1f.docx
+   FORM2 Staj Kabul Formu.docx | https://webadmin.selcuk.edu.tr/uploads//Contents/teknoloji-bilgisayar_muhendisligi/icerik-serbest/73908/acc5d186-86ba-4b72-a545-75190ef6779d.docx
+   FORM3 Staj Devam Formu.docx | https://webadmin.selcuk.edu.tr/uploads//Contents/teknoloji-bilgisayar_muhendisligi/icerik-serbest/73908/4f290463-91e7-4a35-9494-51affddd584d.docx
+   FORM4 Staj Değerlendirme Formu.docx | https://webadmin.selcuk.edu.tr/uploads//Contents/teknoloji-bilgisayar_muhendisligi/icerik-serbest/73908/539add46-aa67-4b17-a221-0a71e14adbbc.docx
+   FORM7 Staj İptal Formu.docx | https://webadmin.selcuk.edu.tr/uploads//Contents/teknoloji-bilgisayar_muhendisligi/icerik-serbest/73908/9dba9da2-4169-478a-8883-5ea06aa854e2.docx
+   Rapor Kapağı.docx | https://webadmin.selcuk.edu.tr/uploads//Contents/teknoloji-bilgisayar_muhendisligi/icerik-serbest/73908/ecae205b-13fd-41f4-a8f0-39a7edee25e7.docx
+   Rapor Sayfası.docx | https://webadmin.selcuk.edu.tr/uploads//Contents/teknoloji-bilgisayar_muhendisligi/icerik-serbest/73908/06953fec-166b-4cd0-9f19-1c7b9ca0e74c.docx
+    | https://europa.eu/europass/tr
+    | https://uni-foundation.eu/
+    | https://www.ilan.gov.tr/
+    | https://selcuk.edu.tr/birim/sayfa/5428/radyo-universite-915-5175
+    | https://biltek.sanayi.gov.tr/
+    | https://selcukbakis.selcuk.edu.tr/
+    | https://simer.selcuk.edu.tr
+    | https://www.tarimorman.gov.tr/TAGEM
+    | https://www.teknofestistanbul.org/
+    | http://www.tubitak.gov.tr/
+    | https://selcuk.edu.tr/birim/sayfa/5428/universite-televizyonu-untv-5174
+    | http://bologna.selcuk.edu.tr/
+    | https://www.cimer.gov.tr/
+    | http://www.eduroam.org.tr/
+    | https://selcuk.edu.tr/Birim/koordinatorlukler/erasmus/2117
+    | http://www.euras-edu.org/
+    | https://europa.eu/europass/tr
+    | https://uni-foundation.eu/
+    | https://www.ilan.gov.tr/
+    | https://selcuk.edu.tr/birim/sayfa/5428/radyo-universite-915-5175
+    | https://biltek.sanayi.gov.tr/
+    | https://selcukbakis.selcuk.edu.tr/
+    | https://simer.selcuk.edu.tr
+    | https://www.tarimorman.gov.tr/TAGEM
+    | https://www.teknofestistanbul.org/
+    | http://www.tubitak.gov.tr/
+    | https://selcuk.edu.tr/birim/sayfa/5428/universite-televizyonu-untv-5174
+    | http://bologna.selcuk.edu.tr/
+    | https://www.cimer.gov.tr/
+    | http://www.eduroam.org.tr/
+    | https://selcuk.edu.tr/Birim/koordinatorlukler/erasmus/2117
+    | http://www.euras-edu.org/

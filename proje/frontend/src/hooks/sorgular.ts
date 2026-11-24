@@ -1,0 +1,218 @@
+// Sunucu durumu (server state) kancaları. Bileşenler veriye yalnızca buradan erişir.
+// TanStack Query; önbellek, yükleniyor/hata durumları, yeniden deneme ve
+// mutasyon sonrası ilgili listelerin tazelenmesini tek yerden yönetir.
+// Sorgu anahtarları `anahtar` nesnesinde toplandı ki geçersizleştirme tutarlı olsun.
+
+import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
+import { api } from '@/services/api';
+import type {
+  GirisGirdisi, GorusmeGirdisi, GorusmeGuncelleGirdisi,
+  BasvuruFiltresi, BasvuruGuncelleGirdisi, BasvuruOlusturGirdisi, IceAktarimSatiri, KararGirdisi,
+  RandevuOlusturGirdisi, Rol, TalepDurumu, TalepFiltresi, TalepOlusturGirdisi,
+} from '@/domain/tipler';
+
+export const anahtar = {
+  oturum: ['oturum'] as const,
+  kategoriler: ['kategoriler'] as const,
+  sss: ['sss'] as const,
+  duyurular: ['duyurular'] as const,
+  istatistikler: ['istatistikler'] as const,
+  talepler: ['talepler'] as const,
+  talepListe: (f: TalepFiltresi) => ['talepler', 'liste', f] as const,
+  talep: (id: string) => ['talepler', 'detay', id] as const,
+  randevular: ['randevular'] as const,
+  randevuListe: (kapsam: 'benim' | 'danisman') => ['randevular', 'liste', kapsam] as const,
+  slotlar: ['randevular', 'slotlar'] as const,
+  danismanOgrencileri: ['danisman', 'ogrenciler'] as const,
+  gorusmeler: ['danisman', 'gorusmeler'] as const,
+  gorusmeListe: (ogrenciNo?: string) => ['danisman', 'gorusmeler', ogrenciNo ?? 'tumu'] as const,
+  formlar: ['formlar'] as const,
+  basvurular: ['basvurular'] as const,
+  basvuruListe: (f: BasvuruFiltresi) => ['basvurular', 'liste', f] as const,
+  basvuru: (no: string) => ['basvurular', 'detay', no] as const,
+};
+
+const SABIT = { staleTime: Infinity }; // katalog verisi oturum boyunca değişmez
+
+// ---------- Okuma ----------
+export const useOturum = () => useQuery({ queryKey: anahtar.oturum, queryFn: api.oturum, ...SABIT });
+export const useGirisSecenekleri = () => useQuery({ queryKey: ['giris-secenekleri'], queryFn: api.girisSecenekleri, ...SABIT });
+
+// Giriş ve çıkışta önceki kullanıcının bütün verisi önbellekten silinir; yeni kullanıcı
+// başka birinin talebini bir an bile görmemeli. Oturum sorgusu silinmez, güncellenir
+// (onu izleyen App, yeni oturumu hemen görsün).
+export const oturumHaric = { predicate: (q: { queryKey: readonly unknown[] }) => q.queryKey[0] !== anahtar.oturum[0] && q.queryKey[0] !== 'giris-secenekleri' };
+
+export function useGiris() {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: (g: GirisGirdisi) => api.giris(g),
+    onSuccess: (oturum) => { qc.removeQueries(oturumHaric); qc.setQueryData(anahtar.oturum, oturum); },
+  });
+}
+
+export function useCikis() {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: () => api.cikis(),
+    // Önce oturum kapanır (sayfalar ekrandan kalkar); veriler App'te, kalktıktan sonra silinir.
+    // Önce silinseydi ekrandaki sayfa verisini eski çerezle yeniden isterdi (gerçek API'de 403).
+    onSuccess: () => { qc.setQueryData(anahtar.oturum, null); },
+  });
+}
+export const useKategoriler = () => useQuery({ queryKey: anahtar.kategoriler, queryFn: api.kategoriler, ...SABIT });
+export const useSss = () => useQuery({ queryKey: anahtar.sss, queryFn: api.sss, ...SABIT });
+export const useDuyurular = () => useQuery({ queryKey: anahtar.duyurular, queryFn: api.duyurular });
+export const useIstatistikler = () => useQuery({ queryKey: anahtar.istatistikler, queryFn: api.istatistikler });
+export const useTalepler = (f: TalepFiltresi) => useQuery({ queryKey: anahtar.talepListe(f), queryFn: () => api.talepListele(f) });
+export const useTalep = (id: string | null | undefined) =>
+  useQuery({ queryKey: anahtar.talep(id ?? ''), queryFn: () => api.talepGetir(id!), enabled: !!id });
+export const useRandevular = (kapsam: 'benim' | 'danisman') =>
+  useQuery({ queryKey: anahtar.randevuListe(kapsam), queryFn: () => api.randevuListele({ kapsam }) });
+export const useSlotlar = () => useQuery({ queryKey: anahtar.slotlar, queryFn: () => api.randevuSlotlari({ gunSayisi: 10 }) });
+export const useDanismanOgrencileri = () => useQuery({ queryKey: anahtar.danismanOgrencileri, queryFn: api.danismanOgrencileri });
+export const useGorusmeler = (ogrenciNo?: string) =>
+  useQuery({ queryKey: anahtar.gorusmeListe(ogrenciNo), queryFn: () => api.gorusmeListele(ogrenciNo ? { ogrenciNo } : {}) });
+export const useFormlar = () => useQuery({ queryKey: anahtar.formlar, queryFn: api.formlar, ...SABIT });
+export const useBasvurular = (f: BasvuruFiltresi = {}) => useQuery({ queryKey: anahtar.basvuruListe(f), queryFn: () => api.basvuruListele(f) });
+export const useBasvuru = (no: string | null | undefined) =>
+  useQuery({ queryKey: anahtar.basvuru(no ?? ''), queryFn: () => api.basvuruGetir(no!), enabled: !!no });
+
+// ---------- Yazma ----------
+// Talep değişince: liste, detay, istatistik ve danışan listesindeki "açık talep" sayısı tazelenir.
+function useTalepTazele() {
+  const qc = useQueryClient();
+  return () => Promise.all([
+    qc.invalidateQueries({ queryKey: anahtar.talepler }),
+    qc.invalidateQueries({ queryKey: anahtar.istatistikler }),
+    qc.invalidateQueries({ queryKey: anahtar.danismanOgrencileri }),
+  ]);
+}
+
+export function useTalepOlustur() {
+  const tazele = useTalepTazele();
+  return useMutation({ mutationFn: (g: TalepOlusturGirdisi) => api.talepOlustur(g), onSuccess: tazele });
+}
+
+export function useTalepMesaj(id: string) {
+  const tazele = useTalepTazele();
+  return useMutation({ mutationFn: (metin: string) => api.talepMesajEkle(id, { metin }), onSuccess: tazele });
+}
+
+export function useTalepDurum(id: string) {
+  const tazele = useTalepTazele();
+  return useMutation({ mutationFn: ({ durum, not }: { durum: TalepDurumu; not?: string }) => api.talepDurumGuncelle(id, durum, not), onSuccess: tazele });
+}
+
+export function useTalepYonlendir(id: string) {
+  const tazele = useTalepTazele();
+  return useMutation({ mutationFn: (birim: string) => api.talepYonlendir(id, birim), onSuccess: tazele });
+}
+
+// ---------- Dijital başvurular ----------
+function useBasvuruTazele() {
+  const qc = useQueryClient();
+  return () => qc.invalidateQueries({ queryKey: anahtar.basvurular });
+}
+
+export function useBasvuruOlustur() {
+  const tazele = useBasvuruTazele();
+  return useMutation({ mutationFn: (g: BasvuruOlusturGirdisi) => api.basvuruOlustur(g), onSuccess: tazele });
+}
+
+export function useBasvuruGuncelle(no: string) {
+  const tazele = useBasvuruTazele();
+  return useMutation({ mutationFn: (g: BasvuruGuncelleGirdisi) => api.basvuruGuncelle(no, g), onSuccess: tazele });
+}
+
+export function useBasvuruKarar(no: string) {
+  const tazele = useBasvuruTazele();
+  return useMutation({ mutationFn: (g: KararGirdisi) => api.basvuruKarar(no, g), onSuccess: tazele });
+}
+
+// Kuyruktan toplu onay: seçilen dilekçeler sırayla onaylanır; biri hata verirse kalanlar sürer.
+export function useTopluOnay() {
+  const tazele = useBasvuruTazele();
+  return useMutation({
+    mutationFn: async (nolar: string[]) => {
+      const sonuc = { onaylanan: 0, hatali: [] as string[] };
+      for (const no of nolar) {
+        try { await api.basvuruKarar(no, { karar: 'onayla', not: '' }); sonuc.onaylanan++; } catch { sonuc.hatali.push(no); }
+      }
+      return sonuc;
+    },
+    onSettled: tazele,
+  });
+}
+
+export function useBasvuruGeriCek(no: string) {
+  const tazele = useBasvuruTazele();
+  return useMutation({ mutationFn: () => api.basvuruGeriCek(no), onSuccess: tazele });
+}
+
+export function useBasvuruIceAktar() {
+  const tazele = useBasvuruTazele();
+  return useMutation({ mutationFn: (s: IceAktarimSatiri[]) => api.basvuruIceAktar(s), onSuccess: tazele });
+}
+
+export const useDosyaYukle = () => useMutation({ mutationFn: (f: File) => api.dosyaYukle(f) });
+
+export function useRandevuOlustur() {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: (g: RandevuOlusturGirdisi) => api.randevuOlustur(g),
+    // Çakışma (409) olsa bile slotlar tazelenir ki dolan saat hemen görünsün.
+    onSettled: () => qc.invalidateQueries({ queryKey: anahtar.randevular }),
+  });
+}
+
+export function useRandevuIptal() {
+  const qc = useQueryClient();
+  return useMutation({ mutationFn: (id: string) => api.randevuIptal(id), onSuccess: () => qc.invalidateQueries({ queryKey: anahtar.randevular }) });
+}
+
+// Rol değişince her rol farklı veri görür. Tüm sorgular yalnızca "bayat" işaretlenir
+// (refetchType: 'none'), hemen yalnızca oturum yenilenir. Böylece ekrandan çıkmak
+// üzere olan eski rolün sayfası (ör. danışman paneli) yeni rolün çereziyle istek atıp
+// 403 almaz; yeni sayfa açılınca kendi verisini taze çeker.
+export function useRolDegistir() {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: (rol: Rol) => api.rolDegistir(rol),
+    onSuccess: async () => {
+      await qc.invalidateQueries({ refetchType: 'none' });
+      await qc.refetchQueries({ queryKey: anahtar.oturum });
+    },
+  });
+}
+
+export function useDemoSifirla() {
+  const qc = useQueryClient();
+  return useMutation({ mutationFn: api.demoSifirla, onSuccess: () => qc.invalidateQueries() });
+}
+
+// ---------- Danışman: görüşme kayıtları ----------
+// Görüşme eklenince danışan listesi de tazelenir (son görüşme günü ve takip sayısı değişir).
+function useGorusmeTazele() {
+  const qc = useQueryClient();
+  return () => Promise.all([
+    qc.invalidateQueries({ queryKey: anahtar.gorusmeler }),
+    qc.invalidateQueries({ queryKey: anahtar.danismanOgrencileri }),
+  ]);
+}
+export function useGorusmeEkle() {
+  const tazele = useGorusmeTazele();
+  return useMutation({ mutationFn: (g: GorusmeGirdisi) => api.gorusmeEkle(g), onSuccess: tazele });
+}
+export function useGorusmeGuncelle() {
+  const tazele = useGorusmeTazele();
+  return useMutation({ mutationFn: ({ id, ...g }: GorusmeGuncelleGirdisi & { id: string }) => api.gorusmeGuncelle(id, g), onSuccess: tazele });
+}
+
+export function useDanismanNotu(ogrenciNo: string) {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: (metin: string) => api.danismanNotuKaydet(ogrenciNo, metin),
+    onSuccess: () => qc.invalidateQueries({ queryKey: anahtar.danismanOgrencileri }),
+  });
+}

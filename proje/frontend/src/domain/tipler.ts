@@ -1,0 +1,460 @@
+// API sözleşmesinin TypeScript karşılığı. .NET tarafındaki DTO'lar
+// (backend/src/OgrenciDanismanlik.Application/Sozlesme/Dtolar.cs)
+// bu tiplerle birebir aynı alan adlarını taşır; ASP.NET Core varsayılan olarak
+// JSON'u camelCase yazdığı için C#'ta `OgrenciNo` → JSON'da `ogrenciNo` olur.
+// Tarihler ISO 8601 metin (C# DateTimeOffset) olarak taşınır.
+
+export type Rol = 'ogrenci' | 'danisman';
+
+export type TalepDurumu = 'alindi' | 'inceleniyor' | 'yonlendirildi' | 'yanit-bekleniyor' | 'cozuldu' | 'kapandi';
+export type Oncelik = 'normal' | 'yuksek' | 'acil';
+export type IletisimTercihi = 'sistem' | 'eposta' | 'telefon';
+export type GorusmeTuru = 'yuzyuze' | 'cevrimici';
+export type IkonAdi = string;
+
+export interface Baglanti {
+  ad: string;
+  url: string;
+}
+
+export interface Kategori {
+  id: string;
+  ad: string;
+  ikon: IkonAdi;
+  birim: string;
+  slaGun: number;
+  ozet: string;
+  anahtar: string[];
+  adimlar: string[];
+  belgeler: string[];
+  gizli?: boolean;
+  selfServis?: string;
+  baglantilar?: Baglanti[]; // konuyla ilgili resmî üniversite sayfaları / sistemleri
+}
+
+export interface Sss {
+  id: string;
+  kategoriId: string;
+  soru: string;
+  cevap: string;
+}
+
+export interface Duyuru {
+  id: string;
+  tur: 'takvim' | 'duyuru';
+  tarih: string;
+  baslik: string;
+  ozet: string;
+}
+
+export interface Ogrenci {
+  no: string;
+  ad: string;
+  bolum: string;
+  sinif: number;
+  gano: number;
+  akts: number;
+  basarisizDers: number;
+  devamsizlikUyari: number;
+  sonGorusmeGun: number;
+  danismanId: string;
+  eposta: string;
+}
+
+// OBİS'ten okunan bu dönemin ders kaydı durumu (danışman onayı OBİS'te verilir).
+export type DersKaydiDurumu = 'onayli' | 'onay-bekliyor' | 'kayit-yok';
+
+export interface DanisanOgrenci extends Ogrenci {
+  acikTalep: number;
+  dersKaydi: DersKaydiDurumu;
+  kayitliAkts: number;      // bu dönem kayıtlı AKTS (OBİS)
+  takipBekleyen: number;    // tamamlanmamış görüşme takibi ve sonuçlanmamış yönlendirme sayısı
+  danismanNotu?: DanismanNotu; // danışmanın öğrenci hakkındaki kalıcı notu (yalnızca danışman görür)
+}
+
+export interface DanismanNotu { metin: string; guncelleme: string }
+
+// Danışmanın tuttuğu görüşme kaydı. Yalnızca danışman görür; öğrenciye gösterilmez.
+export type GorusmeKanali = 'yuz-yuze' | 'cevrimici' | 'telefon' | 'eposta';
+export interface Yonlendirme { birim: string; durum: 'bekliyor' | 'sonuclandi'; sonuc?: string }
+export interface Gorusme {
+  id: string;
+  ogrenciNo: string;
+  ogrenciAd: string;
+  tarih: string;
+  kanal: GorusmeKanali;
+  kategoriId: string;
+  not: string;
+  kararlar: string;
+  takipTarihi?: string;
+  takipTamam?: boolean;
+  yonlendirme?: Yonlendirme;
+  randevuId?: string;
+  yazan: string;
+}
+export interface GorusmeGirdisi {
+  ogrenciNo: string;
+  tarih?: string;
+  kanal: GorusmeKanali;
+  kategoriId: string;
+  not: string;
+  kararlar?: string;
+  takipTarihi?: string;
+  yonlendirmeBirim?: string;
+  randevuId?: string;
+}
+export interface GorusmeGuncelleGirdisi { takipTamam?: boolean; yonlendirmeSonuc?: string }
+
+export interface OfisSaati {
+  gun: number; // 1 = Pazartesi … 5 = Cuma
+  bas: string; // "10:00"
+  bit: string;
+}
+
+export interface Danisman {
+  id: string;
+  ad: string;
+  bolum: string;
+  ofis: string;
+  eposta: string;
+  ofisSaatleri: OfisSaati[];
+}
+
+// Giriş ekranındaki demo hesaplar. Gerçek sistemde giriş Selçuk Merkezi Giriş (SSO) ile yapılır.
+export interface GirisSecenekleri {
+  ogrenciler: { no: string; ad: string; bolum: string; sinif: number }[];
+  danismanlar: { id: string; ad: string; bolum: string }[];
+}
+
+export interface GirisGirdisi {
+  rol: Rol;
+  kimlik: string; // öğrenci no ya da danışman kimliği
+}
+
+export interface Oturum {
+  rol: Rol;
+  ogrenci?: Ogrenci | null; // danışman oturumunda yok
+  danisman: Danisman;
+}
+
+export interface Ek {
+  ad: string;
+  boyut: number;
+  tur?: string;
+}
+
+export interface GecmisKaydi {
+  zaman: string;
+  tur: 'durum' | 'yonlendirme' | 'not';
+  durum?: TalepDurumu;
+  metin: string;
+  yazar: string;
+}
+
+export interface Mesaj {
+  id: string;
+  zaman: string;
+  yazar: 'ogrenci' | 'danisman' | 'birim';
+  yazarAd: string;
+  metin: string;
+}
+
+export interface Talep {
+  id: string;
+  ogrenciNo: string;
+  ogrenciAd: string;
+  kategoriId: string;
+  baslik: string;
+  aciklama: string;
+  oncelik: Oncelik;
+  durum: TalepDurumu;
+  gizli: boolean;
+  iletisim: IletisimTercihi;
+  ekler: Ek[];
+  atananBirim: string;
+  olusturma: string;
+  guncelleme: string;
+  slaBitis: string;
+  gecmis: GecmisKaydi[];
+  mesajlar: Mesaj[];
+}
+
+export interface TalepFiltresi {
+  kapsam?: 'benim' | 'danisman';
+  durum?: TalepDurumu | 'acik' | 'kapali';
+  kategoriId?: string;
+  arama?: string;
+}
+
+export interface TalepOlusturGirdisi {
+  kategoriId: string;
+  baslik: string;
+  aciklama: string;
+  oncelik: Oncelik;
+  iletisim: IletisimTercihi;
+  gizli: boolean;
+  ekler: Ek[];
+}
+
+export interface Slot {
+  bas: string;
+  dolu: boolean;
+}
+
+export interface SlotGunu {
+  tarih: string; // YYYY-MM-DD
+  slotlar: Slot[];
+}
+
+export interface RandevuSlotlari {
+  danisman: Danisman;
+  gunler: SlotGunu[];
+}
+
+export interface Randevu {
+  id: string;
+  danismanId: string;
+  ogrenciNo: string;
+  ogrenciAd: string;
+  bas: string;
+  sureDk: number;
+  kategoriId: string;
+  not: string;
+  tur: GorusmeTuru;
+  durum: 'onaylandi' | 'iptal';
+  olusturma: string;
+}
+
+export interface RandevuOlusturGirdisi {
+  bas: string;
+  kategoriId: string;
+  not: string;
+  tur: GorusmeTuru;
+}
+
+export interface Istatistikler {
+  toplamTalep: number;
+  cozulen: number;
+  acikTalep: number;
+  ortIlkYanitSaat: number;
+  kategoriSayisi: number;
+  birimSayisi: number;
+  randevu: number;
+}
+
+// ---------- Dijital dilekçe ve formlar ----------
+// Kâğıtta kalan her resmî işlem (ders ekleme, kayıt dondurma, mazeret sınavı…) bir
+// "form tanımı"dır: hangi bilgiler istenir, hangi belgeler eklenir, kimler onaylar,
+// süre kuralı nedir ve hangi fakültelerin hangi kâğıt formlarının yerine geçer.
+
+export type FormAlanTuru = 'metin' | 'uzunMetin' | 'tarih' | 'secim' | 'sayi' | 'iban' | 'dersler';
+
+export interface FormAlani {
+  id: string;
+  etiket: string;
+  tur: FormAlanTuru;
+  zorunlu?: boolean;
+  secenekler?: string[]; // tur = 'secim'
+  enFazla?: number;      // tur = 'dersler': en çok satır
+  ipucu?: string;
+}
+
+export interface FormEki {
+  id: string;
+  ad: string;
+  zorunlu: boolean;
+  aciklama?: string;
+}
+
+export type OnayRolu = 'danisman' | 'birim';
+
+export interface OnayAdimiTanimi {
+  ad: string;
+  rol: OnayRolu;
+}
+
+// 'sonra': alandaki tarihten itibaren en geç N iş günü içinde başvurulur (not itirazı).
+// 'once' : alandaki tarihten en az N takvim günü önce başvurulur (staj).
+export interface SureKurali {
+  alanId: string;
+  gun: number;
+  yon: 'sonra' | 'once';
+  metin: string;
+}
+
+export interface KaynakForm {
+  birim: string;
+  kod: string;
+  ad: string;
+  url: string;
+  danismanImzasi: boolean;
+}
+
+export type FormGrubu = 'Ders ve kayıt' | 'Sınav ve not' | 'Kayıt durumu' | 'Staj ve değişim' | 'Ücret ve belge' | 'Genel';
+
+export interface FormTanimi {
+  id: string;
+  ad: string;
+  grup: FormGrubu;
+  ozet: string;
+  // basvuru: bu sistemden dijital başvuru. harici: işlem zaten başka bir resmî sistemde
+  // dijital yapılıyor (OBİS onayı, e-Devlet belgesi); aynı veriyi ikinci kez girdirmeyiz.
+  yontem: 'basvuru' | 'harici';
+  hariciUrl?: string;
+  hariciNot?: string;
+  alanlar: FormAlani[];
+  ekler: FormEki[];
+  onayZinciri: OnayAdimiTanimi[];
+  sure?: SureKurali;
+  kosul?: { ganoEnAz: number; metin: string };
+  dayanak?: string;
+  gizli?: boolean;
+  kaynakFormlar: KaynakForm[];
+}
+
+export type FormDegeri = string | string[];
+export type FormDegerleri = Record<string, FormDegeri>;
+
+export interface Dosya {
+  id: string;
+  ad: string;
+  boyut: number;
+  tur: string;
+  sha256: string;
+  yukleme: string;
+}
+
+export interface BasvuruEki {
+  ekId: string; // form tanımındaki ek kimliği; kâğıt kayıtta 'dilekce'
+  dosya: Dosya;
+}
+
+export type BasvuruDurumu = 'onayda' | 'duzeltme' | 'onaylandi' | 'reddedildi' | 'geri-cekildi';
+export type AdimDurumu = 'sirada' | 'bekliyor' | 'onaylandi' | 'reddedildi' | 'iade';
+export type BasvuruKanali = 'sistem' | 'kagit' | 'eposta' | 'ice-aktarim';
+
+export interface OnayKarari {
+  yazar: string;
+  zaman: string;
+  not: string;
+  kararNo?: string;
+}
+
+export interface OnayAdimi {
+  sira: number;
+  ad: string;
+  rol: OnayRolu;
+  durum: AdimDurumu;
+  karar?: OnayKarari;
+}
+
+// Başvuru anındaki öğrenci bilgisi (OBİS'ten). Dilekçe sonradan değişmesin diye kopyalanır.
+export interface OgrenciOzeti {
+  no: string;
+  ad: string;
+  bolum: string;
+  sinif: number;
+  gano: number;
+  eposta: string;
+  danismanAd: string;
+}
+
+export interface BasvuruGecmisi {
+  zaman: string;
+  metin: string;
+  yazar: string;
+}
+
+export interface Basvuru {
+  no: string;
+  formId: string;
+  formAd: string;
+  ogrenci: OgrenciOzeti;
+  degerler: FormDegerleri;
+  ekler: BasvuruEki[];
+  adimlar: OnayAdimi[];
+  durum: BasvuruDurumu;
+  kanal: BasvuruKanali;
+  gizli: boolean;
+  sonTarih?: string;
+  dogrulamaKodu: string;
+  olusturma: string;
+  guncelleme: string;
+  gecmis: BasvuruGecmisi[];
+}
+
+export interface BasvuruFiltresi {
+  durum?: BasvuruDurumu | 'acik' | 'kapali' | 'onayimda';
+  ogrenciNo?: string;
+}
+
+export interface BasvuruOlusturGirdisi {
+  formId: string;
+  degerler: FormDegerleri;
+  ekler: { ekId: string; dosyaId: string }[];
+  // Yalnızca danışman: kâğıtla ya da e-postayla gelmiş başvuruyu öğrenci adına kaydeder.
+  ogrenciNo?: string;
+  kanal?: BasvuruKanali;
+}
+
+export interface BasvuruGuncelleGirdisi {
+  degerler: FormDegerleri;
+  ekler: { ekId: string; dosyaId: string }[];
+}
+
+export interface KararGirdisi {
+  karar: 'onayla' | 'reddet' | 'iade';
+  not: string;
+  kararNo?: string;
+}
+
+export interface IceAktarimSatiri {
+  ogrenciNo: string;
+  formId: string;
+  degerler: FormDegerleri;
+}
+
+export interface IceAktarimSonucu {
+  eklenen: string[];
+  hatalar: { satir: number; mesaj: string }[];
+}
+
+// Arayüzün veri kaynağından beklediği her şey. mock ve http adaptörleri bu
+// arayüzü uygular; TypeScript eksik ya da yanlış imzalı fonksiyonu derlemede yakalar.
+export interface DanismanlikApi {
+  oturum(): Promise<Oturum | null>; // null: giriş yapılmamış
+  girisSecenekleri(): Promise<GirisSecenekleri>;
+  giris(girdi: GirisGirdisi): Promise<Oturum>;
+  cikis(): Promise<void>;
+  rolDegistir(rol: Rol): Promise<{ rol: Rol }>; // yalnızca demo ve testler: o rolün varsayılan hesabıyla giriş
+  kategoriler(): Promise<Kategori[]>;
+  sss(): Promise<Sss[]>;
+  duyurular(): Promise<Duyuru[]>;
+  talepListele(filtre?: TalepFiltresi): Promise<Talep[]>;
+  talepGetir(id: string): Promise<Talep>;
+  talepOlustur(girdi: TalepOlusturGirdisi): Promise<Talep>;
+  talepMesajEkle(id: string, govde: { metin: string }): Promise<Talep>;
+  talepDurumGuncelle(id: string, durum: TalepDurumu, not?: string): Promise<Talep>;
+  talepYonlendir(id: string, birim: string): Promise<Talep>;
+  randevuSlotlari(secenek?: { gunSayisi?: number }): Promise<RandevuSlotlari>;
+  randevuOlustur(girdi: RandevuOlusturGirdisi): Promise<Randevu>;
+  randevuListele(secenek?: { kapsam?: 'benim' | 'danisman' }): Promise<Randevu[]>;
+  randevuIptal(id: string): Promise<Randevu>;
+  danismanOgrencileri(): Promise<DanisanOgrenci[]>;
+  danismanNotuKaydet(ogrenciNo: string, metin: string): Promise<DanismanNotu | null>; // boş metin notu siler
+  gorusmeListele(filtre?: { ogrenciNo?: string }): Promise<Gorusme[]>;
+  gorusmeEkle(girdi: GorusmeGirdisi): Promise<Gorusme>;
+  gorusmeGuncelle(id: string, girdi: GorusmeGuncelleGirdisi): Promise<Gorusme>;
+  istatistikler(): Promise<Istatistikler>;
+  formlar(): Promise<FormTanimi[]>;
+  basvuruListele(filtre?: BasvuruFiltresi): Promise<Basvuru[]>;
+  basvuruGetir(no: string): Promise<Basvuru>;
+  basvuruOlustur(girdi: BasvuruOlusturGirdisi): Promise<Basvuru>;
+  basvuruGuncelle(no: string, girdi: BasvuruGuncelleGirdisi): Promise<Basvuru>;
+  basvuruKarar(no: string, girdi: KararGirdisi): Promise<Basvuru>;
+  basvuruGeriCek(no: string): Promise<Basvuru>;
+  basvuruIceAktar(satirlar: IceAktarimSatiri[]): Promise<IceAktarimSonucu>;
+  dosyaYukle(dosya: File): Promise<Dosya>;
+  dosyaIndir(id: string): Promise<Blob>;
+  demoSifirla(): Promise<boolean>;
+}

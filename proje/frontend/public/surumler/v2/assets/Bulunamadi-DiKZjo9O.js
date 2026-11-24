@@ -1,0 +1,2 @@
+import{j as e,k as t,t as n}from"./GeriBildirim-B8e6NfWZ.js";import{s as r}from"./Illustrasyonlar-CPUUMA--.js";var i=t();function a(){return(0,i.jsxs)(`div`,{className:`kap sayfa-govde`,children:[(0,i.jsx)(`title`,{children:`Sayfa bulunamadı`}),(0,i.jsx)(`div`,{className:`kart`,children:(0,i.jsx)(n,{gorsel:(0,i.jsx)(r,{}),baslik:`Aradığın sayfa bulunamadı`,metin:`Bağlantı eski ya da hatalı olabilir.`,children:(0,i.jsx)(e,{className:`btn btn--mavi`,to:`/`,children:`Ana sayfaya dön`})})})]})}export{a as default};
+//# sourceMappingURL=Bulunamadi-DiKZjo9O.js.map

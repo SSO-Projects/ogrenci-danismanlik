@@ -1,0 +1,62 @@
+/* Tasarım token'ları — tüm renk, ölçü ve gölgeler yalnızca burada tanımlanır.
+   Palet selcuk.edu.tr'nin kurumsal renk dosyasından (selcuk-colors.css) alınmıştır. */
+
+:root {
+  /* Kurumsal */
+  --sari: #ffc90d;
+  --sari-koyu: #f0b800;
+  --sari-acik: #fff6d6;
+  --mavi: #1c458b;
+  --mavi-koyu: #0d2d5e;
+  --mavi-acik: #e8eef8;
+  --lacivert: #0a1628;
+  --nav: #153165;            /* #0e1d3f ile #1c458b'nin %50 karışımı — Selçuk ana sayfa navbarı */
+  --footer: #0f172a;
+  --footer-alt: #0a1120;
+
+  /* Metin (WCAG AA, beyaz / #f8fafc üstünde) */
+  --metin: #1e293b;
+  --metin-govde: #334155;
+  --metin-soluk: #475569;
+  --metin-ince: #64748b;
+
+  /* Yüzeyler */
+  --zemin: #f8fafc;
+  --zemin-2: #f0f4f8;
+  --kart: #ffffff;
+  --cizgi: #e2e8f0;
+  --cizgi-koyu: #cbd5e1;
+
+  /* Durum tonları: [metin, zemin] */
+  --bilgi: #1d4ed8;    --bilgi-z: #dbeafe;
+  --basari: #15803d;   --basari-z: #dcfce7;
+  --uyari: #a16207;    --uyari-z: #fef3c7;
+  --turuncu: #c2410c;  --turuncu-z: #ffedd5;
+  --tehlike: #b91c1c;  --tehlike-z: #fee2e2;
+  --mor: #6d28d9;      --mor-z: #ede9fe;
+  --notr: #475569;     --notr-z: #f1f5f9;
+
+  /* Tipografi */
+  --font: 'Montserrat', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --fs-xs: 0.75rem;
+  --fs-sm: 0.8125rem;
+  --fs-md: 0.9375rem;
+  --fs-lg: 1.125rem;
+  --fs-xl: 1.5rem;
+  --fs-2xl: clamp(1.75rem, 1.2rem + 2vw, 2.5rem);
+  --fs-3xl: clamp(2rem, 1.3rem + 3vw, 3.25rem);
+
+  /* Ölçü */
+  --kap: 1240px;
+  --bosluk: 16px;
+  --r-sm: 6px;
+  --r: 10px;
+  --r-lg: 16px;
+  --golge-sm: 0 1px 2px rgba(15, 23, 42, .06), 0 1px 3px rgba(15, 23, 42, .08);
+  --golge: 0 12px 32px -12px rgba(13, 45, 94, .28);
+  --golge-lg: 0 24px 60px -20px rgba(10, 22, 40, .45);
+  --gecis: 180ms cubic-bezier(.2, .7, .3, 1);
+
+  /* Selçuklu yıldızı deseni (8 köşe) — hero ve bantlarda çok düşük opaklıkla */
+  --desen: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='88' height='88' viewBox='0 0 88 88'%3E%3Cg fill='none' stroke='%23ffffff' stroke-opacity='.07'%3E%3Crect x='24' y='24' width='40' height='40'/%3E%3Crect x='24' y='24' width='40' height='40' transform='rotate(45 44 44)'/%3E%3Ccircle cx='44' cy='44' r='9'/%3E%3Cpath d='M0 44h8M80 44h8M44 0v8M44 80v8'/%3E%3C/g%3E%3C/svg%3E");
+}

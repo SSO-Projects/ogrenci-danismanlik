@@ -1,0 +1,469 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>SELBİS | Selçuk Üniversitesi Merkezi Giriş Sistemi</title>
+  <meta name="description" content="Selçuk Üniversitesi Merkezi Giriş Sistemi (SELBİS). Öğrenci ve personel dijital servislerine, e-belge ve kütüphane sistemlerine tek noktadan güvenli giriş yapın." />
+  <link rel="preload" href="/assets/css/common.css?v=20261001044102" as="style" />
+  <link rel="preload" href="/assets/css/home.css?v=20261001044102" as="style" />
+  <link rel="stylesheet" href="/assets/css/common.css?v=20261001044102" />
+  <link rel="stylesheet" href="/assets/css/home.css?v=20261001044102" />
+  <link rel="apple-touch-icon" sizes="57x57" href="https://www.selcuk.edu.tr/favicon/apple-icon-57x57.png">
+  <link rel="apple-touch-icon" sizes="60x60" href="https://www.selcuk.edu.tr/favicon/apple-icon-60x60.png">
+  <link rel="apple-touch-icon" sizes="72x72" href="https://www.selcuk.edu.tr/favicon/apple-icon-72x72.png">
+  <link rel="apple-touch-icon" sizes="76x76" href="https://www.selcuk.edu.tr/favicon/apple-icon-76x76.png">
+  <link rel="apple-touch-icon" sizes="114x114" href="https://www.selcuk.edu.tr/favicon/apple-icon-114x114.png">
+  <link rel="apple-touch-icon" sizes="120x120" href="https://www.selcuk.edu.tr/favicon/apple-icon-120x120.png">
+  <link rel="apple-touch-icon" sizes="144x144" href="https://www.selcuk.edu.tr/favicon/apple-icon-144x144.png">
+  <link rel="apple-touch-icon" sizes="152x152" href="https://www.selcuk.edu.tr/favicon/apple-icon-152x152.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="https://www.selcuk.edu.tr/favicon/apple-icon-180x180.png">
+  <link rel="icon" type="image/svg+xml" href="/assets/img/selcuk-logo.svg">
+</head>
+<body>
+
+  <div id="topLoader" class="top-loader"></div>
+
+
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a href="/" class="header-brand">
+        <img src="/assets/img/selcuk-logo.svg" alt="Selçuk Üniversitesi" class="brand-logo" />
+        <div class="brand-text">
+          <span class="brand-title">SELBİS</span>
+          <span class="brand-subtitle" data-i18n="brand_sub">Bilgi Sistemi</span>
+        </div>
+      </a>
+      <div class="topbar-actions" style="display: flex; align-items: center; gap: 12px;">
+        <div class="lang-dropdown-wrap">
+          <button type="button" class="lang-dropdown-btn" onclick="toggleLangDropdown(event)" id="langDropdownBtn" title="Language / Dil Değiştir">
+            <div class="lang-btn-inner" id="langBtnInner"></div>
+            <svg class="lang-chevron" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"></polyline></svg>
+          </button>
+          <div class="lang-dropdown-menu" id="langDropdownMenu" style="display: none;"></div>
+        </div>
+        <a class="btn btn-primary" href="/auth/login?returnUrl=/panel" data-i18n="login_btn">Giriş Yap</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+  <!-- Hero Section - Next-Gen Layout -->
+  <section class="hero">
+    <div class="container hero-container-split">
+      <div class="hero-content">
+        <h1 class="hero-title">
+          <span data-i18n="hero_title_1">Tüm Üniversite Hizmetlerine</span><br><span class="hero-title-gradient" data-i18n="hero_title_highlight">Tek Noktadan</span> <span data-i18n="hero_title_2">Erişin</span>
+        </h1>
+        <p class="hero-desc" data-i18n="hero_desc">
+          Öğrenci bilgi sistemi, elektronik belge yönetimi, kütüphane ve daha birçok dijital hizmete kurum kimliğiniz ile güvenli bir şekilde ulaşın.
+        </p>
+
+        <!-- Feature Micro Pillars -->
+        <div class="hero-micro-features">
+          <span class="micro-feat-item">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            <span data-i18n="hero_micro_1">Merkezi Güvenlik</span>
+          </span>
+          <span class="micro-feat-item">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="5" y="2" width="14" height="20" rx="2" ry="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>
+            <span data-i18n="hero_micro_2">Mobil &amp; Masaüstü Uyum</span>
+          </span>
+          <span class="micro-feat-item">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+            <span data-i18n="hero_micro_3">Tek Tıkla Erişim</span>
+          </span>
+        </div>
+
+        <div class="hero-actions">
+          <a class="btn btn-primary btn-lg" href="/auth/login?returnUrl=/panel">
+            <span data-i18n="btn_login">Sisteme Giriş Yap</span>
+            <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"></path></svg>
+          </a>
+          <a class="btn btn-outline btn-lg" href="/rehber" data-i18n="btn_help_guide">
+            Destek & Yardım Rehberi
+          </a>
+          <a class="btn btn-outline btn-lg" href="/egitimler" data-i18n="btn_training_vids">
+            Eğitim Videoları
+          </a>
+        </div>
+
+        <!-- Glassmorphism Stats Row -->
+        <div class="hero-stats-row">
+          <div class="hero-stat-card">
+            <span class="hero-stat-number" id="activeServiceCountSpan">39</span>
+            <span class="hero-stat-label" data-i18n="active_services_suffix">Aktif Servis</span>
+          </div>
+          <div class="hero-stat-divider"></div>
+          <div class="hero-stat-card">
+            <span class="hero-stat-number" id="totalGuideCountSpan">34</span>
+            <span class="hero-stat-label" data-i18n="total_guides_suffix">Yardım Rehberi</span>
+          </div>
+          <div class="hero-stat-divider"></div>
+          <div class="hero-stat-card">
+            <span class="hero-stat-number" id="totalTrainingCountSpan">26</span>
+            <span class="hero-stat-label" data-i18n="total_trainings_suffix">Eğitim Videosu</span>
+          </div>
+          <div class="hero-stat-divider"></div>
+          <div class="hero-stat-card">
+            <span class="hero-stat-number" data-i18n="languages_count_num">2</span>
+            <span class="hero-stat-label" data-i18n="languages_count">Dil Desteği</span>
+          </div>
+        </div>
+      </div>
+      
+      <div class="hero-visual">
+        <div class="hero-ambient-glow"></div>
+        <div class="visual-card-wrap">
+          <div class="mockup-header">
+            <div class="mockup-dots">
+              <span class="mockup-dot red"></span>
+              <span class="mockup-dot yellow"></span>
+              <span class="mockup-dot green"></span>
+            </div>
+            <span class="mockup-title">selbis.selcuk.edu.tr</span>
+            <span class="mockup-status-pill">
+              <span class="status-pulse-dot"></span>
+              Aktif
+            </span>
+          </div>
+          <div class="mockup-body">
+            <div class="mockup-sso-badge">
+              <span class="sso-glow"></span>
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0110 0v4"/></svg>
+            </div>
+            <h3 class="mockup-sso-title" data-i18n="mockup_sso_title">Tek Şifre, Güvenli Giriş</h3>
+            <div class="mockup-fields">
+              <div class="mockup-field"></div>
+              <div class="mockup-field short"></div>
+            </div>
+            <div class="mockup-services-grid">
+              <div class="mockup-service"><span class="m-icon">🎓</span><span class="m-txt">OBS</span></div>
+              <div class="mockup-service"><span class="m-icon">📂</span><span class="m-txt">EBYS</span></div>
+              <div class="mockup-service"><span class="m-icon">📚</span><span class="m-txt">Kütüphane</span></div>
+              <div class="mockup-service"><span class="m-icon">🛡️</span><span class="m-txt">SAGİS</span></div>
+            </div>
+          </div>
+        </div>
+        <div class="floating-badge badge-1">
+          <span class="fb-icon">🔒</span>
+          <span data-i18n="floating_badge_1">Güvenli</span>
+        </div>
+        <div class="floating-badge badge-2">
+          <span class="fb-icon">⚡</span>
+          <span data-i18n="floating_badge_2">Anında Erişim</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="features">
+    <div class="container features-grid">
+      <div class="feature-card">
+        <div class="feature-icon-wrap">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0110 0v4"/></svg>
+        </div>
+        <h2 data-i18n="feat_1_title">Güvenli Kimlik Doğrulama</h2>
+        <p data-i18n="feat_1_desc">Kurum merkezi giriş altyapısı ile kimlik bilgileriniz merkezi olarak doğrulanır ve şifreniz yalnızca tek noktada korunur.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon-wrap">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+        </div>
+        <h2 data-i18n="feat_2_title">Kişiselleştirilmiş Panel</h2>
+        <p data-i18n="feat_2_desc">Rolünüze (öğrenci, personel vb.) özel tahsis edilmiş dijital servisler otomatik olarak panelinizde listelenir.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon-wrap">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+        </div>
+        <h2 data-i18n="feat_3_title">Hızlı ve Kolay Erişim</h2>
+        <p data-i18n="feat_3_desc">En çok kullandığınız favori servislerinizi işaretleyerek tüm sistemlere her zaman tek tıkla erişim sağlayın.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ Section (SEO & GEO) -->
+  <section class="faq-section" id="faq">
+    <div class="container">
+      <div class="faq-header">
+        <h2 class="faq-title" data-i18n="faq_title">Sıkça Sorulan Sorular (SSS)</h2>
+        <p class="faq-subtitle" data-i18n="faq_subtitle">SELBİS (Selçuk Üniversitesi Bilgi Sistemi) hakkında merak edilen tüm detaylar ve kullanım rehberi.</p>
+      </div>
+
+      <div class="faq-container">
+        <div class="faq-item">
+          <details open>
+            <summary>
+              <span data-i18n="faq_q1">SELBİS Nedir?</span>
+              <svg class="faq-icon-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"></polyline></svg>
+            </summary>
+            <div class="faq-answer" data-i18n="faq_a1">
+              <strong>SELBİS (Selçuk Üniversitesi Bilgi Sistemi)</strong>, Selçuk Üniversitesi'nin tüm öğrencileri, akademik ve idari personeli için geliştirilmiş merkezi portal ve kimlik doğrulama altyapısıdır. SELBİS sayesinde tüm dijital platformlara tek bir kullanıcı adı ve şifre ile güvenli şekilde erişim sağlanır.
+            </div>
+          </details>
+        </div>
+
+        <div class="faq-item">
+          <details>
+            <summary>
+              <span data-i18n="faq_q2">SELBİS Ne İşe Yarar ve Hangi Kolaylıkları Sağlar?</span>
+              <svg class="faq-icon-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"></polyline></svg>
+            </summary>
+            <div class="faq-answer" data-i18n="faq_a2">
+              SELBİS, kullanıcıların her üniversite yazılımı için ayrı şifre hatırlama zorunluluğunu ortadan kaldırır (Single Sign-On / SSO). Kullanıcılara özel kişiselleştirilmiş panel sunar, favori servisleri düzenleme imkanı verir, kurum içi eğitim videolarına ve kullanım rehberlerine tek noktadan erişim sağlar.
+            </div>
+          </details>
+        </div>
+
+        <div class="faq-item">
+          <details>
+            <summary>
+              <span data-i18n="faq_q3">SELBİS Üzerinden Hangi Hizmet ve Sistemlere Erişilebilir?</span>
+              <svg class="faq-icon-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"></polyline></svg>
+            </summary>
+            <div class="faq-answer" data-i18n="faq_a3">
+              SELBİS üzerinden <strong>Öğrenci Bilgi Sistemi (OBS)</strong>, <strong>Elektronik Belge Yönetim Sistemi (EBYS)</strong>, <strong>Kurum İçi Eğitim Videoları</strong>, <strong>Destek & Yardım Rehberleri</strong> ve kurum içi entegre dijital uygulamalara erişebilirsiniz.
+            </div>
+          </details>
+        </div>
+
+        <div class="faq-item">
+          <details>
+            <summary>
+              <span data-i18n="faq_q4">SELBİS'e Nasıl Giriş Yapılır?</span>
+              <svg class="faq-icon-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"></polyline></svg>
+            </summary>
+            <div class="faq-answer" data-i18n="faq_a4">
+              Selçuk Üniversitesi kurumsal e-posta adresiniz (<code>@selcuk.edu.tr</code> veya <code>@ogr.selcuk.edu.tr</code>) ve e-posta şifreniz ile ya da <strong>e-Devlet Kapısı (SSO)</strong> üzerinden <code>selbis.selcuk.edu.tr</code> adresindeki Tek Şifre ekranından güvenle giriş yapabilirsiniz.
+            </div>
+          </details>
+        </div>
+
+        <div class="faq-item">
+          <details>
+            <summary>
+              <span data-i18n="faq_q5">SELBİS Şifremi Unuttum veya Değiştirmek İstiyorum, Ne Yapmalıyım?</span>
+              <svg class="faq-icon-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"></polyline></svg>
+            </summary>
+            <div class="faq-answer" data-i18n="faq_a5">
+              Kurumsal şifrenizi yenilemek için;<br>
+              • <strong>Personellerimiz:</strong> <a href="https://mailparola.selcuk.edu.tr/" target="_blank" rel="noopener" style="color:var(--selcuk-blue); font-weight:600;">mailparola.selcuk.edu.tr</a> adresinden,<br>
+              • <strong>Öğrencilerimiz:</strong> <a href="https://obis.selcuk.edu.tr/Home/OgrSifreUnuttum" target="_blank" rel="noopener" style="color:var(--selcuk-blue); font-weight:600;">obis.selcuk.edu.tr (Şifremi Unuttum)</a> adresinden şifrelerini anında yenileyebilirler.
+            </div>
+          </details>
+        </div>
+
+        <div class="faq-item">
+          <details>
+            <summary>
+              <span data-i18n="faq_q6">SELBİS panelimde erişmem gereken bir servisi göremiyorum, ne yapmalıyım?</span>
+              <svg class="faq-icon-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"></polyline></svg>
+            </summary>
+            <div class="faq-answer" data-i18n="faq_a6">
+              SELBİS panelindeki servisler kullanıcı rolünüze (Öğrenci, Akademik Personel, İdari Personel) göre otomatik tanımlanır. Yetkiniz dahilinde olan ancak görünmeyen bir servis için <a href="https://destek.selcuk.edu.tr/" target="_blank" rel="noopener" style="color:var(--selcuk-blue); font-weight:600;">destek.selcuk.edu.tr</a> (Bilgi İşlem Yardım Masası) adresi üzerinden rol güncellenmesi talep edebilirsiniz.
+            </div>
+          </details>
+        </div>
+
+        <div class="faq-item">
+          <details>
+            <summary>
+              <span data-i18n="faq_q7">SELBİS'te favori servislerimi nasıl eklerim ve düzenlerim?</span>
+              <svg class="faq-icon-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"></polyline></svg>
+            </summary>
+            <div class="faq-answer" data-i18n="faq_a7">
+              Panelinizde yer alan servis kartlarının sağ üst köşesindeki <strong>Yıldız (⭐)</strong> simgesine tıklayarak ilgili servisi "Favorilerim" alanına ekleyebilir veya çıkararak hızlı erişim listenizi kişiselleştirebilirsiniz.
+            </div>
+          </details>
+        </div>
+
+        <div class="faq-item">
+          <details>
+            <summary>
+              <span data-i18n="faq_q8">Ortak kullanım alanlarındaki (Kütüphane/Laboratuvar) bilgisayarlarda SELBİS kullanırken nelere dikkat etmeliyim?</span>
+              <svg class="faq-icon-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"></polyline></svg>
+            </summary>
+            <div class="faq-answer" data-i18n="faq_a8">
+              Ortak kullanılan bilgisayarlarda işleminiz bittiğinde sağ üst köşedeki <strong>"Güvenli Çıkış"</strong> butonuna basarak oturumunuzu sonlandırmalı ve tarayıcı sekmelerini kapatmalısınız. Şifrenizi tarayıcıya kaydetmemeniz önerilir.
+            </div>
+          </details>
+        </div>
+
+        <div class="faq-item">
+          <details>
+            <summary>
+              <span data-i18n="faq_q9">SELBİS'e aynı anda birden fazla cihazdan giriş yapılabilir mi?</span>
+              <svg class="faq-icon-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"></polyline></svg>
+            </summary>
+            <div class="faq-answer" data-i18n="faq_a9">
+              Evet, SELBİS SSO altyapısı sayesinde aynı kurumsal hesap ile hem mobil hem masaüstü cihazlarınızdan güvenle oturum açabilirsiniz.
+            </div>
+          </details>
+        </div>
+
+        <div class="faq-item">
+          <details>
+            <summary>
+              <span data-i18n="faq_q10">SELBİS'e kampüs dışından (evden veya mobilden) erişim için VPN gerekli midir?</span>
+              <svg class="faq-icon-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"></polyline></svg>
+            </summary>
+            <div class="faq-answer" data-i18n="faq_a10">
+              Hayır. SELBİS mobil uyumlu (responsive) ve bulut hazır yapıda tasarlandığı için herhangi bir VPN kurulumuna gerek kalmadan akıllı telefon, tablet ve bilgisayarlardan <code>selbis.selcuk.edu.tr</code> adresi üzerinden doğrudan erişilebilir.
+            </div>
+          </details>
+        </div>
+
+        <div class="faq-item">
+          <details>
+            <summary>
+              <span data-i18n="faq_q11">SELBİS üzerindeki Kurum İçi Eğitim Videolarını nereden izleyebilirim?</span>
+              <svg class="faq-icon-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"></polyline></svg>
+            </summary>
+            <div class="faq-answer" data-i18n="faq_a11">
+              Portala giriş yaptıktan sonra üst menüde yer alan <strong>"Kurum İçi Eğitimler"</strong> (<code>/egitimler</code>) sekmesine tıklayarak oryantasyon, EBYS kullanımı, bilgi güvenliği ve yazılım eğitim videolarına erişebilir, izleme durumunuzu ve ilerlemenizi takip edebilirsiniz.
+            </div>
+          </details>
+        </div>
+
+        <div class="faq-item">
+          <details>
+            <summary>
+              <span data-i18n="faq_q12">Sistem kullanım kılavuzlarına ve yardım dökümanlarına nasıl ulaşırım?</span>
+              <svg class="faq-icon-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"></polyline></svg>
+            </summary>
+            <div class="faq-answer" data-i18n="faq_a12">
+              <a href="https://selbis.selcuk.edu.tr/rehber" target="_blank" rel="noopener" style="color:var(--selcuk-blue); font-weight:600;">selbis.selcuk.edu.tr/rehber</a> adresindeki <strong>Destek & Yardım Rehberi</strong> sayfasından mail kurulumu, şifre işlemleri, akademik/idari süreç kılavuzları ve sık karşılaşılan hataların çözümlerine ulaşabilirsiniz.
+            </div>
+          </details>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Structured Data JSON-LD for SEO & GEO -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "SELBİS Nedir?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "SELBİS (Selçuk Üniversitesi Bilgi Sistemi), Selçuk Üniversitesi öğrencileri, akademik ve idari personeli için geliştirilmiş merkezi portal ve Single Sign-On (SSO) kimlik doğrulama altyapısıdır."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "SELBİS Ne İşe Yarar?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "SELBİS, her dijital servis için ayrı şifre kullanma zorunluluğunu ortadan kaldırır. Tek Oturum Açma (SSO) ile OBS, EBYS, Kurum İçi Eğitim Videoları ve Rehberler gibi tüm servisler arasında güvenli ve hızlı geçiş sağlar."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "SELBİS Üzerinden Hangi Hizmetlere Erişilebilir?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Öğrenci Bilgi Sistemi (OBS), Elektronik Belge Yönetim Sistemi (EBYS), Kurum İçi Eğitim Videoları ve Destek & Yardım Rehberleri başta olmak üzere kurum içi entegre servislerimize erişilebilir."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "SELBİS'e Nasıl Giriş Yapılır?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Selçuk Üniversitesi kurumsal e-posta adresi (@selcuk.edu.tr veya @ogr.selcuk.edu.tr) ve şifresi ile ya da e-Devlet Kapısı üzerinden selbis.selcuk.edu.tr adresi üzerinden giriş yapılır."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "SELBİS Şifremi Unuttum, Ne Yapmalıyım?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Personeller mailparola.selcuk.edu.tr adresinden, öğrenciler ise obis.selcuk.edu.tr/Home/OgrSifreUnuttum adresinden kurumsal şifrelerini anında yenileyebilirler."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "SELBİS panelimde erişmem gereken bir servisi göremiyorum, ne yapmalıyım?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "SELBİS panelindeki servisler kullanıcı rolünüze (Öğrenci, Akademik Personel, İdari Personel) göre otomatik tanımlanır. Yetkiniz dahilinde olan ancak görünmeyen bir servis için destek.selcuk.edu.tr (Bilgi İşlem Yardım Masası) adresi üzerinden rol güncellenmesi talep edebilirsiniz."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "SELBİS'te favori servislerimi nasıl eklerim ve düzenlerim?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Panelinizde yer alan servis kartlarının sağ üst köşesindeki Yıldız (⭐) simgesine tıklayarak ilgili servisi Favorilerim alanına ekleyebilir veya çıkarabilirsiniz."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Ortak bilgisayarlarda SELBİS kullanırken nelere dikkat etmeliyim?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Ortak kullanılan bilgisayarlarda işleminiz bittiğinde sağ üst köşedeki Güvenli Çıkış butonuna basarak oturumunuzu sonlandırmalı ve tarayıcı sekmelerini kapatmalısınız."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "SELBİS'e aynı anda birden fazla cihazdan giriş yapılabilir mi?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Evet, SELBİS SSO altyapısı sayesinde aynı kurumsal hesap ile hem mobil hem masaüstü cihazlarınızdan güvenle oturum açabilirsiniz."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "SELBİS'e kampüs dışından erişim için VPN gerekli midir?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Hayır. SELBİS mobil uyumlu ve bulut hazır yapıda tasarlandığı için herhangi bir VPN kurulumuna gerek kalmadan selbis.selcuk.edu.tr adresi üzerinden doğrudan erişilebilir."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "SELBİS üzerindeki Kurum İçi Eğitim Videolarını nereden izleyebilirim?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Portala giriş yaptıktan sonra üst menüde yer alan Kurum İçi Eğitimler (/egitimler) sekmesine tıklayarak oryantasyon, EBYS kullanımı, bilgi güvenliği ve yazılım eğitim videolarına erişebilir, izleme durumunuzu takip edebilirsiniz."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Sistem kullanım kılavuzlarına ve yardım dökümanlarına nasıl ulaşırım?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "selbis.selcuk.edu.tr/rehber adresindeki Destek & Yardım Rehberi sayfasından mail kurulumu, şifre işlemleri, akademik/idari süreç kılavuzları ve sık karşılaşılan hataların çözümlerine ulaşabilirsiniz."
+        }
+      }
+    ]
+  }
+  </script>
+  </main>
+
+  <footer>
+    <div class="container site-footer">
+      <div class="footer-logo-row">
+        <img src="/assets/img/selcuk-logo.svg" alt="Selçuk Üniversitesi" class="footer-logo-img" />
+        <span>Selçuk Üniversitesi</span>
+      </div>
+      <div class="footer-desc-row" data-i18n="footer_text">
+        Bilgi İşlem Daire Başkanlığı &middot; Serkan Ertan
+      </div>
+      <div class="footer-sub-text" data-i18n="footer_sub">
+        &copy; 2026 SELBİS Portal &middot; Tüm Hakları Saklıdır
+      </div>
+    </div>
+  </footer>
+
+  <script src="/assets/js/i18n.js?v=20261001044102"></script>
+  <script defer src="/assets/js/common.js?v=20261001044102"></script>
+</body>
+</html>

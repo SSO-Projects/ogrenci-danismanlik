@@ -1,0 +1,7 @@
+bin/
+obj/
+*.db
+*.db-shm
+*.db-wal
+# frontend derlemesi (npm run build:backend) — kaynak değil, üretilir
+src/OgrenciDanismanlik.Api/wwwroot/

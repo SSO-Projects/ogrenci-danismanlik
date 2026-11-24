@@ -1,0 +1,558 @@
+<!doctype html>
+<html lang="tr">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Rehberler | Selçuk Üniversitesi Merkezi Giriş Sistemi</title>
+  <link rel="stylesheet" href="/assets/css/common.css?v=20261001044102" />
+  <link rel="stylesheet" href="/assets/css/panel.css?v=20261001044102" />
+  <link rel="icon" type="image/svg+xml" href="/assets/img/selcuk-logo.svg">
+  <style>
+    .guides-hero {
+      background: linear-gradient(135deg, #ffffff 0%, rgba(28, 69, 139, 0.08) 100%);
+      padding: 70px 0 50px;
+      text-align: center;
+      border-bottom: 1px solid var(--border-color);
+      margin-bottom: 40px;
+    }
+
+    .guides-hero-title {
+      font-size: 36px;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: 16px;
+    }
+
+    .guides-hero-desc {
+      font-size: 16px;
+      color: var(--text-secondary);
+      max-width: 600px;
+      margin: 0 auto 32px;
+    }
+
+    .guides-search-wrap {
+      max-width: 600px;
+      margin: 0 auto;
+      position: relative;
+    }
+
+    .guides-search-input {
+      width: 100%;
+      padding: 16px 24px 16px 54px;
+      font-size: 16px;
+      border: 2px solid var(--border-color);
+      border-radius: 40px;
+      outline: none;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+      transition: all 0.3s ease;
+    }
+
+    .guides-search-input:focus {
+      border-color: var(--selcuk-blue);
+      box-shadow: 0 8px 24px rgba(28, 69, 139, 0.15);
+    }
+
+    .guides-search-icon {
+      position: absolute;
+      left: 20px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: #94a3b8;
+    }
+
+    .kb-layout {
+      display: flex;
+      gap: 40px;
+      align-items: flex-start;
+      margin-bottom: 80px;
+    }
+
+    .kb-sidebar {
+      width: 300px;
+      flex-shrink: 0;
+    }
+
+    .kb-widget {
+      background: #ffffff;
+      border: 1px solid #eef2f6;
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      margin-bottom: 30px;
+      box-shadow: 0 2px 12px rgba(0, 0, 0, 0.02);
+    }
+
+    .kb-widget-title {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: 16px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid #eef2f6;
+    }
+
+    .kb-category-list {
+      list-style: none;
+    }
+
+    .kb-category-list li {
+      margin-bottom: 8px;
+    }
+
+    .kb-category-link {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 8px 12px;
+      color: var(--text-secondary);
+      text-decoration: none;
+      border-radius: var(--radius-sm);
+      transition: all 0.2s ease;
+      font-weight: 500;
+      cursor: pointer;
+    }
+
+    .kb-category-link:hover,
+    .kb-category-link.active {
+      background: rgba(28, 69, 139, 0.05);
+      color: var(--selcuk-blue);
+    }
+
+    .kb-popular-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .kb-popular-item {
+      display: flex;
+      gap: 12px;
+      text-decoration: none;
+      color: var(--text-primary);
+      transition: color 0.2s ease;
+      align-items: flex-start;
+    }
+
+    .kb-popular-item:hover {
+      color: var(--selcuk-blue);
+    }
+
+    .kb-popular-icon {
+      color: #fbbc04;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .kb-popular-content h4 {
+      font-size: 14px;
+      font-weight: 600;
+      line-height: 1.4;
+      margin-bottom: 4px;
+    }
+
+    .kb-popular-content span {
+      font-size: 12px;
+      color: var(--text-secondary);
+    }
+
+    .kb-main {
+      flex: 1;
+    }
+
+    .guides-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    .pagination-wrap {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      margin-top: 40px;
+    }
+
+    .page-btn {
+      width: 38px;
+      height: 38px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 8px;
+      border: 1px solid #e2e8f0;
+      background: #ffffff;
+      color: #334155;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      transition: all 0.2s;
+    }
+
+    .page-btn:hover {
+      border-color: var(--selcuk-blue);
+      color: var(--selcuk-blue);
+    }
+
+    .page-btn.active {
+      background: var(--selcuk-blue);
+      color: #fff;
+      border-color: var(--selcuk-blue);
+    }
+
+    .page-btn:disabled {
+      opacity: 0.5;
+      pointer-events: none;
+    }
+
+    .guide-card-ui {
+      background: #ffffff;
+      border: 1px solid #eef2f6;
+      border-radius: var(--radius-lg);
+      display: flex;
+      flex-direction: column;
+      text-decoration: none;
+      transition: all 0.3s ease;
+      height: 100%;
+    }
+
+    .guide-card-ui:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 24px rgba(28, 69, 139, 0.06);
+      border-color: rgba(28, 69, 139, 0.2);
+    }
+
+    .guide-card-cover {
+      height: 180px;
+      width: 100%;
+      object-fit: cover;
+      border-top-left-radius: var(--radius-lg);
+      border-top-right-radius: var(--radius-lg);
+      border-bottom: 1px solid #eef2f6;
+      background-color: #f8fafc;
+    }
+
+    .guide-card-body {
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      flex-grow: 1;
+    }
+
+    .guide-card-category {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--selcuk-blue);
+      margin-bottom: 12px;
+      display: inline-block;
+      background: rgba(28, 69, 139, 0.08);
+      padding: 4px 10px;
+      border-radius: 20px;
+    }
+
+    .guide-card-title {
+      font-size: 18px;
+      font-weight: 600;
+      color: var(--text-primary);
+      margin-bottom: 12px;
+      line-height: 1.4;
+    }
+
+    .guide-card-desc {
+      font-size: 14px;
+      color: var(--text-secondary);
+      line-height: 1.6;
+      margin-bottom: 24px;
+      flex-grow: 1;
+    }
+
+    .guide-card-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-top: 1px solid #eef2f6;
+      padding: 16px 24px;
+      font-size: 13px;
+      color: #94a3b8;
+    }
+
+    .guide-read-btn {
+      color: var(--selcuk-blue);
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    @media (max-width: 992px) {
+      .kb-layout {
+        flex-direction: column;
+      }
+
+      .kb-sidebar {
+        width: 100%;
+      }
+
+      .guides-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 600px) {
+      .guides-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div id="topLoader" class="top-loader"></div>
+
+
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a href="/" class="header-brand">
+        <img src="/assets/img/selcuk-logo.svg" alt="Selçuk Üniversitesi" class="brand-logo" />
+        <div class="brand-text">
+          <span class="brand-title">SELBİS</span>
+          <span class="brand-subtitle" data-i18n="brand_sub">Bilgi Sistemi</span>
+        </div>
+      </a>
+      <div class="topbar-actions" style="display: flex; align-items: center; gap: 12px;">
+        <div class="lang-dropdown-wrap">
+          <button type="button" class="lang-dropdown-btn" onclick="toggleLangDropdown(event)" id="langDropdownBtn" title="Language / Dil Değiştir">
+            <div class="lang-btn-inner" id="langBtnInner"></div>
+            <svg class="lang-chevron" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"></polyline></svg>
+          </button>
+          <div class="lang-dropdown-menu" id="langDropdownMenu" style="display: none;"></div>
+        </div>
+        <a class="btn btn-outline" href="/panel" data-i18n="back_to_panel">Panele Dön</a>
+      </div>
+    </div>
+  </header>
+
+  <section class="guides-hero">
+    <div class="container">
+      <h1 class="guides-hero-title" data-i18n="guide_hero_title">Size nasıl yardımcı olabiliriz?</h1>
+      <p class="guides-hero-desc" data-i18n="guide_hero_desc">Teknik sorunlar, sistem kullanımı ve başvuru süreçleriyle alakalı tüm destek rehberlerini burada arayabilirsiniz.</p>
+
+      <div class="guides-search-wrap">
+        <svg class="guides-search-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+          stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="11" cy="11" r="8"></circle>
+          <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+        </svg>
+        <input type="text" id="searchInput" class="guides-search-input" data-i18n-placeholder="guide_search_ph"
+          placeholder="Mail kurulumu, şifre sıfırlama, vb..." oninput="handleSearch()">
+      </div>
+    </div>
+  </section>
+
+  <main class="container">
+    <div class="kb-layout">
+      <!-- Sidebar -->
+      <aside class="kb-sidebar">
+        <!-- Categories -->
+        <div class="kb-widget">
+          <div class="kb-widget-title" data-i18n="categories_title">Kategoriler</div>
+          <ul class="kb-category-list" id="categoryList">
+            <li><a class="kb-category-link active" onclick="filterCategory('Tümü')"><span data-i18n="all_categories">Tümü</span> <span
+                  id="count-all">0</span></a></li>
+            <!-- DYNAMIC -->
+          </ul>
+        </div>
+
+        <!-- Popular -->
+        <div class="kb-widget">
+          <div class="kb-widget-title" data-i18n="most_searched_title">En Çok Arananlar</div>
+          <div class="kb-popular-list" id="popularGuidesList">
+            <!-- DYNAMIC -->
+          </div>
+        </div>
+      </aside>
+
+      <!-- Main Content -->
+      <div class="kb-main">
+        <div id="guidesGrid" class="guides-grid">
+          <!-- DYNAMIC -->
+        </div>
+        <div id="paginationWrap" class="pagination-wrap"></div>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <div class="container site-footer">
+      <div class="footer-logo-row">
+        <img src="/assets/img/selcuk-logo.svg" alt="Selçuk Üniversitesi" class="footer-logo-img" />
+        <span>Selçuk Üniversitesi</span>
+      </div>
+      <div class="footer-desc-row" data-i18n="footer_text">
+        Bilgi İşlem Daire Başkanlığı &middot; Serkan Ertan
+      </div>
+      <div class="footer-sub-text" data-i18n="footer_sub">
+        &copy; 2026 SELBİS Portal &middot; Tüm Hakları Saklıdır
+      </div>
+    </div>
+  </footer>
+
+  <script src="/assets/js/i18n.js?v=20261001044102"></script>
+  <script>
+    let allGuides = [];
+    let activeCategory = 'Tümü';
+
+    async function initKnowledgeBase() {
+      try {
+        const lang = window.currentLang || localStorage.getItem("selcuk_sso_lang") || "tr";
+        const res = await fetch(`/api/rehber?lang=${encodeURIComponent(lang)}`);
+        allGuides = await res.json();
+
+        renderCategories();
+        renderPopular();
+
+        // Check for URL query parameter "search" and apply it automatically
+        const urlParams = new URLSearchParams(window.location.search);
+        const urlSearch = urlParams.get('search');
+        if (urlSearch) {
+          document.getElementById('searchInput').value = urlSearch;
+          renderGrid(urlSearch);
+        } else {
+          renderGrid();
+        }
+      } catch (e) {
+        console.error("Rehberler yüklenemedi", e);
+      }
+    }
+
+    function renderCategories() {
+      // Extract unique categories
+      const categories = {};
+      allGuides.forEach(g => {
+        const cat = g.category && g.category.trim() !== '' ? g.category : 'Genel';
+        categories[cat] = (categories[cat] || 0) + 1;
+      });
+
+      const catList = document.getElementById('categoryList');
+      // Keep "Tümü" as first, append others
+      const allText = window.t ? window.t('all_categories') : 'Tümü';
+      let innerHTML = `<li><a class="kb-category-link ${activeCategory === 'Tümü' ? 'active' : ''}" onclick="filterCategory('Tümü')">${allText} <span>${allGuides.length}</span></a></li>`;
+
+      for (const [name, count] of Object.entries(categories)) {
+        innerHTML += `<li><a class="kb-category-link ${activeCategory === name ? 'active' : ''}" onclick="filterCategory('${name}')">${name} <span>${count}</span></a></li>`;
+      }
+      catList.innerHTML = innerHTML;
+    }
+
+    function renderPopular() {
+      const list = document.getElementById('popularGuidesList');
+      // Top 5 viewed guides
+      const popular = [...allGuides].sort((a, b) => b.viewCount - a.viewCount).slice(0, 5);
+
+      if (popular.length === 0) {
+        list.innerHTML = '<span style="font-size:13px;color:#999;">Henüz kayıt yok.</span>';
+        return;
+      }
+
+      const viewsLabel = window.t ? window.t('views_suffix') : 'Görüntülenme';
+      list.innerHTML = popular.map(g => `
+        <a href="/rehber/${g.slug || g.id}" class="kb-popular-item">
+          <svg class="kb-popular-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.276.91-1.01L12 2z"></path></svg>
+          <div class="kb-popular-content">
+            <h4>${g.title}</h4>
+            <span>${g.viewCount} <span data-i18n="views_suffix">${viewsLabel}</span></span>
+          </div>
+        </a>
+      `).join('');
+    }
+
+    let currentPage = 1;
+    const itemsPerPage = 12;
+
+    function renderGrid(searchTerm = '', page = 1) {
+      currentPage = page;
+      const grid = document.getElementById('guidesGrid');
+      const pag = document.getElementById('paginationWrap');
+
+      let filtered = allGuides;
+
+      if (activeCategory !== 'Tümü') {
+        filtered = filtered.filter(g => (g.category || 'Genel') === activeCategory);
+      }
+
+      if (searchTerm.trim() !== '') {
+        const lower = searchTerm.toLocaleLowerCase('tr-TR');
+        filtered = filtered.filter(g =>
+          (g.title && g.title.toLocaleLowerCase('tr-TR').includes(lower)) ||
+          (g.description && g.description.toLocaleLowerCase('tr-TR').includes(lower)) ||
+          (g.tags && g.tags.toLocaleLowerCase('tr-TR').includes(lower))
+        );
+      }
+
+      const totalPages = Math.ceil(filtered.length / itemsPerPage);
+      if (currentPage > totalPages && totalPages > 0) currentPage = totalPages;
+      if (currentPage < 1) currentPage = 1;
+
+      if (filtered.length === 0) {
+        grid.innerHTML = `<div style="grid-column: 1/-1; padding: 40px; text-align: center; background: #fff; border-radius: 12px; border: 1px solid #eef2f6; color: #64748b;">${window.t ? window.t('no_guides_found') : 'Aramanıza uygun rehber bulunamadı. Lütfen farklı kelimelerle tekrar deneyin.'}</div>`;
+        pag.innerHTML = '';
+        return;
+      }
+
+      const startIndex = (currentPage - 1) * itemsPerPage;
+      const selectedGuides = filtered.slice(startIndex, startIndex + itemsPerPage);
+
+      const readText = window.t ? window.t('read_guide') : 'Rehberi İncele';
+      const viewsText = window.t ? window.t('views_suffix') : 'Görüntülenme';
+
+      grid.innerHTML = selectedGuides.map(g => `
+        <a href="/rehber/${g.slug || g.id}" class="guide-card-ui">
+          <img src="${g.imageUrl || 'https://www.selcuk.edu.tr/assets/logo/selcuk-logo.svg'}" class="guide-card-cover" alt="Kapak Resmi" onerror="this.src='https://www.selcuk.edu.tr/assets/logo/selcuk-logo.svg';this.style.objectFit='contain';this.style.padding='20px';" />
+          <div class="guide-card-body">
+            <div><span class="guide-card-category">${g.category || 'Genel'}</span></div>
+            <h2 class="guide-card-title">${g.title}</h2>
+            <p class="guide-card-desc">${g.description || ''}</p>
+          </div>
+          <div class="guide-card-footer">
+            <span class="guide-read-btn">
+              <span data-i18n="read_guide">${readText}</span>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+            </span>
+            <span>${g.viewCount} <span data-i18n="views_suffix">${viewsText}</span></span>
+          </div>
+        </a>
+      `).join('');
+
+      // Render Pagination Buttons
+      if (totalPages > 1) {
+        let pHTML = `<button class="page-btn" onclick="renderGrid('${searchTerm.replace(/'/g, "\\'")}', ${currentPage - 1})" ${currentPage === 1 ? 'disabled' : ''}>&laquo;</button>`;
+        for (let i = 1; i <= totalPages; i++) {
+          pHTML += `<button class="page-btn ${i === currentPage ? 'active' : ''}" onclick="renderGrid('${searchTerm.replace(/'/g, "\\'")}', ${i})">${i}</button>`;
+        }
+        pHTML += `<button class="page-btn" onclick="renderGrid('${searchTerm.replace(/'/g, "\\'")}', ${currentPage + 1})" ${currentPage === totalPages ? 'disabled' : ''}>&raquo;</button>`;
+        pag.innerHTML = pHTML;
+      } else {
+        pag.innerHTML = '';
+      }
+    }
+
+    function filterCategory(catName) {
+      activeCategory = catName;
+      renderCategories();
+      const input = document.getElementById('searchInput');
+      renderGrid(input.value);
+    }
+
+    function handleSearch() {
+      const term = document.getElementById('searchInput').value;
+      renderGrid(term);
+    }
+
+    initKnowledgeBase();
+  </script>
+  <script src="/assets/js/common.js?v=20261001044102"></script>
+</body>
+
+</html>

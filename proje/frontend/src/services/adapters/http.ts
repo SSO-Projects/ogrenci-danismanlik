@@ -1,0 +1,108 @@
+// ASP.NET Core Web API adaptörü. İmzalar mock ile aynıdır;
+// uç noktalar MIMARI.md → "API sözleşmesi" bölümünde listelenir.
+//
+// .NET uyumu için alınan kararlar:
+//  - JSON camelCase (ASP.NET Core varsayılanı) → TS tipleriyle birebir.
+//  - Hatalar RFC 9457 ProblemDetails ({ title, detail, status, errors }) olarak okunur;
+//    [ApiController] doğrulama hataları `errors` alanından alan bazlı gösterilir.
+//  - Kimlik doğrulama çerezle (credentials: 'include'); SSO/OBS girişi backend'de.
+
+import { API } from '@/config';
+import type { DanismanlikApi } from '@/domain/tipler';
+import { ApiHatasi } from '../hata';
+
+interface ProblemDetails {
+  title?: string;
+  detail?: string;
+  status?: number;
+  errors?: Record<string, string[]>;
+}
+
+type Sorgu = Record<string, string | number | boolean | undefined | null>;
+
+interface IstekSecenek { method?: string; govde?: unknown; sorgu?: Sorgu; form?: FormData }
+
+async function ham(yol: string, { method = 'GET', govde, sorgu, form }: IstekSecenek = {}): Promise<Response> {
+  const url = new URL(API.tabanUrl + yol, window.location.origin);
+  if (sorgu) for (const [k, v] of Object.entries(sorgu)) if (v != null && v !== '') url.searchParams.set(k, String(v));
+
+  let yanit: Response;
+  try {
+    yanit = await fetch(url, {
+      method,
+      credentials: 'include',
+      // FormData'da Content-Type'ı tarayıcı (multipart sınırıyla birlikte) kendisi yazar.
+      headers: { Accept: 'application/json', ...(govde !== undefined ? { 'Content-Type': 'application/json' } : {}) },
+      body: form ?? (govde !== undefined ? JSON.stringify(govde) : undefined),
+    });
+  } catch {
+    throw new ApiHatasi(0, 'Sunucuya ulaşılamadı. İnternet bağlantını kontrol et.');
+  }
+
+  if (!yanit.ok) {
+    const p = (await yanit.json().catch(() => ({}))) as ProblemDetails;
+    const ilkAlanHatasi = p.errors ? Object.values(p.errors)[0]?.[0] : undefined;
+    const mesaj = p.detail ?? ilkAlanHatasi ?? p.title ?? `İstek başarısız (${yanit.status}).`;
+    throw new ApiHatasi(yanit.status, mesaj, p.errors);
+  }
+  return yanit;
+}
+
+async function istek<T>(yol: string, secenek: IstekSecenek = {}): Promise<T> {
+  const yanit = await ham(yol, secenek);
+  return (yanit.status === 204 ? null : await yanit.json()) as T;
+}
+
+const kodla = encodeURIComponent;
+
+export const httpApi: DanismanlikApi = {
+  // 401 = giriş yapılmamış: hata değil, giriş ekranı gösterilir.
+  oturum: async () => {
+    try { return await istek('/oturum'); }
+    catch (e) { if (e instanceof ApiHatasi && e.durum === 401) return null; throw e; }
+  },
+  girisSecenekleri: () => istek('/oturum/demo-hesaplar'),
+  giris: (girdi) => istek('/oturum/giris', { method: 'POST', govde: girdi }),
+  cikis: async () => { await istek('/oturum/cikis', { method: 'POST' }); },
+  rolDegistir: (rol) => istek('/oturum/rol', { method: 'POST', govde: { rol } }),
+
+  kategoriler: () => istek('/kategoriler'),
+  sss: () => istek('/sss'),
+  duyurular: () => istek('/duyurular'),
+
+  talepListele: (filtre = {}) => istek('/talepler', { sorgu: { ...filtre } }),
+  talepGetir: (id) => istek(`/talepler/${kodla(id)}`),
+  talepOlustur: (girdi) => istek('/talepler', { method: 'POST', govde: girdi }),
+  talepMesajEkle: (id, govde) => istek(`/talepler/${kodla(id)}/mesajlar`, { method: 'POST', govde }),
+  talepDurumGuncelle: (id, durum, not) => istek(`/talepler/${kodla(id)}/durum`, { method: 'PATCH', govde: { durum, not } }),
+  talepYonlendir: (id, birim) => istek(`/talepler/${kodla(id)}/yonlendir`, { method: 'POST', govde: { birim } }),
+
+  randevuSlotlari: (secenek = {}) => istek('/randevular/slotlar', { sorgu: secenek }),
+  randevuOlustur: (girdi) => istek('/randevular', { method: 'POST', govde: girdi }),
+  randevuListele: (secenek = {}) => istek('/randevular', { sorgu: secenek }),
+  randevuIptal: (id) => istek(`/randevular/${kodla(id)}/iptal`, { method: 'POST' }),
+
+  danismanOgrencileri: () => istek('/danisman/ogrenciler'),
+  danismanNotuKaydet: (no, metin) => istek(`/danisman/ogrenciler/${encodeURIComponent(no)}/not`, { method: 'PUT', govde: { metin } }),
+  gorusmeListele: (filtre = {}) => istek('/danisman/gorusmeler', { sorgu: filtre }),
+  gorusmeEkle: (girdi) => istek('/danisman/gorusmeler', { method: 'POST', govde: girdi }),
+  gorusmeGuncelle: (id, girdi) => istek(`/danisman/gorusmeler/${encodeURIComponent(id)}`, { method: 'PATCH', govde: girdi }),
+  istatistikler: () => istek('/istatistikler'),
+
+  formlar: () => istek('/formlar'),
+  basvuruListele: (filtre = {}) => istek('/basvurular', { sorgu: { ...filtre } }),
+  basvuruGetir: (no) => istek(`/basvurular/${kodla(no)}`),
+  basvuruOlustur: (girdi) => istek('/basvurular', { method: 'POST', govde: girdi }),
+  basvuruGuncelle: (no, girdi) => istek(`/basvurular/${kodla(no)}`, { method: 'PUT', govde: girdi }),
+  basvuruKarar: (no, girdi) => istek(`/basvurular/${kodla(no)}/karar`, { method: 'POST', govde: girdi }),
+  basvuruGeriCek: (no) => istek(`/basvurular/${kodla(no)}/geri-cek`, { method: 'POST' }),
+  basvuruIceAktar: (satirlar) => istek('/basvurular/ice-aktar', { method: 'POST', govde: { satirlar } }),
+  dosyaYukle: (dosya) => {
+    const form = new FormData();
+    form.append('dosya', dosya, dosya.name);
+    return istek('/dosyalar', { method: 'POST', form });
+  },
+  dosyaIndir: async (id) => (await ham(`/dosyalar/${kodla(id)}`)).blob(),
+
+  demoSifirla: () => Promise.resolve(false), // gerçek backend'de yok
+};

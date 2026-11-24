@@ -1,0 +1,783 @@
+{
+  "openapi": "3.0.1",
+  "info": {
+    "title": "Selçuk Üniversitesi Mobil Uygulama Servisi v1.0",
+    "description": "Bu API, Selçuk Üniversitesi Mobil Uygulaması için servis hizmeti sunmaktadır.",
+    "contact": {
+      "name": "Onur Karagedik",
+      "email": "onur.karagedik@selcuk.edu.tr"
+    },
+    "version": "1.0"
+  },
+  "paths": {
+    "/api/v1/Cafeteria/monthly-menu": {
+      "get": {
+        "tags": [
+          "Cafeteria"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/v1/Cafeteria/reservations": {
+      "post": {
+        "tags": [
+          "Cafeteria"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/BaseRequestDTO"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "$ref": "#/components/schemas/BaseRequestDTO"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/BaseRequestDTO"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/v1/Cafeteria/check-scholarship": {
+      "post": {
+        "tags": [
+          "Cafeteria"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/BaseRequestDTO"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "$ref": "#/components/schemas/BaseRequestDTO"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/BaseRequestDTO"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/v1/Geography/Kambus/map-configuration": {
+      "get": {
+        "tags": [
+          "Geography"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/v1/Geography/Kambus/ring-vehicles": {
+      "get": {
+        "tags": [
+          "Geography"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/v1/Geography/Kambus/ring-stations": {
+      "get": {
+        "tags": [
+          "Geography"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/v1/Geography/Kambus/ring-hours": {
+      "get": {
+        "tags": [
+          "Geography"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/v1/Geography/Kambus/ring-pollylines": {
+      "get": {
+        "tags": [
+          "Geography"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/v1/Geography/Kambus/info-routes": {
+      "get": {
+        "tags": [
+          "Geography"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/v1/Geography/Kambus/info-schedules": {
+      "get": {
+        "tags": [
+          "Geography"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/v1/Notification/send": {
+      "post": {
+        "tags": [
+          "Notification"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SingleNotificationRequest"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SingleNotificationRequest"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/SingleNotificationRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/v1/Notification/send-bulk": {
+      "post": {
+        "tags": [
+          "Notification"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/BulkNotificationRequest"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "$ref": "#/components/schemas/BulkNotificationRequest"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/BulkNotificationRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/v1/Notification/send-topic": {
+      "post": {
+        "tags": [
+          "Notification"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/TopicNotificationRequest"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "$ref": "#/components/schemas/TopicNotificationRequest"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/TopicNotificationRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/v1/Notification/send-by-tc": {
+      "post": {
+        "tags": [
+          "Notification"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SendByTcRequestModel"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SendByTcRequestModel"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/SendByTcRequestModel"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/v1/Notification/send-by-email": {
+      "post": {
+        "tags": [
+          "Notification"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SendByEmailRequestModel"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SendByEmailRequestModel"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/SendByEmailRequestModel"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/v1/Notification/health": {
+      "get": {
+        "tags": [
+          "Notification"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/v1/PersonalTracking/test-qr-validation": {
+      "post": {
+        "tags": [
+          "PersonalTracking"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/TestQrValidationRequest"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "$ref": "#/components/schemas/TestQrValidationRequest"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/TestQrValidationRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/v1/PersonalTracking/TrackingPass": {
+      "post": {
+        "tags": [
+          "PersonalTracking"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PersonalTrackingPassRequestDTO"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PersonalTrackingPassRequestDTO"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/PersonalTrackingPassRequestDTO"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/v1/PersonalTracking/GetLastPass": {
+      "post": {
+        "tags": [
+          "PersonalTracking"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PersonalTrackingLastPassRequestDTO"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PersonalTrackingLastPassRequestDTO"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/PersonalTrackingLastPassRequestDTO"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/v1/Turnike/TurnikePass": {
+      "post": {
+        "tags": [
+          "Turnike"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/TurnikePassRequestDTO"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "$ref": "#/components/schemas/TurnikePassRequestDTO"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/TurnikePassRequestDTO"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/v1/Turnike/GetLastPass": {
+      "post": {
+        "tags": [
+          "Turnike"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/BaseRequestDTO"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "$ref": "#/components/schemas/BaseRequestDTO"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/BaseRequestDTO"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "BaseRequestDTO": {
+        "required": [
+          "deviceKey",
+          "userKey"
+        ],
+        "type": "object",
+        "properties": {
+          "deviceKey": {
+            "maxLength": 128,
+            "minLength": 128,
+            "pattern": "^[0-9A-Fa-f]+$",
+            "type": "string"
+          },
+          "userKey": {
+            "maxLength": 128,
+            "minLength": 128,
+            "pattern": "^[0-9A-Fa-f]+$",
+            "type": "string"
+          }
+        },
+        "additionalProperties": false
+      },
+      "BulkNotificationRequest": {
+        "required": [
+          "audience",
+          "body",
+          "title"
+        ],
+        "type": "object",
+        "properties": {
+          "title": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "body": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "audience": {
+            "$ref": "#/components/schemas/TargetAudience"
+          },
+          "userIdentifiers": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "PersonalTrackingLastPassRequestDTO": {
+        "required": [
+          "deviceKey",
+          "userKey"
+        ],
+        "type": "object",
+        "properties": {
+          "deviceKey": {
+            "maxLength": 128,
+            "minLength": 128,
+            "pattern": "^[0-9A-Fa-f]+$",
+            "type": "string"
+          },
+          "userKey": {
+            "maxLength": 128,
+            "minLength": 128,
+            "pattern": "^[0-9A-Fa-f]+$",
+            "type": "string"
+          },
+          "size": {
+            "type": "integer",
+            "format": "int32"
+          }
+        },
+        "additionalProperties": false
+      },
+      "PersonalTrackingPassRequestDTO": {
+        "required": [
+          "deviceKey",
+          "latitude",
+          "localTime",
+          "longitude",
+          "placeGuid",
+          "userKey"
+        ],
+        "type": "object",
+        "properties": {
+          "deviceKey": {
+            "maxLength": 128,
+            "minLength": 128,
+            "pattern": "^[0-9A-Fa-f]+$",
+            "type": "string"
+          },
+          "userKey": {
+            "maxLength": 128,
+            "minLength": 128,
+            "pattern": "^[0-9A-Fa-f]+$",
+            "type": "string"
+          },
+          "latitude": {
+            "type": "number",
+            "format": "double"
+          },
+          "longitude": {
+            "type": "number",
+            "format": "double"
+          },
+          "localTime": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "placeGuid": {
+            "minLength": 1,
+            "type": "string"
+          }
+        },
+        "additionalProperties": false
+      },
+      "SendByEmailRequestModel": {
+        "required": [
+          "body",
+          "emails",
+          "title"
+        ],
+        "type": "object",
+        "properties": {
+          "title": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "body": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "emails": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "additionalProperties": false
+      },
+      "SendByTcRequestModel": {
+        "required": [
+          "body",
+          "tcNumbers",
+          "title"
+        ],
+        "type": "object",
+        "properties": {
+          "title": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "body": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "tcNumbers": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "additionalProperties": false
+      },
+      "SingleNotificationRequest": {
+        "required": [
+          "body",
+          "title",
+          "token"
+        ],
+        "type": "object",
+        "properties": {
+          "title": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "body": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "token": {
+            "minLength": 1,
+            "type": "string"
+          }
+        },
+        "additionalProperties": false
+      },
+      "TargetAudience": {
+        "enum": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "type": "integer",
+        "format": "int32"
+      },
+      "TestQrValidationRequest": {
+        "required": [
+          "deviceKey",
+          "userKey"
+        ],
+        "type": "object",
+        "properties": {
+          "deviceKey": {
+            "maxLength": 128,
+            "minLength": 128,
+            "pattern": "^[0-9A-Fa-f]+$",
+            "type": "string"
+          },
+          "userKey": {
+            "maxLength": 128,
+            "minLength": 128,
+            "pattern": "^[0-9A-Fa-f]+$",
+            "type": "string"
+          },
+          "variantGuid": {
+            "type": "string",
+            "nullable": true
+          },
+          "timeoutSeconds": {
+            "type": "integer",
+            "format": "int32",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "TopicNotificationRequest": {
+        "required": [
+          "body",
+          "title",
+          "topic"
+        ],
+        "type": "object",
+        "properties": {
+          "title": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "body": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "topic": {
+            "minLength": 1,
+            "type": "string"
+          }
+        },
+        "additionalProperties": false
+      },
+      "TurnikePassRequestDTO": {
+        "required": [
+          "deviceKey",
+          "gatewayId",
+          "userKey"
+        ],
+        "type": "object",
+        "properties": {
+          "deviceKey": {
+            "maxLength": 128,
+            "minLength": 128,
+            "pattern": "^[0-9A-Fa-f]+$",
+            "type": "string"
+          },
+          "userKey": {
+            "maxLength": 128,
+            "minLength": 128,
+            "pattern": "^[0-9A-Fa-f]+$",
+            "type": "string"
+          },
+          "gatewayId": {
+            "minLength": 1,
+            "type": "string"
+          }
+        },
+        "additionalProperties": false
+      }
+    }
+  }
+}

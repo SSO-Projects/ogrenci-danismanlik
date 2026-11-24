@@ -1,0 +1,235 @@
+                               Sisteme Giriş Adımları
+
+1                                                   2
+
+
+
+
+1. Uzaktan Eğitim Sisteme                           2. Sağ üst köşedeki Giriş yap menüsünden kullanıcı adı
+   http://uzaktanegitim.selcuk.edu.tr/ adresinden      ve parola girişi yapılarak sisteme giriş sağlanır.
+   bağlanabilirsiniz.
+    Sisteme Giriş Adımları
+
+3         3. Giriş yaparken;
+
+
+               Kullanıcı adı olarak öğrenci numaraları kullanılacaktır.
+
+
+               Örneğin; 22090****
+
+               Parolalar
+               Öğrenci sayfanızın şifreleri (obis.selcuk.edu.tr) olarak belirlenmiştir.
+Ana Sayfaya Genel Bakış
+
+
+
+
+                     Sistem üzerindeki duyurulara erişim sağlanır. Süreçte uzem.selcuk.edu.tr ,
+                     www.selcuk.edu.tr ve biriminizin web sayfasındaki duyuruları sürekli takip
+                     etmeniz çok önemlidir.
+
+
+
+
+                    En son etkileşimde bulunulan
+                    dersler listelenir.
+Menüleri Görüntüleme
+
+
+
+                               Üzerinize tanımlı tüm dersler (obis.selcuk.edu.tr tanımlı dersler aynı olmalıdır.) görünür.
+  Giriş ekranına geçiş yapar
+
+
+
+
+                                       En son etkileşimde bulunulan dersler
+                                       listelenir.
+Dersleri Görüntüleme
+
+
+
+
+                       Üzerinize tanımlı dersler
+                       görüntülenir.
+                       Görüntülenmek istenen dersin
+                       üzerine tıklanır.
+Dersleri Görüntüleme
+
+
+
+                             Ders Adını gösterir.
+
+
+
+
+                               Derse ait duyuru alanıdır. Duyurularla ilgili
+                                   ayrıntılı bilgi ilerleyen sunumlarda
+                                                 mevcuttur.
+
+
+
+
+  Konuları ve içeriklerini
+  gösterir.
+Dersleri Görüntüleme
+
+
+
+
+                       Sınavlar için duyurular takip edilmelidir.
+                       uzem.selcuk.edu.tr web adresinden kullanım kılavuzu ve videolardan sınav uygulaması kılavuzu ve videosu
+                       incelenmelidir.
+
+
+                       Canlı Ders için uygulamanın üzerine tıklanır.
+
+
+                       Ders kaydını görüntülemek için üzerine tıklanır.
+
+
+
+                       Eğitmen tarafından oluşturulmuş ödevdir. Ayrıntılı bilgi ilerleyen
+                       sunumlarda mevcuttur.
+
+
+
+                       Eğitmen tarafından yüklenmiş kaynaktır. Üzerine tıklanıp
+                       indirilebilir.
+Sisteme Ödev Yükleme
+Ödevi Görüntüleme
+
+
+
+
+                    İlgili haftanın altındaki «Ödev»’in üzerine tıklanır.
+Ödevi Bilgilendirme Ekranı ve Ödev Metni
+
+
+
+
+                                                             Eğitmenin eklediği ödevle ilgili notu
+
+
+                                                                             Eğitmen tarafından Ödevin
+                                                                             oluşturulma veya güncelleme tarihi
+
+
+                Eğitmenin yüklediği ödev metnidir. Üzerine
+                tıklanarak indirilir.
+Ödev Yükleme
+
+
+
+                                                                                                           3   «Dosya Seç» butonuna basılır.
+
+
+
+                                              2                «Ekle» butonuna basılır.
+
+
+
+
+                                                                   Bu alan sürekle bırak da yapılabilir.
+
+
+
+
+    1
+          İlgili ödevin üzerine tıklanır ve
+          «Gönderim Ekle» butonuna
+          basılır.
+
+
+
+
+                                                      Yüklemek istenilen dosyanın doğru
+                                                      dosya olduğundan emin olunur.
+
+   4
+              Yüklemek istenilen
+              dosya seçilir.
+
+
+                                               6
+
+
+                                                                                                               «Değişiklikleri kaydet» butonuna
+                                                                                                           8   basılarak ödev gönderim işlemi
+
+                     5
+                                                                                                               tamamlanır.
+
+                                              «Bu dosyayı yükle»
+                                              butonuna basılır.                               7
+               Aç butonuna basılır.
+Ödev Yükleme
+
+
+
+
+               Ödevin başarıyla gönderildiğini ifade eder.
+
+
+
+
+                                           Gönderilen dosya bilgisinin doğru bir şekilde oluştuğuna emin olunuz.
+Ödev Düzeltme
+
+
+
+                                                                             «Sil» butonuna basılır.
+
+                                                                         3
+
+                                2
+                                              Daha önce yüklediğimiz
+                                              ödevin üzerine tıklanır.
+     «Gönderimi düzenle»
+     butonuna tıklanır.
+
+
+
+
+     1
+
+
+
+
+                           «Ödev Yükleme»
+                           sunumundaki işlemler
+                           tekrar uygulanır.
+Duyuruları Görüntüleme
+ Anasayfa Duyurularını Görüntüleme
+
+
+                           Uzaktan Eğitim sürecinde uzem.selcuk.edu.tr ,
+                           www.selcuk.edu.tr ve ilgili birimin
+                           (Fakülte/MYO/Enstitüler) web sayfasındaki
+                           duyuruların sürekli takip edilmesi çok önemlidir.
+
+
+
+
+Güncel duyuruların takip
+edilmesi olası
+mağduriyetlerin önüne
+geçecektir.
+Eğitmen-Ders Duyurularını Görüntüleme
+
+
+
+
+                                           2
+           1                                                                  Eğitmen izin vermişse
+                                                                              yanıtlama/görüş/yorum yapılır.
+                                                                                                               3
+                                         İlgili duyurunun üzerine tıklanır.
+ İlgili dersin altındaki «Duyurular»ın
+ üzerine tıklanır.
+Mobil Cihazlardan Sisteme
+          Girme
+• Sisteme tüm akıllı telefonlarla yukarıdaki adımlar
+  takip edilerek giriş yapılabilir.
+
