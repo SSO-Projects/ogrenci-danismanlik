@@ -26,6 +26,12 @@ const Ogrencilerim = lazy(() => import('@/pages/Ogrencilerim'));
 const DanisanProfili = lazy(() => import('@/pages/Profil').then((m) => ({ default: m.DanisanProfili })));
 const DanismanRandevular = lazy(() => import('@/pages/DanismanRandevular'));
 const BasvuruArsivi = lazy(() => import('@/pages/BasvuruArsivi'));
+// Süper yönetici
+const YonetimPano = lazy(() => import('@/pages/yonetim/YonetimPano'));
+const Hocalar = lazy(() => import('@/pages/yonetim/Hocalar'));
+const DanismanAtama = lazy(() => import('@/pages/yonetim/DanismanAtama'));
+const AkademikBirimler = lazy(() => import('@/pages/yonetim/AkademikBirimler'));
+const DanismanDegisikligi = lazy(() => import('@/pages/yonetim/DanismanDegisikligi'));
 // Ortak
 const BasvuruDetay = lazy(() => import('@/pages/BasvuruDetay'));
 const Rehber = lazy(() => import('@/pages/Rehber'));
@@ -57,7 +63,26 @@ export default function App() {
   if (oturum.isPending) return <Yukleniyor />;
   if (!oturum.data) return <><S><Giris /></S><TasarimSecici /></>;
 
-  const ogrenci = oturum.data.rol === 'ogrenci';
+  const { rol } = oturum.data;
+  if (rol === 'yonetici') {
+    return (
+      <>
+      <Routes>
+        <Route element={<UygulamaKabugu oturum={oturum.data} />}>
+          <Route index element={<S><YonetimPano /></S>} />
+          <Route path="hocalar" element={<S><Hocalar /></S>} />
+          <Route path="danisman-atama" element={<S><DanismanAtama /></S>} />
+          <Route path="birimler" element={<S><AkademikBirimler /></S>} />
+          <Route path="danisman-degisikligi" element={<S><DanismanDegisikligi /></S>} />
+          <Route path="basvurular/:no" element={<S><BasvuruDetay /></S>} />
+          <Route path="*" element={<S><Bulunamadi /></S>} />
+        </Route>
+      </Routes>
+      <TasarimSecici />
+      </>
+    );
+  }
+  const ogrenci = rol === 'ogrenci';
   return (
     <>
     <Routes>

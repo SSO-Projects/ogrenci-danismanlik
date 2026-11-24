@@ -439,3 +439,41 @@ selcuk.edu.tr'deki erişilebilirlik menüsünün karşılığı; sol kenardaki s
 - **Giriş:** `GET /oturum` giriş yoksa 401 → giriş ekranı. Gerçekte tek yol Selçuk Merkezi Giriş (SSO/OIDC; düğme demo'da kapalı). Demo'da `GET /oturum/demo-hesaplar` + `POST /oturum/giris` ile hazır hesaplardan biri seçilir. Rol anahtarı kaldırıldı; öğrenci ve danışman ayrı hesap.
 - **Güvenlik:** Giriş/çıkışta önceki kullanıcının önbellekteki verisi silinir. Çıkışta silme, sayfalar ekrandan kalktıktan sonra yapılır (aksi halde ekrandaki sayfa verisini eski çerezle yeniden isterdi).
 - Eski adresler (`/taleplerim/:id`, `/profil/talepler/:id`, `/danisman`) yeni yerlerine yönlenir. Kaldırılanlar: tanıtım ana sayfası, Hızlı Menü, danışman paneli grafikleri ve "Öğrenci İzleme" sekmesi (Öğrencilerim'e taşındı).
+
+## 16. Akademik birimler ve süper yönetici paneli (24 Kasım 2026)
+
+**Kapsam:** Sistem Selçuk Üniversitesi'nin bütün birimlerini tanır, ancak şimdilik yalnızca **Teknoloji Fakültesi'nde (pilot)** açıktır.
+
+- **Birim kataloğu** (`frontend/src/data/akademikBirimler.ts`): selcuk.edu.tr Akademik sayfasından alınan 24 fakülte, 7 enstitü, 5 yüksekokul, 22 meslek yüksekokulu ve 1 konservatuvar; Teknoloji Fakültesi'nin 5 bölümü (Bilgisayar, Elektrik-Elektronik, Makine, Mekatronik, Metalurji ve Malzeme Mühendisliği). Uydurma birim yok. Sitede ayrı bir Mühendislik Fakültesi listelenmiyor; mühendislik bölümleri Teknoloji Fakültesi altında. `aktif: true` yalnızca pilot birimde.
+- **Yeni rol `yonetici`** (süper yönetici). Menü: Genel bakış, Öğretim elemanları, Danışman ataması, Akademik birimler. Yönetici öğrenci taleplerini ve başvurularını **görmez** (yönetim yetkisi kişisel veriye erişim yetkisi değildir): talepler 403, başvurular boş liste.
+- **Öğretim elemanı (Hoca):** unvan, ad, soyad, kurumsal e-posta (`.edu.tr`, tekil), bölüm, ofis, ofis saatleri, `danismanlik`, `aktif`. Doğrulama `domain/yonetim.ts → hocaDogrula` (form ve mock aynı kural). Kayıt yalnızca aktif (pilot) birime yapılır. **Danışanı olan hoca pasife alınamaz ya da danışmanlıktan çıkarılamaz**; önce öğrencileri aktarılır. Silme yok, pasife alma var (geçmiş kayıtlar korunur).
+- **Danışman ataması:** toplu; yalnızca aktif ve danışmanlık yapan hocaya. Bölüm uyuşmazlığı yasak değil, uyarılır.
+- **Danışman kapsamı:** danışman artık yalnızca `danismanId`'si kendisi olan öğrencileri, onların taleplerini, başvurularını, görüşmelerini ve kendi randevularını görür. Öğrencinin oturumundaki `danisman` ve randevu ofis saatleri öğrencinin kendi danışmanından gelir. `Oturum.danisman` yönetici oturumunda yoktur (isteğe bağlı alan).
+- **Giriş:** demo giriş ekranında üçüncü sekme "Yönetici". Danışman listesi aktif ve danışmanlık yapan hocalardan üretilir.
+
+| Uç | Yetki | Not |
+|---|---|---|
+| `GET /birimler` | herkes | Kişisel veri yok |
+| `GET /yonetim/hocalar` | yönetici | `danisanSayisi` sunucuda hesaplanır |
+| `POST /yonetim/hocalar` | yönetici | 400: doğrulama, aynı e-posta, pilot dışı birim |
+| `PUT /yonetim/hocalar/{id}` | yönetici | 400: danışanı varken pasife alma / danışmanlıktan çıkarma |
+| `GET /yonetim/ogrenciler` | yönetici | Yalnızca kimlik, bölüm, sınıf, danışman |
+| `POST /yonetim/danisman-atama` | yönetici | `{ ogrenciNolar, hocaId }` → `{ guncellenen }` |
+
+Henüz .NET'te yok; davranış şartnamesi `services/adapters/mock.ts`.
+
+### 16.1 Danışman değişikliği, atama geçmişi ve bildirimler (24 Kasım 2026)
+
+- **Danışman Değişikliği başvurusu gizli** (`gizli: true`): mevcut danışman talebi ve gerekçesini görmez. Zincir Bölüm Başkanlığı → Dekanlık [Yönerge Md. 6/3-4]; bu roller gelene kadar **süper yönetici birim adına işler** ve öğrenci başvurularından yalnızca bu formu görür (`domain/yonetim.ts → YONETICI_FORMLARI`).
+- **Son onay atamayı değiştirir:** `KararGirdisi.yeniDanismanId` son adımda zorunlu (aktif, danışmanlık yapan, mevcut danışmandan farklı). Karar ve atama birlikte uygulanır; atama başarısızsa karar da kaydedilmez.
+- **Tek atama yolu** (`mock.ts → atamaYap`): elle atama ve başvuru onayı aynı fonksiyondan geçer → `danismanId` değişir, **atama geçmişine** kayıt düşer (`AtamaKaydi`: eski/yeni danışman, neden, gerekçe, yapan, kaynak başvuru), üç taraf bildirilir.
+- **Gerekçe gizliliği:** gerekçe yalnızca denetim kaydında durur. Öğrenciye yeni danışman ve ofis bilgisi, eski danışmana yalnızca "başka bir danışmana atandı" gider.
+- **Bildirimler** uygulama içi (`Bildirim`); her rol yalnızca kendisininkini görür; zil 60 sn'de bir tazelenir. Gerçek sistemde aynı olay e-postayla da gönderilir.
+
+| Uç | Yetki | Not |
+|---|---|---|
+| `POST /yonetim/danisman-atama` | yönetici | `aciklama` zorunlu (≥ 5 karakter) |
+| `GET /yonetim/atama-gecmisi?ogrenciNo=` | yönetici | Yeniden eskiye |
+| `POST /basvurular/{no}/karar` | danışman / yönetici | Danışman değişikliği son onayında `yeniDanismanId` zorunlu |
+| `GET /bildirimler` | giriş yapmış | Yalnızca kendi bildirimleri |
+| `POST /bildirimler/okundu` | giriş yapmış | `{ idler? }`; yoksa hepsi |

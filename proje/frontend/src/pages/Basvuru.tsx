@@ -212,7 +212,7 @@ function BasvuruFormu({ form, oturum, duzeltilen, onTamam }: { form: FormTanimi;
               <div><dt>Öğrenci No</dt><dd>{o.no}</dd></div>
               <div><dt>Bölüm / Sınıf</dt><dd>{o.bolum} · {o.sinif}. sınıf</dd></div>
               <div><dt>GANO</dt><dd>{ondalik(o.gano)}</dd></div>
-              <div><dt>Danışman</dt><dd>{oturum.danisman.ad}</dd></div>
+              <div><dt>Danışman</dt><dd>{oturum.danisman?.ad ?? 'Atanmamış'}</dd></div>
             </dl>
             <p>Bu bilgileri tekrar yazmana gerek yok; dilekçeye otomatik eklenir.</p>
           </fieldset>

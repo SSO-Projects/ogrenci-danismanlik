@@ -17,16 +17,29 @@ import { useToast } from './Toast';
 import { DisBaglanti } from './Baglantilar';
 import { DesenSeridi } from './DesenSeridi';
 import { ErisilebilirlikMenusu, erisilebilirlikAc } from './Erisilebilirlik';
+import { BildirimZili } from './Bildirimler';
 
 interface MenuOgesi { yol: string; ad: string; ikon: string; sayi?: number; vurgu?: boolean }
 
 function useMenu(oturum: Oturum): MenuOgesi[] {
   const ogrenci = oturum.rol === 'ogrenci';
+  const yonetici = oturum.rol === 'yonetici';
+  // Yönetici öğrenci taleplerini görmez; başvurulardan yalnızca danışman değişikliği talepleri gelir.
   const basvurular = useBasvurular();
-  const talepler = useTalepler({ kapsam: ogrenci ? 'benim' : 'danisman' });
+  const talepler = useTalepler({ kapsam: ogrenci ? 'benim' : 'danisman' }, !yonetici);
   const b = basvurular.data ?? [];
   const t = talepler.data ?? [];
 
+  if (yonetici) {
+    const bekleyen = b.filter((x) => x.durum === 'onayda').length;
+    return [
+      { yol: '/', ad: 'Genel bakış', ikon: 'pano' },
+      { yol: '/hocalar', ad: 'Öğretim elemanları', ikon: 'kisiler' },
+      { yol: '/danisman-atama', ad: 'Danışman ataması', ikon: 'yonlendir' },
+      { yol: '/danisman-degisikligi', ad: 'Değişiklik talepleri', ikon: 'donus', sayi: bekleyen, vurgu: bekleyen > 0 },
+      { yol: '/birimler', ad: 'Akademik birimler', ikon: 'katman' },
+    ];
+  }
   if (ogrenci) {
     const sende = b.filter((x) => basvuruOzeti(x).bekleyenSensin).length + t.filter((x) => talepOzeti(x).bekleyenSensin).length;
     const surecte = b.filter(acikBasvuruMu).length + t.filter(acikMi).length;
@@ -51,9 +64,9 @@ function useMenu(oturum: Oturum): MenuOgesi[] {
 }
 
 function kullanici(oturum: Oturum) {
-  const ogrenci = oturum.rol === 'ogrenci';
-  const ad = ogrenci ? oturum.ogrenci?.ad ?? '' : oturum.danisman.ad;
-  return { ad, alt: ogrenci ? `${oturum.ogrenci?.no} · Öğrenci` : 'Akademik Danışman' };
+  if (oturum.rol === 'yonetici') return { ad: oturum.yonetici?.ad ?? '', alt: 'Süper yönetici' };
+  if (oturum.rol === 'ogrenci') return { ad: oturum.ogrenci?.ad ?? '', alt: `${oturum.ogrenci?.no} · Öğrenci` };
+  return { ad: oturum.danisman?.ad ?? '', alt: 'Akademik Danışman' };
 }
 
 // Menü bağlantıları: her yerleşim kendi sınıf önekini verir (ör. "sekme-menu" → .sekme-menu__link).
@@ -100,6 +113,7 @@ function KullaniciKutusu({ oturum, className = 'kisi-kutu' }: { oturum: Oturum; 
 function Araclar() {
   return (
     <>
+      <BildirimZili />
       <DisBaglanti url="https://obis.selcuk.edu.tr" className="arac"><Ikon ad="ekran" /><span>OBİS</span></DisBaglanti>
       <button type="button" className="arac" onClick={erisilebilirlikAc} aria-label="Erişilebilirlik"><Ikon ad="erisim" /><span>Erişilebilirlik</span></button>
     </>

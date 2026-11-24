@@ -303,8 +303,10 @@ export const FORMLAR: FormTanimi[] = [
 
   // ---------- Genel ----------
   tanim({
-    id: 'danisman-degisikligi', ad: 'Danışman Değişikliği', grup: 'Genel',
-    ozet: 'Akademik danışmanının değiştirilmesi talebi.',
+    // Gizli: talep ve gerekçesi mevcut danışmana gösterilmez (öğrenci danışmandan şikâyetçi olabilir).
+    // Son onayda yeni danışman seçilir ve atama kendiliğinden değişir.
+    id: 'danisman-degisikligi', ad: 'Danışman Değişikliği', grup: 'Genel', gizli: true,
+    ozet: 'Akademik danışmanının değiştirilmesi talebi. Talebin ve gerekçen şu anki danışmanına gösterilmez.',
     alanlar: [{ id: 'talepEdilen', etiket: 'Talep ettiğin danışman (varsa)', tur: 'metin' }, GEREKCE],
     onayZinciri: [BOLUM, DEKANLIK],
     dayanak: 'S.Ü. Öğrenci Danışmanlığı Yönergesi (2025)',

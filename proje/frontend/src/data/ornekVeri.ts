@@ -9,13 +9,18 @@ import { slaBitisHesapla, talepNoUret } from '@/domain/talep';
 import { slotlariUret } from '@/domain/randevu';
 import { isoGun } from '@/core/format';
 import { adimlariKur, basvuruNoUret, kararUygula, sonTarihHesapla } from '@/domain/form';
+import { PILOT_BIRIM_ID } from './akademikBirimler';
 import type {
   Basvuru, BasvuruEki, Danisman, Dosya, Duyuru, FormDegerleri, GecmisKaydi, Mesaj, Ogrenci, Oncelik, Randevu, Rol, Talep, TalepDurumu,
-  Gorusme, DersKaydiDurumu, DanismanNotu,
+  Gorusme, DersKaydiDurumu, DanismanNotu, Hoca, Yonetici, AtamaKaydi, Bildirim,
 } from '@/domain/tipler';
 
 // Yükleyen: öğrenci no ya da danışman kimliği. Dosyayı yalnızca yükleyen başvuruya ekleyebilir.
 export type MockDosya = Dosya & { yukleyen: string };
+// Depoda danışan sayısı tutulmaz; her listelemede öğrencilerden hesaplanır.
+export type MockHoca = Omit<Hoca, 'danisanSayisi'>;
+// alici: 'ogrenci:<no>' | 'danisman:<hocaId>' | 'yonetici:<id>' | 'yonetici:*' (bütün yöneticiler)
+export type MockBildirim = Bildirim & { alici: string };
 
 export interface MockDurum {
   surum: 3;
@@ -27,12 +32,17 @@ export interface MockDurum {
   randevular: Randevu[];
   duyurular: Duyuru[];
   ogrenciler: Ogrenci[];
-  danisman: Danisman;
+  danisman: Danisman; // giriş yapmış danışmanın (hocanın) görünümü; girişte hocalar listesinden kurulur
   rol: Rol;
   aktifOgrenciNo: string;
   girisYapti?: boolean;
   gorusmeler?: Gorusme[]; // sonradan eklendi; eski demo verisinde yoksa tohumdan doldurulur
   danismanNotlari?: Record<string, DanismanNotu>; // öğrenci no → danışmanın kalıcı notu
+  hocalar?: MockHoca[];   // yönetim paneli (sonradan eklendi; eskide yoksa tohumdan)
+  yoneticiler?: Yonetici[];
+  aktifYoneticiId?: string;
+  atamalar?: AtamaKaydi[];       // danışman atama geçmişi (denetim kaydı)
+  bildirimler?: MockBildirim[];
 }
 
 const saatOnce = (simdi: Date, s: number) => new Date(simdi.getTime() - s * 3600e3).toISOString();
@@ -45,7 +55,7 @@ export const DANISMAN: Danisman = {
   id: 'd1',
   ad: 'Dr. Öğr. Üyesi Murat Demir',
   bolum: 'Bilgisayar Mühendisliği',
-  ofis: 'Mühendislik Fakültesi B Blok, Oda 214',
+  ofis: 'Teknoloji Fakültesi B Blok, Oda 214',
   eposta: 'murat.demir@universite.edu.tr',
   ofisSaatleri: [
     { gun: 1, bas: '10:00', bit: '12:00' },
@@ -53,6 +63,22 @@ export const DANISMAN: Danisman = {
     { gun: 4, bas: '09:20', bit: '11:20' },
   ],
 };
+
+// Teknoloji Fakültesi (pilot) öğretim elemanları. Kurgusal kişiler; bölümler gerçek.
+// d1 yukarıdaki demo danışmanıdır; diğerlerini süper yönetici panelden düzenleyebilir.
+const kayit = '2026-09-01T09:00:00+03:00';
+export const ornekHocalar = (): MockHoca[] => [
+  { id: 'd1', unvan: 'Dr. Öğr. Üyesi', ad: 'Murat', soyad: 'Demir', eposta: DANISMAN.eposta, birimId: PILOT_BIRIM_ID, bolumId: 'bilgisayar', ofis: DANISMAN.ofis, ofisSaatleri: DANISMAN.ofisSaatleri, danismanlik: true, aktif: true, olusturma: kayit },
+  { id: 'd2', unvan: 'Doç. Dr.', ad: 'Ayşe', soyad: 'Yıldız', eposta: 'ayse.yildiz@universite.edu.tr', birimId: PILOT_BIRIM_ID, bolumId: 'elektrik-elektronik', ofis: 'Teknoloji Fakültesi A Blok, Oda 108', ofisSaatleri: [{ gun: 2, bas: '10:00', bit: '12:00' }, { gun: 4, bas: '13:30', bit: '15:30' }], danismanlik: true, aktif: true, olusturma: kayit },
+  { id: 'd3', unvan: 'Prof. Dr.', ad: 'Hasan', soyad: 'Tekin', eposta: 'hasan.tekin@universite.edu.tr', birimId: PILOT_BIRIM_ID, bolumId: 'makine', ofis: 'Teknoloji Fakültesi C Blok, Oda 301', ofisSaatleri: [{ gun: 1, bas: '14:00', bit: '16:00' }], danismanlik: true, aktif: true, olusturma: kayit },
+  { id: 'd4', unvan: 'Dr. Öğr. Üyesi', ad: 'Fatma', soyad: 'Ergün', eposta: 'fatma.ergun@universite.edu.tr', birimId: PILOT_BIRIM_ID, bolumId: 'mekatronik', ofis: 'Teknoloji Fakültesi B Blok, Oda 122', ofisSaatleri: [{ gun: 3, bas: '09:30', bit: '11:30' }, { gun: 5, bas: '10:00', bit: '11:00' }], danismanlik: true, aktif: true, olusturma: kayit },
+  { id: 'd5', unvan: 'Doç. Dr.', ad: 'Kemal', soyad: 'Aksoy', eposta: 'kemal.aksoy@universite.edu.tr', birimId: PILOT_BIRIM_ID, bolumId: 'metalurji-malzeme', ofis: 'Teknoloji Fakültesi D Blok, Oda 015', ofisSaatleri: [{ gun: 2, bas: '14:00', bit: '16:00' }], danismanlik: true, aktif: true, olusturma: kayit },
+  { id: 'd6', unvan: 'Öğr. Gör.', ad: 'Serkan', soyad: 'Uçar', eposta: 'serkan.ucar@universite.edu.tr', birimId: PILOT_BIRIM_ID, bolumId: 'bilgisayar', ofis: 'Teknoloji Fakültesi Laboratuvar Binası, Oda 4', ofisSaatleri: [], danismanlik: false, aktif: true, olusturma: kayit },
+];
+
+export const ornekYoneticiler = (): Yonetici[] => [
+  { id: 'y1', ad: 'Sistem Yöneticisi', gorev: 'Teknoloji Fakültesi Dekanlığı · Süper yönetici' },
+];
 
 type OgrenciTohum = Pick<Ogrenci, 'no' | 'ad' | 'sinif' | 'gano' | 'akts' | 'basarisizDers' | 'devamsizlikUyari' | 'sonGorusmeGun'>;
 const OGRENCILER: Ogrenci[] = ([
@@ -67,6 +93,14 @@ const OGRENCILER: Ogrenci[] = ([
   { no: '2023010299', ad: 'Deniz Kurt', sinif: 3, gano: 2.05, akts: 108, basarisizDers: 2, devamsizlikUyari: 2, sonGorusmeGun: 50 },
   { no: '2023010305', ad: 'Canan Polat', sinif: 3, gano: 3.67, akts: 134, basarisizDers: 0, devamsizlikUyari: 0, sonGorusmeGun: 10 },
 ] satisfies OgrenciTohum[]).map((o) => ({ ...o, bolum: 'Bilgisayar Mühendisliği', danismanId: 'd1', eposta: eposta(o.ad) }));
+
+// Teknoloji Fakültesi'nin diğer bölümlerinden öğrenciler; her biri kendi bölümündeki hocaya atanmış.
+export const EK_OGRENCILER: Ogrenci[] = ([
+  { no: '2024020131', ad: 'Yusuf Erdem', sinif: 2, gano: 2.67, akts: 60, basarisizDers: 0, devamsizlikUyari: 0, sonGorusmeGun: 35, bolum: 'Elektrik-Elektronik Mühendisliği', danismanId: 'd2' },
+  { no: '2024030147', ad: 'Merve Güneş', sinif: 2, gano: 3.22, akts: 62, basarisizDers: 0, devamsizlikUyari: 0, sonGorusmeGun: 12, bolum: 'Makine Mühendisliği', danismanId: 'd3' },
+  { no: '2023040158', ad: 'Onur Bulut', sinif: 3, gano: 1.92, akts: 98, basarisizDers: 2, devamsizlikUyari: 1, sonGorusmeGun: 80, bolum: 'Mekatronik Mühendisliği', danismanId: 'd4' },
+  { no: '2025050163', ad: 'İrem Taş', sinif: 1, gano: 2.90, akts: 30, basarisizDers: 0, devamsizlikUyari: 0, sonGorusmeGun: 25, bolum: 'Metalurji ve Malzeme Mühendisliği', danismanId: 'd5' },
+] satisfies Omit<Ogrenci, 'eposta'>[]).map((o) => ({ ...o, eposta: eposta(o.ad) }));
 
 interface TalepTohum {
   ogr: string;
@@ -185,7 +219,9 @@ export function ornekVeriUret(simdi = new Date()): MockDurum {
   const { basvurular, dosyalar } = ornekBasvurular(simdi);
   return {
     surum: 3, sonTalepSira: 45, sonBasvuruSira: 14, talepler, basvurular, dosyalar, randevular, duyurular,
-    ogrenciler: OGRENCILER, danisman: DANISMAN, rol: 'ogrenci', aktifOgrenciNo: '2023010245', gorusmeler: ornekGorusmeler(simdi), danismanNotlari: ornekDanismanNotlari(simdi),
+    // Kopya: atama öğrenci nesnesini değiştirir; modül sabitleri bozulmasın (demo sıfırlama ve testler).
+    ogrenciler: structuredClone([...OGRENCILER, ...EK_OGRENCILER]), danisman: DANISMAN, rol: 'ogrenci', aktifOgrenciNo: '2023010245', gorusmeler: ornekGorusmeler(simdi), danismanNotlari: ornekDanismanNotlari(simdi),
+    hocalar: ornekHocalar(), yoneticiler: ornekYoneticiler(), atamalar: [], bildirimler: ornekBildirimler(simdi),
   };
 }
 
@@ -283,6 +319,11 @@ function ornekBasvurular(simdi: Date): { basvurular: Basvuru[]; dosyalar: MockDo
   basvurular.push(secil);
   // Gizli başvuru: Engelli Öğrenci Birimi'ne gider; akademik danışman listede görmez.
   basvurular.push(b(6, '2023010203', 'engelli-destek', { destek: 'Sınav düzenlemesi', aciklama: 'Sınavlarda ek süreye ihtiyacım var.' }, 100));
+  // Gizli: danışman değişikliği talebi mevcut danışmana (d1) gösterilmez; yönetici işler.
+  basvurular.push(b(5, '2023010112', 'danisman-degisikligi', {
+    talepEdilen: 'Bölümümüzden ders aldığım bir hoca olabilir',
+    gerekce: 'Yarı zamanlı çalıştığım için danışmanımın ofis saatlerine hiç denk gelemiyorum; öğleden sonra ofis saati olan bir danışman istiyorum.',
+  }, 30));
   return { basvurular, dosyalar };
 }
 
@@ -325,6 +366,13 @@ export function ornekGecmisRandevular(simdi = new Date()): Randevu[] {
     r('R91', '2023010203', gun(2, 14), 'akademik', 'yuzyuze'),
     r('R92', '2023010284', gun(6, 10), 'kariyer', 'cevrimici'),
   ];
+}
+
+export function ornekBildirimler(simdi = new Date()): MockBildirim[] {
+  return [{
+    id: 'b1', alici: 'yonetici:*', zaman: saatOnce(simdi, 30), okundu: false,
+    baslik: 'Yeni danışman değişikliği talebi', metin: 'Ahmet Yılmaz (2023010112) danışman değişikliği istedi.', baglanti: '/danisman-degisikligi',
+  }];
 }
 
 export function ornekDanismanNotlari(simdi = new Date()): Record<string, DanismanNotu> {

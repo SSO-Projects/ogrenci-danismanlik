@@ -77,7 +77,7 @@ function OgrenciProfili() {
 
   const hata = basvurular.error ?? talepler.error ?? randevular.error ?? kategoriler.error ?? formlar.error;
   if (hata) return <HataKutusu hata={hata} />;
-  if (!oturum.data?.ogrenci || !basvurular.data || !talepler.data || !randevular.data || !kategoriler.data || !formlar.data) {
+  if (!oturum.data?.ogrenci || !oturum.data.danisman || !basvurular.data || !talepler.data || !randevular.data || !kategoriler.data || !formlar.data) {
     return <div className="kart"><Iskelet satir={8} /></div>;
   }
   const veri: ProfilVerisi = {
@@ -113,7 +113,7 @@ function DanisanProfilIcerik({ no, sekme }: { no: string; sekme: Sekme }) {
 
   const hata = ogrenciler.error ?? basvurular.error ?? talepler.error ?? randevular.error;
   if (hata) return <HataKutusu hata={hata} />;
-  if (!oturum.data || !ogrenciler.data || !basvurular.data || !talepler.data || !randevular.data || !kategoriler.data || !formlar.data) {
+  if (!oturum.data?.danisman || !ogrenciler.data || !basvurular.data || !talepler.data || !randevular.data || !kategoriler.data || !formlar.data) {
     return <div className="kart"><Iskelet satir={8} /></div>;
   }
   const o = ogrenciler.data.find((x) => x.no === no);

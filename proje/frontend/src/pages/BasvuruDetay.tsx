@@ -11,7 +11,8 @@ import { ondalik, tarihSaat } from '@/core/format';
 import { dilekceHtml } from '@/core/dilekce';
 import { KANALLAR, acikBasvuruMu, aktifAdim, degerMetni } from '@/domain/form';
 import type { Basvuru, FormTanimi, KararGirdisi, Rol } from '@/domain/tipler';
-import { useBasvuru, useBasvuruGeriCek, useBasvuruKarar, useFormlar, useOturum } from '@/hooks/sorgular';
+import { useBasvuru, useBasvuruGeriCek, useBasvuruKarar, useBirimler, useFormlar, useHocalar, useOturum, useYonetimOgrencileri } from '@/hooks/sorgular';
+import { DANISMAN_DEGISIKLIGI_FORMU, bolumAdi, hocaTamAd } from '@/domain/yonetim';
 import { basvuruOzeti } from '@/domain/durum';
 import { CevapKarti } from '@/components/Isler';
 import { hataMesaji } from '@/services/hata';
@@ -42,12 +43,13 @@ export default function BasvuruDetay() {
 
 function Detay({ b, form, formlar, rol }: { b: Basvuru; form?: FormTanimi; formlar: FormTanimi[]; rol: Rol }) {
   const adim = aktifAdim(b);
-  const geriDonus = rol === 'danisman' ? '/' : '/islerim';
+  const geriDonus = rol === 'danisman' ? '/' : rol === 'yonetici' ? '/danisman-degisikligi' : '/islerim';
+  const geriAd = rol === 'danisman' ? 'İş kuyruğuna dön' : rol === 'yonetici' ? 'Değişiklik taleplerine dön' : 'İşlerime dön';
 
   return (
     <div className="iki-sutun">
       <div style={{ display: 'flex', flexDirection: 'column', gap: 20, minWidth: 0 }}>
-        <Link className="geri-baglanti" to={geriDonus}><Ikon ad="sol" /> {rol === 'danisman' ? 'İş kuyruğuna dön' : 'İşlerime dön'}</Link>
+        <Link className="geri-baglanti" to={geriDonus}><Ikon ad="sol" /> {geriAd}</Link>
         {rol === 'ogrenci' ? <CevapKarti ozet={basvuruOzeti(b)} /> : null}
         <div className="kart"><div className="kart__govde">
           <div className="detay-ust">
@@ -66,7 +68,7 @@ function Detay({ b, form, formlar, rol }: { b: Basvuru; form?: FormTanimi; forml
           {acikBasvuruMu(b) ? <div style={{ marginTop: 16 }}><SureNotu sonTarih={b.sonTarih} /></div> : null}
         </div></div>
 
-        {rol === 'danisman' && b.durum === 'onayda' && adim ? <KararPaneli b={b} /> : null}
+        {rol !== 'ogrenci' && b.durum === 'onayda' && adim ? <KararPaneli b={b} /> : null}
 
         <div className="kart">
           <div className="kart__bas"><h3>Başvuru bilgileri</h3></div>
@@ -132,14 +134,18 @@ export function KararPaneli({ b }: { b: Basvuru }) {
   const toast = useToast();
   const [not, setNot] = useState('');
   const [kararNo, setKararNo] = useState('');
+  const [yeniDanisman, setYeniDanisman] = useState('');
   const [hata, setHata] = useState('');
   const birim = adim.rol === 'birim';
+  // Danışman değişikliğinin son adımı: onayla birlikte yeni danışman atanır.
+  const atamali = b.formId === DANISMAN_DEGISIKLIGI_FORMU && adim.sira === b.adimlar.length - 1;
 
   const ver = (tur: KararGirdisi['karar']) => (e?: FormEvent) => {
     e?.preventDefault();
     if (tur !== 'onayla' && !not.trim()) { setHata('Ret ve iade için öğrenciye gerekçe yaz.'); return; }
+    if (tur === 'onayla' && atamali && !yeniDanisman) { setHata('Onaylamak için yeni danışmanı seç.'); document.getElementById('yeni-danisman')?.focus(); return; }
     setHata('');
-    karar.mutate({ karar: tur, not, kararNo: birim ? kararNo : undefined }, {
+    karar.mutate({ karar: tur, not, kararNo: birim ? kararNo : undefined, ...(atamali && tur === 'onayla' ? { yeniDanismanId: yeniDanisman } : {}) }, {
       onSuccess: () => { toast(tur === 'onayla' ? 'Onaylandı' : tur === 'iade' ? 'Öğrenciye düzeltme için iade edildi' : 'Reddedildi'); setNot(''); setKararNo(''); },
       onError: (err) => toast(hataMesaji(err), 'hata'),
     });
@@ -154,6 +160,7 @@ export function KararPaneli({ b }: { b: Basvuru }) {
             Bu adım <b>{adim.ad}</b> kararıdır. Birim kullanıcıları sisteme bağlanana kadar kararı onun adına sen işliyorsun; karar sayısını yaz.
           </NotKutusu>
         ) : null}
+        {atamali ? <YeniDanismanSecimi b={b} deger={yeniDanisman} onDegis={(v) => { setYeniDanisman(v); setHata(''); }} /> : null}
         <div className="alan">
           <label htmlFor="karar-not">Not {birim ? '' : '(onayda isteğe bağlı, iade ve retde zorunlu)'}</label>
           <textarea id="karar-not" className="metin-alani metin-alani--kisa" maxLength={1000} value={not} onChange={(e) => setNot(e.target.value)}
@@ -173,6 +180,33 @@ export function KararPaneli({ b }: { b: Basvuru }) {
         </div>
       </div>
     </form>
+  );
+}
+
+// Yeni danışman seçimi (yalnızca yöneticinin işlediği danışman değişikliği son onayı).
+// Öğrencinin bölümündeki danışmanlar önce, şu anki danışman listede yok.
+function YeniDanismanSecimi({ b, deger, onDegis }: { b: Basvuru; deger: string; onDegis: (v: string) => void }) {
+  const hocalar = useHocalar();
+  const ogrenciler = useYonetimOgrencileri();
+  const birimler = useBirimler();
+  if (!hocalar.data || !ogrenciler.data || !birimler.data) return <Iskelet satir={1} />;
+  const mevcut = ogrenciler.data.find((o) => o.no === b.ogrenci.no)?.danismanId;
+  const adaylar = hocalar.data
+    .filter((h) => h.aktif && h.danismanlik && h.id !== mevcut)
+    .map((h) => ({ h, bolum: bolumAdi(birimler.data, h.birimId, h.bolumId) }))
+    .sort((x, y) => Number(y.bolum === b.ogrenci.bolum) - Number(x.bolum === b.ogrenci.bolum) || x.h.danisanSayisi - y.h.danisanSayisi);
+  const mevcutHoca = hocalar.data.find((h) => h.id === mevcut);
+  return (
+    <div className="alan">
+      <label htmlFor="yeni-danisman">Yeni danışman</label>
+      <select id="yeni-danisman" className="secim" value={deger} onChange={(e) => onDegis(e.target.value)}>
+        <option value="">Seç…</option>
+        {adaylar.map(({ h, bolum }) => <option key={h.id} value={h.id}>{hocaTamAd(h)} · {bolum} ({h.danisanSayisi} danışan)</option>)}
+      </select>
+      <span className="alan__ipucu">
+        Şu anki danışman: {mevcutHoca ? hocaTamAd(mevcutHoca) : '—'}. Onaylayınca atama hemen değişir; öğrenci ve iki danışman bilgilendirilir, gerekçe eski danışmana gösterilmez.
+      </span>
+    </div>
   );
 }
 

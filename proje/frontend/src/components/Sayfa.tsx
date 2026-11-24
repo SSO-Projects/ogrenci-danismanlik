@@ -17,7 +17,7 @@ export function SayfaBasligi({ baslik, aciklama, geri }: { baslik: string; acikl
 export function RolKapisi({ rol, children }: { rol: Rol; children: ReactNode }) {
   const { data } = useOturum();
   if (data?.rol === rol) return <>{children}</>;
-  const ad = rol === 'danisman' ? 'danışman' : 'öğrenci';
+  const ad = rol === 'danisman' ? 'danışman' : rol === 'yonetici' ? 'yönetici' : 'öğrenci';
   return (
     <div className="kap sayfa-govde">
       <div className="kart">

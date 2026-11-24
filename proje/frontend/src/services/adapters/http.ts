@@ -104,5 +104,15 @@ export const httpApi: DanismanlikApi = {
   },
   dosyaIndir: async (id) => (await ham(`/dosyalar/${kodla(id)}`)).blob(),
 
+  birimler: () => istek('/birimler'),
+  hocaListele: () => istek('/yonetim/hocalar'),
+  hocaEkle: (girdi) => istek('/yonetim/hocalar', { method: 'POST', govde: girdi }),
+  hocaGuncelle: (id, girdi) => istek(`/yonetim/hocalar/${kodla(id)}`, { method: 'PUT', govde: girdi }),
+  yonetimOgrencileri: () => istek('/yonetim/ogrenciler'),
+  danismanAta: (girdi) => istek('/yonetim/danisman-atama', { method: 'POST', govde: girdi }),
+  atamaGecmisi: (filtre = {}) => istek('/yonetim/atama-gecmisi', { sorgu: filtre }),
+  bildirimler: () => istek('/bildirimler'),
+  bildirimleriOku: async (idler) => { await istek('/bildirimler/okundu', { method: 'POST', govde: { idler } }); },
+
   demoSifirla: () => Promise.resolve(false), // gerçek backend'de yok
 };

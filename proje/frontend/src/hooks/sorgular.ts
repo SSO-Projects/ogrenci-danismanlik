@@ -6,6 +6,7 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { api } from '@/services/api';
 import type {
+  DanismanAtamaGirdisi, HocaGirdisi, HocaGuncelleGirdisi,
   GirisGirdisi, GorusmeGirdisi, GorusmeGuncelleGirdisi,
   BasvuruFiltresi, BasvuruGuncelleGirdisi, BasvuruOlusturGirdisi, IceAktarimSatiri, KararGirdisi,
   RandevuOlusturGirdisi, Rol, TalepDurumu, TalepFiltresi, TalepOlusturGirdisi,
@@ -30,6 +31,11 @@ export const anahtar = {
   basvurular: ['basvurular'] as const,
   basvuruListe: (f: BasvuruFiltresi) => ['basvurular', 'liste', f] as const,
   basvuru: (no: string) => ['basvurular', 'detay', no] as const,
+  birimler: ['birimler'] as const,
+  hocalar: ['yonetim', 'hocalar'] as const,
+  yonetimOgrencileri: ['yonetim', 'ogrenciler'] as const,
+  atamaGecmisi: (ogrenciNo?: string) => ['yonetim', 'atama-gecmisi', ogrenciNo ?? 'tumu'] as const,
+  bildirimler: ['bildirimler'] as const,
 };
 
 const SABIT = { staleTime: Infinity }; // katalog verisi oturum boyunca değişmez
@@ -64,7 +70,8 @@ export const useKategoriler = () => useQuery({ queryKey: anahtar.kategoriler, qu
 export const useSss = () => useQuery({ queryKey: anahtar.sss, queryFn: api.sss, ...SABIT });
 export const useDuyurular = () => useQuery({ queryKey: anahtar.duyurular, queryFn: api.duyurular });
 export const useIstatistikler = () => useQuery({ queryKey: anahtar.istatistikler, queryFn: api.istatistikler });
-export const useTalepler = (f: TalepFiltresi) => useQuery({ queryKey: anahtar.talepListe(f), queryFn: () => api.talepListele(f) });
+// etkin: false → sorgu çalışmaz (ör. yönetici menüsü öğrenci verisi istemez).
+export const useTalepler = (f: TalepFiltresi, etkin = true) => useQuery({ queryKey: anahtar.talepListe(f), queryFn: () => api.talepListele(f), enabled: etkin });
 export const useTalep = (id: string | null | undefined) =>
   useQuery({ queryKey: anahtar.talep(id ?? ''), queryFn: () => api.talepGetir(id!), enabled: !!id });
 export const useRandevular = (kapsam: 'benim' | 'danisman') =>
@@ -74,7 +81,7 @@ export const useDanismanOgrencileri = () => useQuery({ queryKey: anahtar.danisma
 export const useGorusmeler = (ogrenciNo?: string) =>
   useQuery({ queryKey: anahtar.gorusmeListe(ogrenciNo), queryFn: () => api.gorusmeListele(ogrenciNo ? { ogrenciNo } : {}) });
 export const useFormlar = () => useQuery({ queryKey: anahtar.formlar, queryFn: api.formlar, ...SABIT });
-export const useBasvurular = (f: BasvuruFiltresi = {}) => useQuery({ queryKey: anahtar.basvuruListe(f), queryFn: () => api.basvuruListele(f) });
+export const useBasvurular = (f: BasvuruFiltresi = {}, etkin = true) => useQuery({ queryKey: anahtar.basvuruListe(f), queryFn: () => api.basvuruListele(f), enabled: etkin });
 export const useBasvuru = (no: string | null | undefined) =>
   useQuery({ queryKey: anahtar.basvuru(no ?? ''), queryFn: () => api.basvuruGetir(no!), enabled: !!no });
 
@@ -110,9 +117,22 @@ export function useTalepYonlendir(id: string) {
 }
 
 // ---------- Dijital başvurular ----------
+// Başvuru kararı atamayı da değiştirebilir (danışman değişikliği): yönetim listeleri ve bildirimler de tazelenir.
 function useBasvuruTazele() {
   const qc = useQueryClient();
-  return () => qc.invalidateQueries({ queryKey: anahtar.basvurular });
+  return () => Promise.all([
+    qc.invalidateQueries({ queryKey: anahtar.basvurular }),
+    qc.invalidateQueries({ queryKey: ['yonetim'] }),
+    qc.invalidateQueries({ queryKey: anahtar.bildirimler }),
+  ]);
+}
+
+// ---------- Bildirimler ----------
+// Dakikada bir tazelenir (gerçek sistemde sunucu itmesi / SSE ile değiştirilebilir).
+export const useBildirimler = () => useQuery({ queryKey: anahtar.bildirimler, queryFn: api.bildirimler, refetchInterval: 60_000 });
+export function useBildirimleriOku() {
+  const qc = useQueryClient();
+  return useMutation({ mutationFn: (idler?: string[]) => api.bildirimleriOku(idler), onSuccess: () => qc.invalidateQueries({ queryKey: anahtar.bildirimler }) });
 }
 
 export function useBasvuruOlustur() {
@@ -207,6 +227,37 @@ export function useGorusmeEkle() {
 export function useGorusmeGuncelle() {
   const tazele = useGorusmeTazele();
   return useMutation({ mutationFn: ({ id, ...g }: GorusmeGuncelleGirdisi & { id: string }) => api.gorusmeGuncelle(id, g), onSuccess: tazele });
+}
+
+// ---------- Yönetim (süper yönetici) ----------
+export const useBirimler = () => useQuery({ queryKey: anahtar.birimler, queryFn: api.birimler, ...SABIT });
+export const useHocalar = () => useQuery({ queryKey: anahtar.hocalar, queryFn: api.hocaListele });
+export const useYonetimOgrencileri = () => useQuery({ queryKey: anahtar.yonetimOgrencileri, queryFn: api.yonetimOgrencileri });
+
+export const useAtamaGecmisi = (ogrenciNo?: string) =>
+  useQuery({ queryKey: anahtar.atamaGecmisi(ogrenciNo), queryFn: () => api.atamaGecmisi(ogrenciNo ? { ogrenciNo } : {}) });
+
+// Hoca ya da atama değişince: hoca listesi (danışan sayıları), öğrenci listesi, atama geçmişi,
+// giriş ekranındaki danışman listesi ve bildirimler tazelenir.
+function useYonetimTazele() {
+  const qc = useQueryClient();
+  return () => Promise.all([
+    qc.invalidateQueries({ queryKey: ['yonetim'] }),
+    qc.invalidateQueries({ queryKey: ['giris-secenekleri'] }),
+    qc.invalidateQueries({ queryKey: anahtar.bildirimler }),
+  ]);
+}
+export function useHocaEkle() {
+  const tazele = useYonetimTazele();
+  return useMutation({ mutationFn: (g: HocaGirdisi) => api.hocaEkle(g), onSuccess: tazele });
+}
+export function useHocaGuncelle() {
+  const tazele = useYonetimTazele();
+  return useMutation({ mutationFn: ({ id, ...g }: HocaGuncelleGirdisi & { id: string }) => api.hocaGuncelle(id, g), onSuccess: tazele });
+}
+export function useDanismanAta() {
+  const tazele = useYonetimTazele();
+  return useMutation({ mutationFn: (g: DanismanAtamaGirdisi) => api.danismanAta(g), onSuccess: tazele });
 }
 
 export function useDanismanNotu(ogrenciNo: string) {

@@ -4,7 +4,7 @@
 // JSON'u camelCase yazdığı için C#'ta `OgrenciNo` → JSON'da `ogrenciNo` olur.
 // Tarihler ISO 8601 metin (C# DateTimeOffset) olarak taşınır.
 
-export type Rol = 'ogrenci' | 'danisman';
+export type Rol = 'ogrenci' | 'danisman' | 'yonetici';
 
 export type TalepDurumu = 'alindi' | 'inceleniyor' | 'yonlendirildi' | 'yanit-bekleniyor' | 'cozuldu' | 'kapandi';
 export type Oncelik = 'normal' | 'yuksek' | 'acil';
@@ -120,21 +120,96 @@ export interface Danisman {
   ofisSaatleri: OfisSaati[];
 }
 
+// ---------- Akademik yapı ve yönetim ----------
+// Fakülte/enstitü/yüksekokul listesi selcuk.edu.tr'den alınır (data/akademikBirimler.ts).
+// "aktif": birim bu sistemde açık mı (şimdilik yalnızca pilot Teknoloji Fakültesi).
+export type BirimTuru = 'fakulte' | 'enstitu' | 'yuksekokul' | 'myo' | 'konservatuvar';
+
+export interface Bolum { id: string; ad: string; url: string }
+
+export interface AkademikBirim {
+  id: string;
+  ad: string;
+  tur: BirimTuru;
+  url: string;
+  bolumler: Bolum[];
+  aktif: boolean;
+}
+
+export type Unvan = 'Prof. Dr.' | 'Doç. Dr.' | 'Dr. Öğr. Üyesi' | 'Öğr. Gör. Dr.' | 'Öğr. Gör.' | 'Arş. Gör. Dr.' | 'Arş. Gör.';
+
+// Süper yöneticinin kaydettiği öğretim elemanı. danismanlik: akademik danışmanlık yapar
+// (giriş ekranında danışman olarak görünür, öğrenci atanabilir). Pasif hoca giriş yapamaz.
+export interface HocaGirdisi {
+  unvan: Unvan;
+  ad: string;
+  soyad: string;
+  eposta: string;
+  telefon?: string;
+  birimId: string;
+  bolumId: string;
+  ofis: string;
+  ofisSaatleri: OfisSaati[];
+  danismanlik: boolean;
+}
+
+export interface HocaGuncelleGirdisi extends HocaGirdisi { aktif: boolean }
+
+export interface Hoca extends HocaGuncelleGirdisi {
+  id: string;
+  olusturma: string;
+  danisanSayisi: number; // sunucu hesaplar
+}
+
+export interface Yonetici { id: string; ad: string; gorev: string }
+
+// aciklama: atamanın gerekçesi; denetim kaydına yazılır, öğrenciye ve eski danışmana gösterilmez.
+export interface DanismanAtamaGirdisi { ogrenciNolar: string[]; hocaId: string; aciklama: string }
+
+// Danışman atama geçmişi (denetim kaydı). Silinmez, düzenlenmez.
+export type AtamaNedeni = 'yonetici' | 'danisman-degisikligi';
+export interface AtamaKaydi {
+  id: string;
+  zaman: string;
+  ogrenciNo: string;
+  ogrenciAd: string;
+  eskiDanismanId?: string;
+  eskiDanismanAd?: string;
+  yeniDanismanId: string;
+  yeniDanismanAd: string;
+  neden: AtamaNedeni;
+  aciklama: string;
+  yapan: string;
+  basvuruNo?: string; // neden = 'danisman-degisikligi' ise kaynak başvuru
+}
+
+// Uygulama içi bildirim. Gerçek sistemde aynı olay tercih edilen kanaldan (e-posta) da gönderilir.
+export interface Bildirim {
+  id: string;
+  zaman: string;
+  baslik: string;
+  metin: string;
+  baglanti?: string; // uygulama içi yol
+  okundu: boolean;
+}
+
 // Giriş ekranındaki demo hesaplar. Gerçek sistemde giriş Selçuk Merkezi Giriş (SSO) ile yapılır.
 export interface GirisSecenekleri {
   ogrenciler: { no: string; ad: string; bolum: string; sinif: number }[];
-  danismanlar: { id: string; ad: string; bolum: string }[];
+  danismanlar: { id: string; ad: string; bolum: string; danisanSayisi: number }[];
+  yoneticiler: { id: string; ad: string; gorev: string }[];
 }
 
 export interface GirisGirdisi {
   rol: Rol;
-  kimlik: string; // öğrenci no ya da danışman kimliği
+  kimlik: string; // öğrenci no, danışman (hoca) kimliği ya da yönetici kimliği
 }
 
 export interface Oturum {
   rol: Rol;
-  ogrenci?: Ogrenci | null; // danışman oturumunda yok
-  danisman: Danisman;
+  ogrenci?: Ogrenci | null; // yalnızca öğrenci oturumunda
+  danisman?: Danisman;      // öğrencide kendi danışmanı, danışmanda kendisi; yöneticide yok
+  yonetici?: Yonetici;      // yalnızca yönetici oturumunda
 }
 
 export interface Ek {
@@ -406,6 +481,8 @@ export interface KararGirdisi {
   karar: 'onayla' | 'reddet' | 'iade';
   not: string;
   kararNo?: string;
+  // Danışman Değişikliği başvurusunun son onayında zorunlu: atanacak yeni danışman (hoca kimliği).
+  yeniDanismanId?: string;
 }
 
 export interface IceAktarimSatiri {
@@ -456,5 +533,16 @@ export interface DanismanlikApi {
   basvuruIceAktar(satirlar: IceAktarimSatiri[]): Promise<IceAktarimSonucu>;
   dosyaYukle(dosya: File): Promise<Dosya>;
   dosyaIndir(id: string): Promise<Blob>;
+  // Yönetim (yalnızca süper yönetici; birimler herkese açık)
+  birimler(): Promise<AkademikBirim[]>;
+  hocaListele(): Promise<Hoca[]>;
+  hocaEkle(girdi: HocaGirdisi): Promise<Hoca>;
+  hocaGuncelle(id: string, girdi: HocaGuncelleGirdisi): Promise<Hoca>;
+  yonetimOgrencileri(): Promise<Ogrenci[]>;
+  danismanAta(girdi: DanismanAtamaGirdisi): Promise<{ guncellenen: number }>;
+  atamaGecmisi(filtre?: { ogrenciNo?: string }): Promise<AtamaKaydi[]>;
+  // Bildirimler (her rol yalnızca kendisininkini görür)
+  bildirimler(): Promise<Bildirim[]>;
+  bildirimleriOku(idler?: string[]): Promise<void>; // idler yoksa hepsi
   demoSifirla(): Promise<boolean>;
 }

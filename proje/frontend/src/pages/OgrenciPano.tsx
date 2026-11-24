@@ -90,7 +90,7 @@ function KimlikKarti() {
     ['Ad soyad', o.ad],
     ['Bölüm', o.bolum],
     ['Sınıf', `${o.sinif}. sınıf`],
-    ['Danışman', data.danisman.ad],
+    ['Danışman', data.danisman?.ad ?? 'Atanmamış'],
     ['E-posta', o.eposta],
   ];
   return (

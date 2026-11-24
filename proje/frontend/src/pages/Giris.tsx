@@ -1,6 +1,7 @@
 // Giriş ekranı. Gerçek sistemde tek yol Selçuk Merkezi Giriş (SSO, e-Devlet dahil);
 // öğrenci mi danışman mı olduğu SSO'dan gelen rolden anlaşılır. Demo'da SSO yerine
-// hazır hesaplardan biri seçilir: öğrenci (10 kurgusal öğrenci) ya da danışman.
+// hazır hesaplardan biri seçilir: öğrenci, danışman (yöneticinin kaydettiği aktif, danışmanlık
+// yapan öğretim elemanları) ya da süper yönetici.
 
 import { useState } from 'react';
 import { KURUM } from '@/config';
@@ -53,6 +54,7 @@ export default function Giris() {
         <div className="giris__sekmeler" role="tablist" aria-label="Hesap türü">
           <button type="button" role="tab" aria-selected={rol === 'ogrenci'} onClick={() => setRol('ogrenci')}><Ikon ad="kep" /> Öğrenci</button>
           <button type="button" role="tab" aria-selected={rol === 'danisman'} onClick={() => setRol('danisman')}><Ikon ad="kisiler" /> Danışman</button>
+          <button type="button" role="tab" aria-selected={rol === 'yonetici'} onClick={() => setRol('yonetici')}><Ikon ad="kalkan" /> Yönetici</button>
         </div>
 
         <div role="tabpanel" className="giris__hesaplar">
@@ -69,13 +71,21 @@ export default function Giris() {
                   <Ikon ad="sag" />
                 </button>
               ))
-              : secenekler.data.danismanlar.map((d) => (
-                <button key={d.id} type="button" className="giris__hesap" disabled={giris.isPending} onClick={() => gir(d.id)}>
-                  <span className="avatar avatar--sm" aria-hidden="true">{basHarfler(d.ad)}</span>
-                  <span><b>{d.ad}</b><small>{d.bolum} · {secenekler.data!.ogrenciler.length} danışan</small></span>
-                  <Ikon ad="sag" />
-                </button>
-              ))}
+              : rol === 'danisman'
+                ? secenekler.data.danismanlar.map((d) => (
+                  <button key={d.id} type="button" className="giris__hesap" disabled={giris.isPending} onClick={() => gir(d.id)}>
+                    <span className="avatar avatar--sm" aria-hidden="true">{basHarfler(d.ad)}</span>
+                    <span><b>{d.ad}</b><small>{d.bolum} · {d.danisanSayisi} danışan</small></span>
+                    <Ikon ad="sag" />
+                  </button>
+                ))
+                : secenekler.data.yoneticiler.map((y) => (
+                  <button key={y.id} type="button" className="giris__hesap" disabled={giris.isPending} onClick={() => gir(y.id)}>
+                    <span className="avatar avatar--sm" aria-hidden="true">{basHarfler(y.ad)}</span>
+                    <span><b>{y.ad}</b><small>{y.gorev}</small></span>
+                    <Ikon ad="sag" />
+                  </button>
+                ))}
         </div>
         <p className="giris__kvkk">Giriş yaparak kişisel verilerinin danışmanlık hizmeti için işlenmesine ilişkin aydınlatma metnini kabul edersin. Kimlik, GANO ve ders bilgileri yalnızca OBİS'ten okunur; burada değiştirilmez.</p>
       </section>

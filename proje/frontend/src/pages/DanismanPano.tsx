@@ -107,7 +107,7 @@ function Pano() {
   const yuksekRisk = (ogrenciler.data ?? []).filter((o) => riskHesapla(o).duzey === 'yuksek').length;
   const haftaRandevu = (randevular.data ?? []).filter((r) => { const z = +new Date(r.bas) - Date.now(); return z > 0 && z < 7 * 86400e3; }).length;
   const ac = (o: KuyrukOgesi | null) => setParams(o ? { ac: `${o.tur}:${o.id}` } : {}, { replace: true });
-  const ad = oturum.data?.danisman.ad.split(' ').at(-2) ?? '';
+  const ad = oturum.data?.danisman?.ad.split(' ').at(-2) ?? '';
   const sec = (id: string) => setSecili((s) => { const y = new Set(s); if (y.has(id)) y.delete(id); else y.add(id); return y; });
   const tumunuSec = () => setSecili(seciliListe.length === liste.filter(secilebilir).length ? new Set() : new Set(liste.filter(secilebilir).map((o) => o.id)));
   const topluOnayla = () => topluOnay.mutate(seciliListe.map((o) => o.id), {
