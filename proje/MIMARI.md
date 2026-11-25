@@ -460,7 +460,7 @@ selcuk.edu.tr'deki erişilebilirlik menüsünün karşılığı; sol kenardaki s
 | `GET /yonetim/ogrenciler` | yönetici | Yalnızca kimlik, bölüm, sınıf, danışman |
 | `POST /yonetim/danisman-atama` | yönetici | `{ ogrenciNolar, hocaId }` → `{ guncellenen }` |
 
-Henüz .NET'te yok; davranış şartnamesi `services/adapters/mock.ts`.
+Bu uçlar .NET'te de var (bkz. §16.3); davranış şartnamesi `services/adapters/mock.ts`.
 
 ### 16.1 Danışman değişikliği, atama geçmişi ve bildirimler (24 Kasım 2026)
 
@@ -477,3 +477,24 @@ Henüz .NET'te yok; davranış şartnamesi `services/adapters/mock.ts`.
 | `POST /basvurular/{no}/karar` | danışman / yönetici | Danışman değişikliği son onayında `yeniDanismanId` zorunlu |
 | `GET /bildirimler` | giriş yapmış | Yalnızca kendi bildirimleri |
 | `POST /bildirimler/okundu` | giriş yapmış | `{ idler? }`; yoksa hepsi |
+
+### 16.2 Vekâlet, bölüm başkanı, ÇAP danışmanı, statü, tatil takvimi (25 Kasım 2026)
+
+- **Vekâlet** (`Hoca.vekalet {vekilId, bas, bit, neden}`, tarihler dahil): vekil onay verir, talepleri yanıtlar; öğrencinin randevuları vekilin ofis saatlerinden alınır. Vekil **görüşme notlarını ve danışman notunu göremez** (403). Oturumda danışmana `gorevler.vekaletler`, öğrenciye `vekilDanisman` gelir. `PUT /yonetim/hocalar/{id}` gövdesinde `vekalet` hiç yoksa değişmez, `null` ise kaldırılır.
+- **Bölüm başkanı** (`Hoca.bolumBaskani`, bölümde tek): "Bölüm Başkanlığı" adımlarını o işler. **Tarafsızlık (D9):** başkan önceki adımı kendisi onayladıysa ya da danışman değişikliği talebi kendisi hakkındaysa adım yöneticiye düşer. Başkan yoksa geçiş dönemi kuralı: danışman "birim adına" işler.
+- **Karar yetkisi sunucuda hesaplanır:** her başvuruda `kararYetkim` ve `kararSifati` (`danisman | vekil | bolum-baskani | birim-adina`). Arayüz karar panelini ve "sırada" sayılarını buna göre gösterir. `?durum=onayimda` yalnızca karar verilebilenleri döndürür. Kararın yazarı sıfatıyla yazılır, ör. "Bölüm Başkanlığı (kaydeden: …)".
+- **ÇAP / yan dal** (`Ogrenci.ekDanismanlar[{tur, program, danismanId}]`, `PUT /yonetim/ogrenciler/{no}/ek-danismanlar`): öğrenci dilekçede `program` seçer, danışman adımı o programın danışmanına gider (`Basvuru.danismanId/program`).
+- **Öğrenci statüsü** (`PUT /yonetim/ogrenciler/{no}/statu {statu, aciklama}`): mezun ya da ayrılan öğrencinin açık başvuruları geri çekilir, talepleri kapanır, gelecek randevuları iptal olur. Yeni talep, başvuru ve randevu açamaz; danışman listesinden çıkar. Dondurmuş, değişimde ve hazırlıktaki öğrenciler risk listesine girmez.
+- **Atamada devir:** danışman değişince ana programın açık dilekçeleri yeni danışmana devredilir (verilmiş kararlar eski adla kalır). Eski danışmanla alınmış gelecek randevular iptal edilir ve öğrenciye bildirilir.
+- **Tatil takvimi** (`domain/takvim.ts`, .NET'te `Domain/Takvim/IsTakvimi`): yanıt süresi, dilekçe son günü ve randevu slotları hafta sonu ile resmî tatilleri atlar.
+
+### 16.3 .NET backend tamamlandı (25 Kasım 2026)
+
+`dev:api` modu artık bütün uçlarla çalışır. `http.ts`'deki her uç .NET'te karşılanır ve mock ile aynı kurallara uyar. Senaryolar `tests/SurecTestleri.cs` dosyasında HTTP üzerinden sınanıyor.
+
+- **Ortak veri, tek kaynak:** `npm run katalog:aktar` (`frontend/scripts/katalog-aktar.mjs`) Vite'ın SSR yükleyicisiyle TS kaynaklarını okur. Ürettiği dosyalar: `Infrastructure/Tohum/{kategoriler,sss,formlar,birimler,demo}.json` ve `Domain/Takvim/tatiller.json`. JSON'lar elle düzenlenmez.
+- **Demo tohumu:** mock ile aynı veri. Tarihler yüklenirken tam hafta katlarıyla bugüne kaydırılır (gün ve saat korunur). Demo PDF ekleri gerçek dosya olarak indirilebilir.
+- **Katmanlar:** Domain'de `Basvuru` durum makinesi, `FormKurallari`, `YonetimKurallari` ve `IsTakvimi` var. Application'daki `Baglam`, istek başına ilişki, vekâlet, karar yetkisi ve erişim kurallarını tutar (mock'un yardımcılarıyla birebir). Servisler: Basvuru, Dosya, Danisman, Yonetim, Bildirim.
+- **Kalıcılık:** SQLite. İç içe değer nesneleri (onay adımları, form değerleri, ofis saatleri, vekâlet, ek danışmanlar) JSON sütunlarında tutulur. Dosya içerikleri ayrı tabloda. Şema tek göç: `Pilot`.
+- **Pilot basitleştirmesi:** hocalar ve öğrenciler istek başına belleğe alınır (tek fakülte ölçeği). Büyüyünce `Baglam` sorguları daraltılır, kurallar değişmez.
+- **Hâlâ dışarıda (üniversite erişimi gerekir):** OBİS eşitlemesi (öğrenci, statü, atama), Selçuk SSO, e-posta bildirimi.

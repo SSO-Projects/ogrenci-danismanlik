@@ -199,12 +199,12 @@ Bu cevaplar aşağıdaki senaryoların yarısını belirliyor.
 2. ~~Danışman, kendisinin değiştirilmesi talebini görüyor.~~ **Kapatıldı:** Form gizli. Danışman talebi göremiyor, adresle açmaya çalışırsa 404 alıyor. Bölüm Başkanlığı ve Dekanlık rolleri sisteme gelene kadar iki adımı süper yönetici "birim adına" işliyor. Yönetici öğrenci başvurularından yalnızca bunları görüyor. (A2.2, D11)
 3. ~~Atama geçmişi ve denetim kaydı yok.~~ **Kapatıldı:** Her atama kim, ne zaman, kimden kime ve neden bilgisiyle kaydediliyor. Yöneticinin elle yaptığı atamada gerekçe zorunlu. Kayıt silinemiyor ve düzenlenemiyor. "Geri al" henüz yok. (A2.12 kısmen, E2.10)
 4. ~~Bildirim yok.~~ **Kapatıldı (uygulama içi):** Atamada öğrenciye "danışmanın değişti", yeni danışmana "yeni danışan", eski danışmana yalnızca "başka bir danışmana atandı" bildirimi gidiyor; gerekçe eski danışmana gösterilmiyor. Yeni talepte yöneticiye bildirim gidiyor. E-posta gönderimi .NET tarafında yapılacak. (F1)
-5. **Çift ana dal / yan dal için tek danışman modeli yetmiyor.** Yönerge program başına ayrı danışman istiyor. (A1.6)
-6. **Vekil danışman yok.** Uzun izinde ders kaydı onayları tıkanır. (A3.2)
-7. **Bölüm başkanı rolü yok.** Birim adımlarını şimdilik danışman "birim adına" işliyor. (E1)
-8. **Öğrenci statüsü yok** (hazırlık, dondurmuş, değişimde, mezun, ayrıldı). (B)
-9. **Danışman değişince gelecek randevular ortada kalıyor.** (A2.11)
-10. **Tatil takvimi yok.** Yanıt süreleri bayramda da işliyor. (C8)
+5. ~~Çift ana dal / yan dal için tek danışman modeli yetmiyor.~~ **Kapatıldı (25.11.2026):** Yönetici öğrenciye program başına ÇAP/yan dal danışmanı atar. Öğrenci dilekçede programı seçer; danışman adımı o programın danışmanına gider. (A1.6)
+6. ~~Vekil danışman yok.~~ **Kapatıldı:** Hocaya bitiş tarihli vekâlet tanımlanır. Vekil onay verir, talepleri yanıtlar, randevular vekilin saatlerinden alınır. Görüşme notlarını ve danışman notunu göremez. (A3.2)
+7. ~~Bölüm başkanı rolü yok.~~ **Kapatıldı:** Hoca "bölüm başkanı" olarak işaretlenir (bölümde tek). "Bölüm Başkanlığı" adımlarını o işler. Önceki adımı kendisi onayladıysa adım tarafsızlık için yöneticiye düşer (D9). (E1)
+8. ~~Öğrenci statüsü yok.~~ **Kapatıldı:** Statü yönetici tarafından işlenir (OBİS bağlanınca oradan okunacak). Mezun ya da ayrılan öğrencinin açık işleri kapanır, yeni işlem açamaz. Dondurmuş ve değişimdeki öğrenciler risk listesinden çıkar. (B)
+9. ~~Danışman değişince gelecek randevular ortada kalıyor.~~ **Kapatıldı:** Eski danışmanla alınmış gelecek randevular iptal edilir ve öğrenciye bildirilir. Açık dilekçeler yeni danışmana devredilir. (A2.10, A2.11)
+10. ~~Tatil takvimi yok.~~ **Kapatıldı:** 2026–2027 resmî tatilleri tanımlı. Yanıt süresi, dilekçe son günü ve randevu saatleri tatilleri atlar. Liste her yıl başında genişletilmeli. (C8)
 
 ## I. Hocalara sorulacak sorular
 
