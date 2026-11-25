@@ -7,7 +7,7 @@ import { ayKisa, gunAdi, gunNo, saat, tarih, tarihSaat } from '@/core/format';
 import { basHarfler } from '@/core/metin';
 import { GORUSME_TURLERI } from '@/domain/randevu';
 import type { GorusmeTuru, Kategori } from '@/domain/tipler';
-import { useKategoriler, useRandevuIptal, useRandevuOlustur, useRandevular, useSlotlar } from '@/hooks/sorgular';
+import { useKategoriler, useOturum, useRandevuIptal, useRandevuOlustur, useRandevular, useSlotlar } from '@/hooks/sorgular';
 import { hataMesaji } from '@/services/hata';
 import { Ikon } from '@/components/Ikon';
 import { RolKapisi, SayfaBasligi } from '@/components/Sayfa';
@@ -26,12 +26,14 @@ export default function Randevu() {
 
 function RandevuDuzeni() {
   const slotlar = useSlotlar();
+  const oturum = useOturum();
   const kategoriler = useKategoriler();
   const [secili, setSecili] = useState<string | null>(null);
 
   if (slotlar.error) return <HataKutusu hata={slotlar.error} />;
   if (!slotlar.data || !kategoriler.data) return <div className="kart"><Iskelet satir={6} /></div>;
   const d = slotlar.data.danisman;
+  const vekil = oturum.data?.vekilDanisman;
 
   const sec = (bas: string) => {
     setSecili(bas);
@@ -41,6 +43,11 @@ function RandevuDuzeni() {
   return (
     <div className="iki-sutun">
       <div style={{ display: 'flex', flexDirection: 'column', gap: 20 }}>
+        {vekil ? (
+          <NotKutusu tur="sari" ikon="bilgi">
+            Danışmanın {vekil.bit.split('-').reverse().join('.')} tarihine kadar izinde. Randevular bu sürede vekil danışmanın <b>{vekil.ad}</b> ofis saatlerinden alınır.
+          </NotKutusu>
+        ) : null}
         <div className="kart"><div className="kart__govde danisman-kart">
           <span className="avatar" aria-hidden="true">{basHarfler(d.ad)}</span>
           <div>

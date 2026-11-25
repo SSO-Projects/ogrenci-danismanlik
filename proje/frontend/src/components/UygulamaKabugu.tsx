@@ -7,7 +7,7 @@ import { Link, NavLink, Outlet, useLocation, useNavigate } from 'react-router';
 import { API, KURUM, KVKK_URL } from '@/config';
 import { basHarfler } from '@/core/metin';
 import { useTasarim } from '@/core/tasarim';
-import { acikBasvuruMu, aktifAdim } from '@/domain/form';
+import { acikBasvuruMu, siradaBendeMi } from '@/domain/form';
 import { acikMi } from '@/domain/talep';
 import { basvuruOzeti, talepOzeti } from '@/domain/durum';
 import type { Oturum } from '@/domain/tipler';
@@ -52,11 +52,13 @@ function useMenu(oturum: Oturum): MenuOgesi[] {
       { yol: '/rehber', ad: 'Rehber ve SSS', ikon: 'kitap' },
     ];
   }
-  const onay = b.filter((x) => x.durum === 'onayda' && aktifAdim(x)?.rol === 'danisman').length;
+  const onay = b.filter(siradaBendeMi).length;
   const yanit = t.filter((x) => x.durum === 'alindi' || x.durum === 'inceleniyor').length;
+  const bolumde = b.filter((x) => x.kararSifati === 'bolum-baskani').length;
   return [
     { yol: '/', ad: 'İş kuyruğu', ikon: 'gelen', sayi: onay + yanit, vurgu: onay + yanit > 0 },
     { yol: '/ogrencilerim', ad: 'Öğrencilerim', ikon: 'kisiler' },
+    ...(oturum.gorevler?.bolumBaskani ? [{ yol: '/bolum-onaylari', ad: 'Bölüm onayları', ikon: 'onay', sayi: bolumde, vurgu: bolumde > 0 }] : []),
     { yol: '/randevularim', ad: 'Randevular', ikon: 'takvim' },
     { yol: '/arsiv', ad: 'Başvuru arşivi', ikon: 'katman' },
     { yol: '/rehber', ad: 'Rehber ve SSS', ikon: 'kitap' },

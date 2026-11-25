@@ -12,6 +12,7 @@ import { normallestir } from '@/core/metin';
 import { degerleriDogrula, eksikEkler, sonTarihHesapla } from '@/domain/form';
 import type { Basvuru, Dosya, FormDegerleri, FormTanimi, Oturum } from '@/domain/tipler';
 import { FORM_GRUPLARI } from '@/data/formlar';
+import { STATULER, statuKapaliMi } from '@/domain/yonetim';
 import { useBasvuru, useBasvuruGuncelle, useBasvuruOlustur, useFormlar, useOturum } from '@/hooks/sorgular';
 import { hataMesaji } from '@/services/hata';
 import { Ikon } from '@/components/Ikon';
@@ -118,6 +119,9 @@ function FormSayfasi({ form }: { form: FormTanimi }) {
   if (sonuc) return <BasariEkrani b={sonuc} duzeltme={!!duzeltNo} />;
   if (form.yontem === 'harici') return <HariciForm form={form} />;
   if (!oturum.data) return <div className="kart"><Iskelet satir={6} /></div>;
+  if (oturum.data.rol === 'ogrenci' && statuKapaliMi(oturum.data.ogrenci?.statu)) {
+    return <NotKutusu tur="bilgi" ikon="kilit">Kaydın kapalı görünüyor ({STATULER[oturum.data.ogrenci!.statu!].ad}); bu sistemden yeni başvuru yapamazsın. Mezuniyet ve ilişik kesme işlemleri için Öğrenci İşleri'ne başvur.</NotKutusu>;
+  }
   if (duzeltNo) {
     if (duzeltilen.error) return <HataKutusu hata={duzeltilen.error} />;
     if (!duzeltilen.data) return <div className="kart"><Iskelet satir={6} /></div>;
@@ -154,6 +158,8 @@ function BasvuruFormu({ form, oturum, duzeltilen, onTamam }: { form: FormTanimi;
   });
   const [hatalar, setHatalar] = useState<Record<string, string>>({});
   const [kvkk, setKvkk] = useState(false);
+  // ÇAP / yan dal öğrencisi: dilekçe hangi programla ilgili? Danışman adımı o programın danışmanına gider.
+  const [program, setProgram] = useState('');
   // Yalnızca başarısız gönderimde ilk hatalı alana odaklanılır; yazarken hata silinince odak yerinde kalır.
   const [odakTuru, setOdakTuru] = useState(0);
 
@@ -187,7 +193,7 @@ function BasvuruFormu({ form, oturum, duzeltilen, onTamam }: { form: FormTanimi;
     if (Object.keys(h).length) { setOdakTuru((n) => n + 1); return; }
     const girdi = { degerler: temiz, ekler: taslak.ekler.map((x) => ({ ekId: x.ekId, dosyaId: x.dosya.id })) };
     try {
-      const b = duzeltilen ? await guncelle.mutateAsync(girdi) : await olustur.mutateAsync({ formId: form.id, ...girdi });
+      const b = duzeltilen ? await guncelle.mutateAsync(girdi) : await olustur.mutateAsync({ formId: form.id, ...girdi, ...(program ? { program } : {}) });
       setGonderildi(true);
       try { sessionStorage.removeItem(taslakAnahtari(form.id)); } catch { /* yok say */ }
       onTamam(b);
@@ -216,6 +222,17 @@ function BasvuruFormu({ form, oturum, duzeltilen, onTamam }: { form: FormTanimi;
             </dl>
             <p>Bu bilgileri tekrar yazmana gerek yok; dilekçeye otomatik eklenir.</p>
           </fieldset>
+
+          {!duzeltilen && o.ekDanismanlar?.length ? (
+            <div className="alan">
+              <label htmlFor="b-program">Dilekçe hangi programınla ilgili?</label>
+              <select id="b-program" className="secim" value={program} onChange={(e) => setProgram(e.target.value)}>
+                <option value="">Ana program: {o.bolum}</option>
+                {o.ekDanismanlar.map((e) => <option key={e.program} value={e.program}>{e.tur === 'cap' ? 'Çift ana dal' : 'Yan dal'}: {e.program}</option>)}
+              </select>
+              <span className="alan__ipucu">Seçtiğin programın danışmanı onaylar. Ana programla ilgili dilekçelerde değiştirme.</span>
+            </div>
+          ) : null}
 
           {kosulTutmuyor ? (
             <NotKutusu tur="tehlike" ikon="uyari" style={{ marginBottom: 16 }}>

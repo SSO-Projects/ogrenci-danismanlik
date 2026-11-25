@@ -68,7 +68,10 @@ function Detay({ b, form, formlar, rol }: { b: Basvuru; form?: FormTanimi; forml
           {acikBasvuruMu(b) ? <div style={{ marginTop: 16 }}><SureNotu sonTarih={b.sonTarih} /></div> : null}
         </div></div>
 
-        {rol !== 'ogrenci' && b.durum === 'onayda' && adim ? <KararPaneli b={b} /> : null}
+        {rol !== 'ogrenci' && b.kararYetkim !== false && b.durum === 'onayda' && adim ? <KararPaneli b={b} /> : null}
+        {rol !== 'ogrenci' && b.kararYetkim === false && b.durum === 'onayda' && adim ? (
+          <NotKutusu tur="bilgi" ikon="bilgi">Başvuru şu an <b>{adim.ad}</b> adımında; bu adımın kararı sende değil.</NotKutusu>
+        ) : null}
 
         <div className="kart">
           <div className="kart__bas"><h3>Başvuru bilgileri</h3></div>
@@ -238,7 +241,7 @@ export function BasvuruCekmeceIcerigi({ b, form }: { b: Basvuru; form?: FormTani
         {b.kanal !== 'sistem' ? <Rozet ton="notr" duz>{KANALLAR[b.kanal]}</Rozet> : null}
       </div>
       {acikBasvuruMu(b) ? <SureNotu sonTarih={b.sonTarih} /> : null}
-      {b.durum === 'onayda' && adim ? <KararPaneli b={b} /> : null}
+      {b.kararYetkim !== false && b.durum === 'onayda' && adim ? <KararPaneli b={b} /> : null}
       <div className="kart">
         <div className="kart__bas"><h3>Başvuru bilgileri</h3></div>
         <div className="kart__govde">

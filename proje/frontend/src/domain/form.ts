@@ -42,6 +42,11 @@ export const KANALLAR: Record<BasvuruKanali, string> = {
 export const acikBasvuruMu = (b: Pick<Basvuru, 'durum'>) => b.durum === 'onayda' || b.durum === 'duzeltme';
 export const aktifAdim = (b: Pick<Basvuru, 'adimlar'>) => b.adimlar.find((a) => a.durum === 'bekliyor' || a.durum === 'iade');
 
+// Danışmanın kuyruğunda "sırada" mı: kendi (ya da vekâlet ettiği, bölüm başkanı olarak baktığı) kararı.
+// Birim adına işlenen adımlar "birim kararı bekleyen" sayılır. Sunucu kararSifati vermezse (eski istemci) danışman adımına bakılır.
+export const siradaBendeMi = (b: Pick<Basvuru, 'adimlar' | 'durum' | 'kararSifati'>) =>
+  b.durum === 'onayda' && (b.kararSifati ? b.kararSifati !== 'birim-adina' : aktifAdim(b)?.rol === 'danisman');
+
 // ---------- Değer yardımcıları ----------
 
 export const bosMu = (v: FormDegeri | undefined) => (Array.isArray(v) ? v.every((x) => !x.trim()) : !v?.trim());

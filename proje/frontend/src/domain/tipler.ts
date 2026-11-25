@@ -216,6 +216,9 @@ export interface Bildirim {
   okundu: boolean;
 }
 
+// Karar sıfatı: kendi danışanı, vekâleten, bölüm başkanı olarak ya da birim kullanıcıları gelene kadar birim adına.
+export type KararSifati = 'danisman' | 'vekil' | 'bolum-baskani' | 'birim-adina';
+
 export interface StatuGirdisi { statu: OgrenciStatusu; aciklama: string }
 
 // Giriş ekranındaki demo hesaplar. Gerçek sistemde giriş Selçuk Merkezi Giriş (SSO) ile yapılır.
@@ -496,6 +499,7 @@ export interface Basvuru {
   danismanId?: string;
   program?: string; // ÇAP/yan dal programı; yoksa ana program
   kararYetkim?: boolean; // sunucu hesaplar: oturumdaki kişi sıradaki adıma karar verebilir mi
+  kararSifati?: KararSifati; // karar verebiliyorsa hangi sıfatla
 }
 
 export interface BasvuruFiltresi {

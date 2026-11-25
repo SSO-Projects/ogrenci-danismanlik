@@ -9,14 +9,15 @@ import { gorece, saat, tarih } from '@/core/format';
 import { normallestir } from '@/core/metin';
 import { DERS_KAYDI } from '@/domain/danisman';
 import { GORUSME_TURLERI } from '@/domain/randevu';
-import { aktifAdim, sureUyarisi } from '@/domain/form';
+import { aktifAdim, siradaBendeMi, sureUyarisi } from '@/domain/form';
 import { acikMi, slaDurumu } from '@/domain/talep';
 import { riskHesapla } from '@/domain/risk';
+import { takipEdilirMi } from '@/domain/yonetim';
 import type { Basvuru, DanisanOgrenci, Kategori, Randevu, Talep } from '@/domain/tipler';
 import { useBasvuru, useBasvurular, useDanismanOgrencileri, useFormlar, useGorusmeler, useKategoriler, useOturum, useRandevular, useTalep, useTalepler, useTopluOnay } from '@/hooks/sorgular';
 import { Ikon } from '@/components/Ikon';
 import { Cekmece } from '@/components/Katman';
-import { Bos, HataKutusu, Iskelet, Rozet } from '@/components/GeriBildirim';
+import { Bos, HataKutusu, Iskelet, NotKutusu, Rozet } from '@/components/GeriBildirim';
 import { TamamIllus } from '@/components/Illustrasyonlar';
 import { SayfaUst } from '@/components/UygulamaKabugu';
 import { RolKapisi } from '@/components/Sayfa';
@@ -44,7 +45,7 @@ interface KuyrukOgesi {
 
 function basvuruOgesi(b: Basvuru): KuyrukOgesi {
   const adim = aktifAdim(b);
-  const sende = b.durum === 'onayda' && adim?.rol === 'danisman';
+  const sende = siradaBendeMi(b);
   const sure = sureUyarisi(b.sonTarih);
   return {
     tur: 'basvuru', id: b.no, baslik: b.formAd, ogrenci: b.ogrenci.ad, ogrenciNo: b.ogrenci.no,
@@ -104,7 +105,8 @@ function Pano() {
   const secilebilir = (o: KuyrukOgesi) => o.sekme === 'sende' && o.tur === 'basvuru';
   const seciliListe = liste.filter((o) => secilebilir(o) && secili.has(o.id));
   const geciken = ogeler.filter((x) => x.sekme === 'sende' && x.gecikti).length;
-  const yuksekRisk = (ogrenciler.data ?? []).filter((o) => riskHesapla(o).duzey === 'yuksek').length;
+  const yuksekRisk = (ogrenciler.data ?? []).filter((o) => takipEdilirMi(o.statu) && riskHesapla(o).duzey === 'yuksek').length;
+  const gorevler = oturum.data?.gorevler;
   const haftaRandevu = (randevular.data ?? []).filter((r) => { const z = +new Date(r.bas) - Date.now(); return z > 0 && z < 7 * 86400e3; }).length;
   const ac = (o: KuyrukOgesi | null) => setParams(o ? { ac: `${o.tur}:${o.id}` } : {}, { replace: true });
   const ad = oturum.data?.danisman?.ad.split(' ').at(-2) ?? '';
@@ -120,6 +122,16 @@ function Pano() {
         aciklama={say('sende') ? `Sıranda ${say('sende')} iş var${geciken ? `, ${geciken} tanesinin süresi geçti` : ''}.` : 'Sıranda bekleyen iş yok.'}
         aksiyon={<button type="button" className="btn btn--mavi" onClick={() => setNotPenceresi({})} disabled={!ogrenciler.data || !kategoriler.data}><Ikon ad="mesaj" /> Görüşme notu ekle</button>} />
 
+      {gorevler?.vekaletler.length ? (
+        <NotKutusu tur="sari" ikon="kisiler" style={{ marginBottom: 16 }}>
+          <b>Vekâlet:</b> {gorevler.vekaletler.map((v) => `${v.asilAd} (${v.bit.split('-').reverse().join('.')} tarihine kadar)`).join(', ')} yerine danışmanlık yürütüyorsun. Bu öğrencilerin onayları ve soruları kuyruğuna düşer; görüşme notlarını göremezsin.
+        </NotKutusu>
+      ) : null}
+      {gorevler?.bolumBaskani ? (
+        <NotKutusu tur="bilgi" ikon="katman" style={{ marginBottom: 16 }}>
+          Bölüm başkanısın: bölüm onayı bekleyen dilekçeler de <b>Sıranda</b> sekmesine düşer. Toplu bakmak için <Link to="/bolum-onaylari">Bölüm onayları</Link> sayfasını kullan.
+        </NotKutusu>
+      ) : null}
       <div className="ozet-serit-dan">
         <button type="button" onClick={() => setSekme('sende')} className={`ozet-kutu${say('sende') ? ' ozet-kutu--vurgu' : ''}`}><b>{say('sende')}</b><span>Sıranda</span></button>
         <span className={`ozet-kutu${geciken ? ' ozet-kutu--tehlike' : ''}`}><b>{geciken}</b><span>Süresi geçen</span></span>
@@ -199,7 +211,7 @@ function Pano() {
 
       <IsCekmecesi acik={acik} onKapat={() => ac(null)} />
       {kategoriler.data && ogrenciler.data ? (
-        <GorusmePenceresi acik={!!notPenceresi} onKapat={() => setNotPenceresi(null)} kategoriler={kategoriler.data} ogrenciler={ogrenciler.data} randevu={notPenceresi?.randevu} />
+        <GorusmePenceresi acik={!!notPenceresi} onKapat={() => setNotPenceresi(null)} kategoriler={kategoriler.data} ogrenciler={ogrenciler.data.filter((o) => o.iliski !== 'vekil')} randevu={notPenceresi?.randevu} />
       ) : null}
     </div>
   );
@@ -257,7 +269,7 @@ function DersKaydiKutusu({ ogrenciler }: { ogrenciler: DanisanOgrenci[] }) {
 
 // En riskli üç öğrenci ve nedenleri.
 function DikkatKutusu({ ogrenciler }: { ogrenciler: DanisanOgrenci[] }) {
-  const liste = ogrenciler.map((o) => ({ o, r: riskHesapla(o) })).filter((x) => x.r.duzey !== 'dusuk').sort((a, b) => b.r.puan - a.r.puan).slice(0, 3);
+  const liste = ogrenciler.filter((o) => takipEdilirMi(o.statu)).map((o) => ({ o, r: riskHesapla(o) })).filter((x) => x.r.duzey !== 'dusuk').sort((a, b) => b.r.puan - a.r.puan).slice(0, 3);
   if (!liste.length) return null;
   return (
     <section className="kart yan-kutu" aria-labelledby="dikkat-baslik">

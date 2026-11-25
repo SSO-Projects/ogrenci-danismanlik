@@ -26,7 +26,7 @@ import {
 import { normallestir } from '@/core/metin';
 import type {
   AtamaKaydi, AtamaNedeni, Basvuru, BasvuruKanali, Danisman, DanismanlikApi, DanismanlikIliskisi, FormDegerleri, Gorusme, Hoca,
-  Ogrenci, Oturum, Rol, Talep,
+  KararSifati, Ogrenci, Oturum, Rol, Talep,
 } from '@/domain/tipler';
 import { ApiHatasi } from '../hata';
 
@@ -203,7 +203,7 @@ function bolumAdimiDurumu(d: MockDurum, b: Basvuru) {
 }
 
 // Oturumdaki kişi sıradaki adıma karar verebilir mi; verebilirse hangi sıfatla.
-function kararYetkisi(d: MockDurum, b: Basvuru): { sifat: 'danisman' | 'vekil' | 'bolum-baskani' | 'birim-adina' } | null {
+function kararYetkisi(d: MockDurum, b: Basvuru): { sifat: KararSifati } | null {
   const adim = aktifAdim(b);
   if (b.durum !== 'onayda' || !adim) return null;
   const ben = kullaniciKimligi(d);
@@ -235,7 +235,7 @@ const erisilebilir = (d: MockDurum) => d.basvurular.filter((b) => {
   if (bolumSirasi && kararYetkisi(d, b)?.sifat === 'bolum-baskani') return true;
   return !b.gizli && (danisanimMi(d, b.ogrenci.no) || basvuruDanismani(d, b) === d.danisman.id);
 });
-const basvuruCikti = (d: MockDurum, b: Basvuru): Basvuru => ({ ...b, kararYetkim: !!kararYetkisi(d, b) });
+const basvuruCikti = (d: MockDurum, b: Basvuru): Basvuru => { const y = kararYetkisi(d, b); return { ...b, kararYetkim: !!y, ...(y ? { kararSifati: y.sifat } : {}) }; };
 const basvuruBul = (d: MockDurum, no: string) => erisilebilir(d).find((b) => b.no === no);
 const basvuruYaz = (d: MockDurum, yeni: Basvuru) => { d.basvurular = d.basvurular.map((b) => (b.no === yeni.no ? yeni : b)); yaz(d); return bekle(basvuruCikti(d, yeni)); };
 
@@ -381,6 +381,7 @@ export const mockApi: DanismanlikApi = {
     if (!kat) return hata(400, 'Geçersiz kategori.');
     if (!girdi.baslik.trim() || !girdi.aciklama.trim()) return hata(400, 'Başlık ve açıklama zorunludur.');
     const ogr = aktifOgrenci(d);
+    if (statuKapaliMi(ogr.statu)) return hata(403, 'Kaydın kapalı olduğu için yeni talep açılamaz.');
     const simdi = simdiIso();
     d.sonTalepSira += 1;
     const talep: Talep = {

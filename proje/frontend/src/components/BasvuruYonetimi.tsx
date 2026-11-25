@@ -10,7 +10,7 @@ import { Link } from 'react-router';
 import { tarih } from '@/core/format';
 import { normallestir } from '@/core/metin';
 import { iceAktarimCozumle, iceAktarimSablonu, indir, type CozumlemeSonucu } from '@/core/disaAktar';
-import { KAGIT_DILEKCE_EKI, KANALLAR, acikBasvuruMu, aktifAdim, degerleriDogrula, sureUyarisi } from '@/domain/form';
+import { KAGIT_DILEKCE_EKI, KANALLAR, acikBasvuruMu, aktifAdim, degerleriDogrula, siradaBendeMi, sureUyarisi } from '@/domain/form';
 import type { Basvuru, BasvuruKanali, DanisanOgrenci, Dosya, FormDegerleri, FormTanimi, IceAktarimSonucu } from '@/domain/tipler';
 import { useBasvuruIceAktar, useBasvuruOlustur, useBasvurular, useDanismanOgrencileri, useFormlar } from '@/hooks/sorgular';
 import { hataMesaji } from '@/services/hata';
@@ -34,8 +34,8 @@ const FILTRELER: Record<Filtre, string> = {
 function filtreUygula(b: Basvuru, f: Filtre) {
   const adim = aktifAdim(b);
   switch (f) {
-    case 'onayimda': return b.durum === 'onayda' && adim?.rol === 'danisman';
-    case 'birimde': return b.durum === 'onayda' && adim?.rol === 'birim';
+    case 'onayimda': return siradaBendeMi(b);
+    case 'birimde': return b.durum === 'onayda' && adim?.rol === 'birim' && !siradaBendeMi(b);
     case 'duzeltme': return b.durum === 'duzeltme';
     case 'acik': return acikBasvuruMu(b);
     case 'kapali': return !acikBasvuruMu(b);
@@ -101,7 +101,7 @@ export function BasvuruYonetimi() {
                     <div className="tablo__alt">{b.no}{b.kanal !== 'sistem' ? ` · ${KANALLAR[b.kanal]}` : ''}</div>
                   </td>
                   <td><Link className="tablo__ana" to={`/ogrenci/${b.ogrenci.no}`}>{b.ogrenci.ad}</Link><div className="tablo__alt">{b.ogrenci.no}</div></td>
-                  <td>{adim && b.durum === 'onayda' ? <>{adim.ad}{adim.rol === 'danisman' ? <> <Rozet ton="uyari" duz>Sende</Rozet></> : null}</> : '—'}</td>
+                  <td>{adim && b.durum === 'onayda' ? <>{adim.ad}{siradaBendeMi(b) ? <> <Rozet ton="uyari" duz>Sende</Rozet></> : null}</> : '—'}</td>
                   <td>{b.sonTarih ? <span className={sure?.ton === 'tehlike' ? 'tehlike-metin' : undefined}>{tarih(b.sonTarih)}</span> : '—'}</td>
                   <td><BasvuruDurumRozeti b={b} /></td>
                 </tr>

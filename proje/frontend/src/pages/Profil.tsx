@@ -131,7 +131,9 @@ function DanisanProfilIcerik({ no, sekme }: { no: string; sekme: Sekme }) {
 function ProfilDuzeni({ veri, sekme, temelYol, ben }: { veri: ProfilVerisi; sekme: Sekme; temelYol: string; ben: boolean }) {
   const navigate = useNavigate();
   // Öğrencinin kendi profilinde yalnızca kişisel bilgiler ve belgeler var; işleri İşlerim'de.
-  const sekmeler = ben ? SEKMELER.filter((s) => s.id === 'bilgiler' || s.id === 'belgeler') : SEKMELER;
+  // Vekil danışman görüşme notlarını ve danışman notunu görmez (yalnızca işleri yürütür).
+  const vekil = veri.danisan?.iliski === 'vekil';
+  const sekmeler = ben ? SEKMELER.filter((s) => s.id === 'bilgiler' || s.id === 'belgeler') : vekil ? SEKMELER.filter((s) => s.id !== 'gorusmeler') : SEKMELER;
   const ilk = sekmeler[0]!.id;
   const sayilar: Record<Sekme, number | null> = {
     ozet: null,
@@ -145,7 +147,12 @@ function ProfilDuzeni({ veri, sekme, temelYol, ben }: { veri: ProfilVerisi; sekm
   return (
     <>
       <ProfilBasligi veri={veri} ben={ben} />
-      {!ben && veri.danisan ? <DanismanNotuKarti key={veri.danisan.no} ogrenci={veri.danisan} /> : null}
+      {!ben && veri.danisan && vekil ? (
+        <NotKutusu tur="sari" ikon="bilgi" style={{ marginBottom: 16 }}>
+          Bu öğrencinin danışmanına <b>vekâleten</b> bakıyorsun{veri.danisan.vekaletBit ? ` (${veri.danisan.vekaletBit.split('-').reverse().join('.')} tarihine kadar)` : ''}. Onayları ve talepleri yürütürsün; görüşme notları ve danışman notu asıl danışmanda kalır.
+        </NotKutusu>
+      ) : null}
+      {!ben && veri.danisan && !vekil ? <DanismanNotuKarti key={veri.danisan.no} ogrenci={veri.danisan} /> : null}
       <div className="kart profil-sekmeler">
         <div className="sekmeler" role="tablist" aria-label="Profil bölümleri">
           {sekmeler.map((s) => (
@@ -158,7 +165,7 @@ function ProfilDuzeni({ veri, sekme, temelYol, ben }: { veri: ProfilVerisi; sekm
       </div>
       <div role="tabpanel" className="profil-panel">
         {sekme === 'ozet' ? <Ozet veri={veri} ben={ben} temelYol={temelYol} /> : null}
-        {sekme === 'gorusmeler' && !ben ? <ProfilGorusmeleri veri={veri} /> : null}
+        {sekme === 'gorusmeler' && !ben && !vekil ? <ProfilGorusmeleri veri={veri} /> : null}
         {sekme === 'bilgiler' ? <Bilgiler veri={veri} ben={ben} /> : null}
         {sekme === 'basvurular' ? <Basvurular veri={veri} ben={ben} /> : null}
         {sekme === 'talepler' ? <DanisanTalepleri veri={veri} /> : null}
@@ -223,7 +230,7 @@ function DanismanAksiyonlari({ danisan, kategoriler }: { danisan: DanisanOgrenci
   const [acik, setAcik] = useState(false);
   return (
     <div className="profil-danisman__aksiyon">
-      <button type="button" className="btn btn--sari btn--sm" onClick={() => setAcik(true)}><Ikon ad="mesaj" /> Görüşme notu ekle</button>
+      {danisan.iliski !== 'vekil' ? <button type="button" className="btn btn--sari btn--sm" onClick={() => setAcik(true)}><Ikon ad="mesaj" /> Görüşme notu ekle</button> : null}
       <a className="btn btn--cizgi btn--sm" href={`mailto:${danisan.eposta}`}><Ikon ad="eposta" /> E-posta yaz</a>
       <GorusmePenceresi acik={acik} onKapat={() => setAcik(false)} kategoriler={kategoriler} ogrenciler={[danisan]} ogrenciNo={danisan.no} />
     </div>

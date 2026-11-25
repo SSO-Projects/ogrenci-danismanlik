@@ -140,6 +140,9 @@ function DanismanKarti() {
         <li><Ikon ad="konum" />{d.ofis}</li>
         <li><Ikon ad="saat" />{d.ofisSaatleri.map((x) => `${gunler[x.gun]} ${x.bas}–${x.bit}`).join(' · ')}</li>
       </ul>
+      {data?.vekilDanisman ? (
+        <p className="danisman-mini__vekil"><Ikon ad="bilgi" /> Danışmanın {data.vekilDanisman.bit.split('-').reverse().join('.')} tarihine kadar izinde. Bu sürede onaylar ve randevular için muhatabın <b>{data.vekilDanisman.ad}</b> ({data.vekilDanisman.ofis}).</p>
+      ) : null}
       <div className="danisman-mini__aksiyon">
         <a className="btn btn--cizgi btn--sm" href={`mailto:${d.eposta}`}><Ikon ad="eposta" /> E-posta gönder</a>
       </div>

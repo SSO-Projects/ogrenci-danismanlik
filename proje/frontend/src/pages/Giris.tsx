@@ -75,7 +75,7 @@ export default function Giris() {
                 ? secenekler.data.danismanlar.map((d) => (
                   <button key={d.id} type="button" className="giris__hesap" disabled={giris.isPending} onClick={() => gir(d.id)}>
                     <span className="avatar avatar--sm" aria-hidden="true">{basHarfler(d.ad)}</span>
-                    <span><b>{d.ad}</b><small>{d.bolum} · {d.danisanSayisi} danışan</small></span>
+                    <span><b>{d.ad}</b><small>{d.bolum} · {d.danisanSayisi} danışan{d.bolumBaskani ? ' · Bölüm başkanı' : ''}</small></span>
                     <Ikon ad="sag" />
                   </button>
                 ))

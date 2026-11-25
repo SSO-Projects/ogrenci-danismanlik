@@ -26,6 +26,7 @@ const Ogrencilerim = lazy(() => import('@/pages/Ogrencilerim'));
 const DanisanProfili = lazy(() => import('@/pages/Profil').then((m) => ({ default: m.DanisanProfili })));
 const DanismanRandevular = lazy(() => import('@/pages/DanismanRandevular'));
 const BasvuruArsivi = lazy(() => import('@/pages/BasvuruArsivi'));
+const BolumOnaylari = lazy(() => import('@/pages/BolumOnaylari'));
 // Süper yönetici
 const YonetimPano = lazy(() => import('@/pages/yonetim/YonetimPano'));
 const Hocalar = lazy(() => import('@/pages/yonetim/Hocalar'));
@@ -106,6 +107,7 @@ export default function App() {
             <Route path="ogrenci/:no/:sekme?" element={<S><DanisanProfili /></S>} />
             <Route path="randevularim" element={<S><DanismanRandevular /></S>} />
             <Route path="arsiv" element={<S><BasvuruArsivi /></S>} />
+            <Route path="bolum-onaylari" element={<S><BolumOnaylari /></S>} />
             <Route path="danisman" element={<Navigate replace to="/" />} />
             <Route path="basvuru/:formId?" element={<S><Basvuru /></S>} />
           </>

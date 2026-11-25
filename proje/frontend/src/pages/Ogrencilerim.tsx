@@ -9,16 +9,21 @@ import { Link, useNavigate, useSearchParams } from 'react-router';
 import { ondalik } from '@/core/format';
 import { normallestir } from '@/core/metin';
 import { csvOlustur, indir, tarihliAd } from '@/core/disaAktar';
-import { aktifAdim } from '@/domain/form';
+import { siradaBendeMi } from '@/domain/form';
+import { STATULER, takipEdilirMi } from '@/domain/yonetim';
 import { RISK_DUZEYLERI, riskHesapla, type RiskDuzeyi } from '@/domain/risk';
 import { DERS_KAYDI } from '@/domain/danisman';
-import type { Basvuru, DersKaydiDurumu } from '@/domain/tipler';
+import type { Basvuru, DanismanlikIliskisi, DersKaydiDurumu } from '@/domain/tipler';
 import { useBasvurular, useDanismanOgrencileri } from '@/hooks/sorgular';
 import { Ikon } from '@/components/Ikon';
 import { RolKapisi, SayfaBasligi } from '@/components/Sayfa';
 import { Bos, HataKutusu, Iskelet, Rozet } from '@/components/GeriBildirim';
 import { useToast } from '@/components/Toast';
 import { BosKutu } from '@/components/Illustrasyonlar';
+
+const ILISKI: Record<Exclude<DanismanlikIliskisi, 'asil'>, { ad: string; ton: 'mor' | 'bilgi' | 'uyari' }> = {
+  cap: { ad: 'ÇAP', ton: 'mor' }, yandal: { ad: 'Yan dal', ton: 'bilgi' }, vekil: { ad: 'Vekâleten', ton: 'uyari' },
+};
 
 type Siralama = 'risk' | 'ad' | 'gano' | 'gorusme';
 const SIRALAMALAR: Record<Siralama, string> = { risk: 'Riske göre', ad: 'Ada göre', gano: 'GANO (düşükten)', gorusme: 'Son görüşme (en eski)' };
@@ -60,20 +65,22 @@ function Liste() {
     return {
       o,
       risk: riskHesapla(o),
-      onayimda: b.filter((x) => x.durum === 'onayda' && aktifAdim(x)?.rol === 'danisman').length,
+      // Kayıt donduran, değişimdeki, hazırlıktaki öğrenci erken uyarı listesine girmez.
+      takip: takipEdilirMi(o.statu),
+      onayimda: b.filter(siradaBendeMi).length,
       telefon: sonBilgiFormu(b, o.no)?.degerler.telefon as string | undefined,
     };
   }), [ogrenciler.data, basvurular.data]);
 
   const liste = useMemo(() => satirlar
     .filter((s) => !sinif || String(s.o.sinif) === sinif)
-    .filter((s) => !risk || s.risk.duzey === risk)
+    .filter((s) => !risk || (s.takip && s.risk.duzey === risk))
     .filter((s) => !dk || s.o.dersKaydi === dk)
     .filter((s) => !q || normallestir(`${s.o.ad} ${s.o.no} ${s.o.eposta} ${s.o.danismanNotu?.metin ?? ''}`).includes(q))
     .sort((a, b) => siralama === 'ad' ? a.o.ad.localeCompare(b.o.ad, 'tr')
       : siralama === 'gano' ? a.o.gano - b.o.gano
       : siralama === 'gorusme' ? b.o.sonGorusmeGun - a.o.sonGorusmeGun
-      : b.risk.puan - a.risk.puan || a.o.ad.localeCompare(b.o.ad, 'tr')),
+      : (b.takip ? b.risk.puan : -1) - (a.takip ? a.risk.puan : -1) || a.o.ad.localeCompare(b.o.ad, 'tr')),
   [satirlar, sinif, risk, dk, q, siralama]);
 
   if (ogrenciler.error) return <HataKutusu hata={ogrenciler.error} />;
@@ -81,7 +88,7 @@ function Liste() {
 
   const siniflar = [...new Set(ogrenciler.data.map((o) => o.sinif))].sort();
   const ortGano = ogrenciler.data.length ? ogrenciler.data.reduce((a, o) => a + o.gano, 0) / ogrenciler.data.length : 0;
-  const yuksek = satirlar.filter((s) => s.risk.duzey === 'yuksek').length;
+  const yuksek = satirlar.filter((s) => s.takip && s.risk.duzey === 'yuksek').length;
   const bekleyen = satirlar.reduce((a, s) => a + s.onayimda, 0);
 
   const secilenler = liste.filter((s) => secili.has(s.o.no));
@@ -147,12 +154,18 @@ function Liste() {
               <th>Öğrenci</th><th>Sınıf</th><th>GANO</th><th>AKTS</th><th>Ders kaydı</th><th>Son görüşme</th><th>Bekleyen</th><th>İletişim</th><th>Risk</th>
             </tr></thead>
             <tbody>
-              {liste.map(({ o, risk: r, onayimda, telefon }) => (
+              {liste.map(({ o, risk: r, takip, onayimda, telefon }) => (
                 <tr key={o.no} data-tikla tabIndex={0} aria-label={`${o.ad} profilini aç`}
                   onClick={() => navigate(`/ogrenci/${o.no}`)}
                   onKeyDown={(e) => { if (e.key === 'Enter') navigate(`/ogrenci/${o.no}`); }}>
                   <td onClick={(e) => e.stopPropagation()}><input type="checkbox" aria-label={`${o.ad} seç`} checked={secili.has(o.no)} onChange={() => sec(o.no)} /></td>
                   <td><Link className="tablo__ana" to={`/ogrenci/${o.no}`} onClick={(e) => e.stopPropagation()}>{o.ad}</Link><div className="tablo__alt">{o.no}{o.takipBekleyen ? ` · ${o.takipBekleyen} takip` : ''}</div>
+                    {o.iliski !== 'asil' || !takip ? (
+                      <div className="bekleyen-rozetler">
+                        {o.iliski !== 'asil' ? <Rozet ton={ILISKI[o.iliski].ton} duz>{ILISKI[o.iliski].ad}{o.iliski === 'vekil' && o.vekaletBit ? ` · ${o.vekaletBit.split('-').reverse().join('.')}'e kadar` : ''}</Rozet> : null}
+                        {!takip ? <Rozet ton={STATULER[o.statu!].ton} duz>{STATULER[o.statu!].ad}</Rozet> : null}
+                      </div>
+                    ) : null}
                     {o.danismanNotu ? <div className="tablo-not" title={o.danismanNotu.metin}><Ikon ad="dosya" /><span>{o.danismanNotu.metin}</span></div> : null}</td>
                   <td>{o.sinif}</td>
                   <td className={o.gano < 2 ? 'tehlike-metin' : undefined} style={{ fontVariantNumeric: 'tabular-nums' }}>{ondalik(o.gano)}</td>
@@ -173,8 +186,8 @@ function Liste() {
                     </div>
                   </td>
                   <td>
-                    <Rozet ton={RISK_DUZEYLERI[r.duzey].ton}>{RISK_DUZEYLERI[r.duzey].ad}</Rozet>
-                    {r.nedenler.length ? <div className="tablo__alt risk-ilk" title={r.nedenler.join(' · ')}>{r.nedenler[0]}{r.nedenler.length > 1 ? ` +${r.nedenler.length - 1}` : ''}</div> : null}
+                    {takip ? <Rozet ton={RISK_DUZEYLERI[r.duzey].ton}>{RISK_DUZEYLERI[r.duzey].ad}</Rozet> : <span className="soluk-metin">Takip dışı</span>}
+                    {takip && r.nedenler.length ? <div className="tablo__alt risk-ilk" title={r.nedenler.join(' · ')}>{r.nedenler[0]}{r.nedenler.length > 1 ? ` +${r.nedenler.length - 1}` : ''}</div> : null}
                     {davetEdilen.has(o.no) ? <div className="tablo__alt basari-metin">Görüşmeye çağrıldı</div> : null}
                   </td>
                 </tr>
