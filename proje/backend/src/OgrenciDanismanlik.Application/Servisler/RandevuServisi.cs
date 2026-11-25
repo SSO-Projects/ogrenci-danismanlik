@@ -1,5 +1,4 @@
 using Microsoft.EntityFrameworkCore;
-using Microsoft.Extensions.Options;
 using OgrenciDanismanlik.Application.Soyutlamalar;
 using OgrenciDanismanlik.Application.Sozlesme;
 using OgrenciDanismanlik.Domain.Kisiler;
@@ -8,38 +7,42 @@ using OgrenciDanismanlik.Domain.Randevular;
 
 namespace OgrenciDanismanlik.Application.Servisler;
 
-public sealed class RandevuServisi(IUygulamaVeritabani db, IAktifKullanici kullanici, TimeProvider saat, IOptions<KurumAyarlari> kurum)
+// Öğrenci kendi danışmanının ofis saatlerinden randevu alır; danışman izindeyse vekilinin.
+// Dolu slotlar o danışmanın onaylı randevularıdır.
+public sealed class RandevuServisi(IUygulamaVeritabani db, IAktifKullanici kullanici, Baglam baglam, TimeProvider saat)
 {
     private const int EnFazlaGun = 30;
 
-    private async Task<(Ogrenci Ogrenci, Danisman Danisman)> OgrenciVeDanismani(CancellationToken ct)
+    private async Task<(Ogrenci Ogrenci, Hoca Danisman)> OgrenciVeMuhatabi(CancellationToken ct)
     {
         if (kullanici.Rol != Rol.Ogrenci) throw new YetkiHatasi("Bu işlem öğrenciye özeldir.");
-        var o = await db.Ogrenciler.FirstOrDefaultAsync(x => x.No == kullanici.OgrenciNo, ct) ?? throw new YetkiHatasi();
-        var d = await db.Danismanlar.FirstOrDefaultAsync(x => x.Id == o.DanismanId, ct) ?? throw new BulunamadiHatasi("Danışman bulunamadı.");
+        await baglam.Hazirla(ct);
+        var o = baglam.AktifOgrenci();
+        var d = baglam.BugunkuDanisman(o) ?? throw new BulunamadiHatasi("Danışman bulunamadı.");
         return (o, d);
     }
 
-    private async Task<IReadOnlyList<SlotGunu>> SlotlariUret(Danisman d, int gunSayisi, CancellationToken ct)
+    private async Task<IReadOnlyList<SlotGunu>> SlotlariUret(Hoca d, int gunSayisi, CancellationToken ct)
     {
         var simdi = saat.GetUtcNow();
         var dolu = (await db.Randevular.AsNoTracking()
                 .Where(r => r.DanismanId == d.Id && r.Durum == RandevuDurumu.Onaylandi && r.Bas >= simdi)
                 .Select(r => r.Bas).ToListAsync(ct))
             .ToHashSet();
-        return SlotUretici.Uret(d.OfisSaatleri, simdi, kurum.Value.Dilim(), gunSayisi, dolu);
+        return SlotUretici.Uret(d.OfisSaatleri, simdi, baglam.Dilim, gunSayisi, dolu);
     }
 
     public async Task<RandevuSlotlariDto> Slotlar(int gunSayisi, CancellationToken ct)
     {
-        var (_, d) = await OgrenciVeDanismani(ct);
+        var (_, d) = await OgrenciVeMuhatabi(ct);
         var gunler = await SlotlariUret(d, Math.Clamp(gunSayisi, 1, EnFazlaGun), ct);
-        return new RandevuSlotlariDto(d.Dto(), gunler.Select(g => new SlotGunuDto(g.Tarih, g.Slotlar.Select(s => new SlotDto(s.Bas, s.Dolu)).ToList())).ToList());
+        return new RandevuSlotlariDto(baglam.DanismanGorunumu(d), gunler.Select(g => new SlotGunuDto(g.Tarih, g.Slotlar.Select(s => new SlotDto(s.Bas, s.Dolu)).ToList())).ToList());
     }
 
     public async Task<RandevuDto> Olustur(RandevuOlusturGirdisi g, CancellationToken ct)
     {
-        var (o, d) = await OgrenciVeDanismani(ct);
+        var (o, d) = await OgrenciVeMuhatabi(ct);
+        if (o.KayitKapali) throw new YetkiHatasi("Kaydın kapalı olduğu için randevu alınamaz.");
         var bas = g.Bas!.Value;
 
         // Gizli konular (PDR, haklar) akademik danışmanla randevu konusu olamaz.
@@ -51,7 +54,7 @@ public sealed class RandevuServisi(IUygulamaVeritabani db, IAktifKullanici kulla
         if (slot is null) throw new IsKuraliHatasi("Seçilen saat danışmanın ofis saatleri içinde değil.");
         if (slot.Dolu) throw new CakismaHatasi("Bu saat az önce doldu, lütfen başka bir saat seç.");
 
-        var r = Randevu.Olustur(d, o, bas, g.KategoriId, g.Not, g.Tur, saat.GetUtcNow());
+        var r = Randevu.Olustur(d.Id, o, bas, g.KategoriId, g.Not, g.Tur, saat.GetUtcNow());
         db.Randevular.Add(r);
         try
         {
@@ -67,11 +70,12 @@ public sealed class RandevuServisi(IUygulamaVeritabani db, IAktifKullanici kulla
 
     public async Task<IReadOnlyList<RandevuDto>> Listele(CancellationToken ct)
     {
+        if (kullanici.Rol == Rol.Yonetici) throw new YetkiHatasi("Randevular yalnızca öğrenci ve danışmanına açık.");
         var sorgu = db.Randevular.AsNoTracking().Where(r => r.Durum == RandevuDurumu.Onaylandi);
         sorgu = kullanici.Rol == Rol.Ogrenci
             ? sorgu.Where(r => r.OgrenciNo == kullanici.OgrenciNo)
             : sorgu.Where(r => r.DanismanId == kullanici.DanismanId);
-        return (await sorgu.OrderBy(r => r.Bas).ToListAsync(ct)).Select(r => r.Dto()).ToList();
+        return (await sorgu.ToListAsync(ct)).OrderBy(r => r.Bas).Select(r => r.Dto()).ToList();
     }
 
     public async Task<RandevuDto> Iptal(string id, CancellationToken ct)

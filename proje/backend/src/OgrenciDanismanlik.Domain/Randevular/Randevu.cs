@@ -21,14 +21,15 @@ public sealed class Randevu
 
     private Randevu() { } // EF Core
 
-    public static Randevu Olustur(Danisman danisman, Ogrenci ogrenci, DateTimeOffset bas, string kategoriId,
+    // danismanId: öğrencinin o günkü muhatabı (danışmanı izindeyse vekili).
+    public static Randevu Olustur(string danismanId, Ogrenci ogrenci, DateTimeOffset bas, string kategoriId,
         string? not, GorusmeTuru tur, DateTimeOffset simdi)
     {
         if (bas <= simdi) throw new IsKuraliHatasi("Geçmiş bir saate randevu alınamaz.");
         return new Randevu
         {
             Id = $"R{Guid.NewGuid():N}"[..13],
-            DanismanId = danisman.Id,
+            DanismanId = danismanId,
             OgrenciNo = ogrenci.No,
             OgrenciAd = ogrenci.Ad,
             Bas = bas,
@@ -39,6 +40,14 @@ public sealed class Randevu
             Olusturma = simdi,
         };
     }
+
+    // Kayıtlı veriden (tohum, içe aktarım) aynen geri kurar; kurallardan geçmez.
+    public static Randevu Geri(string id, string danismanId, string ogrenciNo, string ogrenciAd, DateTimeOffset bas, int sureDk,
+        string kategoriId, string not, GorusmeTuru tur, RandevuDurumu durum, DateTimeOffset olusturma) => new()
+    {
+        Id = id, DanismanId = danismanId, OgrenciNo = ogrenciNo, OgrenciAd = ogrenciAd, Bas = bas, SureDk = sureDk,
+        KategoriId = kategoriId, Not = not, Tur = tur, Durum = durum, Olusturma = olusturma,
+    };
 
     public void Iptal()
     {

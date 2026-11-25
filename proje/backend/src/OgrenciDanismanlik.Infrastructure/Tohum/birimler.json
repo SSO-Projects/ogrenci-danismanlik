@@ -1,0 +1,500 @@
+[
+  {
+    "id": "aksehir-iibf",
+    "ad": "Akşehir İktisadi ve İdari Bilimler Fakültesi",
+    "tur": "fakulte",
+    "url": "https://www.selcuk.edu.tr/birim/aksehir_iktisadi_ve_idari_bilimler_fakultesi-fakulte/5350",
+    "bolumler": [],
+    "aktif": false
+  },
+  {
+    "id": "aksehir-muhendislik-mimarlik",
+    "ad": "Akşehir Mühendislik ve Mimarlık Fakültesi",
+    "tur": "fakulte",
+    "url": "https://www.selcuk.edu.tr/birim/aksehir_muhendislik_ve_mimarlik_fakultesi/5331",
+    "bolumler": [],
+    "aktif": false
+  },
+  {
+    "id": "beysehir-isletme",
+    "ad": "Beyşehir Ali Akkanat İşletme Fakültesi",
+    "tur": "fakulte",
+    "url": "https://www.selcuk.edu.tr/birim/beysehir_ali_akkanat_isletme/5329",
+    "bolumler": [],
+    "aktif": false
+  },
+  {
+    "id": "beysehir-turizm",
+    "ad": "Beyşehir Ali Akkanat Turizm Fakültesi",
+    "tur": "fakulte",
+    "url": "https://www.selcuk.edu.tr/birim/beysehir_ali_akkanat_turizm/5330",
+    "bolumler": [],
+    "aktif": false
+  },
+  {
+    "id": "eczacilik",
+    "ad": "Eczacılık Fakültesi",
+    "tur": "fakulte",
+    "url": "https://www.selcuk.edu.tr/birim/eczacilik/5335",
+    "bolumler": [],
+    "aktif": false
+  },
+  {
+    "id": "edebiyat",
+    "ad": "Edebiyat Fakültesi",
+    "tur": "fakulte",
+    "url": "https://www.selcuk.edu.tr/birim/edebiyat/5337",
+    "bolumler": [],
+    "aktif": false
+  },
+  {
+    "id": "egitim",
+    "ad": "Eğitim Fakültesi",
+    "tur": "fakulte",
+    "url": "https://www.selcuk.edu.tr/birim/egitim_fakultesi/5352",
+    "bolumler": [],
+    "aktif": false
+  },
+  {
+    "id": "fen",
+    "ad": "Fen Fakültesi",
+    "tur": "fakulte",
+    "url": "https://www.selcuk.edu.tr/birim/fen/5341",
+    "bolumler": [],
+    "aktif": false
+  },
+  {
+    "id": "guzel-sanatlar",
+    "ad": "Güzel Sanatlar Fakültesi",
+    "tur": "fakulte",
+    "url": "https://www.selcuk.edu.tr/birim/guzel_sanatlar/5351",
+    "bolumler": [],
+    "aktif": false
+  },
+  {
+    "id": "hemsirelik",
+    "ad": "Hemşirelik Fakültesi",
+    "tur": "fakulte",
+    "url": "https://www.selcuk.edu.tr/birim/hemsirelik_fakultesi/5339",
+    "bolumler": [],
+    "aktif": false
+  },
+  {
+    "id": "hukuk",
+    "ad": "Hukuk Fakültesi",
+    "tur": "fakulte",
+    "url": "https://www.selcuk.edu.tr/birim/hukuk/5338",
+    "bolumler": [],
+    "aktif": false
+  },
+  {
+    "id": "iibf",
+    "ad": "İktisadi ve İdari Bilimler Fakültesi",
+    "tur": "fakulte",
+    "url": "https://www.selcuk.edu.tr/birim/iktisadi_ve_idari_bilimler/5347",
+    "bolumler": [],
+    "aktif": false
+  },
+  {
+    "id": "ilahiyat",
+    "ad": "İlahiyat Fakültesi",
+    "tur": "fakulte",
+    "url": "https://www.selcuk.edu.tr/birim/ilahiyat_fakultesi-fakulte/5342",
+    "bolumler": [],
+    "aktif": false
+  },
+  {
+    "id": "iletisim",
+    "ad": "İletişim Fakültesi",
+    "tur": "fakulte",
+    "url": "https://www.selcuk.edu.tr/birim/iletisim/5336",
+    "bolumler": [],
+    "aktif": false
+  },
+  {
+    "id": "kulu-saglik-bilimleri",
+    "ad": "Kulu Sağlık Bilimleri Fakültesi",
+    "tur": "fakulte",
+    "url": "https://www.selcuk.edu.tr/birim/kulu_saglik_bilimleri_fakultesi-fakulte/5332",
+    "bolumler": [],
+    "aktif": false
+  },
+  {
+    "id": "mimarlik-tasarim",
+    "ad": "Mimarlık ve Tasarım Fakültesi",
+    "tur": "fakulte",
+    "url": "https://www.selcuk.edu.tr/birim/mimarlik_ve_tasarim_fakultesi-fakulte/5333",
+    "bolumler": [],
+    "aktif": false
+  },
+  {
+    "id": "dis-hekimligi",
+    "ad": "Nezahat Keleşoğlu Diş Hekimliği Fakültesi",
+    "tur": "fakulte",
+    "url": "https://www.selcuk.edu.tr/birim/nezahat_kelesoglu_dis_hekimligi_fakultesi-fakulte/5346",
+    "bolumler": [],
+    "aktif": false
+  },
+  {
+    "id": "saglik-bilimleri",
+    "ad": "Sağlık Bilimleri Fakültesi",
+    "tur": "fakulte",
+    "url": "https://www.selcuk.edu.tr/birim/saglik_bilimleri_fakultesi/5349",
+    "bolumler": [],
+    "aktif": false
+  },
+  {
+    "id": "spor-bilimleri",
+    "ad": "Spor Bilimleri Fakültesi",
+    "tur": "fakulte",
+    "url": "https://www.selcuk.edu.tr/birim/besyo/5334",
+    "bolumler": [],
+    "aktif": false
+  },
+  {
+    "id": "teknoloji",
+    "ad": "Teknoloji Fakültesi",
+    "tur": "fakulte",
+    "url": "https://www.selcuk.edu.tr/birim/teknoloji/5348",
+    "bolumler": [
+      {
+        "id": "bilgisayar",
+        "ad": "Bilgisayar Mühendisliği",
+        "url": "https://www.selcuk.edu.tr/birim/teknoloji-bilgisayar_muhendisligi/6465"
+      },
+      {
+        "id": "elektrik-elektronik",
+        "ad": "Elektrik-Elektronik Mühendisliği",
+        "url": "https://www.selcuk.edu.tr/birim/teknoloji-elektrik_elektronik_muhendisligi/6467"
+      },
+      {
+        "id": "makine",
+        "ad": "Makine Mühendisliği",
+        "url": "https://www.selcuk.edu.tr/birim/teknoloji-makine_muhendisligi/6469"
+      },
+      {
+        "id": "mekatronik",
+        "ad": "Mekatronik Mühendisliği",
+        "url": "https://www.selcuk.edu.tr/birim/teknoloji-mekatronik_muhendisligi/6466"
+      },
+      {
+        "id": "metalurji-malzeme",
+        "ad": "Metalurji ve Malzeme Mühendisliği",
+        "url": "https://www.selcuk.edu.tr/birim/teknoloji-metalurji_ve_malzeme_muhendisligi-fakulte_bolum/6468"
+      }
+    ],
+    "aktif": true
+  },
+  {
+    "id": "tip",
+    "ad": "Tıp Fakültesi",
+    "tur": "fakulte",
+    "url": "https://www.selcuk.edu.tr/birim/tip/5344",
+    "bolumler": [],
+    "aktif": false
+  },
+  {
+    "id": "turizm",
+    "ad": "Turizm Fakültesi",
+    "tur": "fakulte",
+    "url": "https://www.selcuk.edu.tr/birim/turizm/5345",
+    "bolumler": [],
+    "aktif": false
+  },
+  {
+    "id": "veteriner",
+    "ad": "Veteriner Fakültesi",
+    "tur": "fakulte",
+    "url": "https://www.selcuk.edu.tr/birim/veteriner/5343",
+    "bolumler": [],
+    "aktif": false
+  },
+  {
+    "id": "ziraat",
+    "ad": "Ziraat Fakültesi",
+    "tur": "fakulte",
+    "url": "https://www.selcuk.edu.tr/birim/ziraat_fakultesi/5340",
+    "bolumler": [],
+    "aktif": false
+  },
+  {
+    "id": "egitim-bilimleri-ens",
+    "ad": "Eğitim Bilimleri Enstitüsü",
+    "tur": "enstitu",
+    "url": "https://www.selcuk.edu.tr/birim/egitim_bilimleri_enstitusu-enstitu/5324",
+    "bolumler": [],
+    "aktif": false
+  },
+  {
+    "id": "fen-bilimleri-ens",
+    "ad": "Fen Bilimleri Enstitüsü",
+    "tur": "enstitu",
+    "url": "https://www.selcuk.edu.tr/birim/fen_bilimleri_enstitusu/5323",
+    "bolumler": [],
+    "aktif": false
+  },
+  {
+    "id": "mevlana-ens",
+    "ad": "Mevlana Araştırmaları Enstitüsü",
+    "tur": "enstitu",
+    "url": "https://www.selcuk.edu.tr/birim/mevlana_arastirma_ens/5328",
+    "bolumler": [],
+    "aktif": false
+  },
+  {
+    "id": "saglik-bilimleri-ens",
+    "ad": "Sağlık Bilimleri Enstitüsü",
+    "tur": "enstitu",
+    "url": "https://www.selcuk.edu.tr/birim/saglik_bilimler_ens/5326",
+    "bolumler": [],
+    "aktif": false
+  },
+  {
+    "id": "selcuklu-ens",
+    "ad": "Selçuklu Araştırmaları Enstitüsü",
+    "tur": "enstitu",
+    "url": "https://www.selcuk.edu.tr/birim/selcuklu_arastirmalari_enstitusu-enstitu/5325",
+    "bolumler": [],
+    "aktif": false
+  },
+  {
+    "id": "sosyal-bilimler-ens",
+    "ad": "Sosyal Bilimler Enstitüsü",
+    "tur": "enstitu",
+    "url": "https://www.selcuk.edu.tr/birim/sosyal_bilimler_ens/5327",
+    "bolumler": [],
+    "aktif": false
+  },
+  {
+    "id": "turkiyat-ens",
+    "ad": "Türkiyat Araştırmaları Enstitüsü",
+    "tur": "enstitu",
+    "url": "https://www.selcuk.edu.tr/birim/turkiyat_arastirmalari/5322",
+    "bolumler": [],
+    "aktif": false
+  },
+  {
+    "id": "aksehir-saglik-yo",
+    "ad": "Akşehir Kadir Yallagöz Sağlık Yüksekokulu",
+    "tur": "yuksekokul",
+    "url": "https://www.selcuk.edu.tr/birim/aksehir_kadir_yallagoz_saglik_yo/5361",
+    "bolumler": [],
+    "aktif": false
+  },
+  {
+    "id": "beysehir-uygulamali-yo",
+    "ad": "Beyşehir Ali Akkanat Uygulamalı Bilimler Yüksekokulu",
+    "tur": "yuksekokul",
+    "url": "https://www.selcuk.edu.tr/birim/beysehir_ali_akkanat_uygulamali_bilimler_yo/5364",
+    "bolumler": [],
+    "aktif": false
+  },
+  {
+    "id": "cumra-uygulamali-yo",
+    "ad": "Çumra Uygulamalı Bilimler Yüksekokulu",
+    "tur": "yuksekokul",
+    "url": "https://www.selcuk.edu.tr/birim/cumra_uygulamali_bilimler_yo/5362",
+    "bolumler": [],
+    "aktif": false
+  },
+  {
+    "id": "sivil-havacilik-yo",
+    "ad": "Sivil Havacılık Yüksekokulu",
+    "tur": "yuksekokul",
+    "url": "https://www.selcuk.edu.tr/birim/sivil_havacilik_yo/5363",
+    "bolumler": [],
+    "aktif": false
+  },
+  {
+    "id": "yabanci-diller-yo",
+    "ad": "Yabancı Diller Yüksekokulu",
+    "tur": "yuksekokul",
+    "url": "https://www.selcuk.edu.tr/birim/yabanci_diller_yo/5365",
+    "bolumler": [],
+    "aktif": false
+  },
+  {
+    "id": "akoren-myo",
+    "ad": "Akören Ali Rıza Ercan Meslek Yüksekokulu",
+    "tur": "myo",
+    "url": "https://www.selcuk.edu.tr/birim/akoren_myo/5375",
+    "bolumler": [],
+    "aktif": false
+  },
+  {
+    "id": "aksehir-myo",
+    "ad": "Akşehir Meslek Yüksekokulu",
+    "tur": "myo",
+    "url": "https://www.selcuk.edu.tr/birim/aksehir_myo/5376",
+    "bolumler": [],
+    "aktif": false
+  },
+  {
+    "id": "beysehir-myo",
+    "ad": "Beyşehir Ali Akkanat Meslek Yüksekokulu",
+    "tur": "myo",
+    "url": "https://www.selcuk.edu.tr/birim/beysehir_ali_akkanat_myo/5378",
+    "bolumler": [],
+    "aktif": false
+  },
+  {
+    "id": "bozkir-myo",
+    "ad": "Bozkır Meslek Yüksekokulu",
+    "tur": "myo",
+    "url": "https://www.selcuk.edu.tr/birim/bozkir_myo/5374",
+    "bolumler": [],
+    "aktif": false
+  },
+  {
+    "id": "cihanbeyli-myo",
+    "ad": "Cihanbeyli Meslek Yüksekokulu",
+    "tur": "myo",
+    "url": "https://www.selcuk.edu.tr/birim/cihanbeyli_myo/5369",
+    "bolumler": [],
+    "aktif": false
+  },
+  {
+    "id": "cumra-myo",
+    "ad": "Çumra Meslek Yüksekokulu",
+    "tur": "myo",
+    "url": "https://www.selcuk.edu.tr/birim/cumra_myo/5382",
+    "bolumler": [],
+    "aktif": false
+  },
+  {
+    "id": "doganhisar-myo",
+    "ad": "Doğanhisar Meslek Yüksekokulu",
+    "tur": "myo",
+    "url": "https://www.selcuk.edu.tr/birim/doganhisar_myo/5386",
+    "bolumler": [],
+    "aktif": false
+  },
+  {
+    "id": "guneysinir-myo",
+    "ad": "Güneysınır Meslek Yüksekokulu",
+    "tur": "myo",
+    "url": "https://www.selcuk.edu.tr/birim/guneysinir_myo/5367",
+    "bolumler": [],
+    "aktif": false
+  },
+  {
+    "id": "hadim-myo",
+    "ad": "Hadim Meslek Yüksekokulu",
+    "tur": "myo",
+    "url": "https://www.selcuk.edu.tr/birim/hadim_myo/5368",
+    "bolumler": [],
+    "aktif": false
+  },
+  {
+    "id": "huglu-myo",
+    "ad": "Huğlu Meslek Yüksekokulu",
+    "tur": "myo",
+    "url": "https://www.selcuk.edu.tr/birim/huglu_myo/5370",
+    "bolumler": [],
+    "aktif": false
+  },
+  {
+    "id": "ilgin-myo",
+    "ad": "Ilgın Meslek Yüksekokulu",
+    "tur": "myo",
+    "url": "https://www.selcuk.edu.tr/birim/ilgin_myo/5379",
+    "bolumler": [],
+    "aktif": false
+  },
+  {
+    "id": "kadinhani-myo",
+    "ad": "Kadınhanı Faik İçil Meslek Yüksekokulu",
+    "tur": "myo",
+    "url": "https://www.selcuk.edu.tr/birim/kadinhani_faik_icil_myo/5387",
+    "bolumler": [],
+    "aktif": false
+  },
+  {
+    "id": "karapinar-myo",
+    "ad": "Karapınar Aydoğanlar Meslek Yüksekokulu",
+    "tur": "myo",
+    "url": "https://www.selcuk.edu.tr/birim/karapinar_myo/5385",
+    "bolumler": [],
+    "aktif": false
+  },
+  {
+    "id": "kulu-myo",
+    "ad": "Kulu Meslek Yüksekokulu",
+    "tur": "myo",
+    "url": "https://www.selcuk.edu.tr/birim/kulu_myo/5381",
+    "bolumler": [],
+    "aktif": false
+  },
+  {
+    "id": "saglik-hizmetleri-myo",
+    "ad": "Sağlık Hizmetleri Meslek Yüksekokulu",
+    "tur": "myo",
+    "url": "https://www.selcuk.edu.tr/birim/saglik_hizmetleri_myo/5383",
+    "bolumler": [],
+    "aktif": false
+  },
+  {
+    "id": "sarayonu-myo",
+    "ad": "Sarayönü Meslek Yüksekokulu",
+    "tur": "myo",
+    "url": "https://www.selcuk.edu.tr/birim/sarayonu_myo/5371",
+    "bolumler": [],
+    "aktif": false
+  },
+  {
+    "id": "siber-guvenlik-myo",
+    "ad": "Siber Güvenlik Meslek Yüksekokulu",
+    "tur": "myo",
+    "url": "https://www.selcuk.edu.tr/birim/siber_guvenlik_meslek_yuksekokulu-myo/6738",
+    "bolumler": [],
+    "aktif": false
+  },
+  {
+    "id": "silifke-tasucu-myo",
+    "ad": "Silifke Taşucu Meslek Yüksekokulu",
+    "tur": "myo",
+    "url": "https://www.selcuk.edu.tr/birim/silifke_tasucu_myo/5380",
+    "bolumler": [],
+    "aktif": false
+  },
+  {
+    "id": "sosyal-bilimler-myo",
+    "ad": "Sosyal Bilimler Meslek Yüksekokulu",
+    "tur": "myo",
+    "url": "https://www.selcuk.edu.tr/birim/sosyal_bilimler_myo/5373",
+    "bolumler": [],
+    "aktif": false
+  },
+  {
+    "id": "tasarim-myo",
+    "ad": "Tasarım Meslek Yüksekokulu",
+    "tur": "myo",
+    "url": "https://www.selcuk.edu.tr/birim/tasarim_meslek_yuksekokulu/5388",
+    "bolumler": [],
+    "aktif": false
+  },
+  {
+    "id": "taskent-myo",
+    "ad": "Taşkent Meslek Yüksekokulu",
+    "tur": "myo",
+    "url": "https://www.selcuk.edu.tr/birim/taskent_myo/5377",
+    "bolumler": [],
+    "aktif": false
+  },
+  {
+    "id": "yunak-myo",
+    "ad": "Yunak Meslek Yüksekokulu",
+    "tur": "myo",
+    "url": "https://www.selcuk.edu.tr/birim/yunak_myo/5372",
+    "bolumler": [],
+    "aktif": false
+  },
+  {
+    "id": "dilek-sabanci-kons",
+    "ad": "Dilek Sabancı Devlet Konservatuvarı",
+    "tur": "konservatuvar",
+    "url": "https://www.selcuk.edu.tr/birim/dilek_sabanci_devlet_kons/5366",
+    "bolumler": [],
+    "aktif": false
+  }
+]

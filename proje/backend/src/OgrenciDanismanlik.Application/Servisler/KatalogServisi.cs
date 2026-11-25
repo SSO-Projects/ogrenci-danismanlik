@@ -1,10 +1,12 @@
 using Microsoft.EntityFrameworkCore;
 using OgrenciDanismanlik.Application.Soyutlamalar;
 using OgrenciDanismanlik.Application.Sozlesme;
+using OgrenciDanismanlik.Domain.Basvurular;
+using OgrenciDanismanlik.Domain.Kisiler;
 
 namespace OgrenciDanismanlik.Application.Servisler;
 
-public sealed class KatalogServisi(IUygulamaVeritabani db)
+public sealed class KatalogServisi(IUygulamaVeritabani db, ISabitKatalog sabit)
 {
     public async Task<IReadOnlyList<KategoriDto>> Kategoriler(CancellationToken ct) =>
         (await db.Kategoriler.AsNoTracking().OrderBy(k => k.Sira).ToListAsync(ct)).Select(k => k.Dto()).ToList();
@@ -13,5 +15,9 @@ public sealed class KatalogServisi(IUygulamaVeritabani db)
         (await db.Sss.AsNoTracking().OrderBy(s => s.Sira).ToListAsync(ct)).Select(s => s.Dto()).ToList();
 
     public async Task<IReadOnlyList<DuyuruDto>> Duyurular(CancellationToken ct) =>
-        (await db.Duyurular.AsNoTracking().OrderBy(d => d.Tarih).ToListAsync(ct)).Select(d => d.Dto()).ToList();
+        (await db.Duyurular.AsNoTracking().ToListAsync(ct)).OrderBy(d => d.Tarih).Select(d => d.Dto()).ToList();
+
+    public IReadOnlyList<FormTanimi> Formlar() => sabit.Formlar;
+
+    public IReadOnlyList<AkademikBirim> Birimler() => sabit.Birimler;
 }

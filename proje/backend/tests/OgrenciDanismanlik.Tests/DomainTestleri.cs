@@ -1,7 +1,10 @@
+using System.Text.Json;
+using OgrenciDanismanlik.Domain.Basvurular;
 using OgrenciDanismanlik.Domain.Katalog;
 using OgrenciDanismanlik.Domain.Kisiler;
 using OgrenciDanismanlik.Domain.Ortak;
 using OgrenciDanismanlik.Domain.Randevular;
+using OgrenciDanismanlik.Domain.Takvim;
 using OgrenciDanismanlik.Domain.Talepler;
 
 namespace OgrenciDanismanlik.Tests;
@@ -24,6 +27,7 @@ public class DomainTestleri
     {
         var bitis = TalepKurallari.SlaBitis(Cuma, 2, Oncelik.Normal, Istanbul);
         Assert.Equal(DayOfWeek.Tuesday, bitis.DayOfWeek);
+        Assert.Equal(10, bitis.Hour); // saat korunur
     }
 
     [Fact]
@@ -31,6 +35,16 @@ public class DomainTestleri
     {
         Assert.Equal(DayOfWeek.Wednesday, TalepKurallari.SlaBitis(Cuma, 5, Oncelik.Yuksek, Istanbul).DayOfWeek); // 3 iş günü
         Assert.Equal(Cuma.AddHours(4), TalepKurallari.SlaBitis(Cuma, 5, Oncelik.Acil, Istanbul));
+    }
+
+    [Fact]
+    public void Sla_resmi_tatili_atlar()
+    {
+        // 28 Ekim 2026 Çarşamba; 29 Ekim Cumhuriyet Bayramı → 1 iş günü sonrası 30 Ekim Cuma
+        var carsamba = new DateTimeOffset(2026, 10, 28, 9, 0, 0, TimeSpan.FromHours(3));
+        Assert.Equal(new DateTime(2026, 10, 30), TalepKurallari.SlaBitis(carsamba, 1, Oncelik.Normal, Istanbul).Date);
+        Assert.Equal("Cumhuriyet Bayramı", IsTakvimi.TatilAdi(new DateOnly(2026, 10, 29)));
+        Assert.False(IsTakvimi.IsGunuMu(new DateOnly(2026, 5, 27))); // Kurban Bayramı
     }
 
     [Fact]
@@ -77,7 +91,7 @@ public class DomainTestleri
     [Fact]
     public void Slotlar_yalnizca_ofis_saatlerinde_uretilir_ve_dolu_isaretlenir()
     {
-        var ofis = new[] { new OfisSaati { Gun = 1, Bas = new(10, 0), Bit = new(11, 0) } }; // Pazartesi 10-11
+        var ofis = new[] { new OfisSaati(1, "10:00", "11:00") }; // Pazartesi 10-11
         var gunler = SlotUretici.Uret(ofis, Cuma, Istanbul, 3, new HashSet<DateTimeOffset>());
         Assert.Equal(new DateOnly(2026, 9, 25), gunler[0].Tarih); // Cuma: ofis saati yok
         Assert.Empty(gunler[0].Slotlar);
@@ -90,6 +104,119 @@ public class DomainTestleri
     }
 
     [Fact]
+    public void Resmi_tatilde_slot_uretilmez()
+    {
+        var ofis = new[] { new OfisSaati(4, "10:00", "11:00") }; // Perşembe
+        var carsamba = new DateTimeOffset(2026, 10, 28, 9, 0, 0, TimeSpan.FromHours(3));
+        var gunler = SlotUretici.Uret(ofis, carsamba, Istanbul, 2, new HashSet<DateTimeOffset>());
+        Assert.Equal([new DateOnly(2026, 10, 28), new DateOnly(2026, 10, 30)], gunler.Select(g => g.Tarih)); // 29 Ekim atlanır
+    }
+
+    [Fact]
     public void Gecmise_randevu_alinamaz() =>
-        Assert.Throws<IsKuraliHatasi>(() => Randevu.Olustur(new Danisman { Id = "d1" }, Ogr, Cuma.AddHours(-1), "k", null, GorusmeTuru.Yuzyuze, Cuma));
+        Assert.Throws<IsKuraliHatasi>(() => Randevu.Olustur("d1", Ogr, Cuma.AddHours(-1), "k", null, GorusmeTuru.Yuzyuze, Cuma));
+
+    // ---------- Formlar ve başvuru durum makinesi ----------
+    private static readonly FormTanimi Form = new("deneme", "Deneme Formu", "Genel", "", "basvuru", null, null,
+        [
+            new("donem", "Dönem", "secim", true, ["Güz", "Bahar"], null, null),
+            new("dersler", "Dersler", "dersler", true, null, 2, null),
+            new("tarih", "Sınav tarihi", "tarih", false, null, null, null),
+            new("iban", "IBAN", "iban", false, null, null, null),
+        ],
+        [new("belge", "Belge", true, null)],
+        [new("Akademik Danışman", OnayRolu.Danisman), new("Bölüm Başkanlığı", OnayRolu.Birim)],
+        new SureKurali("tarih", 5, "sonra", "5 iş günü"), null, null, null, []);
+
+    private static Dictionary<string, JsonElement> Degerler(object o) => JsonSerializer.Deserialize<Dictionary<string, JsonElement>>(JsonSerializer.Serialize(o))!;
+
+    [Fact]
+    public void Form_alanlari_dogrulanir()
+    {
+        Assert.Empty(FormKurallari.DegerleriDogrula(Form, Degerler(new { donem = "Güz", dersler = new[] { "BİL301" } })));
+        var h = FormKurallari.DegerleriDogrula(Form, Degerler(new { donem = "Yaz", dersler = new[] { "a", "b", "c" }, tarih = "2026-02-30", iban = "TR00", fazla = "x" }));
+        Assert.Equal("Listeden bir seçenek seç.", h["donem"]);
+        Assert.Equal("En fazla 2 ders yazılabilir.", h["dersler"]);
+        Assert.Equal("Geçerli bir tarih seç.", h["tarih"]);
+        Assert.StartsWith("Geçerli bir TR IBAN", h["iban"]);
+        Assert.Contains("tanımlı bir alan değil", h["fazla"]);
+        Assert.Equal("Dönem zorunludur.", FormKurallari.DegerleriDogrula(Form, Degerler(new { dersler = new[] { "x" } }))["donem"]);
+    }
+
+    [Fact]
+    public void Iban_mod97_denetlenir()
+    {
+        Assert.True(FormKurallari.IbanGecerliMi("TR33 0006 1005 1978 6457 8413 26"));
+        Assert.False(FormKurallari.IbanGecerliMi("TR33 0006 1005 1978 6457 8413 27"));
+    }
+
+    [Fact]
+    public void Son_gun_is_gunuyle_hesaplanir_ve_ekler_kanala_gore_aranir()
+    {
+        // 26 Ekim 2026 Pazartesi + 5 iş günü (29 Ekim tatil) → 3 Kasım Salı
+        Assert.Equal(new DateOnly(2026, 11, 3), FormKurallari.SonTarihHesapla(Form, Degerler(new { tarih = "2026-10-26" })));
+        Assert.Equal(["Belge"], FormKurallari.EksikEkler(Form, [], BasvuruKanali.Sistem));
+        Assert.Equal(["Taranmış dilekçe"], FormKurallari.EksikEkler(Form, ["belge"], BasvuruKanali.Kagit));
+        Assert.Empty(FormKurallari.EksikEkler(Form, [], BasvuruKanali.IceAktarim));
+    }
+
+    private static Basvuru YeniBasvuru() => Basvuru.Olustur("BSV-2026-00001", Form, new OgrenciOzeti("1", "Ö", "Bölüm", 3, 2.5m, "o@x.edu.tr", "D"),
+        Degerler(new { donem = "Güz", dersler = new[] { "x" } }), [], BasvuruKanali.Sistem, "d1", null, "KOD", Cuma, "Ö", "Başvuru gönderildi.");
+
+    [Fact]
+    public void Onay_zinciri_sirayla_ilerler_ayni_kisi_onceki_adimi_onayladiysa_anlasilir()
+    {
+        var b = YeniBasvuru();
+        Assert.Equal("Akademik Danışman", b.AktifAdim!.Ad);
+        b.KararUygula(KararTuru.Onayla, "Danışman", "", Cuma.AddHours(1), yazarId: "d1");
+        Assert.Equal("Bölüm Başkanlığı", b.AktifAdim!.Ad);
+        Assert.True(b.OncekiAdimiOnayladiMi("d1"));
+        Assert.False(b.OncekiAdimiOnayladiMi("d3"));
+        b.KararUygula(KararTuru.Onayla, "Bölüm", "", Cuma.AddHours(2), "2026/1", "d3");
+        Assert.Equal(BasvuruDurumu.Onaylandi, b.Durum);
+        Assert.Equal("2026/1", b.Adimlar[1].Karar!.KararNo);
+        Assert.Throws<IsKuraliHatasi>(() => b.KararUygula(KararTuru.Onayla, "X", "", Cuma.AddHours(3)));
+    }
+
+    [Fact]
+    public void Iade_gerekce_ister_duzeltilince_ayni_adim_tekrar_bekler()
+    {
+        var b = YeniBasvuru();
+        Assert.Throws<IsKuraliHatasi>(() => b.KararUygula(KararTuru.Iade, "D", " ", Cuma));
+        b.KararUygula(KararTuru.Iade, "D", "Belge eksik", Cuma.AddHours(1));
+        Assert.Equal(BasvuruDurumu.Duzeltme, b.Durum);
+        b.YenidenGonder(Form, b.Degerler, [], Cuma.AddHours(2), "Ö");
+        Assert.Equal(BasvuruDurumu.Onayda, b.Durum);
+        Assert.Equal(AdimDurumu.Bekliyor, b.Adimlar[0].Durum);
+        Assert.Null(b.Adimlar[0].Karar);
+        b.GeriCek(Cuma.AddHours(3), "Ö");
+        Assert.Throws<IsKuraliHatasi>(() => b.GeriCek(Cuma.AddHours(4), "Ö"));
+    }
+
+    // ---------- Yönetim kuralları ----------
+    private static readonly AkademikBirim Pilot = new("teknoloji", "Teknoloji Fakültesi", BirimTuru.Fakulte, "", [new Bolum("bilgisayar", "Bilgisayar Mühendisliği", "")], true);
+
+    private static HocaBilgisi Hoca(string eposta = "leyla.karaca@selcuk.edu.tr", string birim = "teknoloji", params OfisSaati[] saatler) =>
+        new("Doç. Dr.", "Leyla", "Karaca", eposta, null, birim, "bilgisayar", "B Blok 301", saatler.Length > 0 ? saatler : [new OfisSaati(2, "10:00", "12:00")], true, false);
+
+    [Fact]
+    public void Hoca_dogrulamasi_kurumsal_eposta_pilot_birim_ve_ofis_saati_ister()
+    {
+        Assert.Null(YonetimKurallari.HocaHatasi(Hoca(), [Pilot], []));
+        Assert.StartsWith("Kurumsal", YonetimKurallari.HocaHatasi(Hoca("leyla@gmail.com"), [Pilot], []));
+        Assert.Contains("zaten var", YonetimKurallari.HocaHatasi(Hoca(), [Pilot], ["LEYLA.KARACA@selcuk.edu.tr"]));
+        Assert.Equal("Birim seç.", YonetimKurallari.HocaHatasi(Hoca(birim: "tip"), [Pilot], []));
+        Assert.Contains("çakışıyor", YonetimKurallari.HocaHatasi(Hoca(saatler: [new(1, "10:00", "12:00"), new(1, "11:00", "13:00")]), [Pilot], []));
+    }
+
+    [Fact]
+    public void Vekalet_kurallari()
+    {
+        var v = new Vekalet("d3", new DateOnly(2026, 11, 1), new DateOnly(2026, 11, 30), "Doğum izni");
+        Assert.True(v.AktifMi(new DateOnly(2026, 11, 30)));
+        Assert.False(v.AktifMi(new DateOnly(2026, 12, 1)));
+        Assert.Null(YonetimKurallari.VekaletHatasi(v, "d4", ["d3"]));
+        Assert.Equal("Öğretim elemanı kendisine vekil olamaz.", YonetimKurallari.VekaletHatasi(v, "d3", ["d3"]));
+        Assert.StartsWith("Vekâletin bitişi", YonetimKurallari.VekaletHatasi(v with { Bit = new DateOnly(2026, 10, 1) }, "d4", ["d3"]));
+    }
 }

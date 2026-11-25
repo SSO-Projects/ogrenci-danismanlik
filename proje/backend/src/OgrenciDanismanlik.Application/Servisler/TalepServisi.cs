@@ -12,27 +12,31 @@ namespace OgrenciDanismanlik.Application.Servisler;
 //  - Öğrenci yalnızca KENDİ taleplerini görür ve yönetir.
 //  - Danışman yalnızca KENDİ danışanlarının GİZLİ OLMAYAN taleplerini görür.
 // Frontend'in gönderdiği "kapsam" parametresine güvenilmez; kapsam oturumdaki rolden çıkar.
-public sealed class TalepServisi(IUygulamaVeritabani db, IAktifKullanici kullanici, TimeProvider saat, IOptions<KurumAyarlari> kurum)
+public sealed class TalepServisi(IUygulamaVeritabani db, IAktifKullanici kullanici, Baglam baglam, TimeProvider saat, IOptions<KurumAyarlari> kurum)
 {
     private DateTimeOffset Simdi => saat.GetUtcNow();
 
-    private IQueryable<Talep> ErisilebilirTalepler()
+    // Danışman: asıl, ÇAP/yan dal ya da vekil olduğu (kaydı açık) öğrencilerin GİZLİ OLMAYAN talepleri.
+    // Yönetici öğrenci taleplerini görmez: yönetim yetkisi kişisel veriye erişim yetkisi değildir.
+    private async Task<IQueryable<Talep>> ErisilebilirTalepler(CancellationToken ct)
     {
+        if (kullanici.Rol == Rol.Yonetici) throw new YetkiHatasi("Öğrenci taleplerini yalnızca öğrenci ve danışmanı görür.");
         if (kullanici.Rol == Rol.Ogrenci)
             return db.Talepler.Where(t => t.OgrenciNo == kullanici.OgrenciNo);
 
-        var danisanlar = db.Ogrenciler.Where(o => o.DanismanId == kullanici.DanismanId).Select(o => o.No);
+        await baglam.Hazirla(ct);
+        var danisanlar = baglam.Danisanlarim().Select(o => o.No).ToList();
         return db.Talepler.Where(t => !t.Gizli && danisanlar.Contains(t.OgrenciNo));
     }
 
     private async Task<Talep> Bul(string id, CancellationToken ct) =>
-        await ErisilebilirTalepler().FirstOrDefaultAsync(t => t.Id == id, ct)
+        await (await ErisilebilirTalepler(ct)).FirstOrDefaultAsync(t => t.Id == id, ct)
         // Başkasının talebi için de 404: talebin var olduğunu bile sızdırmayız.
         ?? throw new BulunamadiHatasi("Talep bulunamadı.");
 
     public async Task<IReadOnlyList<TalepDto>> Listele(string? durum, string? kategoriId, string? arama, CancellationToken ct)
     {
-        var sorgu = ErisilebilirTalepler().AsNoTracking();
+        var sorgu = (await ErisilebilirTalepler(ct)).AsNoTracking();
         if (durum == "acik") sorgu = sorgu.Where(t => TalepKurallari.AcikDurumlar.Contains(t.Durum));
         else if (durum == "kapali") sorgu = sorgu.Where(t => !TalepKurallari.AcikDurumlar.Contains(t.Durum));
         else if (!string.IsNullOrEmpty(durum))
@@ -60,6 +64,7 @@ public sealed class TalepServisi(IUygulamaVeritabani db, IAktifKullanici kullani
     {
         if (kullanici.Rol != Rol.Ogrenci) throw new YetkiHatasi("Talebi yalnızca öğrenci oluşturabilir.");
         var ogrenci = await db.Ogrenciler.FirstOrDefaultAsync(o => o.No == kullanici.OgrenciNo, ct) ?? throw new YetkiHatasi();
+        if (ogrenci.KayitKapali) throw new YetkiHatasi("Kaydın kapalı olduğu için yeni talep açılamaz.");
         var kategori = await db.Kategoriler.FirstOrDefaultAsync(k => k.Id == g.KategoriId, ct) ?? throw new IsKuraliHatasi("Geçersiz kategori.");
         var dilim = kurum.Value.Dilim();
         var ekler = (g.Ekler ?? []).Select(e => new Ek(e.Ad, e.Boyut, e.Tur)).ToList();

@@ -16,7 +16,9 @@ public sealed class HataIsleyici(IProblemDetailsService problemServisi, ILogger<
             BulunamadiHatasi => (StatusCodes.Status404NotFound, "Bulunamadı", hata.Message),
             CakismaHatasi => (StatusCodes.Status409Conflict, "Çakışma", hata.Message),
             YetkiHatasi => (StatusCodes.Status403Forbidden, "Yetkisiz işlem", hata.Message),
+            KimlikHatasi => (StatusCodes.Status401Unauthorized, "Giriş gerekli", hata.Message),
             IsKuraliHatasi => (StatusCodes.Status400BadRequest, "Geçersiz istek", hata.Message),
+            BadHttpRequestException b => (b.StatusCode, "Geçersiz istek", "İstek okunamadı."),
             _ => (StatusCodes.Status500InternalServerError, "Sunucu hatası", "Beklenmeyen bir hata oluştu. Lütfen tekrar dene."),
         };
         if (durum == StatusCodes.Status500InternalServerError) gunluk.LogError(hata, "Beklenmeyen hata");

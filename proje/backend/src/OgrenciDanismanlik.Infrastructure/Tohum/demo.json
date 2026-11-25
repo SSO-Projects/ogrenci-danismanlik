@@ -1,0 +1,1585 @@
+{
+  "uretim": "2026-11-25T00:52:02.636Z",
+  "sonTalepSira": 45,
+  "sonBasvuruSira": 14,
+  "hocalar": [
+    {
+      "id": "d1",
+      "unvan": "Dr. Öğr. Üyesi",
+      "ad": "Murat",
+      "soyad": "Demir",
+      "eposta": "murat.demir@universite.edu.tr",
+      "birimId": "teknoloji",
+      "bolumId": "bilgisayar",
+      "ofis": "Teknoloji Fakültesi B Blok, Oda 214",
+      "ofisSaatleri": [
+        {
+          "gun": 1,
+          "bas": "10:00",
+          "bit": "12:00"
+        },
+        {
+          "gun": 3,
+          "bas": "14:00",
+          "bit": "16:20"
+        },
+        {
+          "gun": 4,
+          "bas": "09:20",
+          "bit": "11:20"
+        }
+      ],
+      "danismanlik": true,
+      "bolumBaskani": false,
+      "aktif": true,
+      "olusturma": "2026-09-01T09:00:00+03:00"
+    },
+    {
+      "id": "d2",
+      "unvan": "Doç. Dr.",
+      "ad": "Ayşe",
+      "soyad": "Yıldız",
+      "eposta": "ayse.yildiz@universite.edu.tr",
+      "birimId": "teknoloji",
+      "bolumId": "elektrik-elektronik",
+      "ofis": "Teknoloji Fakültesi A Blok, Oda 108",
+      "ofisSaatleri": [
+        {
+          "gun": 2,
+          "bas": "10:00",
+          "bit": "12:00"
+        },
+        {
+          "gun": 4,
+          "bas": "13:30",
+          "bit": "15:30"
+        }
+      ],
+      "danismanlik": true,
+      "bolumBaskani": false,
+      "aktif": true,
+      "olusturma": "2026-09-01T09:00:00+03:00"
+    },
+    {
+      "id": "d3",
+      "unvan": "Prof. Dr.",
+      "ad": "Hasan",
+      "soyad": "Tekin",
+      "eposta": "hasan.tekin@universite.edu.tr",
+      "birimId": "teknoloji",
+      "bolumId": "makine",
+      "ofis": "Teknoloji Fakültesi C Blok, Oda 301",
+      "ofisSaatleri": [
+        {
+          "gun": 1,
+          "bas": "14:00",
+          "bit": "16:00"
+        }
+      ],
+      "danismanlik": true,
+      "bolumBaskani": true,
+      "aktif": true,
+      "olusturma": "2026-09-01T09:00:00+03:00"
+    },
+    {
+      "id": "d4",
+      "unvan": "Dr. Öğr. Üyesi",
+      "ad": "Fatma",
+      "soyad": "Ergün",
+      "eposta": "fatma.ergun@universite.edu.tr",
+      "birimId": "teknoloji",
+      "bolumId": "mekatronik",
+      "ofis": "Teknoloji Fakültesi B Blok, Oda 122",
+      "ofisSaatleri": [
+        {
+          "gun": 3,
+          "bas": "09:30",
+          "bit": "11:30"
+        },
+        {
+          "gun": 5,
+          "bas": "10:00",
+          "bit": "11:00"
+        }
+      ],
+      "danismanlik": true,
+      "bolumBaskani": false,
+      "aktif": true,
+      "olusturma": "2026-09-01T09:00:00+03:00",
+      "vekalet": {
+        "vekilId": "d3",
+        "bas": "2026-11-22",
+        "bit": "2026-12-25",
+        "neden": "Doğum izni"
+      }
+    },
+    {
+      "id": "d5",
+      "unvan": "Doç. Dr.",
+      "ad": "Kemal",
+      "soyad": "Aksoy",
+      "eposta": "kemal.aksoy@universite.edu.tr",
+      "birimId": "teknoloji",
+      "bolumId": "metalurji-malzeme",
+      "ofis": "Teknoloji Fakültesi D Blok, Oda 015",
+      "ofisSaatleri": [
+        {
+          "gun": 2,
+          "bas": "14:00",
+          "bit": "16:00"
+        }
+      ],
+      "danismanlik": true,
+      "bolumBaskani": false,
+      "aktif": true,
+      "olusturma": "2026-09-01T09:00:00+03:00"
+    },
+    {
+      "id": "d6",
+      "unvan": "Öğr. Gör.",
+      "ad": "Serkan",
+      "soyad": "Uçar",
+      "eposta": "serkan.ucar@universite.edu.tr",
+      "birimId": "teknoloji",
+      "bolumId": "bilgisayar",
+      "ofis": "Teknoloji Fakültesi Laboratuvar Binası, Oda 4",
+      "ofisSaatleri": [],
+      "danismanlik": false,
+      "bolumBaskani": false,
+      "aktif": true,
+      "olusturma": "2026-09-01T09:00:00+03:00"
+    }
+  ],
+  "yoneticiler": [
+    {
+      "id": "y1",
+      "ad": "Sistem Yöneticisi",
+      "gorev": "Teknoloji Fakültesi Dekanlığı · Süper yönetici"
+    }
+  ],
+  "ogrenciler": [
+    {
+      "no": "2023010245",
+      "ad": "Elif Kaya",
+      "sinif": 3,
+      "gano": 2.84,
+      "akts": 128,
+      "basarisizDers": 0,
+      "devamsizlikUyari": 0,
+      "sonGorusmeGun": 21,
+      "bolum": "Bilgisayar Mühendisliği",
+      "danismanId": "d1",
+      "eposta": "elif.kaya@ogr.universite.edu.tr"
+    },
+    {
+      "no": "2023010112",
+      "ad": "Ahmet Yılmaz",
+      "sinif": 3,
+      "gano": 1.78,
+      "akts": 96,
+      "basarisizDers": 3,
+      "devamsizlikUyari": 2,
+      "sonGorusmeGun": 120,
+      "bolum": "Bilgisayar Mühendisliği",
+      "danismanId": "d1",
+      "eposta": "ahmet.yilmaz@ogr.universite.edu.tr"
+    },
+    {
+      "no": "2023010187",
+      "ad": "Zeynep Arslan",
+      "sinif": 3,
+      "gano": 3.41,
+      "akts": 132,
+      "basarisizDers": 0,
+      "devamsizlikUyari": 0,
+      "sonGorusmeGun": 40,
+      "bolum": "Bilgisayar Mühendisliği",
+      "danismanId": "d1",
+      "eposta": "zeynep.arslan@ogr.universite.edu.tr",
+      "ekDanismanlar": [
+        {
+          "tur": "cap",
+          "program": "Elektrik-Elektronik Mühendisliği",
+          "danismanId": "d2"
+        }
+      ]
+    },
+    {
+      "no": "2023010203",
+      "ad": "Mehmet Öztürk",
+      "sinif": 3,
+      "gano": 2.21,
+      "akts": 110,
+      "basarisizDers": 2,
+      "devamsizlikUyari": 1,
+      "sonGorusmeGun": 65,
+      "bolum": "Bilgisayar Mühendisliği",
+      "danismanId": "d1",
+      "eposta": "mehmet.ozturk@ogr.universite.edu.tr"
+    },
+    {
+      "no": "2023010221",
+      "ad": "Ayşe Çelik",
+      "sinif": 3,
+      "gano": 2.95,
+      "akts": 126,
+      "basarisizDers": 0,
+      "devamsizlikUyari": 1,
+      "sonGorusmeGun": 15,
+      "bolum": "Bilgisayar Mühendisliği",
+      "danismanId": "d1",
+      "eposta": "ayse.celik@ogr.universite.edu.tr"
+    },
+    {
+      "no": "2023010256",
+      "ad": "Burak Şahin",
+      "sinif": 3,
+      "gano": 1.95,
+      "akts": 102,
+      "basarisizDers": 1,
+      "devamsizlikUyari": 3,
+      "sonGorusmeGun": 95,
+      "bolum": "Bilgisayar Mühendisliği",
+      "danismanId": "d1",
+      "eposta": "burak.sahin@ogr.universite.edu.tr"
+    },
+    {
+      "no": "2023010270",
+      "ad": "Selin Aydın",
+      "sinif": 3,
+      "gano": 3.12,
+      "akts": 130,
+      "basarisizDers": 0,
+      "devamsizlikUyari": 0,
+      "sonGorusmeGun": 200,
+      "bolum": "Bilgisayar Mühendisliği",
+      "danismanId": "d1",
+      "eposta": "selin.aydin@ogr.universite.edu.tr"
+    },
+    {
+      "no": "2023010284",
+      "ad": "Emre Koç",
+      "sinif": 3,
+      "gano": 2.48,
+      "akts": 118,
+      "basarisizDers": 1,
+      "devamsizlikUyari": 0,
+      "sonGorusmeGun": 30,
+      "bolum": "Bilgisayar Mühendisliği",
+      "danismanId": "d1",
+      "eposta": "emre.koc@ogr.universite.edu.tr"
+    },
+    {
+      "no": "2023010299",
+      "ad": "Deniz Kurt",
+      "sinif": 3,
+      "gano": 2.05,
+      "akts": 108,
+      "basarisizDers": 2,
+      "devamsizlikUyari": 2,
+      "sonGorusmeGun": 50,
+      "bolum": "Bilgisayar Mühendisliği",
+      "danismanId": "d1",
+      "eposta": "deniz.kurt@ogr.universite.edu.tr"
+    },
+    {
+      "no": "2023010305",
+      "ad": "Canan Polat",
+      "sinif": 3,
+      "gano": 3.67,
+      "akts": 134,
+      "basarisizDers": 0,
+      "devamsizlikUyari": 0,
+      "sonGorusmeGun": 10,
+      "bolum": "Bilgisayar Mühendisliği",
+      "danismanId": "d1",
+      "eposta": "canan.polat@ogr.universite.edu.tr"
+    },
+    {
+      "no": "2024020131",
+      "ad": "Yusuf Erdem",
+      "sinif": 2,
+      "gano": 2.67,
+      "akts": 60,
+      "basarisizDers": 0,
+      "devamsizlikUyari": 0,
+      "sonGorusmeGun": 35,
+      "bolum": "Elektrik-Elektronik Mühendisliği",
+      "danismanId": "d2",
+      "eposta": "yusuf.erdem@ogr.universite.edu.tr"
+    },
+    {
+      "no": "2024030147",
+      "ad": "Merve Güneş",
+      "sinif": 2,
+      "gano": 3.22,
+      "akts": 62,
+      "basarisizDers": 0,
+      "devamsizlikUyari": 0,
+      "sonGorusmeGun": 12,
+      "bolum": "Makine Mühendisliği",
+      "danismanId": "d3",
+      "eposta": "merve.gunes@ogr.universite.edu.tr"
+    },
+    {
+      "no": "2023040158",
+      "ad": "Onur Bulut",
+      "sinif": 3,
+      "gano": 1.92,
+      "akts": 98,
+      "basarisizDers": 2,
+      "devamsizlikUyari": 1,
+      "sonGorusmeGun": 80,
+      "bolum": "Mekatronik Mühendisliği",
+      "danismanId": "d4",
+      "statu": "dondurmus",
+      "eposta": "onur.bulut@ogr.universite.edu.tr"
+    },
+    {
+      "no": "2025050163",
+      "ad": "İrem Taş",
+      "sinif": 1,
+      "gano": 2.9,
+      "akts": 30,
+      "basarisizDers": 0,
+      "devamsizlikUyari": 0,
+      "sonGorusmeGun": 25,
+      "bolum": "Metalurji ve Malzeme Mühendisliği",
+      "danismanId": "d5",
+      "eposta": "irem.tas@ogr.universite.edu.tr"
+    }
+  ],
+  "dersKaydi": {
+    "2023010112": {
+      "durum": "onay-bekliyor",
+      "akts": 24
+    },
+    "2023010187": {
+      "durum": "onayli",
+      "akts": 32
+    },
+    "2023010203": {
+      "durum": "onay-bekliyor",
+      "akts": 28
+    },
+    "2023010221": {
+      "durum": "onayli",
+      "akts": 30
+    },
+    "2023010245": {
+      "durum": "onayli",
+      "akts": 30
+    },
+    "2023010256": {
+      "durum": "kayit-yok",
+      "akts": 0
+    },
+    "2023010270": {
+      "durum": "onay-bekliyor",
+      "akts": 30
+    },
+    "2023010284": {
+      "durum": "onayli",
+      "akts": 30
+    },
+    "2023010299": {
+      "durum": "onayli",
+      "akts": 26
+    },
+    "2023010305": {
+      "durum": "onayli",
+      "akts": 34
+    }
+  },
+  "talepler": [
+    {
+      "id": "DNS-2026-00041",
+      "ogrenciNo": "2023010245",
+      "ogrenciAd": "Elif Kaya",
+      "kategoriId": "ders-kaydi",
+      "baslik": "Veri Tabanı Sistemleri dersinin kontenjanı doldu",
+      "aciklama": "BİL301 Veri Tabanı Sistemleri dersi zorunlu ama kontenjan dolduğu için seçemiyorum. Bu dönem almazsam staj takvimim kayıyor.",
+      "oncelik": "normal",
+      "durum": "yanit-bekleniyor",
+      "gizli": false,
+      "iletisim": "sistem",
+      "ekler": [],
+      "atananBirim": "Akademik Danışman",
+      "olusturma": "2026-11-23T18:52:02.636Z",
+      "guncelleme": "2026-11-24T04:52:02.636Z",
+      "slaBitis": "2026-11-25T18:52:02.636Z",
+      "gecmis": [
+        {
+          "zaman": "2026-11-23T18:52:02.636Z",
+          "tur": "durum",
+          "durum": "alindi",
+          "metin": "Talep oluşturuldu ve otomatik olarak yönlendirildi.",
+          "yazar": "Sistem"
+        },
+        {
+          "zaman": "2026-11-23T22:52:02.636Z",
+          "tur": "durum",
+          "durum": "inceleniyor",
+          "metin": "Danışman talebi incelemeye aldı.",
+          "yazar": "Dr. Öğr. Üyesi Murat Demir"
+        },
+        {
+          "zaman": "2026-11-24T04:52:02.636Z",
+          "tur": "durum",
+          "durum": "yanit-bekleniyor",
+          "metin": "Öğrenciden ek bilgi istendi.",
+          "yazar": "Dr. Öğr. Üyesi Murat Demir"
+        }
+      ],
+      "mesajlar": [
+        {
+          "id": "m1",
+          "zaman": "2026-11-24T04:52:02.636Z",
+          "yazar": "danisman",
+          "yazarAd": "Dr. Öğr. Üyesi Murat Demir",
+          "metin": "Kontenjan artırımı için bölüm başkanlığına yazacağım. Staj takviminin bu dersle bağlantısını birkaç cümleyle açıklar mısın? Talebe eklerim."
+        }
+      ]
+    },
+    {
+      "id": "DNS-2026-00038",
+      "ogrenciNo": "2023010245",
+      "ogrenciAd": "Elif Kaya",
+      "kategoriId": "staj",
+      "baslik": "Yaz stajı için SGK giriş işlemi",
+      "aciklama": "Staj kabul yazımı aldım, 1 Temmuz'da başlıyorum. SGK girişimin yapılması için başka ne yapmam gerekiyor?",
+      "oncelik": "normal",
+      "durum": "yonlendirildi",
+      "gizli": false,
+      "iletisim": "sistem",
+      "ekler": [],
+      "atananBirim": "Bölüm Staj Komisyonu",
+      "olusturma": "2026-11-22T18:52:02.636Z",
+      "guncelleme": "2026-11-23T08:52:02.636Z",
+      "slaBitis": "2026-11-27T18:52:02.636Z",
+      "gecmis": [
+        {
+          "zaman": "2026-11-22T18:52:02.636Z",
+          "tur": "durum",
+          "durum": "alindi",
+          "metin": "Talep oluşturuldu ve otomatik olarak yönlendirildi.",
+          "yazar": "Sistem"
+        },
+        {
+          "zaman": "2026-11-23T08:52:02.636Z",
+          "tur": "yonlendirme",
+          "durum": "yonlendirildi",
+          "metin": "Bölüm Staj Komisyonu'na yönlendirildi.",
+          "yazar": "Dr. Öğr. Üyesi Murat Demir"
+        }
+      ],
+      "mesajlar": [
+        {
+          "id": "m2",
+          "zaman": "2026-11-23T08:52:02.636Z",
+          "yazar": "danisman",
+          "yazarAd": "Dr. Öğr. Üyesi Murat Demir",
+          "metin": "Talebini staj komisyonuna ilettim, SGK girişini onlar yapacak."
+        }
+      ]
+    },
+    {
+      "id": "DNS-2026-00022",
+      "ogrenciNo": "2023010245",
+      "ogrenciAd": "Elif Kaya",
+      "kategoriId": "belge",
+      "baslik": "İngilizce onaylı transkript",
+      "aciklama": "Yaz okulu başvurusu için 2 adet İngilizce onaylı transkripte ihtiyacım var.",
+      "oncelik": "normal",
+      "durum": "cozuldu",
+      "gizli": false,
+      "iletisim": "sistem",
+      "ekler": [],
+      "atananBirim": "Öğrenci İşleri Daire Başkanlığı",
+      "olusturma": "2026-11-15T00:52:02.636Z",
+      "guncelleme": "2026-11-16T16:52:02.636Z",
+      "slaBitis": "2026-11-17T00:52:02.636Z",
+      "gecmis": [
+        {
+          "zaman": "2026-11-15T00:52:02.636Z",
+          "tur": "durum",
+          "durum": "alindi",
+          "metin": "Talep oluşturuldu ve otomatik olarak yönlendirildi.",
+          "yazar": "Sistem"
+        },
+        {
+          "zaman": "2026-11-16T16:52:02.636Z",
+          "tur": "durum",
+          "durum": "cozuldu",
+          "metin": "Belgeler hazırlandı, Öğrenci İşleri bankosundan teslim alınabilir.",
+          "yazar": "Öğrenci İşleri"
+        }
+      ],
+      "mesajlar": [
+        {
+          "id": "m3",
+          "zaman": "2026-11-16T16:52:02.636Z",
+          "yazar": "birim",
+          "yazarAd": "Öğrenci İşleri",
+          "metin": "İki adet onaylı transkriptin hazır. Kimliğinle bankodan teslim alabilirsin."
+        }
+      ]
+    },
+    {
+      "id": "DNS-2026-00044",
+      "ogrenciNo": "2023010112",
+      "ogrenciAd": "Ahmet Yılmaz",
+      "kategoriId": "akademik",
+      "baslik": "Üç dersten kaldım, bu dönemi nasıl planlamalıyım?",
+      "aciklama": "Geçen dönem üç dersten kaldım ve ortalamam 2'nin altına düştü. Bu dönem hangi dersleri almam gerektiğini bilmiyorum.",
+      "oncelik": "yuksek",
+      "durum": "alindi",
+      "gizli": false,
+      "iletisim": "sistem",
+      "ekler": [],
+      "atananBirim": "Akademik Danışman",
+      "olusturma": "2026-11-24T19:52:02.636Z",
+      "guncelleme": "2026-11-24T19:52:02.636Z",
+      "slaBitis": "2026-11-26T19:52:02.636Z",
+      "gecmis": [
+        {
+          "zaman": "2026-11-24T19:52:02.636Z",
+          "tur": "durum",
+          "durum": "alindi",
+          "metin": "Talep oluşturuldu ve otomatik olarak yönlendirildi.",
+          "yazar": "Sistem"
+        }
+      ],
+      "mesajlar": []
+    },
+    {
+      "id": "DNS-2026-00036",
+      "ogrenciNo": "2023010256",
+      "ogrenciAd": "Burak Şahin",
+      "kategoriId": "devamsizlik",
+      "baslik": "Rapor yükledim ama devamsızlıktan kaldım görünüyor",
+      "aciklama": "Mart ayında 10 günlük raporum vardı, OBS'de hâlâ devamsızlıktan kaldı yazıyor.",
+      "oncelik": "normal",
+      "durum": "inceleniyor",
+      "gizli": false,
+      "iletisim": "sistem",
+      "ekler": [],
+      "atananBirim": "Akademik Danışman",
+      "olusturma": "2026-11-21T06:52:02.636Z",
+      "guncelleme": "2026-11-21T06:52:02.636Z",
+      "slaBitis": "2026-11-25T06:52:02.636Z",
+      "gecmis": [
+        {
+          "zaman": "2026-11-21T06:52:02.636Z",
+          "tur": "durum",
+          "durum": "alindi",
+          "metin": "Talep oluşturuldu ve otomatik olarak yönlendirildi.",
+          "yazar": "Sistem"
+        },
+        {
+          "zaman": "2026-11-22T02:52:02.636Z",
+          "tur": "durum",
+          "durum": "inceleniyor",
+          "metin": "Danışman talebi incelemeye aldı.",
+          "yazar": "Dr. Öğr. Üyesi Murat Demir"
+        }
+      ],
+      "mesajlar": []
+    },
+    {
+      "id": "DNS-2026-00043",
+      "ogrenciNo": "2023010299",
+      "ogrenciAd": "Deniz Kurt",
+      "kategoriId": "not-itiraz",
+      "baslik": "Fizik II final notuma itiraz",
+      "aciklama": "FİZ102 finalinde 3. sorunun puanı toplama eklenmemiş gibi görünüyor.",
+      "oncelik": "normal",
+      "durum": "alindi",
+      "gizli": false,
+      "iletisim": "sistem",
+      "ekler": [],
+      "atananBirim": "Bölüm Başkanlığı",
+      "olusturma": "2026-11-24T04:52:02.636Z",
+      "guncelleme": "2026-11-24T04:52:02.636Z",
+      "slaBitis": "2026-12-01T04:52:02.636Z",
+      "gecmis": [
+        {
+          "zaman": "2026-11-24T04:52:02.636Z",
+          "tur": "durum",
+          "durum": "alindi",
+          "metin": "Talep oluşturuldu ve otomatik olarak yönlendirildi.",
+          "yazar": "Sistem"
+        }
+      ],
+      "mesajlar": []
+    },
+    {
+      "id": "DNS-2026-00045",
+      "ogrenciNo": "2023010203",
+      "ogrenciAd": "Mehmet Öztürk",
+      "kategoriId": "ders-kaydi",
+      "baslik": "Üst sınıftan ders alabilir miyim?",
+      "aciklama": "Bu dönem ders yüküm az, 4. sınıftan bir seçmeli almak istiyorum.",
+      "oncelik": "normal",
+      "durum": "alindi",
+      "gizli": false,
+      "iletisim": "sistem",
+      "ekler": [],
+      "atananBirim": "Akademik Danışman",
+      "olusturma": "2026-11-24T22:52:02.636Z",
+      "guncelleme": "2026-11-24T22:52:02.636Z",
+      "slaBitis": "2026-11-26T22:52:02.636Z",
+      "gecmis": [
+        {
+          "zaman": "2026-11-24T22:52:02.636Z",
+          "tur": "durum",
+          "durum": "alindi",
+          "metin": "Talep oluşturuldu ve otomatik olarak yönlendirildi.",
+          "yazar": "Sistem"
+        }
+      ],
+      "mesajlar": []
+    },
+    {
+      "id": "DNS-2026-00030",
+      "ogrenciNo": "2023010270",
+      "ogrenciAd": "Selin Aydın",
+      "kategoriId": "degisim",
+      "baslik": "Erasmus öğrenim anlaşması imzası",
+      "aciklama": "Öğrenim anlaşmamın bölüm koordinatörü tarafından imzalanması gerekiyor.",
+      "oncelik": "normal",
+      "durum": "cozuldu",
+      "gizli": false,
+      "iletisim": "sistem",
+      "ekler": [],
+      "atananBirim": "Dış İlişkiler Ofisi",
+      "olusturma": "2026-11-18T18:52:02.636Z",
+      "guncelleme": "2026-11-20T00:52:02.636Z",
+      "slaBitis": "2026-11-27T18:52:02.636Z",
+      "gecmis": [
+        {
+          "zaman": "2026-11-18T18:52:02.636Z",
+          "tur": "durum",
+          "durum": "alindi",
+          "metin": "Talep oluşturuldu ve otomatik olarak yönlendirildi.",
+          "yazar": "Sistem"
+        },
+        {
+          "zaman": "2026-11-20T00:52:02.636Z",
+          "tur": "durum",
+          "durum": "cozuldu",
+          "metin": "Anlaşma imzalandı.",
+          "yazar": "Dr. Öğr. Üyesi Murat Demir"
+        }
+      ],
+      "mesajlar": [
+        {
+          "id": "m4",
+          "zaman": "2026-11-20T00:52:02.636Z",
+          "yazar": "danisman",
+          "yazarAd": "Dr. Öğr. Üyesi Murat Demir",
+          "metin": "Anlaşman imzalandı, Dış İlişkiler Ofisi'ne iletildi."
+        }
+      ]
+    }
+  ],
+  "randevular": [
+    {
+      "id": "R90",
+      "danismanId": "d1",
+      "ogrenciNo": "2023010245",
+      "ogrenciAd": "Elif Kaya",
+      "bas": "2026-11-04T07:00:00.000Z",
+      "sureDk": 20,
+      "kategoriId": "staj",
+      "not": "",
+      "tur": "yuzyuze",
+      "durum": "onaylandi",
+      "olusturma": "2026-10-26T06:00:00.000Z"
+    },
+    {
+      "id": "R91",
+      "danismanId": "d1",
+      "ogrenciNo": "2023010203",
+      "ogrenciAd": "Mehmet Öztürk",
+      "bas": "2026-11-23T11:00:00.000Z",
+      "sureDk": 20,
+      "kategoriId": "akademik",
+      "not": "",
+      "tur": "yuzyuze",
+      "durum": "onaylandi",
+      "olusturma": "2026-10-26T06:00:00.000Z"
+    },
+    {
+      "id": "R92",
+      "danismanId": "d1",
+      "ogrenciNo": "2023010284",
+      "ogrenciAd": "Emre Koç",
+      "bas": "2026-11-19T07:00:00.000Z",
+      "sureDk": 20,
+      "kategoriId": "kariyer",
+      "not": "",
+      "tur": "cevrimici",
+      "durum": "onaylandi",
+      "olusturma": "2026-10-26T06:00:00.000Z"
+    },
+    {
+      "id": "R100",
+      "danismanId": "d1",
+      "ogrenciNo": "2023010112",
+      "ogrenciAd": "Ahmet Yılmaz",
+      "bas": "2026-11-25T11:20:00.000Z",
+      "sureDk": 20,
+      "kategoriId": "akademik",
+      "not": "Ders planlaması",
+      "tur": "yuzyuze",
+      "durum": "onaylandi",
+      "olusturma": "2026-11-24T12:52:02.636Z"
+    },
+    {
+      "id": "R101",
+      "danismanId": "d1",
+      "ogrenciNo": "2023010245",
+      "ogrenciAd": "Elif Kaya",
+      "bas": "2026-11-25T12:00:00.000Z",
+      "sureDk": 20,
+      "kategoriId": "ders-kaydi",
+      "not": "Kontenjan sorunu hakkında görüşme",
+      "tur": "cevrimici",
+      "durum": "onaylandi",
+      "olusturma": "2026-11-24T12:52:02.636Z"
+    },
+    {
+      "id": "R102",
+      "danismanId": "d1",
+      "ogrenciNo": "2023010256",
+      "ogrenciAd": "Burak Şahin",
+      "bas": "2026-11-25T12:20:00.000Z",
+      "sureDk": 20,
+      "kategoriId": "devamsizlik",
+      "not": "",
+      "tur": "yuzyuze",
+      "durum": "onaylandi",
+      "olusturma": "2026-11-24T12:52:02.636Z"
+    },
+    {
+      "id": "R103",
+      "danismanId": "d1",
+      "ogrenciNo": "2023010299",
+      "ogrenciAd": "Deniz Kurt",
+      "bas": "2026-11-26T06:40:00.000Z",
+      "sureDk": 20,
+      "kategoriId": "not-itiraz",
+      "not": "",
+      "tur": "cevrimici",
+      "durum": "onaylandi",
+      "olusturma": "2026-11-24T12:52:02.636Z"
+    }
+  ],
+  "duyurular": [
+    {
+      "id": "n1",
+      "tur": "takvim",
+      "tarih": "2026-11-28T00:52:02.636Z",
+      "baslik": "Ekle-bırak haftası başlıyor",
+      "ozet": "Ders ekleme ve bırakma işlemleri danışman onayıyla yapılabilir."
+    },
+    {
+      "id": "n2",
+      "tur": "takvim",
+      "tarih": "2026-12-07T00:52:02.636Z",
+      "baslik": "Muafiyet başvurularının son günü",
+      "ozet": "Yeni kayıtlı ve yatay geçişle gelen öğrenciler için."
+    },
+    {
+      "id": "n3",
+      "tur": "takvim",
+      "tarih": "2026-12-21T00:52:02.636Z",
+      "baslik": "Ara sınav haftası",
+      "ozet": "Sınav programı bölüm sayfalarında ilan edilecek."
+    },
+    {
+      "id": "n4",
+      "tur": "duyuru",
+      "tarih": "2026-11-23T18:52:02.636Z",
+      "baslik": "Danışman ofis saatleri güncellendi",
+      "ozet": "Randevu sayfasından yeni saatleri görebilirsin."
+    },
+    {
+      "id": "n5",
+      "tur": "duyuru",
+      "tarih": "2026-11-22T00:52:02.636Z",
+      "baslik": "Sınav kaygısı atölyesi — PDR Merkezi",
+      "ozet": "Ücretsiz, ön kayıtlı, 20 kişilik gruplarla."
+    },
+    {
+      "id": "n6",
+      "tur": "duyuru",
+      "tarih": "2026-11-20T00:52:02.636Z",
+      "baslik": "Kısmi zamanlı çalışma başvuruları açıldı",
+      "ozet": "Başvurular SKS üzerinden dönem sonuna kadar."
+    }
+  ],
+  "basvurular": [
+    {
+      "no": "BSV-2026-00012",
+      "formId": "mazeret-sinavi",
+      "formAd": "Mazeret Sınavı (Ara Sınav)",
+      "ogrenci": {
+        "no": "2023010245",
+        "ad": "Elif Kaya",
+        "bolum": "Bilgisayar Mühendisliği",
+        "sinif": 3,
+        "gano": 2.84,
+        "eposta": "elif.kaya@ogr.universite.edu.tr",
+        "danismanAd": "Dr. Öğr. Üyesi Murat Demir"
+      },
+      "degerler": {
+        "dersler": [
+          "BİL305 İşletim Sistemleri",
+          "MAT201 Olasılık ve İstatistik"
+        ],
+        "mazeretBitis": "2026-11-23",
+        "mazeret": "Ara sınav haftasında üç gün hastanede yattım; taburcu belgem ve raporum ekte."
+      },
+      "ekler": [
+        {
+          "ekId": "mazeret-belgesi",
+          "dosya": {
+            "id": "demo-1",
+            "ad": "saglik-raporu.pdf",
+            "boyut": 671,
+            "tur": "application/pdf",
+            "sha256": "demo-dosyasi",
+            "yukleme": "2026-11-24T04:52:02.636Z"
+          }
+        }
+      ],
+      "adimlar": [
+        {
+          "sira": 0,
+          "ad": "Akademik Danışman",
+          "rol": "danisman",
+          "durum": "bekliyor"
+        },
+        {
+          "sira": 1,
+          "ad": "Bölüm Başkanlığı",
+          "rol": "birim",
+          "durum": "sirada"
+        },
+        {
+          "sira": 2,
+          "ad": "Fakülte Yönetim Kurulu",
+          "rol": "birim",
+          "durum": "sirada"
+        }
+      ],
+      "durum": "onayda",
+      "kanal": "sistem",
+      "gizli": false,
+      "danismanId": "d1",
+      "sonTarih": "2026-11-30",
+      "dogrulamaKodu": "DEMO-0012",
+      "olusturma": "2026-11-24T04:52:02.636Z",
+      "guncelleme": "2026-11-24T04:52:02.636Z",
+      "gecmis": [
+        {
+          "zaman": "2026-11-24T04:52:02.636Z",
+          "metin": "Başvuru gönderildi; Akademik Danışman onayına iletildi.",
+          "yazar": "Elif Kaya"
+        }
+      ]
+    },
+    {
+      "no": "BSV-2026-00010",
+      "formId": "staj-basvuru",
+      "formAd": "Zorunlu Staj Başvurusu",
+      "ogrenci": {
+        "no": "2023010245",
+        "ad": "Elif Kaya",
+        "bolum": "Bilgisayar Mühendisliği",
+        "sinif": 3,
+        "gano": 2.84,
+        "eposta": "elif.kaya@ogr.universite.edu.tr",
+        "danismanAd": "Dr. Öğr. Üyesi Murat Demir"
+      },
+      "degerler": {
+        "stajTuru": "Staj 1",
+        "kurum": "Konya Teknokent Yazılım A.Ş.",
+        "adres": "Selçuk Üniversitesi Teknokent, Selçuklu / Konya",
+        "baslangic": "2027-01-09",
+        "bitis": "2027-02-08"
+      },
+      "ekler": [
+        {
+          "ekId": "kabul",
+          "dosya": {
+            "id": "demo-2",
+            "ad": "staj-kabul-belgesi.pdf",
+            "boyut": 676,
+            "tur": "application/pdf",
+            "sha256": "demo-dosyasi",
+            "yukleme": "2026-11-22T02:52:02.636Z"
+          }
+        }
+      ],
+      "adimlar": [
+        {
+          "sira": 0,
+          "ad": "Akademik Danışman",
+          "rol": "danisman",
+          "durum": "onaylandi",
+          "karar": {
+            "yazar": "Dr. Öğr. Üyesi Murat Demir",
+            "zaman": "2026-11-22T12:52:02.636Z",
+            "not": ""
+          }
+        },
+        {
+          "sira": 1,
+          "ad": "Bölüm Staj Komisyonu",
+          "rol": "birim",
+          "durum": "bekliyor"
+        },
+        {
+          "sira": 2,
+          "ad": "Dekanlık / Müdürlük",
+          "rol": "birim",
+          "durum": "sirada"
+        }
+      ],
+      "durum": "onayda",
+      "kanal": "sistem",
+      "gizli": false,
+      "danismanId": "d1",
+      "sonTarih": "2026-12-10",
+      "dogrulamaKodu": "DEMO-0010",
+      "olusturma": "2026-11-22T02:52:02.636Z",
+      "guncelleme": "2026-11-22T12:52:02.636Z",
+      "gecmis": [
+        {
+          "zaman": "2026-11-22T02:52:02.636Z",
+          "metin": "Başvuru gönderildi; Akademik Danışman onayına iletildi.",
+          "yazar": "Elif Kaya"
+        },
+        {
+          "zaman": "2026-11-22T12:52:02.636Z",
+          "metin": "Akademik Danışman onayladı; Bölüm Staj Komisyonu onayına geçti.",
+          "yazar": "Dr. Öğr. Üyesi Murat Demir"
+        }
+      ]
+    },
+    {
+      "no": "BSV-2026-00007",
+      "formId": "ogrenci-bilgi",
+      "formAd": "Öğrenci Bilgi Formu",
+      "ogrenci": {
+        "no": "2023010245",
+        "ad": "Elif Kaya",
+        "bolum": "Bilgisayar Mühendisliği",
+        "sinif": 3,
+        "gano": 2.84,
+        "eposta": "elif.kaya@ogr.universite.edu.tr",
+        "danismanAd": "Dr. Öğr. Üyesi Murat Demir"
+      },
+      "degerler": {
+        "telefon": "0 (5xx) xxx xx xx",
+        "adres": "Bosna Hersek Mah., Selçuklu / Konya",
+        "acilKisi": "Annesi — 0 (5xx) xxx xx xx",
+        "barinma": "KYK yurdu",
+        "calisma": "Hayır"
+      },
+      "ekler": [],
+      "adimlar": [
+        {
+          "sira": 0,
+          "ad": "Akademik Danışman (bilgi alındı)",
+          "rol": "danisman",
+          "durum": "onaylandi",
+          "karar": {
+            "yazar": "Dr. Öğr. Üyesi Murat Demir",
+            "zaman": "2026-11-08T18:52:02.636Z",
+            "not": "Bilgiler alındı."
+          }
+        }
+      ],
+      "durum": "onaylandi",
+      "kanal": "sistem",
+      "gizli": false,
+      "danismanId": "d1",
+      "dogrulamaKodu": "DEMO-0007",
+      "olusturma": "2026-11-08T08:52:02.636Z",
+      "guncelleme": "2026-11-08T18:52:02.636Z",
+      "gecmis": [
+        {
+          "zaman": "2026-11-08T08:52:02.636Z",
+          "metin": "Başvuru gönderildi; Akademik Danışman (bilgi alındı) onayına iletildi.",
+          "yazar": "Elif Kaya"
+        },
+        {
+          "zaman": "2026-11-08T18:52:02.636Z",
+          "metin": "Akademik Danışman (bilgi alındı) onayladı; başvuru sonuçlandı.",
+          "yazar": "Dr. Öğr. Üyesi Murat Demir"
+        }
+      ]
+    },
+    {
+      "no": "BSV-2026-00014",
+      "formId": "genel-dilekce",
+      "formAd": "Genel Amaçlı Dilekçe",
+      "ogrenci": {
+        "no": "2023010245",
+        "ad": "Elif Kaya",
+        "bolum": "Bilgisayar Mühendisliği",
+        "sinif": 3,
+        "gano": 2.84,
+        "eposta": "elif.kaya@ogr.universite.edu.tr",
+        "danismanAd": "Dr. Öğr. Üyesi Murat Demir"
+      },
+      "degerler": {
+        "konu": "Islak imzalı İngilizce transkript",
+        "metin": "Yurt dışı yaz okulu başvurusu için ıslak imzalı transkript istiyorum."
+      },
+      "ekler": [],
+      "adimlar": [
+        {
+          "sira": 0,
+          "ad": "Akademik Danışman",
+          "rol": "danisman",
+          "durum": "iade",
+          "karar": {
+            "yazar": "Dr. Öğr. Üyesi Murat Demir",
+            "zaman": "2026-11-24T20:52:02.636Z",
+            "not": "Kaç adet ve hangi dilde (Türkçe/İngilizce) olacağını metne ekler misin?"
+          }
+        },
+        {
+          "sira": 1,
+          "ad": "Bölüm Başkanlığı",
+          "rol": "birim",
+          "durum": "sirada"
+        }
+      ],
+      "durum": "duzeltme",
+      "kanal": "sistem",
+      "gizli": false,
+      "danismanId": "d1",
+      "dogrulamaKodu": "DEMO-0014",
+      "olusturma": "2026-11-24T16:52:02.636Z",
+      "guncelleme": "2026-11-24T20:52:02.636Z",
+      "gecmis": [
+        {
+          "zaman": "2026-11-24T16:52:02.636Z",
+          "metin": "Başvuru gönderildi; Akademik Danışman onayına iletildi.",
+          "yazar": "Elif Kaya"
+        },
+        {
+          "zaman": "2026-11-24T20:52:02.636Z",
+          "metin": "Akademik Danışman düzeltme için iade etti: Kaç adet ve hangi dilde (Türkçe/İngilizce) olacağını metne ekler misin?",
+          "yazar": "Dr. Öğr. Üyesi Murat Demir"
+        }
+      ]
+    },
+    {
+      "no": "BSV-2026-00013",
+      "formId": "ekle-birak",
+      "formAd": "Ders Ekleme / Bırakma",
+      "ogrenci": {
+        "no": "2023010112",
+        "ad": "Ahmet Yılmaz",
+        "bolum": "Bilgisayar Mühendisliği",
+        "sinif": 3,
+        "gano": 1.78,
+        "eposta": "ahmet.yilmaz@ogr.universite.edu.tr",
+        "danismanAd": "Dr. Öğr. Üyesi Murat Demir"
+      },
+      "degerler": {
+        "donem": "2026–2027 Güz",
+        "eklenecek": [
+          "BİL203 Veri Yapıları"
+        ],
+        "birakilacak": [
+          "BİL305 İşletim Sistemleri"
+        ],
+        "gerekce": "Geçen dönem Veri Yapıları'ndan kaldım; önce onu tamamlayıp yükümü dengelemek istiyorum."
+      },
+      "ekler": [],
+      "adimlar": [
+        {
+          "sira": 0,
+          "ad": "Akademik Danışman",
+          "rol": "danisman",
+          "durum": "bekliyor"
+        },
+        {
+          "sira": 1,
+          "ad": "Bölüm Başkanlığı",
+          "rol": "birim",
+          "durum": "sirada"
+        },
+        {
+          "sira": 2,
+          "ad": "Fakülte Yönetim Kurulu",
+          "rol": "birim",
+          "durum": "sirada"
+        }
+      ],
+      "durum": "onayda",
+      "kanal": "sistem",
+      "gizli": false,
+      "danismanId": "d1",
+      "dogrulamaKodu": "DEMO-0013",
+      "olusturma": "2026-11-24T18:52:02.636Z",
+      "guncelleme": "2026-11-24T18:52:02.636Z",
+      "gecmis": [
+        {
+          "zaman": "2026-11-24T18:52:02.636Z",
+          "metin": "Başvuru gönderildi; Akademik Danışman onayına iletildi.",
+          "yazar": "Ahmet Yılmaz"
+        }
+      ]
+    },
+    {
+      "no": "BSV-2026-00009",
+      "formId": "not-itirazi",
+      "formAd": "Sınav Sonucuna Maddi Hata İtirazı",
+      "ogrenci": {
+        "no": "2023010299",
+        "ad": "Deniz Kurt",
+        "bolum": "Bilgisayar Mühendisliği",
+        "sinif": 3,
+        "gano": 2.05,
+        "eposta": "deniz.kurt@ogr.universite.edu.tr",
+        "danismanAd": "Dr. Öğr. Üyesi Murat Demir"
+      },
+      "degerler": {
+        "ders": "FİZ102 Fizik II",
+        "sinavTuru": "Yarıyıl sonu (final)",
+        "ilanTarihi": "2026-11-24",
+        "gerekce": "3. sorunun puanı toplama eklenmemiş görünüyor; sınav kâğıdımın yeniden incelenmesini istiyorum."
+      },
+      "ekler": [],
+      "adimlar": [
+        {
+          "sira": 0,
+          "ad": "Akademik Danışman",
+          "rol": "danisman",
+          "durum": "bekliyor"
+        },
+        {
+          "sira": 1,
+          "ad": "Bölüm Başkanlığı",
+          "rol": "birim",
+          "durum": "sirada"
+        },
+        {
+          "sira": 2,
+          "ad": "Dekanlık / Müdürlük",
+          "rol": "birim",
+          "durum": "sirada"
+        }
+      ],
+      "durum": "onayda",
+      "kanal": "sistem",
+      "gizli": false,
+      "danismanId": "d1",
+      "sonTarih": "2026-12-01",
+      "dogrulamaKodu": "DEMO-0009",
+      "olusturma": "2026-11-24T06:52:02.636Z",
+      "guncelleme": "2026-11-24T06:52:02.636Z",
+      "gecmis": [
+        {
+          "zaman": "2026-11-24T06:52:02.636Z",
+          "metin": "Başvuru gönderildi; Akademik Danışman onayına iletildi.",
+          "yazar": "Deniz Kurt"
+        }
+      ]
+    },
+    {
+      "no": "BSV-2026-00011",
+      "formId": "mazeretli-kayit",
+      "formAd": "Mazeretli Ders Kaydı",
+      "ogrenci": {
+        "no": "2023010256",
+        "ad": "Burak Şahin",
+        "bolum": "Bilgisayar Mühendisliği",
+        "sinif": 3,
+        "gano": 1.95,
+        "eposta": "burak.sahin@ogr.universite.edu.tr",
+        "danismanAd": "Dr. Öğr. Üyesi Murat Demir"
+      },
+      "degerler": {
+        "donem": "2026–2027 Güz",
+        "mazeret": "Kayıt haftasında ameliyat oldum.",
+        "dersler": [
+          "BİL301 Veri Tabanı Sistemleri",
+          "BİL303 Bilgisayar Ağları"
+        ]
+      },
+      "ekler": [
+        {
+          "ekId": "mazeret-belgesi",
+          "dosya": {
+            "id": "demo-3",
+            "ad": "epikriz.pdf",
+            "boyut": 665,
+            "tur": "application/pdf",
+            "sha256": "demo-dosyasi",
+            "yukleme": "2026-11-22T22:52:02.636Z"
+          }
+        }
+      ],
+      "adimlar": [
+        {
+          "sira": 0,
+          "ad": "Akademik Danışman",
+          "rol": "danisman",
+          "durum": "iade",
+          "karar": {
+            "yazar": "Dr. Öğr. Üyesi Murat Demir",
+            "zaman": "2026-11-23T18:52:02.636Z",
+            "not": "Yüklenen belgenin tarihi okunmuyor; daha net bir tarama yükle."
+          }
+        },
+        {
+          "sira": 1,
+          "ad": "Fakülte Yönetim Kurulu",
+          "rol": "birim",
+          "durum": "sirada"
+        }
+      ],
+      "durum": "duzeltme",
+      "kanal": "sistem",
+      "gizli": false,
+      "danismanId": "d1",
+      "dogrulamaKodu": "DEMO-0011",
+      "olusturma": "2026-11-22T22:52:02.636Z",
+      "guncelleme": "2026-11-23T18:52:02.636Z",
+      "gecmis": [
+        {
+          "zaman": "2026-11-22T22:52:02.636Z",
+          "metin": "Başvuru gönderildi; Akademik Danışman onayına iletildi.",
+          "yazar": "Burak Şahin"
+        },
+        {
+          "zaman": "2026-11-23T18:52:02.636Z",
+          "metin": "Akademik Danışman düzeltme için iade etti: Yüklenen belgenin tarihi okunmuyor; daha net bir tarama yükle.",
+          "yazar": "Dr. Öğr. Üyesi Murat Demir"
+        }
+      ]
+    },
+    {
+      "no": "BSV-2026-00008",
+      "formId": "degisim-onay",
+      "formAd": "Erasmus / Farabi Bölüm Onayı",
+      "ogrenci": {
+        "no": "2023010270",
+        "ad": "Selin Aydın",
+        "bolum": "Bilgisayar Mühendisliği",
+        "sinif": 3,
+        "gano": 3.12,
+        "eposta": "selin.aydin@ogr.universite.edu.tr",
+        "danismanAd": "Dr. Öğr. Üyesi Murat Demir"
+      },
+      "degerler": {
+        "program": "Erasmus+ öğrenim",
+        "universite": "Universidade do Porto",
+        "donem": "2026–2027 Bahar",
+        "dersler": [
+          "Software Engineering ↔ BİL401 Yazılım Mühendisliği",
+          "Distributed Systems ↔ BİL413 Dağıtık Sistemler"
+        ]
+      },
+      "ekler": [
+        {
+          "ekId": "anlasma",
+          "dosya": {
+            "id": "demo-4",
+            "ad": "learning-agreement.pdf",
+            "boyut": 676,
+            "tur": "application/pdf",
+            "sha256": "demo-dosyasi",
+            "yukleme": "2026-11-12T12:52:02.636Z"
+          }
+        }
+      ],
+      "adimlar": [
+        {
+          "sira": 0,
+          "ad": "Akademik Danışman",
+          "rol": "danisman",
+          "durum": "onaylandi",
+          "karar": {
+            "yazar": "Dr. Öğr. Üyesi Murat Demir",
+            "zaman": "2026-11-13T08:52:02.636Z",
+            "not": ""
+          }
+        },
+        {
+          "sira": 1,
+          "ad": "Bölüm Değişim Koordinatörü",
+          "rol": "birim",
+          "durum": "onaylandi",
+          "karar": {
+            "yazar": "Bölüm Değişim Koordinatörü",
+            "zaman": "2026-11-16T16:52:02.636Z",
+            "not": ""
+          }
+        },
+        {
+          "sira": 2,
+          "ad": "Bölüm Başkanlığı",
+          "rol": "birim",
+          "durum": "onaylandi",
+          "karar": {
+            "yazar": "Bölüm Başkanlığı",
+            "zaman": "2026-11-18T18:52:02.636Z",
+            "not": "Uygundur.",
+            "kararNo": "2026/41"
+          }
+        }
+      ],
+      "durum": "onaylandi",
+      "kanal": "sistem",
+      "gizli": false,
+      "danismanId": "d1",
+      "dogrulamaKodu": "DEMO-0008",
+      "olusturma": "2026-11-12T12:52:02.636Z",
+      "guncelleme": "2026-11-18T18:52:02.636Z",
+      "gecmis": [
+        {
+          "zaman": "2026-11-12T12:52:02.636Z",
+          "metin": "Başvuru gönderildi; Akademik Danışman onayına iletildi.",
+          "yazar": "Selin Aydın"
+        },
+        {
+          "zaman": "2026-11-13T08:52:02.636Z",
+          "metin": "Akademik Danışman onayladı; Bölüm Değişim Koordinatörü onayına geçti.",
+          "yazar": "Dr. Öğr. Üyesi Murat Demir"
+        },
+        {
+          "zaman": "2026-11-16T16:52:02.636Z",
+          "metin": "Bölüm Değişim Koordinatörü onayladı; Bölüm Başkanlığı onayına geçti.",
+          "yazar": "Bölüm Değişim Koordinatörü"
+        },
+        {
+          "zaman": "2026-11-18T18:52:02.636Z",
+          "metin": "Bölüm Başkanlığı onayladı; başvuru sonuçlandı.",
+          "yazar": "Bölüm Başkanlığı"
+        }
+      ]
+    },
+    {
+      "no": "BSV-2026-00006",
+      "formId": "engelli-destek",
+      "formAd": "Engelli Öğrenci Destek Talebi",
+      "ogrenci": {
+        "no": "2023010203",
+        "ad": "Mehmet Öztürk",
+        "bolum": "Bilgisayar Mühendisliği",
+        "sinif": 3,
+        "gano": 2.21,
+        "eposta": "mehmet.ozturk@ogr.universite.edu.tr",
+        "danismanAd": "Dr. Öğr. Üyesi Murat Demir"
+      },
+      "degerler": {
+        "destek": "Sınav düzenlemesi",
+        "aciklama": "Sınavlarda ek süreye ihtiyacım var."
+      },
+      "ekler": [],
+      "adimlar": [
+        {
+          "sira": 0,
+          "ad": "Engelli Öğrenci Birimi",
+          "rol": "birim",
+          "durum": "bekliyor"
+        }
+      ],
+      "durum": "onayda",
+      "kanal": "sistem",
+      "gizli": true,
+      "danismanId": "d1",
+      "dogrulamaKodu": "DEMO-0006",
+      "olusturma": "2026-11-20T20:52:02.636Z",
+      "guncelleme": "2026-11-20T20:52:02.636Z",
+      "gecmis": [
+        {
+          "zaman": "2026-11-20T20:52:02.636Z",
+          "metin": "Başvuru gönderildi; Engelli Öğrenci Birimi onayına iletildi.",
+          "yazar": "Mehmet Öztürk"
+        }
+      ]
+    },
+    {
+      "no": "BSV-2026-00005",
+      "formId": "danisman-degisikligi",
+      "formAd": "Danışman Değişikliği",
+      "ogrenci": {
+        "no": "2023010112",
+        "ad": "Ahmet Yılmaz",
+        "bolum": "Bilgisayar Mühendisliği",
+        "sinif": 3,
+        "gano": 1.78,
+        "eposta": "ahmet.yilmaz@ogr.universite.edu.tr",
+        "danismanAd": "Dr. Öğr. Üyesi Murat Demir"
+      },
+      "degerler": {
+        "talepEdilen": "Bölümümüzden ders aldığım bir hoca olabilir",
+        "gerekce": "Yarı zamanlı çalıştığım için danışmanımın ofis saatlerine hiç denk gelemiyorum; öğleden sonra ofis saati olan bir danışman istiyorum."
+      },
+      "ekler": [],
+      "adimlar": [
+        {
+          "sira": 0,
+          "ad": "Bölüm Başkanlığı",
+          "rol": "birim",
+          "durum": "bekliyor"
+        },
+        {
+          "sira": 1,
+          "ad": "Dekanlık / Müdürlük",
+          "rol": "birim",
+          "durum": "sirada"
+        }
+      ],
+      "durum": "onayda",
+      "kanal": "sistem",
+      "gizli": true,
+      "danismanId": "d1",
+      "dogrulamaKodu": "DEMO-0005",
+      "olusturma": "2026-11-23T18:52:02.636Z",
+      "guncelleme": "2026-11-23T18:52:02.636Z",
+      "gecmis": [
+        {
+          "zaman": "2026-11-23T18:52:02.636Z",
+          "metin": "Başvuru gönderildi; Bölüm Başkanlığı onayına iletildi.",
+          "yazar": "Ahmet Yılmaz"
+        }
+      ]
+    }
+  ],
+  "dosyalar": [
+    {
+      "id": "demo-1",
+      "ad": "saglik-raporu.pdf",
+      "boyut": 671,
+      "tur": "application/pdf",
+      "sha256": "demo-dosyasi",
+      "yukleme": "2026-11-24T04:52:02.636Z",
+      "yukleyen": "2023010245"
+    },
+    {
+      "id": "demo-2",
+      "ad": "staj-kabul-belgesi.pdf",
+      "boyut": 676,
+      "tur": "application/pdf",
+      "sha256": "demo-dosyasi",
+      "yukleme": "2026-11-22T02:52:02.636Z",
+      "yukleyen": "2023010245"
+    },
+    {
+      "id": "demo-3",
+      "ad": "epikriz.pdf",
+      "boyut": 665,
+      "tur": "application/pdf",
+      "sha256": "demo-dosyasi",
+      "yukleme": "2026-11-22T22:52:02.636Z",
+      "yukleyen": "2023010256"
+    },
+    {
+      "id": "demo-4",
+      "ad": "learning-agreement.pdf",
+      "boyut": 676,
+      "tur": "application/pdf",
+      "sha256": "demo-dosyasi",
+      "yukleme": "2026-11-12T12:52:02.636Z",
+      "yukleyen": "2023010270"
+    }
+  ],
+  "dosyaIcerikleri": {
+    "demo-1": "JVBERi0xLjQKMSAwIG9iago8PCAvVHlwZSAvQ2F0YWxvZyAvUGFnZXMgMiAwIFIgPj4KZW5kb2JqCjIgMCBvYmoKPDwgL1R5cGUgL1BhZ2VzIC9LaWRzIFszIDAgUl0gL0NvdW50IDEgPj4KZW5kb2JqCjMgMCBvYmoKPDwgL1R5cGUgL1BhZ2UgL1BhcmVudCAyIDAgUiAvTWVkaWFCb3ggWzAgMCA1OTUgODQyXSAvUmVzb3VyY2VzIDw8IC9Gb250IDw8IC9GMSA0IDAgUiA+PiA+PiAvQ29udGVudHMgNSAwIFIgPj4KZW5kb2JqCjQgMCBvYmoKPDwgL1R5cGUgL0ZvbnQgL1N1YnR5cGUgL1R5cGUxIC9CYXNlRm9udCAvSGVsdmV0aWNhID4+CmVuZG9iago1IDAgb2JqCjw8IC9MZW5ndGggMTI2ID4+CnN0cmVhbQpCVCAvRjEgMTggVGYgNzIgNzYwIFRkIChzYWdsaWstcmFwb3J1LnBkZikgVGogMCAtMjggVGQgL0YxIDExIFRmIChPcm5layBiZWxnZSAtIE9ncmVuY2kgRGFuaXNtYW5saWsgTWVya2V6aSBkZW1vIHZlcmlzaSkgVGogRVQKZW5kc3RyZWFtCmVuZG9iagp4cmVmCjAgNgowMDAwMDAwMDAwIDY1NTM1IGYgCjAwMDAwMDAwMDkgMDAwMDAgbiAKMDAwMDAwMDA1OCAwMDAwMCBuIAowMDAwMDAwMTE1IDAwMDAwIG4gCjAwMDAwMDAyNDEgMDAwMDAgbiAKMDAwMDAwMDMxMSAwMDAwMCBuIAp0cmFpbGVyCjw8IC9TaXplIDYgL1Jvb3QgMSAwIFIgPj4Kc3RhcnR4cmVmCjQ4OAolJUVPRgo=",
+    "demo-2": "JVBERi0xLjQKMSAwIG9iago8PCAvVHlwZSAvQ2F0YWxvZyAvUGFnZXMgMiAwIFIgPj4KZW5kb2JqCjIgMCBvYmoKPDwgL1R5cGUgL1BhZ2VzIC9LaWRzIFszIDAgUl0gL0NvdW50IDEgPj4KZW5kb2JqCjMgMCBvYmoKPDwgL1R5cGUgL1BhZ2UgL1BhcmVudCAyIDAgUiAvTWVkaWFCb3ggWzAgMCA1OTUgODQyXSAvUmVzb3VyY2VzIDw8IC9Gb250IDw8IC9GMSA0IDAgUiA+PiA+PiAvQ29udGVudHMgNSAwIFIgPj4KZW5kb2JqCjQgMCBvYmoKPDwgL1R5cGUgL0ZvbnQgL1N1YnR5cGUgL1R5cGUxIC9CYXNlRm9udCAvSGVsdmV0aWNhID4+CmVuZG9iago1IDAgb2JqCjw8IC9MZW5ndGggMTMxID4+CnN0cmVhbQpCVCAvRjEgMTggVGYgNzIgNzYwIFRkIChzdGFqLWthYnVsLWJlbGdlc2kucGRmKSBUaiAwIC0yOCBUZCAvRjEgMTEgVGYgKE9ybmVrIGJlbGdlIC0gT2dyZW5jaSBEYW5pc21hbmxpayBNZXJrZXppIGRlbW8gdmVyaXNpKSBUaiBFVAplbmRzdHJlYW0KZW5kb2JqCnhyZWYKMCA2CjAwMDAwMDAwMDAgNjU1MzUgZiAKMDAwMDAwMDAwOSAwMDAwMCBuIAowMDAwMDAwMDU4IDAwMDAwIG4gCjAwMDAwMDAxMTUgMDAwMDAgbiAKMDAwMDAwMDI0MSAwMDAwMCBuIAowMDAwMDAwMzExIDAwMDAwIG4gCnRyYWlsZXIKPDwgL1NpemUgNiAvUm9vdCAxIDAgUiA+PgpzdGFydHhyZWYKNDkzCiUlRU9GCg==",
+    "demo-3": "JVBERi0xLjQKMSAwIG9iago8PCAvVHlwZSAvQ2F0YWxvZyAvUGFnZXMgMiAwIFIgPj4KZW5kb2JqCjIgMCBvYmoKPDwgL1R5cGUgL1BhZ2VzIC9LaWRzIFszIDAgUl0gL0NvdW50IDEgPj4KZW5kb2JqCjMgMCBvYmoKPDwgL1R5cGUgL1BhZ2UgL1BhcmVudCAyIDAgUiAvTWVkaWFCb3ggWzAgMCA1OTUgODQyXSAvUmVzb3VyY2VzIDw8IC9Gb250IDw8IC9GMSA0IDAgUiA+PiA+PiAvQ29udGVudHMgNSAwIFIgPj4KZW5kb2JqCjQgMCBvYmoKPDwgL1R5cGUgL0ZvbnQgL1N1YnR5cGUgL1R5cGUxIC9CYXNlRm9udCAvSGVsdmV0aWNhID4+CmVuZG9iago1IDAgb2JqCjw8IC9MZW5ndGggMTIwID4+CnN0cmVhbQpCVCAvRjEgMTggVGYgNzIgNzYwIFRkIChlcGlrcml6LnBkZikgVGogMCAtMjggVGQgL0YxIDExIFRmIChPcm5layBiZWxnZSAtIE9ncmVuY2kgRGFuaXNtYW5saWsgTWVya2V6aSBkZW1vIHZlcmlzaSkgVGogRVQKZW5kc3RyZWFtCmVuZG9iagp4cmVmCjAgNgowMDAwMDAwMDAwIDY1NTM1IGYgCjAwMDAwMDAwMDkgMDAwMDAgbiAKMDAwMDAwMDA1OCAwMDAwMCBuIAowMDAwMDAwMTE1IDAwMDAwIG4gCjAwMDAwMDAyNDEgMDAwMDAgbiAKMDAwMDAwMDMxMSAwMDAwMCBuIAp0cmFpbGVyCjw8IC9TaXplIDYgL1Jvb3QgMSAwIFIgPj4Kc3RhcnR4cmVmCjQ4MgolJUVPRgo=",
+    "demo-4": "JVBERi0xLjQKMSAwIG9iago8PCAvVHlwZSAvQ2F0YWxvZyAvUGFnZXMgMiAwIFIgPj4KZW5kb2JqCjIgMCBvYmoKPDwgL1R5cGUgL1BhZ2VzIC9LaWRzIFszIDAgUl0gL0NvdW50IDEgPj4KZW5kb2JqCjMgMCBvYmoKPDwgL1R5cGUgL1BhZ2UgL1BhcmVudCAyIDAgUiAvTWVkaWFCb3ggWzAgMCA1OTUgODQyXSAvUmVzb3VyY2VzIDw8IC9Gb250IDw8IC9GMSA0IDAgUiA+PiA+PiAvQ29udGVudHMgNSAwIFIgPj4KZW5kb2JqCjQgMCBvYmoKPDwgL1R5cGUgL0ZvbnQgL1N1YnR5cGUgL1R5cGUxIC9CYXNlRm9udCAvSGVsdmV0aWNhID4+CmVuZG9iago1IDAgb2JqCjw8IC9MZW5ndGggMTMxID4+CnN0cmVhbQpCVCAvRjEgMTggVGYgNzIgNzYwIFRkIChsZWFybmluZy1hZ3JlZW1lbnQucGRmKSBUaiAwIC0yOCBUZCAvRjEgMTEgVGYgKE9ybmVrIGJlbGdlIC0gT2dyZW5jaSBEYW5pc21hbmxpayBNZXJrZXppIGRlbW8gdmVyaXNpKSBUaiBFVAplbmRzdHJlYW0KZW5kb2JqCnhyZWYKMCA2CjAwMDAwMDAwMDAgNjU1MzUgZiAKMDAwMDAwMDAwOSAwMDAwMCBuIAowMDAwMDAwMDU4IDAwMDAwIG4gCjAwMDAwMDAxMTUgMDAwMDAgbiAKMDAwMDAwMDI0MSAwMDAwMCBuIAowMDAwMDAwMzExIDAwMDAwIG4gCnRyYWlsZXIKPDwgL1NpemUgNiAvUm9vdCAxIDAgUiA+PgpzdGFydHhyZWYKNDkzCiUlRU9GCg=="
+  },
+  "gorusmeler": [
+    {
+      "id": "G-3",
+      "ogrenciNo": "2023010245",
+      "ogrenciAd": "Elif Kaya",
+      "yazan": "Dr. Öğr. Üyesi Murat Demir",
+      "tarih": "2026-11-04T00:52:02.636Z",
+      "kanal": "yuz-yuze",
+      "kategoriId": "staj",
+      "randevuId": "R90",
+      "not": "Yaz stajı için iki firma arasında kararsız. Staj yönergesini birlikte okuduk.",
+      "kararlar": "Staj yeri kesinleşince başvuru formunu sistemden verecek.",
+      "takipTarihi": "2026-11-30T00:52:02.636Z"
+    },
+    {
+      "id": "G-2",
+      "ogrenciNo": "2023010112",
+      "ogrenciAd": "Ahmet Yılmaz",
+      "yazan": "Dr. Öğr. Üyesi Murat Demir",
+      "tarih": "2026-07-28T00:52:02.636Z",
+      "kanal": "yuz-yuze",
+      "kategoriId": "akademik",
+      "not": "İki dersten kaldı, devamsızlık sorunu var. Çalışma düzeni kurmakta zorlanıyor.",
+      "kararlar": "PDR Merkezi'ne yönlendirildi. Bir sonraki dönem başında tekrar görüşülecek.",
+      "takipTarihi": "2026-11-15T00:52:02.636Z",
+      "yonlendirme": {
+        "birim": "Psikolojik Danışmanlık ve Rehberlik Merkezi",
+        "durum": "bekliyor"
+      }
+    },
+    {
+      "id": "G-4",
+      "ogrenciNo": "2023010299",
+      "ogrenciAd": "Deniz Kurt",
+      "yazan": "Dr. Öğr. Üyesi Murat Demir",
+      "tarih": "2026-10-06T00:52:02.636Z",
+      "kanal": "cevrimici",
+      "kategoriId": "kariyer",
+      "not": "Mezuniyet sonrası yüksek lisans ile iş arasında kararsız.",
+      "kararlar": "Kariyer Merkezi'nin CV atölyesine yönlendirildi.",
+      "yonlendirme": {
+        "birim": "Kariyer Planlama Merkezi",
+        "durum": "sonuclandi",
+        "sonuc": "Atölyeye katıldı, CV'si hazır."
+      }
+    },
+    {
+      "id": "G-1",
+      "ogrenciNo": "2023010221",
+      "ogrenciAd": "Ayşe Çelik",
+      "yazan": "Dr. Öğr. Üyesi Murat Demir",
+      "tarih": "2026-11-10T00:52:02.636Z",
+      "kanal": "telefon",
+      "kategoriId": "ders-kaydi",
+      "not": "Üst yarıyıldan ders alma koşullarını sordu; GANO 2,95 olduğu için koşul sağlanmıyor.",
+      "kararlar": "Gelecek dönem tekrar değerlendirilecek."
+    }
+  ],
+  "danismanNotlari": {
+    "2023010112": {
+      "metin": "Yarı zamanlı çalışıyor, sabah derslerine yetişmekte zorlanıyor. Ders programını öğleden sonraya kaydırmak için yardım istedi.",
+      "guncelleme": "2026-10-26T00:52:02.636Z"
+    },
+    "2023010270": {
+      "metin": "Erasmus'a gitmek istiyor (Almanya). Dil belgesi bekleniyor.",
+      "guncelleme": "2026-08-27T00:52:02.636Z"
+    }
+  },
+  "bildirimler": [
+    {
+      "id": "b1",
+      "alici": "yonetici:*",
+      "zaman": "2026-11-23T18:52:02.636Z",
+      "okundu": false,
+      "baslik": "Yeni danışman değişikliği talebi",
+      "metin": "Ahmet Yılmaz (2023010112) danışman değişikliği istedi.",
+      "baglanti": "/danisman-degisikligi"
+    }
+  ]
+}

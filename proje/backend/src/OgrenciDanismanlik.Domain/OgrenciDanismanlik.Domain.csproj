@@ -1,9 +1,14 @@
-﻿<Project Sdk="Microsoft.NET.Sdk">
+<Project Sdk="Microsoft.NET.Sdk">
 
   <PropertyGroup>
     <TargetFramework>net10.0</TargetFramework>
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>enable</Nullable>
   </PropertyGroup>
+
+  <ItemGroup>
+    <!-- Resmî tatiller frontend'den aktarılır (npm run katalog:aktar) -->
+    <EmbeddedResource Include="Takvim\tatiller.json" />
+  </ItemGroup>
 
 </Project>

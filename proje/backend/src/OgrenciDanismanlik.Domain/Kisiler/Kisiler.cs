@@ -1,7 +1,10 @@
+using System.Text.Json.Serialization;
+using OgrenciDanismanlik.Domain.Ortak;
+
 namespace OgrenciDanismanlik.Domain.Kisiler;
 
-// Öğrenci ve danışman bilgisi gerçek sistemde OBS'den eşitlenir;
-// burada yalnızca danışmanlık için gereken alanlar tutulur.
+// Öğrenci bilgisi gerçek sistemde OBİS'ten eşitlenir; burada yalnızca danışmanlık için gereken
+// alanlar tutulur. Danışman ataması pilotta bu sistemde yapılır (OBİS bağlanınca OBİS kazanır).
 public sealed class Ogrenci
 {
     public string No { get; set; } = "";
@@ -15,22 +18,60 @@ public sealed class Ogrenci
     public int SonGorusmeGun { get; set; }
     public string DanismanId { get; set; } = "";
     public string Eposta { get; set; } = "";
+    public OgrenciStatusu Statu { get; set; } = OgrenciStatusu.Aktif;
+    // Çift ana dal / yan dal: her program için ayrı danışman (Yönerge Md. 6).
+    public List<EkDanisman> EkDanismanlar { get; set; } = [];
+    // OBİS'ten okunan bu dönemin ders kaydı durumu ve kayıtlı AKTS.
+    public DersKaydiDurumu DersKaydi { get; set; } = DersKaydiDurumu.Onayli;
+    public int KayitliAkts { get; set; } = 30;
+
+    public bool KayitKapali => YonetimKurallari.StatuKapaliMi(Statu);
 }
 
-public sealed class Danisman
+public sealed record EkDanisman(EkProgramTuru Tur, string Program, string DanismanId);
+
+// Haftalık tekrar eden ofis saati. Gun: 1 = Pazartesi … 5 = Cuma (DayOfWeek ile aynı sayılar).
+// Saatler "SS:DD" metni olarak tutulur (API sözleşmesiyle aynı); hesapta TimeOnly'ye çevrilir.
+public sealed record OfisSaati(int Gun, string Bas, string Bit)
+{
+    [JsonIgnore] public TimeOnly BasSaat => TimeOnly.ParseExact(Bas, "HH:mm");
+    [JsonIgnore] public TimeOnly BitSaat => TimeOnly.ParseExact(Bit, "HH:mm");
+}
+
+// İzin ya da görevlendirme süresince danışmanlık vekâleti. Tarihler dahil (kurum takvimiyle).
+public sealed record Vekalet(string VekilId, DateOnly Bas, DateOnly Bit, string Neden)
+{
+    public bool AktifMi(DateOnly bugun) => Bas <= bugun && bugun <= Bit;
+}
+
+// Süper yöneticinin kaydettiği öğretim elemanı. Danismanlik: akademik danışmanlık yapar.
+// Pasif hoca giriş yapamaz. Bölümde en fazla bir aktif bölüm başkanı olur.
+public sealed class Hoca
+{
+    public string Id { get; set; } = "";
+    public string Unvan { get; set; } = "";
+    public string Ad { get; set; } = "";
+    public string Soyad { get; set; } = "";
+    public string Eposta { get; set; } = "";
+    public string? Telefon { get; set; }
+    public string BirimId { get; set; } = "";
+    public string BolumId { get; set; } = "";
+    public string Ofis { get; set; } = "";
+    public List<OfisSaati> OfisSaatleri { get; set; } = [];
+    public bool Danismanlik { get; set; }
+    public bool BolumBaskani { get; set; }
+    public bool Aktif { get; set; } = true;
+    public Vekalet? Vekalet { get; set; }
+    public DateTimeOffset Olusturma { get; set; }
+
+    public string TamAd => $"{Unvan} {Ad} {Soyad}";
+    // Giriş: aktif ve (danışmanlık yapan ya da bölüm başkanı)
+    public bool GirisYapabilir => Aktif && (Danismanlik || BolumBaskani);
+}
+
+public sealed class Yonetici
 {
     public string Id { get; set; } = "";
     public string Ad { get; set; } = "";
-    public string Bolum { get; set; } = "";
-    public string Ofis { get; set; } = "";
-    public string Eposta { get; set; } = "";
-    public List<OfisSaati> OfisSaatleri { get; set; } = [];
-}
-
-// Haftalık tekrar eden ofis saati. Gun: 1 = Pazartesi … 5 = Cuma (DayOfWeek ile aynı sayılar).
-public sealed class OfisSaati
-{
-    public int Gun { get; set; }
-    public TimeOnly Bas { get; set; }
-    public TimeOnly Bit { get; set; }
+    public string Gorev { get; set; } = "";
 }

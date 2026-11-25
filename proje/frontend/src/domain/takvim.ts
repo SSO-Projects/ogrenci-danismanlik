@@ -5,7 +5,7 @@
 // Dinî bayram tarihleri Diyanet takvimine göre her yıl doğrulanmalı. Arife günleri yarım gündür;
 // basitlik için iş günü sayılır. Liste her yıl başında bir sonraki yıl için genişletilir.
 
-const TATILLER: Record<string, string> = {
+export const TATILLER: Record<string, string> = {
   // 2026
   '2026-01-01': 'Yılbaşı',
   '2026-03-20': 'Ramazan Bayramı', '2026-03-21': 'Ramazan Bayramı', '2026-03-22': 'Ramazan Bayramı',

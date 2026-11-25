@@ -67,6 +67,25 @@ public sealed class Talep
         return t;
     }
 
+    // Kayıtlı veriden (tohum, içe aktarım) aynen geri kurar; kurallardan geçmez.
+    public static Talep Geri(string id, string ogrenciNo, string ogrenciAd, string kategoriId, string baslik, string aciklama,
+        Oncelik oncelik, TalepDurumu durum, bool gizli, IletisimTercihi iletisim, string atananBirim,
+        DateTimeOffset olusturma, DateTimeOffset guncelleme, DateTimeOffset slaBitis,
+        IEnumerable<Ek> ekler, IEnumerable<(DateTimeOffset Zaman, GecmisTuru Tur, TalepDurumu? Durum, string Metin, string Yazar)> gecmis,
+        IEnumerable<(string Id, DateTimeOffset Zaman, MesajYazari Yazar, string YazarAd, string Metin)> mesajlar)
+    {
+        var t = new Talep
+        {
+            Id = id, OgrenciNo = ogrenciNo, OgrenciAd = ogrenciAd, KategoriId = kategoriId, Baslik = baslik, Aciklama = aciklama,
+            Oncelik = oncelik, Durum = durum, Gizli = gizli, Iletisim = iletisim, AtananBirim = atananBirim,
+            Olusturma = olusturma, Guncelleme = guncelleme, SlaBitis = slaBitis,
+        };
+        t._ekler.AddRange(ekler);
+        foreach (var g in gecmis) t._gecmis.Add(new GecmisKaydi(t._gecmis.Count, g.Zaman, g.Tur, g.Durum, g.Metin, g.Yazar));
+        foreach (var m in mesajlar) t._mesajlar.Add(new Mesaj(m.Id, t._mesajlar.Count, m.Zaman, m.Yazar, m.YazarAd, m.Metin));
+        return t;
+    }
+
     public void MesajEkle(MesajYazari yazar, string yazarAd, string metin, DateTimeOffset simdi)
     {
         if (string.IsNullOrWhiteSpace(metin)) throw new IsKuraliHatasi("Mesaj boş olamaz.");

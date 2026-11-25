@@ -17,6 +17,7 @@ public static class DependencyInjection
         s.AddDbContext<UygulamaDbContext>(o =>
             o.UseSqlite(yapilandirma.GetConnectionString("Veritabani") ?? "Data Source=odm.db"));
         s.AddScoped<IUygulamaVeritabani>(sp => sp.GetRequiredService<UygulamaDbContext>());
+        s.AddSingleton<ISabitKatalog, SabitKatalog>();
         return s;
     }
 

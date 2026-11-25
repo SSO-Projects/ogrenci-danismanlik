@@ -17,6 +17,306 @@ namespace OgrenciDanismanlik.Infrastructure.Veritabani.Gocler
 #pragma warning disable 612, 618
             modelBuilder.HasAnnotation("ProductVersion", "10.0.12");
 
+            modelBuilder.Entity("OgrenciDanismanlik.Domain.Basvurular.Basvuru", b =>
+                {
+                    b.Property<string>("No")
+                        .HasMaxLength(20)
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("Adimlar")
+                        .IsRequired()
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("DanismanId")
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("Degerler")
+                        .IsRequired()
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("DogrulamaKodu")
+                        .IsRequired()
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("Durum")
+                        .IsRequired()
+                        .HasMaxLength(16)
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("Ekler")
+                        .IsRequired()
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("FormAd")
+                        .IsRequired()
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("FormId")
+                        .IsRequired()
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("Gecmis")
+                        .IsRequired()
+                        .HasColumnType("TEXT");
+
+                    b.Property<bool>("Gizli")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<long>("Guncelleme")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<string>("Kanal")
+                        .IsRequired()
+                        .HasMaxLength(16)
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("Ogrenci")
+                        .IsRequired()
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("OgrenciNo")
+                        .IsRequired()
+                        .HasColumnType("TEXT");
+
+                    b.Property<long>("Olusturma")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<string>("Program")
+                        .HasColumnType("TEXT");
+
+                    b.Property<DateOnly?>("SonTarih")
+                        .HasColumnType("TEXT");
+
+                    b.HasKey("No");
+
+                    b.HasIndex("DanismanId");
+
+                    b.HasIndex("Durum");
+
+                    b.HasIndex("OgrenciNo");
+
+                    b.ToTable("Basvurular");
+                });
+
+            modelBuilder.Entity("OgrenciDanismanlik.Domain.Danismanlik.AtamaKaydi", b =>
+                {
+                    b.Property<string>("Id")
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("Aciklama")
+                        .IsRequired()
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("BasvuruNo")
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("EskiDanismanAd")
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("EskiDanismanId")
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("Neden")
+                        .IsRequired()
+                        .HasMaxLength(32)
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("OgrenciAd")
+                        .IsRequired()
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("OgrenciNo")
+                        .IsRequired()
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("Yapan")
+                        .IsRequired()
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("YeniDanismanAd")
+                        .IsRequired()
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("YeniDanismanId")
+                        .IsRequired()
+                        .HasColumnType("TEXT");
+
+                    b.Property<long>("Zaman")
+                        .HasColumnType("INTEGER");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("OgrenciNo");
+
+                    b.ToTable("AtamaKayitlari");
+                });
+
+            modelBuilder.Entity("OgrenciDanismanlik.Domain.Danismanlik.Bildirim", b =>
+                {
+                    b.Property<string>("Id")
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("Alici")
+                        .IsRequired()
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("Baglanti")
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("Baslik")
+                        .IsRequired()
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("Metin")
+                        .IsRequired()
+                        .HasColumnType("TEXT");
+
+                    b.Property<bool>("Okundu")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<long>("Zaman")
+                        .HasColumnType("INTEGER");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("Alici");
+
+                    b.ToTable("Bildirimler");
+                });
+
+            modelBuilder.Entity("OgrenciDanismanlik.Domain.Danismanlik.DanismanNotu", b =>
+                {
+                    b.Property<string>("OgrenciNo")
+                        .HasColumnType("TEXT");
+
+                    b.Property<long>("Guncelleme")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<string>("Metin")
+                        .IsRequired()
+                        .HasColumnType("TEXT");
+
+                    b.HasKey("OgrenciNo");
+
+                    b.ToTable("DanismanNotlari");
+                });
+
+            modelBuilder.Entity("OgrenciDanismanlik.Domain.Danismanlik.Dosya", b =>
+                {
+                    b.Property<string>("Id")
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("Ad")
+                        .IsRequired()
+                        .HasColumnType("TEXT");
+
+                    b.Property<long>("Boyut")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<string>("Sha256")
+                        .IsRequired()
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("Tur")
+                        .IsRequired()
+                        .HasColumnType("TEXT");
+
+                    b.Property<long>("Yukleme")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<string>("Yukleyen")
+                        .IsRequired()
+                        .HasColumnType("TEXT");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("Dosyalar");
+                });
+
+            modelBuilder.Entity("OgrenciDanismanlik.Domain.Danismanlik.DosyaIcerigi", b =>
+                {
+                    b.Property<string>("DosyaId")
+                        .HasColumnType("TEXT");
+
+                    b.Property<byte[]>("Icerik")
+                        .IsRequired()
+                        .HasColumnType("BLOB");
+
+                    b.HasKey("DosyaId");
+
+                    b.ToTable("DosyaIcerikleri");
+                });
+
+            modelBuilder.Entity("OgrenciDanismanlik.Domain.Danismanlik.Gorusme", b =>
+                {
+                    b.Property<string>("Id")
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("Kanal")
+                        .IsRequired()
+                        .HasMaxLength(16)
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("Kararlar")
+                        .IsRequired()
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("KategoriId")
+                        .IsRequired()
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("Not")
+                        .IsRequired()
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("OgrenciAd")
+                        .IsRequired()
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("OgrenciNo")
+                        .IsRequired()
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("RandevuId")
+                        .HasColumnType("TEXT");
+
+                    b.Property<bool?>("TakipTamam")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<string>("TakipTarihi")
+                        .HasColumnType("TEXT");
+
+                    b.Property<long>("Tarih")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<string>("Yazan")
+                        .IsRequired()
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("Yonlendirme")
+                        .HasColumnType("TEXT");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("OgrenciNo");
+
+                    b.ToTable("Gorusmeler");
+                });
+
+            modelBuilder.Entity("OgrenciDanismanlik.Domain.Danismanlik.Sayac", b =>
+                {
+                    b.Property<string>("Ad")
+                        .HasColumnType("TEXT");
+
+                    b.Property<int>("SonSira")
+                        .IsConcurrencyToken()
+                        .HasColumnType("INTEGER");
+
+                    b.HasKey("Ad");
+
+                    b.ToTable("Sayaclar");
+                });
+
             modelBuilder.Entity("OgrenciDanismanlik.Domain.Katalog.Duyuru", b =>
                 {
                     b.Property<string>("Id")
@@ -121,7 +421,7 @@ namespace OgrenciDanismanlik.Infrastructure.Veritabani.Gocler
                     b.ToTable("Sss");
                 });
 
-            modelBuilder.Entity("OgrenciDanismanlik.Domain.Kisiler.Danisman", b =>
+            modelBuilder.Entity("OgrenciDanismanlik.Domain.Kisiler.Hoca", b =>
                 {
                     b.Property<string>("Id")
                         .HasColumnType("TEXT");
@@ -130,9 +430,22 @@ namespace OgrenciDanismanlik.Infrastructure.Veritabani.Gocler
                         .IsRequired()
                         .HasColumnType("TEXT");
 
-                    b.Property<string>("Bolum")
+                    b.Property<bool>("Aktif")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<string>("BirimId")
                         .IsRequired()
                         .HasColumnType("TEXT");
+
+                    b.Property<bool>("BolumBaskani")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<string>("BolumId")
+                        .IsRequired()
+                        .HasColumnType("TEXT");
+
+                    b.Property<bool>("Danismanlik")
+                        .HasColumnType("INTEGER");
 
                     b.Property<string>("Eposta")
                         .IsRequired()
@@ -142,9 +455,33 @@ namespace OgrenciDanismanlik.Infrastructure.Veritabani.Gocler
                         .IsRequired()
                         .HasColumnType("TEXT");
 
+                    b.Property<string>("OfisSaatleri")
+                        .IsRequired()
+                        .HasColumnType("TEXT");
+
+                    b.Property<long>("Olusturma")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<string>("Soyad")
+                        .IsRequired()
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("Telefon")
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("Unvan")
+                        .IsRequired()
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("Vekalet")
+                        .HasColumnType("TEXT");
+
                     b.HasKey("Id");
 
-                    b.ToTable("Danismanlar");
+                    b.HasIndex("Eposta")
+                        .IsUnique();
+
+                    b.ToTable("Hocalar");
                 });
 
             modelBuilder.Entity("OgrenciDanismanlik.Domain.Kisiler.Ogrenci", b =>
@@ -170,8 +507,17 @@ namespace OgrenciDanismanlik.Infrastructure.Veritabani.Gocler
                         .IsRequired()
                         .HasColumnType("TEXT");
 
+                    b.Property<string>("DersKaydi")
+                        .IsRequired()
+                        .HasMaxLength(16)
+                        .HasColumnType("TEXT");
+
                     b.Property<int>("DevamsizlikUyari")
                         .HasColumnType("INTEGER");
+
+                    b.Property<string>("EkDanismanlar")
+                        .IsRequired()
+                        .HasColumnType("TEXT");
 
                     b.Property<string>("Eposta")
                         .IsRequired()
@@ -181,17 +527,43 @@ namespace OgrenciDanismanlik.Infrastructure.Veritabani.Gocler
                         .HasPrecision(3, 2)
                         .HasColumnType("TEXT");
 
+                    b.Property<int>("KayitliAkts")
+                        .HasColumnType("INTEGER");
+
                     b.Property<int>("Sinif")
                         .HasColumnType("INTEGER");
 
                     b.Property<int>("SonGorusmeGun")
                         .HasColumnType("INTEGER");
 
+                    b.Property<string>("Statu")
+                        .IsRequired()
+                        .HasMaxLength(16)
+                        .HasColumnType("TEXT");
+
                     b.HasKey("No");
 
                     b.HasIndex("DanismanId");
 
                     b.ToTable("Ogrenciler");
+                });
+
+            modelBuilder.Entity("OgrenciDanismanlik.Domain.Kisiler.Yonetici", b =>
+                {
+                    b.Property<string>("Id")
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("Ad")
+                        .IsRequired()
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("Gorev")
+                        .IsRequired()
+                        .HasColumnType("TEXT");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("Yoneticiler");
                 });
 
             modelBuilder.Entity("OgrenciDanismanlik.Domain.Randevular.Randevu", b =>
@@ -367,40 +739,6 @@ namespace OgrenciDanismanlik.Infrastructure.Veritabani.Gocler
                         });
 
                     b.Navigation("Baglantilar");
-                });
-
-            modelBuilder.Entity("OgrenciDanismanlik.Domain.Kisiler.Danisman", b =>
-                {
-                    b.OwnsMany("OgrenciDanismanlik.Domain.Kisiler.OfisSaati", "OfisSaatleri", b1 =>
-                        {
-                            b1.Property<int>("Id")
-                                .ValueGeneratedOnAdd()
-                                .HasColumnType("INTEGER");
-
-                            b1.Property<TimeOnly>("Bas")
-                                .HasColumnType("TEXT");
-
-                            b1.Property<TimeOnly>("Bit")
-                                .HasColumnType("TEXT");
-
-                            b1.Property<string>("DanismanId")
-                                .IsRequired()
-                                .HasColumnType("TEXT");
-
-                            b1.Property<int>("Gun")
-                                .HasColumnType("INTEGER");
-
-                            b1.HasKey("Id");
-
-                            b1.HasIndex("DanismanId");
-
-                            b1.ToTable("OfisSaatleri", (string)null);
-
-                            b1.WithOwner()
-                                .HasForeignKey("DanismanId");
-                        });
-
-                    b.Navigation("OfisSaatleri");
                 });
 
             modelBuilder.Entity("OgrenciDanismanlik.Domain.Talepler.Talep", b =>

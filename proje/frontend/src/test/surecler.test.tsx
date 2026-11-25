@@ -23,17 +23,17 @@ const danismanOl = (kimlik: string) => mockApi.giris({ rol: 'danisman', kimlik }
 test('vekil danışman işleri yürütür ama görüşme notu ve danışman notuna erişemez', async () => {
   await danismanOl('d3');
   const oturum = await mockApi.oturum();
-  expect(oturum.gorevler?.vekaletler.map((v) => v.asilId)).toEqual(['d4']);
-  expect(oturum.gorevler?.bolumBaskani).toBe(true);
+  expect(oturum?.gorevler?.vekaletler.map((v) => v.asilId)).toEqual(['d4']);
+  expect(oturum?.gorevler?.bolumBaskani).toBe(true);
   const onur = (await mockApi.danismanOgrencileri()).find((o) => o.no === ONUR);
   expect(onur?.iliski).toBe('vekil');
   expect(onur?.danismanNotu).toBeUndefined();
   await expect(mockApi.danismanNotuKaydet(ONUR, 'Not')).rejects.toMatchObject({ durum: 403 });
-  await expect(mockApi.gorusmeEkle({ ogrenciNo: ONUR, kanal: 'yuzyuze', kategoriId: 'akademik', not: 'Görüşüldü, plan yapıldı.' })).rejects.toMatchObject({ durum: 403 });
+  await expect(mockApi.gorusmeEkle({ ogrenciNo: ONUR, kanal: 'yuz-yuze', kategoriId: 'akademik', not: 'Görüşüldü, plan yapıldı.' })).rejects.toMatchObject({ durum: 403 });
 
   // Öğrenci tarafında vekil bilgisi oturumda gelir
   mockOturumAc('ogrenci', ONUR);
-  expect((await mockApi.oturum()).vekilDanisman?.id).toBe('d3');
+  expect((await mockApi.oturum())?.vekilDanisman?.id).toBe('d3');
 });
 
 test('bölüm başkanı kendi onayladığı dilekçenin bölüm adımına bakamaz (D9); adım yöneticiye düşer', async () => {

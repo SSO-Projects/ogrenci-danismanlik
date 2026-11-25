@@ -1,5 +1,8 @@
+using OgrenciDanismanlik.Domain.Basvurular;
+using OgrenciDanismanlik.Domain.Danismanlik;
 using OgrenciDanismanlik.Domain.Katalog;
 using OgrenciDanismanlik.Domain.Kisiler;
+using OgrenciDanismanlik.Domain.Ortak;
 using OgrenciDanismanlik.Domain.Randevular;
 using OgrenciDanismanlik.Domain.Talepler;
 
@@ -17,15 +20,12 @@ public static class Esleme
 
     public static DuyuruDto Dto(this Duyuru d) => new(d.Id, d.Tur, d.Tarih, d.Baslik, d.Ozet);
 
-    public static OgrenciDto Dto(this Ogrenci o) =>
-        new(o.No, o.Ad, o.Bolum, o.Sinif, o.Gano, o.Akts, o.BasarisizDers, o.DevamsizlikUyari, o.SonGorusmeGun, o.DanismanId, o.Eposta);
-
-    public static DanisanOgrenciDto DanisanDto(this Ogrenci o, int acikTalep) =>
-        new(o.No, o.Ad, o.Bolum, o.Sinif, o.Gano, o.Akts, o.BasarisizDers, o.DevamsizlikUyari, o.SonGorusmeGun, o.DanismanId, o.Eposta, acikTalep);
-
-    public static DanismanDto Dto(this Danisman d) =>
-        new(d.Id, d.Ad, d.Bolum, d.Ofis, d.Eposta,
-            d.OfisSaatleri.OrderBy(o => o.Gun).ThenBy(o => o.Bas).Select(o => new OfisSaatiDto(o.Gun, o.Bas.ToString("HH:mm"), o.Bit.ToString("HH:mm"))).ToList());
+    public static OgrenciDto Dto(this Ogrenci o) => new()
+    {
+        No = o.No, Ad = o.Ad, Bolum = o.Bolum, Sinif = o.Sinif, Gano = o.Gano, Akts = o.Akts, BasarisizDers = o.BasarisizDers,
+        DevamsizlikUyari = o.DevamsizlikUyari, SonGorusmeGun = o.SonGorusmeGun, DanismanId = o.DanismanId, Eposta = o.Eposta,
+        Statu = o.Statu, EkDanismanlar = o.EkDanismanlar.Count > 0 ? o.EkDanismanlar : null,
+    };
 
     public static TalepDto Dto(this Talep t) =>
         new(t.Id, t.OgrenciNo, t.OgrenciAd, t.KategoriId, t.Baslik, t.Aciklama, t.Oncelik, t.Durum, t.Gizli, t.Iletisim,
@@ -36,4 +36,22 @@ public static class Esleme
 
     public static RandevuDto Dto(this Randevu r) =>
         new(r.Id, r.DanismanId, r.OgrenciNo, r.OgrenciAd, r.Bas, r.SureDk, r.KategoriId, r.Not, r.Tur, r.Durum, r.Olusturma);
+
+    public static GorusmeDto Dto(this Gorusme g) =>
+        new(g.Id, g.OgrenciNo, g.OgrenciAd, g.Tarih, g.Kanal, g.KategoriId, g.Not, g.Kararlar, g.TakipTarihi, g.TakipTamam, g.Yonlendirme, g.RandevuId, g.Yazan);
+
+    public static DanismanNotuDto Dto(this DanismanNotu n) => new(n.Metin, n.Guncelleme);
+
+    public static AtamaKaydiDto Dto(this AtamaKaydi a) =>
+        new(a.Id, a.Zaman, a.OgrenciNo, a.OgrenciAd, a.EskiDanismanId, a.EskiDanismanAd, a.YeniDanismanId, a.YeniDanismanAd, a.Neden, a.Aciklama, a.Yapan, a.BasvuruNo);
+
+    public static BildirimDto Dto(this Bildirim b) => new(b.Id, b.Zaman, b.Baslik, b.Metin, b.Baglanti, b.Okundu);
+
+    public static DosyaOzeti Ozet(this Dosya d) => new(d.Id, d.Ad, d.Boyut, d.Tur, d.Sha256, d.Yukleme);
+
+    public static YoneticiDto Dto(this Yonetici y) => new(y.Id, y.Ad, y.Gorev);
+
+    public static BasvuruDto Dto(this Basvuru b, KararSifati? sifat) =>
+        new(b.No, b.FormId, b.FormAd, b.Ogrenci, b.Degerler, b.Ekler, b.Adimlar, b.Durum, b.Kanal, b.Gizli, b.SonTarih, b.DogrulamaKodu,
+            b.Olusturma, b.Guncelleme, b.Gecmis, b.DanismanId, b.Program, sifat is not null, sifat);
 }

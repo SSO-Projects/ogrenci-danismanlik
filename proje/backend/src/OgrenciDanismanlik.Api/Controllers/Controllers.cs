@@ -3,12 +3,16 @@ using Microsoft.AspNetCore.Mvc;
 using OgrenciDanismanlik.Api.Altyapi;
 using OgrenciDanismanlik.Application.Servisler;
 using OgrenciDanismanlik.Application.Sozlesme;
+using OgrenciDanismanlik.Domain.Basvurular;
+using OgrenciDanismanlik.Domain.Kisiler;
+using OgrenciDanismanlik.Domain.Ortak;
 
 namespace OgrenciDanismanlik.Api.Controllers;
 
 // Denetleyiciler incedir: yalnızca HTTP'yi servislere bağlar. Kurallar Application'da,
 // hatalar HataIsleyici'de ProblemDetails'e çevrilir. [ApiController] geçersiz girdide
-// otomatik 400 + ValidationProblemDetails döndürür.
+// otomatik 400 + ValidationProblemDetails döndürür. Uç listesi frontend'deki
+// src/services/adapters/http.ts ile birebir aynıdır.
 
 [ApiController, AllowAnonymous]
 [Route("api/v1")]
@@ -26,6 +30,13 @@ public sealed class KatalogController(KatalogServisi katalog, IstatistikServisi 
     // Yalnızca toplam sayılar (kişisel veri yok) → ana sayfada herkese açık
     [HttpGet("istatistikler")]
     public Task<IstatistiklerDto> Istatistikler(CancellationToken ct) => istatistik.Getir(ct);
+
+    // Form tanımları ve akademik birimler kişisel veri içermez.
+    [HttpGet("formlar")]
+    public IReadOnlyList<FormTanimi> Formlar() => katalog.Formlar();
+
+    [HttpGet("birimler")]
+    public IReadOnlyList<AkademikBirim> Birimler() => katalog.Birimler();
 }
 
 [ApiController, Authorize]
@@ -78,10 +89,122 @@ public sealed class RandevularController(RandevuServisi randevular) : Controller
     public Task<RandevuDto> Iptal(string id, CancellationToken ct) => randevular.Iptal(id, ct);
 }
 
-[ApiController, Authorize(Roles = Kimlik.DanismanRolu)]
+[ApiController, Authorize]
 [Route("api/v1/danisman")]
 public sealed class DanismanController(DanismanServisi danisman) : ControllerBase
 {
     [HttpGet("ogrenciler")]
     public Task<IReadOnlyList<DanisanOgrenciDto>> Ogrenciler(CancellationToken ct) => danisman.Ogrenciler(ct);
+
+    // Boş metin notu siler; yanıt 204 (gövdesiz).
+    [HttpPut("ogrenciler/{no}/not")]
+    public Task<DanismanNotuDto?> NotKaydet(string no, NotGirdisi girdi, CancellationToken ct) => danisman.NotKaydet(no, girdi.Metin, ct);
+
+    [HttpGet("gorusmeler")]
+    public Task<IReadOnlyList<GorusmeDto>> Gorusmeler([FromQuery] string? ogrenciNo, CancellationToken ct) => danisman.Gorusmeler(ogrenciNo, ct);
+
+    [HttpPost("gorusmeler")]
+    public async Task<ActionResult<GorusmeDto>> GorusmeEkle(GorusmeGirdisi girdi, CancellationToken ct) =>
+        StatusCode(StatusCodes.Status201Created, await danisman.GorusmeEkle(girdi, ct));
+
+    [HttpPatch("gorusmeler/{id}")]
+    public Task<GorusmeDto> GorusmeGuncelle(string id, GorusmeGuncelleGirdisi girdi, CancellationToken ct) => danisman.GorusmeGuncelle(id, girdi, ct);
+}
+
+[ApiController, Authorize]
+[Route("api/v1/basvurular")]
+public sealed class BasvurularController(BasvuruServisi basvurular) : ControllerBase
+{
+    [HttpGet]
+    public Task<IReadOnlyList<BasvuruDto>> Listele([FromQuery] string? durum, [FromQuery] string? ogrenciNo, CancellationToken ct) =>
+        basvurular.Listele(durum, ogrenciNo, ct);
+
+    [HttpGet("{no}")]
+    public Task<BasvuruDto> Getir(string no, CancellationToken ct) => basvurular.Getir(no, ct);
+
+    [HttpPost]
+    public async Task<ActionResult<BasvuruDto>> Olustur(BasvuruOlusturGirdisi girdi, CancellationToken ct)
+    {
+        var b = await basvurular.Olustur(girdi, ct);
+        return CreatedAtAction(nameof(Getir), new { no = b.No }, b);
+    }
+
+    [HttpPut("{no}")]
+    public Task<BasvuruDto> Guncelle(string no, BasvuruGuncelleGirdisi girdi, CancellationToken ct) => basvurular.Guncelle(no, girdi, ct);
+
+    [HttpPost("{no}/karar")]
+    public Task<BasvuruDto> Karar(string no, KararGirdisi girdi, CancellationToken ct) => basvurular.Karar(no, girdi, ct);
+
+    [HttpPost("{no}/geri-cek")]
+    public Task<BasvuruDto> GeriCek(string no, CancellationToken ct) => basvurular.GeriCek(no, ct);
+
+    [HttpPost("ice-aktar"), Authorize(Roles = Kimlik.DanismanRolu)]
+    public Task<IceAktarimSonucuDto> IceAktar(IceAktarimGirdisi girdi, CancellationToken ct) => basvurular.IceAktar(girdi.Satirlar ?? [], ct);
+}
+
+[ApiController, Authorize]
+[Route("api/v1/dosyalar")]
+public sealed class DosyalarController(DosyaServisi dosyalar) : ControllerBase
+{
+    [HttpPost, RequestSizeLimit(12 * 1024 * 1024)]
+    public async Task<ActionResult<DosyaOzeti>> Yukle(IFormFile? dosya, CancellationToken ct)
+    {
+        if (dosya is null || dosya.Length == 0) throw new IsKuraliHatasi("Dosya seçilmedi.");
+        await using var akis = dosya.OpenReadStream();
+        return StatusCode(StatusCodes.Status201Created, await dosyalar.Yukle(dosya.FileName, dosya.ContentType, dosya.Length, akis, ct));
+    }
+
+    [HttpGet("{id}")]
+    public async Task<IActionResult> Indir(string id, CancellationToken ct)
+    {
+        var d = await dosyalar.Indir(id, ct);
+        return File(d.Icerik, d.Tur, d.Ad);
+    }
+}
+
+[ApiController]
+[Route("api/v1")]
+public sealed class YonetimController(YonetimServisi yonetim) : ControllerBase
+{
+
+    [HttpGet("yonetim/hocalar"), Authorize(Roles = Kimlik.YoneticiRolu)]
+    public Task<IReadOnlyList<HocaDto>> Hocalar(CancellationToken ct) => yonetim.Hocalar(ct);
+
+    [HttpPost("yonetim/hocalar"), Authorize(Roles = Kimlik.YoneticiRolu)]
+    public async Task<ActionResult<HocaDto>> HocaEkle(HocaGirdisi girdi, CancellationToken ct) =>
+        StatusCode(StatusCodes.Status201Created, await yonetim.HocaEkle(girdi, ct));
+
+    [HttpPut("yonetim/hocalar/{id}"), Authorize(Roles = Kimlik.YoneticiRolu)]
+    public Task<HocaDto> HocaGuncelle(string id, HocaGuncelleGirdisi girdi, CancellationToken ct) => yonetim.HocaGuncelle(id, girdi, ct);
+
+    [HttpGet("yonetim/ogrenciler"), Authorize(Roles = Kimlik.YoneticiRolu)]
+    public Task<IReadOnlyList<OgrenciDto>> Ogrenciler(CancellationToken ct) => yonetim.Ogrenciler(ct);
+
+    [HttpPost("yonetim/danisman-atama"), Authorize(Roles = Kimlik.YoneticiRolu)]
+    public Task<AtamaSonucuDto> DanismanAta(DanismanAtamaGirdisi girdi, CancellationToken ct) => yonetim.DanismanAta(girdi, ct);
+
+    [HttpGet("yonetim/atama-gecmisi"), Authorize(Roles = Kimlik.YoneticiRolu)]
+    public Task<IReadOnlyList<AtamaKaydiDto>> AtamaGecmisi([FromQuery] string? ogrenciNo, CancellationToken ct) => yonetim.AtamaGecmisi(ogrenciNo, ct);
+
+    [HttpPut("yonetim/ogrenciler/{no}/statu"), Authorize(Roles = Kimlik.YoneticiRolu)]
+    public Task<OgrenciDto> StatuGuncelle(string no, StatuGirdisi girdi, CancellationToken ct) => yonetim.StatuGuncelle(no, girdi, ct);
+
+    [HttpPut("yonetim/ogrenciler/{no}/ek-danismanlar"), Authorize(Roles = Kimlik.YoneticiRolu)]
+    public Task<OgrenciDto> EkDanismanlar(string no, EkDanismanlarGirdisi girdi, CancellationToken ct) =>
+        yonetim.EkDanismanlarGuncelle(no, girdi.EkDanismanlar ?? [], ct);
+}
+
+[ApiController, Authorize]
+[Route("api/v1/bildirimler")]
+public sealed class BildirimlerController(BildirimServisi bildirimler) : ControllerBase
+{
+    [HttpGet]
+    public Task<IReadOnlyList<BildirimDto>> Listele(CancellationToken ct) => bildirimler.Listele(ct);
+
+    [HttpPost("okundu")]
+    public async Task<IActionResult> Oku(BildirimOkuGirdisi? girdi, CancellationToken ct)
+    {
+        await bildirimler.Oku(girdi?.Idler, ct);
+        return NoContent();
+    }
 }

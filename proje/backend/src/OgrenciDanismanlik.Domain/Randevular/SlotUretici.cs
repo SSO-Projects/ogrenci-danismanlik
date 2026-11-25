@@ -1,4 +1,5 @@
 using OgrenciDanismanlik.Domain.Kisiler;
+using OgrenciDanismanlik.Domain.Takvim;
 
 namespace OgrenciDanismanlik.Domain.Randevular;
 
@@ -7,6 +8,7 @@ public sealed record SlotGunu(DateOnly Tarih, IReadOnlyList<Slot> Slotlar);
 
 // Danışmanın haftalık ofis saatlerinden seçilebilir randevu slotları üretir.
 // Saatler KURUM saat diliminde yorumlanır (sunucu nerede çalışırsa çalışsın 10:00 = İstanbul 10:00).
+// Hafta sonu ve resmî tatillerde ofis saati yoktur.
 public static class SlotUretici
 {
     public static IReadOnlyList<SlotGunu> Uret(
@@ -19,12 +21,13 @@ public static class SlotUretici
 
         while (gunler.Count < gunSayisi)
         {
-            if (gun.DayOfWeek is not (DayOfWeek.Saturday or DayOfWeek.Sunday))
+            if (IsTakvimi.IsGunuMu(gun))
             {
                 var slotlar = new List<Slot>();
-                foreach (var aralik in saatler.Where(o => o.Gun == (int)gun.DayOfWeek).OrderBy(o => o.Bas))
+                foreach (var aralik in saatler.Where(o => o.Gun == (int)gun.DayOfWeek).OrderBy(o => o.BasSaat))
                 {
-                    for (var s = aralik.Bas; s.AddMinutes(sureDk) <= aralik.Bit && s.AddMinutes(sureDk) > s; s = s.AddMinutes(sureDk))
+                    var bit = aralik.BitSaat;
+                    for (var s = aralik.BasSaat; s.AddMinutes(sureDk) <= bit && s.AddMinutes(sureDk) > s; s = s.AddMinutes(sureDk))
                     {
                         var bas = YerelZaman(gun, s, saatDilimi);
                         if (bas > simdi) slotlar.Add(new Slot(bas, dolu.Contains(bas)));

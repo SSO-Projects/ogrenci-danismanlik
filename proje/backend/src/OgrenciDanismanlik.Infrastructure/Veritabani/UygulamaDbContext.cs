@@ -1,6 +1,12 @@
+using System.Text.Json;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.EntityFrameworkCore.ChangeTracking;
+using Microsoft.EntityFrameworkCore.Metadata.Builders;
 using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
+using OgrenciDanismanlik.Application.Ortak;
 using OgrenciDanismanlik.Application.Soyutlamalar;
+using OgrenciDanismanlik.Domain.Basvurular;
+using OgrenciDanismanlik.Domain.Danismanlik;
 using OgrenciDanismanlik.Domain.Katalog;
 using OgrenciDanismanlik.Domain.Kisiler;
 using OgrenciDanismanlik.Domain.Ortak;
@@ -15,10 +21,19 @@ public sealed class UygulamaDbContext(DbContextOptions<UygulamaDbContext> secene
     public DbSet<Sss> Sss => Set<Sss>();
     public DbSet<Duyuru> Duyurular => Set<Duyuru>();
     public DbSet<Ogrenci> Ogrenciler => Set<Ogrenci>();
-    public DbSet<Danisman> Danismanlar => Set<Danisman>();
+    public DbSet<Hoca> Hocalar => Set<Hoca>();
+    public DbSet<Yonetici> Yoneticiler => Set<Yonetici>();
     public DbSet<Talep> Talepler => Set<Talep>();
     public DbSet<TalepSayaci> TalepSayaclari => Set<TalepSayaci>();
     public DbSet<Randevu> Randevular => Set<Randevu>();
+    public DbSet<Basvuru> Basvurular => Set<Basvuru>();
+    public DbSet<Dosya> Dosyalar => Set<Dosya>();
+    public DbSet<DosyaIcerigi> DosyaIcerikleri => Set<DosyaIcerigi>();
+    public DbSet<Gorusme> Gorusmeler => Set<Gorusme>();
+    public DbSet<DanismanNotu> DanismanNotlari => Set<DanismanNotu>();
+    public DbSet<AtamaKaydi> AtamaKayitlari => Set<AtamaKaydi>();
+    public DbSet<Bildirim> Bildirimler => Set<Bildirim>();
+    public DbSet<Sayac> Sayaclar => Set<Sayac>();
 
     public void IzlemeyiTemizle() => ChangeTracker.Clear();
 
@@ -39,6 +54,12 @@ public sealed class UygulamaDbContext(DbContextOptions<UygulamaDbContext> secene
         k.Properties<GecmisTuru>().HaveConversion<string>().HaveMaxLength(16);
         k.Properties<DuyuruTuru>().HaveConversion<string>().HaveMaxLength(16);
         k.Properties<RandevuDurumu>().HaveConversion<string>().HaveMaxLength(16);
+        k.Properties<OgrenciStatusu>().HaveConversion<string>().HaveMaxLength(16);
+        k.Properties<DersKaydiDurumu>().HaveConversion<string>().HaveMaxLength(16);
+        k.Properties<BasvuruDurumu>().HaveConversion<string>().HaveMaxLength(16);
+        k.Properties<BasvuruKanali>().HaveConversion<string>().HaveMaxLength(16);
+        k.Properties<GorusmeKanali>().HaveConversion<string>().HaveMaxLength(16);
+        k.Properties<AtamaNedeni>().HaveConversion<string>().HaveMaxLength(32);
     }
 
     protected override void OnModelCreating(ModelBuilder m)
@@ -67,18 +88,18 @@ public sealed class UygulamaDbContext(DbContextOptions<UygulamaDbContext> secene
             b.HasKey(x => x.No);
             b.Property(x => x.Gano).HasPrecision(3, 2);
             b.HasIndex(x => x.DanismanId);
+            b.Property(x => x.EkDanismanlar).Json();
         });
 
-        m.Entity<Danisman>(b =>
+        m.Entity<Hoca>(b =>
         {
             b.HasKey(x => x.Id);
-            b.OwnsMany(x => x.OfisSaatleri, o =>
-            {
-                o.ToTable("OfisSaatleri");
-                o.Property<int>("Id").ValueGeneratedOnAdd();
-                o.HasKey("Id"); // tek sütunlu anahtar: SQLite'ta otomatik artar
-            });
+            b.HasIndex(x => x.Eposta).IsUnique();
+            b.Property(x => x.OfisSaatleri).Json();
+            b.Property(x => x.Vekalet).Json();
         });
+
+        m.Entity<Yonetici>(b => b.HasKey(x => x.Id));
 
         m.Entity<Talep>(b =>
         {
@@ -122,6 +143,12 @@ public sealed class UygulamaDbContext(DbContextOptions<UygulamaDbContext> secene
             b.Property(x => x.SonSira).IsConcurrencyToken();
         });
 
+        m.Entity<Sayac>(b =>
+        {
+            b.HasKey(x => x.Ad);
+            b.Property(x => x.SonSira).IsConcurrencyToken();
+        });
+
         m.Entity<Randevu>(b =>
         {
             b.HasKey(x => x.Id);
@@ -129,5 +156,61 @@ public sealed class UygulamaDbContext(DbContextOptions<UygulamaDbContext> secene
             // Bir danışmanın aynı saate iki onaylı randevusu olamaz (eşzamanlı başvuruda son güvence).
             b.HasIndex(x => new { x.DanismanId, x.Bas }).IsUnique().HasFilter("\"Durum\" = 'Onaylandi'");
         });
+
+        // Başvurunun parçaları (öğrenci özeti, değerler, ekler, onay adımları, geçmiş) başvuruyla
+        // birlikte okunup yazılır; ayrı sorgulanmazlar → JSON sütunları.
+        m.Entity<Basvuru>(b =>
+        {
+            b.HasKey(x => x.No);
+            b.Property(x => x.No).HasMaxLength(20);
+            b.HasIndex(x => x.OgrenciNo);
+            b.HasIndex(x => x.DanismanId);
+            b.HasIndex(x => x.Durum);
+            b.Property(x => x.Ogrenci).Json();
+            b.Property(x => x.Degerler).Json();
+            b.Property(x => x.Ekler).Json();
+            b.Property(x => x.Adimlar).Json();
+            b.Property(x => x.Gecmis).Json();
+        });
+
+        m.Entity<Dosya>(b => b.HasKey(x => x.Id));
+        m.Entity<DosyaIcerigi>(b => b.HasKey(x => x.DosyaId));
+
+        m.Entity<Gorusme>(b =>
+        {
+            b.HasKey(x => x.Id);
+            b.HasIndex(x => x.OgrenciNo);
+            b.Property(x => x.Yonlendirme).Json();
+        });
+
+        m.Entity<DanismanNotu>(b => b.HasKey(x => x.OgrenciNo));
+
+        m.Entity<AtamaKaydi>(b =>
+        {
+            b.HasKey(x => x.Id);
+            b.HasIndex(x => x.OgrenciNo);
+        });
+
+        m.Entity<Bildirim>(b =>
+        {
+            b.HasKey(x => x.Id);
+            b.HasIndex(x => x.Alici);
+        });
     }
+}
+
+// Değer nesnesi → JSON metin sütunu. Karşılaştırıcı JSON metni üzerinden çalışır: liste içindeki
+// bir öğe yerinde değişse de EF değişikliği görür; anlık görüntü derin kopyadır.
+internal static class JsonKolon
+{
+    public static PropertyBuilder<T> Json<T>(this PropertyBuilder<T> p)
+    {
+        var donusturucu = new ValueConverter<T, string>(v => Yaz(v), s => Oku<T>(s));
+        var karsilastirici = new ValueComparer<T>((a, b) => Yaz(a) == Yaz(b), v => Yaz(v).GetHashCode(StringComparison.Ordinal), v => Oku<T>(Yaz(v)));
+        p.HasConversion(donusturucu, karsilastirici);
+        return p;
+    }
+
+    private static string Yaz<T>(T v) => JsonSerializer.Serialize(v, JsonAyarlari.Secenekler);
+    private static T Oku<T>(string s) => JsonSerializer.Deserialize<T>(s, JsonAyarlari.Secenekler)!;
 }

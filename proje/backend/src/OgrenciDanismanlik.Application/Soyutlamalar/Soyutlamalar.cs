@@ -1,4 +1,6 @@
 using Microsoft.EntityFrameworkCore;
+using OgrenciDanismanlik.Domain.Basvurular;
+using OgrenciDanismanlik.Domain.Danismanlik;
 using OgrenciDanismanlik.Domain.Katalog;
 using OgrenciDanismanlik.Domain.Kisiler;
 using OgrenciDanismanlik.Domain.Ortak;
@@ -16,10 +18,19 @@ public interface IUygulamaVeritabani
     DbSet<Sss> Sss { get; }
     DbSet<Duyuru> Duyurular { get; }
     DbSet<Ogrenci> Ogrenciler { get; }
-    DbSet<Danisman> Danismanlar { get; }
+    DbSet<Hoca> Hocalar { get; }
+    DbSet<Yonetici> Yoneticiler { get; }
     DbSet<Talep> Talepler { get; }
     DbSet<TalepSayaci> TalepSayaclari { get; }
     DbSet<Randevu> Randevular { get; }
+    DbSet<Basvuru> Basvurular { get; }
+    DbSet<Dosya> Dosyalar { get; }
+    DbSet<DosyaIcerigi> DosyaIcerikleri { get; }
+    DbSet<Gorusme> Gorusmeler { get; }
+    DbSet<DanismanNotu> DanismanNotlari { get; }
+    DbSet<AtamaKaydi> AtamaKayitlari { get; }
+    DbSet<Bildirim> Bildirimler { get; }
+    DbSet<Sayac> Sayaclar { get; }
 
     Task<int> SaveChangesAsync(CancellationToken ct = default);
 
@@ -35,6 +46,15 @@ public interface IAktifKullanici
     string Ad { get; }
     string? OgrenciNo { get; }
     string? DanismanId { get; }
+    string? YoneticiId { get; }
+}
+
+// Kod ile birlikte dağıtılan sabit katalog: form tanımları ve akademik birimler
+// (frontend/src/data'dan `npm run katalog:aktar` ile aktarılır).
+public interface ISabitKatalog
+{
+    IReadOnlyList<FormTanimi> Formlar { get; }
+    IReadOnlyList<AkademikBirim> Birimler { get; }
 }
 
 public sealed class KurumAyarlari

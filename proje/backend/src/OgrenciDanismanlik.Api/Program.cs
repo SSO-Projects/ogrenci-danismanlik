@@ -1,8 +1,7 @@
-using System.Text.Json;
-using System.Text.Json.Serialization;
 using OgrenciDanismanlik.Api.Altyapi;
 using OgrenciDanismanlik.Api.Controllers;
 using OgrenciDanismanlik.Application;
+using OgrenciDanismanlik.Application.Ortak;
 using OgrenciDanismanlik.Application.Soyutlamalar;
 using OgrenciDanismanlik.Infrastructure;
 
@@ -14,13 +13,11 @@ s.AddUygulama(builder.Configuration);
 s.AddAltyapi(builder.Configuration);
 s.Configure<DemoAyarlari>(builder.Configuration.GetSection(DemoAyarlari.Bolum));
 
-// JSON: camelCase (varsayılan) + enum'lar kebab-case metin ("yanit-bekleniyor").
-// Null alanlar yazılmaz; frontend'deki isteğe bağlı (?) alanlarla uyumlu.
-s.AddControllers().AddJsonOptions(o =>
-{
-    o.JsonSerializerOptions.Converters.Add(new JsonStringEnumConverter(JsonNamingPolicy.KebabCaseLower));
-    o.JsonSerializerOptions.DefaultIgnoreCondition = JsonIgnoreCondition.WhenWritingNull;
-});
+// JSON: camelCase + enum'lar kebab-case metin ("yanit-bekleniyor"). Null alanlar yazılmaz;
+// frontend'deki isteğe bağlı (?) alanlarla uyumlu. JSON sütunları ve tohum aynı ayarı kullanır.
+// Null olamaz başvuru tipleri için örtük [Required] kapalı: eksik alanı servis Türkçe mesajla reddeder.
+s.AddControllers(o => o.SuppressImplicitRequiredAttributeForNonNullableReferenceTypes = true)
+    .AddJsonOptions(o => JsonAyarlari.Uygula(o.JsonSerializerOptions));
 
 // Hatalar: her yanıt RFC 9457 ProblemDetails
 s.AddProblemDetails();
