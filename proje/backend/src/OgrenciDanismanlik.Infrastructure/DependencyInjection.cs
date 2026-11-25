@@ -15,7 +15,9 @@ public static class DependencyInjection
         // Geliştirmede SQLite (kurulum gerektirmez, tek dosya). Üretimde SQL Server veya
         // PostgreSQL sağlayıcısına geçmek için yalnızca bu satır ve bağlantı dizesi değişir.
         s.AddDbContext<UygulamaDbContext>(o =>
-            o.UseSqlite(yapilandirma.GetConnectionString("Veritabani") ?? "Data Source=odm.db"));
+            o.UseSqlite(yapilandirma.GetConnectionString("Veritabani") ?? "Data Source=odm.db",
+                // Talebin geçmiş/mesaj/ek koleksiyonları ayrı sorgularla yüklenir (kartezyen patlama olmasın).
+                x => x.UseQuerySplittingBehavior(QuerySplittingBehavior.SplitQuery)));
         s.AddScoped<IUygulamaVeritabani>(sp => sp.GetRequiredService<UygulamaDbContext>());
         s.AddSingleton<ISabitKatalog, SabitKatalog>();
         return s;
