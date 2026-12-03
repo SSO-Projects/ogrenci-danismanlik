@@ -174,6 +174,31 @@ public class SurecTestleri : IDisposable
     }
 
     [Fact]
+    public async Task Bolum_baskani_bolumun_butun_ogrencilerini_ve_danismanlarini_gorur_baskasi_goremez()
+    {
+        // Merve'yi başka bölümden bir danışmana ver: başkanın danışanı değil ama bölümünün öğrencisi.
+        await Yonetici();
+        await Gonder("/api/v1/yonetim/danisman-atama", new { ogrenciNolar = new[] { Merve }, hocaId = "d5", aciklama = "Yük dengeleme" });
+        await Danisman("d3");
+        Assert.DoesNotContain((await Getir("/api/v1/danisman/ogrenciler")).EnumerateArray(), o => Str(o, "no") == Merve);
+        var liste = (await Getir("/api/v1/danisman/bolum-ogrencileri")).EnumerateArray().ToList();
+        Assert.All(liste, o => Assert.Equal("Makine Mühendisliği", Str(o, "bolum")));
+        var merve = liste.Single(o => Str(o, "no") == Merve);
+        Assert.Equal("d5", Str(merve, "danismanId"));
+        Assert.False(string.IsNullOrEmpty(Str(merve, "danismanAd")));
+        // Yalnız kimlik ve danışman: akademik durum ve iletişim bilgisi dönmez.
+        Assert.False(merve.TryGetProperty("gano", out _));
+        Assert.False(merve.TryGetProperty("eposta", out _));
+
+        await Danisman("d1");
+        Assert.Equal(HttpStatusCode.Forbidden, await Durum(_http.GetAsync("/api/v1/danisman/bolum-ogrencileri")));
+        await Yonetici();
+        Assert.Equal(HttpStatusCode.Forbidden, await Durum(_http.GetAsync("/api/v1/danisman/bolum-ogrencileri")));
+        await Ogrenci(Merve);
+        Assert.Equal(HttpStatusCode.Forbidden, await Durum(_http.GetAsync("/api/v1/danisman/bolum-ogrencileri")));
+    }
+
+    [Fact]
     public async Task Cap_programiyla_ilgili_dilekce_o_programin_danismanina_gider()
     {
         await Ogrenci(Zeynep);

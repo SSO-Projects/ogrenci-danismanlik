@@ -16,6 +16,7 @@ public static class DependencyInjection
         s.AddScoped<TalepServisi>();
         s.AddScoped<RandevuServisi>();
         s.AddScoped<OturumServisi>();
+        s.AddScoped<BursServisi>();
         s.AddScoped<DanismanServisi>();
         s.AddScoped<IstatistikServisi>();
         s.AddScoped<BasvuruServisi>();

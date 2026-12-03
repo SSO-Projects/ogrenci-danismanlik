@@ -1,0 +1,44 @@
+[
+  {
+    "id": "kyk-burs",
+    "kurum": "Gençlik ve Spor Bakanlığı (KYK)",
+    "ad": "KYK Bursu",
+    "karsiliksiz": true
+  },
+  {
+    "id": "kyk-kredi",
+    "kurum": "Gençlik ve Spor Bakanlığı (KYK)",
+    "ad": "KYK Öğrenim Kredisi",
+    "karsiliksiz": false
+  },
+  {
+    "id": "vgm",
+    "kurum": "Vakıflar Genel Müdürlüğü",
+    "ad": "Yükseköğrenim Bursu",
+    "karsiliksiz": true
+  },
+  {
+    "id": "tubitak-2205",
+    "kurum": "TÜBİTAK",
+    "ad": "2205 Lisans Burs Programı",
+    "karsiliksiz": true
+  },
+  {
+    "id": "su-kismi-zamanli",
+    "kurum": "Selçuk Üniversitesi (SKS)",
+    "ad": "Kısmi Zamanlı Öğrenci Çalışması",
+    "karsiliksiz": true
+  },
+  {
+    "id": "su-yemek",
+    "kurum": "Selçuk Üniversitesi (SKS)",
+    "ad": "Yemek Bursu",
+    "karsiliksiz": true
+  },
+  {
+    "id": "belediye",
+    "kurum": "Belediye",
+    "ad": "Belediye Eğitim Yardımı",
+    "karsiliksiz": true
+  }
+]

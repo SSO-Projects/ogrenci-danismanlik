@@ -12,8 +12,9 @@ import { adimlariKur, basvuruNoUret, kararUygula, sonTarihHesapla } from '@/doma
 import { PILOT_BIRIM_ID } from './akademikBirimler';
 import type {
   Basvuru, BasvuruEki, Danisman, Dosya, Duyuru, FormDegerleri, GecmisKaydi, Mesaj, Ogrenci, Oncelik, Randevu, Rol, Talep, TalepDurumu,
-  Gorusme, DersKaydiDurumu, DanismanNotu, Hoca, Yonetici, AtamaKaydi, Bildirim,
+  Gorusme, DersKaydiDurumu, DanismanNotu, Hoca, Yonetici, AtamaKaydi, Bildirim, BursKaydi, BursKriterleri, OgrenciProfili,
 } from '@/domain/tipler';
+import { STANDART_BURSLAR, VARSAYILAN_BURS_KRITERLERI } from './burs';
 
 // Yükleyen: öğrenci no ya da danışman kimliği. Dosyayı yalnızca yükleyen başvuruya ekleyebilir.
 export type MockDosya = Dosya & { yukleyen: string };
@@ -43,6 +44,10 @@ export interface MockDurum {
   aktifYoneticiId?: string;
   atamalar?: AtamaKaydi[];       // danışman atama geçmişi (denetim kaydı)
   bildirimler?: MockBildirim[];
+  // Öğrencinin beyan bilgileri ve bursları (öğrenci kaydından ayrı tutulur: oturum ve yönetim uçlarına sızmaz)
+  profiller?: Record<string, OgrenciProfili>;
+  burslar?: Record<string, BursKaydi[]>;
+  bursKriterleri?: BursKriterleri;
 }
 
 const saatOnce = (simdi: Date, s: number) => new Date(simdi.getTime() - s * 3600e3).toISOString();
@@ -228,6 +233,7 @@ export function ornekVeriUret(simdi = new Date()): MockDurum {
     // Kopya: atama öğrenci nesnesini değiştirir; modül sabitleri bozulmasın (demo sıfırlama ve testler).
     ogrenciler: structuredClone([...OGRENCILER, ...EK_OGRENCILER]), danisman: DANISMAN, rol: 'ogrenci', aktifOgrenciNo: '2023010245', gorusmeler: ornekGorusmeler(simdi), danismanNotlari: ornekDanismanNotlari(simdi),
     hocalar: ornekHocalar(simdi), yoneticiler: ornekYoneticiler(), atamalar: [], bildirimler: ornekBildirimler(simdi),
+    profiller: ornekProfiller(simdi), burslar: ornekBurslar(), bursKriterleri: ornekBursKriterleri(),
   };
 }
 
@@ -384,7 +390,39 @@ export function ornekBildirimler(simdi = new Date()): MockBildirim[] {
 export function ornekDanismanNotlari(simdi = new Date()): Record<string, DanismanNotu> {
   const g = (gun: number) => new Date(simdi.getTime() - gun * 86400e3).toISOString();
   return {
-    '2023010112': { metin: 'Yarı zamanlı çalışıyor, sabah derslerine yetişmekte zorlanıyor. Ders programını öğleden sonraya kaydırmak için yardım istedi.', guncelleme: g(30) },
-    '2023010270': { metin: 'Erasmus\'a gitmek istiyor (Almanya). Dil belgesi bekleniyor.', guncelleme: g(90) },
+    '2023010112': { metin: 'Yarı zamanlı çalışıyor, sabah derslerine yetişmekte zorlanıyor. Ders programını öğleden sonraya kaydırmak için yardım istedi.', guncelleme: g(30), yazan: DANISMAN.ad },
+    '2023010270': { metin: 'Erasmus\'a gitmek istiyor (Almanya). Dil belgesi bekleniyor.', guncelleme: g(90), yazan: DANISMAN.ad },
   };
 }
+
+// ---------- Öğrenci beyan bilgileri ve burslar (demo; kurgusal) ----------
+export function ornekProfiller(simdi = new Date()): Record<string, OgrenciProfili> {
+  const z = new Date(simdi.getTime() - 20 * 86400e3).toISOString();
+  const p = (x: OgrenciProfili, ozel = false): OgrenciProfili => ({ ...x, guncelleme: z, ...(ozel ? { rizaZamani: z } : {}) });
+  return {
+    '2023010245': p({ dogumYeri: 'Konya', aileIli: 'Konya', kanGrubu: 'A Rh+', sehitGaziYakini: false, engel: 'yok', haneGeliri: 42000, haneKisi: 4, okuyanKardes: 1, barinma: 'aile', aileDurumu: 'birlikte' }, true),
+    '2023010112': p({ dogumYeri: 'Ankara', aileIli: 'Ankara', kanGrubu: '0 Rh+', sehitGaziYakini: false, engel: 'yok', haneGeliri: 18000, haneKisi: 5, okuyanKardes: 2, barinma: 'ev', aileDurumu: 'ayri' }, true),
+    '2023010187': p({ dogumYeri: 'İzmir', aileIli: 'Ankara', kanGrubu: 'AB Rh+', sehitGaziYakini: true, engel: 'yok', haneGeliri: 30000, haneKisi: 3, okuyanKardes: 0, barinma: 'kyk-yurdu', aileDurumu: 'biri-vefat' }, true),
+    '2023010203': p({ dogumYeri: 'Karaman', aileIli: 'Karaman', kanGrubu: 'B Rh+', sehitGaziYakini: false, engel: 'resmi', haneGeliri: 22000, haneKisi: 4, okuyanKardes: 1, barinma: 'kyk-yurdu', aileDurumu: 'birlikte' }, true),
+    '2023010221': p({ dogumYeri: 'Ankara', aileIli: 'Konya', haneGeliri: 55000, haneKisi: 4, okuyanKardes: 1, barinma: 'aile', aileDurumu: 'birlikte' }),
+    '2023010256': p({ dogumYeri: 'Şanlıurfa', aileIli: 'Şanlıurfa', kanGrubu: 'A Rh-', sehitGaziYakini: false, engel: 'beyan', haneGeliri: 20000, haneKisi: 7, okuyanKardes: 3, barinma: 'ozel-yurt', aileDurumu: 'birlikte' }, true),
+    '2023010270': p({ dogumYeri: 'Antalya', aileIli: 'Antalya', kanGrubu: 'AB Rh+', sehitGaziYakini: false, engel: 'yok', haneGeliri: 90000, haneKisi: 3, okuyanKardes: 0, barinma: 'ev', aileDurumu: 'birlikte' }, true),
+    '2023010305': p({ dogumYeri: 'Aksaray', aileIli: 'Aksaray', kanGrubu: '0 Rh-', sehitGaziYakini: true, engel: 'yok', haneGeliri: 16000, haneKisi: 6, okuyanKardes: 2, barinma: 'kyk-yurdu', aileDurumu: 'biri-vefat' }, true),
+  };
+}
+
+export function ornekBurslar(): Record<string, BursKaydi[]> {
+  const s = (no: string, i: number, id: string, aylikTutar: number): BursKaydi => {
+    const b = STANDART_BURSLAR.find((x) => x.id === id)!;
+    return { id: `BR-${no}-${i}`, standartId: b.id, kurum: b.kurum, ad: b.ad, karsiliksiz: b.karsiliksiz, aylikTutar };
+  };
+  return {
+    '2023010112': [s('2023010112', 1, 'kyk-kredi', 3000)],
+    '2023010187': [s('2023010187', 1, 'kyk-burs', 3000), s('2023010187', 2, 'tubitak-2205', 4500)],
+    '2023010203': [s('2023010203', 1, 'kyk-burs', 3000)],
+    '2023010256': [s('2023010256', 1, 'kyk-kredi', 3000), { id: 'BR-2023010256-2', kurum: 'Şanlıurfa Eğitim Vakfı', ad: 'Başarı Bursu', karsiliksiz: true, aylikTutar: 2000 }],
+    '2023010305': [s('2023010305', 1, 'kyk-burs', 3000), s('2023010305', 2, 'vgm', 2500), s('2023010305', 3, 'su-yemek', 0)],
+  };
+}
+
+export const ornekBursKriterleri = (): BursKriterleri => ({ kriterler: structuredClone(VARSAYILAN_BURS_KRITERLERI) });

@@ -216,7 +216,7 @@ export function DanismanNotuKarti({ ogrenci }: { ogrenci: DanisanOgrenci }) {
   const gonder = (e: FormEvent) => {
     e.preventDefault();
     kaydet.mutate(metin, {
-      onSuccess: (n) => { toast(n ? 'Not kaydedildi' : 'Not silindi'); setDuzenle(false); },
+      onSuccess: (n) => { toast(n?.metin ? 'Not kaydedildi' : 'Not silindi'); setDuzenle(false); },
       onError: (err) => toast(hataMesaji(err), 'hata'),
     });
   };
@@ -224,8 +224,8 @@ export function DanismanNotuKarti({ ogrenci }: { ogrenci: DanisanOgrenci }) {
     <section className="kart danisman-notu" aria-labelledby="dnot-baslik">
       <div className="danisman-notu__bas">
         <h3 id="dnot-baslik"><Ikon ad="dosya" /> Notlarım</h3>
-        <span className="soluk-metin"><Ikon ad="kilit" /> Yalnızca sen görürsün</span>
-        {!duzenle && mevcut ? <button type="button" className="btn btn--cizgi btn--sm" onClick={ac}>Düzenle</button> : null}
+        <span className="soluk-metin"><Ikon ad="kilit" /> Öğrenci görmez; danışman değişirse yeni danışmana geçer</span>
+        {!duzenle && mevcut?.metin ? <button type="button" className="btn btn--cizgi btn--sm" onClick={ac}>Düzenle</button> : null}
       </div>
       {duzenle ? (
         <form onSubmit={gonder}>
@@ -238,14 +238,25 @@ export function DanismanNotuKarti({ ogrenci }: { ogrenci: DanisanOgrenci }) {
             <button type="submit" className="btn btn--mavi btn--sm" disabled={kaydet.isPending}>Kaydet</button>
           </div>
         </form>
-      ) : mevcut ? (
+      ) : mevcut?.metin ? (
         <>
           <p className="danisman-notu__metin">{mevcut.metin}</p>
-          <small className="soluk-metin">Son güncelleme {gorece(mevcut.guncelleme)}</small>
+          <small className="soluk-metin">{mevcut.yazan ? `${mevcut.yazan} · ` : ''}son güncelleme {gorece(mevcut.guncelleme)}</small>
         </>
       ) : (
         <button type="button" className="danisman-notu__bos" onClick={ac}><Ikon ad="arti" /> Bu öğrenci için not ekle</button>
       )}
+      {mevcut?.oncekiler?.length ? (
+        <div className="danisman-notu__oncekiler">
+          <h4>Önceki danışmanların notları</h4>
+          {mevcut.oncekiler.map((n, i) => (
+            <blockquote key={i}>
+              <p className="danisman-notu__metin">{n.metin}</p>
+              <small className="soluk-metin">{n.yazan} · {gorece(n.guncelleme)}</small>
+            </blockquote>
+          ))}
+        </div>
+      ) : null}
     </section>
   );
 }

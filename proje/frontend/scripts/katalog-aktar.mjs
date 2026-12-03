@@ -6,6 +6,7 @@
 // Üretilen dosyalar (backend/src/...):
 //   Infrastructure/Tohum/kategoriler.json, sss.json  → ilk kurulum katalog tohumu
 //   Infrastructure/Tohum/formlar.json, birimler.json → form tanımları ve akademik birimler
+//   Infrastructure/Tohum/standart-burslar.json, burs-kriterleri.json, iller.json → burs kataloğu, başlangıç kriterleri, il listesi
 //   Infrastructure/Tohum/demo.json                    → demo verisi (yalnızca Demo:Etkin=true)
 //   Domain/Takvim/tatiller.json                       → resmî tatiller (SLA, son gün, randevu)
 //
@@ -29,6 +30,8 @@ try {
   const { AKADEMIK_BIRIMLER } = await yukle('/src/data/akademikBirimler.ts');
   const { TATILLER } = await yukle('/src/domain/takvim.ts');
   const veri = await yukle('/src/data/ornekVeri.ts');
+  const { STANDART_BURSLAR, VARSAYILAN_BURS_KRITERLERI } = await yukle('/src/data/burs.ts');
+  const { IL_SECENEKLERI } = await yukle('/src/data/iller.ts');
 
   console.log('Aktarılıyor →', kok.pathname);
   const T = 'OgrenciDanismanlik.Infrastructure/Tohum/';
@@ -37,6 +40,9 @@ try {
   yaz(`${T}formlar.json`, FORMLAR);
   yaz(`${T}birimler.json`, AKADEMIK_BIRIMLER);
   yaz('OgrenciDanismanlik.Domain/Takvim/tatiller.json', TATILLER);
+  yaz(`${T}standart-burslar.json`, STANDART_BURSLAR);
+  yaz(`${T}burs-kriterleri.json`, VARSAYILAN_BURS_KRITERLERI);
+  yaz(`${T}iller.json`, IL_SECENEKLERI);
 
   const simdi = new Date();
   const d = veri.ornekVeriUret(simdi);
@@ -48,6 +54,7 @@ try {
     talepler: d.talepler, randevular: d.randevular, duyurular: d.duyurular,
     basvurular: d.basvurular, dosyalar: d.dosyalar, dosyaIcerikleri,
     gorusmeler: d.gorusmeler, danismanNotlari: d.danismanNotlari, bildirimler: d.bildirimler,
+    profiller: d.profiller, burslar: d.burslar,
   });
 } finally {
   await vite.close();

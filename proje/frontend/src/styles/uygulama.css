@@ -6,7 +6,8 @@
   background: var(--nav) var(--desen); color: #fff; padding: clamp(28px, 5vw, 64px); display: flex; flex-direction: column; justify-content: space-between; gap: 32px;
   border-right: 4px solid var(--sari); position: sticky; top: 0; height: 100vh;
 }
-.giris__logo { height: 64px; width: auto; }
+/* Sütun flex'te genişliği otomatik olan resim satır boyunca gerilir; kendi oranında kalsın. */
+.giris__logo { height: 64px; width: auto; align-self: flex-start; flex: none; object-fit: contain; }
 .giris__etiket { display: block; font-size: var(--fs-xs); font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--sari); margin-bottom: 14px; }
 .giris__tanitim h1 { color: #fff; font-size: clamp(1.875rem, 1.3rem + 2vw, 2.75rem); line-height: 1.12; margin: 0 0 28px; max-width: 16ch; }
 .giris__maddeler { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 16px; max-width: 46ch; }
@@ -393,3 +394,27 @@ html .uygulama .profil-danisman .btn--cizgi { background: transparent; color: #f
   .kuyruk li.kuyruk__secilebilir { padding-left: 14px; }
   .kuyruk li.kuyruk__secilebilir .kuyruk__oge { padding-left: 10px; }
 }
+
+/* ---------- Öğrenci bilgileri, burslar, burs kriterleri ---------- */
+.bilgilerim, .burs-kriterleri { display: flex; flex-direction: column; gap: 20px; }
+.burs-satiri { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 12px; align-items: end; padding-bottom: 14px; border-bottom: 1px solid var(--cizgi); }
+.burs-satiri .alan { margin-bottom: 0; }
+.burs-satiri__sil { justify-self: start; margin-bottom: 4px; }
+.burs-alt { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+.burs-dokum { margin-top: 14px; font-size: var(--fs-sm); }
+.burs-dokum summary { cursor: pointer; font-weight: 600; color: var(--mavi); }
+.burs-dokum ul { list-style: none; margin: 10px 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+.burs-dokum li { display: flex; justify-content: space-between; gap: 12px; }
+.burs-dokum li small { color: var(--metin-ince); }
+.burs-dokum li b { font-variant-numeric: tabular-nums; white-space: nowrap; }
+.ozellik-suzgeci { align-items: flex-end; }
+.ozellik-suzgeci label { display: flex; flex-direction: column; gap: 4px; font-size: var(--fs-xs); font-weight: 600; color: var(--metin-soluk); }
+.ozellik-suzgeci .girdi { flex: none; min-width: 0; width: 110px; }
+.ozellik-suzgeci__ozet { font-size: var(--fs-sm); font-weight: 700; color: var(--metin); padding-bottom: 8px; margin-left: auto; }
+.kademe-tablo .girdi, .kademe-tablo .secim { min-height: 36px; padding: 5px 8px; font-size: var(--fs-sm); }
+.kademe-tablo__puan { width: 84px; }
+.burs-kriterleri__aktif { align-self: center; }
+.burs-kriterleri__kaydet { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; padding: 14px 18px; position: sticky; bottom: 12px; }
+.danisman-notu__oncekiler { margin-top: 10px; padding-top: 10px; border-top: 1px dashed var(--cizgi); display: flex; flex-direction: column; gap: 8px; }
+.danisman-notu__oncekiler h4 { margin: 0; font-size: var(--fs-xs); color: var(--metin-ince); text-transform: none; }
+.danisman-notu__oncekiler blockquote { margin: 0; padding-left: 10px; border-left: 2px solid var(--cizgi); }

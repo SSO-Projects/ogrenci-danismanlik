@@ -6,6 +6,7 @@ using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
 using OgrenciDanismanlik.Application.Ortak;
 using OgrenciDanismanlik.Application.Soyutlamalar;
 using OgrenciDanismanlik.Domain.Basvurular;
+using OgrenciDanismanlik.Domain.Burslar;
 using OgrenciDanismanlik.Domain.Danismanlik;
 using OgrenciDanismanlik.Domain.Katalog;
 using OgrenciDanismanlik.Domain.Kisiler;
@@ -34,6 +35,7 @@ public sealed class UygulamaDbContext(DbContextOptions<UygulamaDbContext> secene
     public DbSet<AtamaKaydi> AtamaKayitlari => Set<AtamaKaydi>();
     public DbSet<Bildirim> Bildirimler => Set<Bildirim>();
     public DbSet<Sayac> Sayaclar => Set<Sayac>();
+    public DbSet<BursKriterSeti> BursKriterSetleri => Set<BursKriterSeti>();
 
     public void IzlemeyiTemizle() => ChangeTracker.Clear();
 
@@ -89,6 +91,8 @@ public sealed class UygulamaDbContext(DbContextOptions<UygulamaDbContext> secene
             b.Property(x => x.Gano).HasPrecision(3, 2);
             b.HasIndex(x => x.DanismanId);
             b.Property(x => x.EkDanismanlar).Json();
+            b.Property(x => x.Profil).Json();
+            b.Property(x => x.Burslar).Json();
         });
 
         m.Entity<Hoca>(b =>
@@ -183,7 +187,18 @@ public sealed class UygulamaDbContext(DbContextOptions<UygulamaDbContext> secene
             b.Property(x => x.Yonlendirme).Json();
         });
 
-        m.Entity<DanismanNotu>(b => b.HasKey(x => x.OgrenciNo));
+        m.Entity<DanismanNotu>(b =>
+        {
+            b.HasKey(x => x.OgrenciNo);
+            b.Property(x => x.Oncekiler).Json();
+        });
+
+        m.Entity<BursKriterSeti>(b =>
+        {
+            b.HasKey(x => x.Id);
+            b.Property(x => x.Id).HasMaxLength(16);
+            b.Property(x => x.Kriterler).Json();
+        });
 
         m.Entity<AtamaKaydi>(b =>
         {

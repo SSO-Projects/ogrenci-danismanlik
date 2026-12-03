@@ -32,7 +32,13 @@ public sealed class DanismanNotu
     public string OgrenciNo { get; set; } = "";
     public string Metin { get; set; } = "";
     public DateTimeOffset Guncelleme { get; set; }
+    // Notu son kaydeden danışman. Danışman değişince not yeni danışmana geçer; yeni danışman
+    // notu değiştirirse önceki danışmanın metni adıyla Oncekiler'de saklanır (silinmez).
+    public string? Yazan { get; set; }
+    public List<EskiNot> Oncekiler { get; set; } = [];
 }
+
+public sealed record EskiNot(string Metin, DateTimeOffset Guncelleme, string Yazan);
 
 // Danışman atama geçmişi (denetim kaydı). Silinmez, düzenlenmez.
 public sealed class AtamaKaydi

@@ -72,6 +72,29 @@ test('başka danışmanın onayladığı dilekçe bölüm başkanının "Bölüm
   expect(await screen.findByRole('heading', { name: 'Bölüm onayları' })).toBeInTheDocument();
 });
 
+test('bölüm başkanı bölümünün bütün öğrencilerini ve danışmanlarını görür; başkası göremez', async () => {
+  // Merve'yi başka bölümden bir danışmana ver: başkanın danışanı değil ama bölümünün öğrencisi.
+  mockOturumAc('yonetici');
+  await mockApi.danismanAta({ ogrenciNolar: [MERVE], hocaId: 'd5', aciklama: 'Yük dengeleme' });
+  await danismanOl('d3');
+  expect((await mockApi.danismanOgrencileri()).some((o) => o.no === MERVE)).toBe(false);
+  const liste = await mockApi.bolumOgrencileri();
+  expect(liste.every((o) => o.bolum === 'Makine Mühendisliği')).toBe(true);
+  const merve = liste.find((o) => o.no === MERVE);
+  expect(merve?.danismanId).toBe('d5');
+  expect(merve?.danismanAd).toBeTruthy();
+  // Yalnız kimlik ve danışman: akademik durum ve iletişim bilgisi dönmez.
+  expect(merve).not.toHaveProperty('gano');
+  expect(merve).not.toHaveProperty('eposta');
+
+  await danismanOl('d1');
+  await expect(mockApi.bolumOgrencileri()).rejects.toMatchObject({ durum: 403 });
+  mockOturumAc('yonetici');
+  await expect(mockApi.bolumOgrencileri()).rejects.toMatchObject({ durum: 403 });
+  mockOturumAc('ogrenci', MERVE);
+  await expect(mockApi.bolumOgrencileri()).rejects.toMatchObject({ durum: 403 });
+});
+
 test('ÇAP programıyla ilgili dilekçe o programın danışmanına gider', async () => {
   mockOturumAc('ogrenci', ZEYNEP);
   await expect(mockApi.basvuruOlustur(cakisanDers({ program: 'Makine Mühendisliği' }))).rejects.toMatchObject({ durum: 400 });

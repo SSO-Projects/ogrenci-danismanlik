@@ -38,6 +38,7 @@ function useMenu(oturum: Oturum): MenuOgesi[] {
       { yol: '/danisman-atama', ad: 'Danışman ataması', ikon: 'yonlendir' },
       { yol: '/danisman-degisikligi', ad: 'Değişiklik talepleri', ikon: 'donus', sayi: bekleyen, vurgu: bekleyen > 0 },
       { yol: '/birimler', ad: 'Akademik birimler', ikon: 'katman' },
+      { yol: '/burs-kriterleri', ad: 'Burs kriterleri', ikon: 'cuzdan' },
     ];
   }
   if (ogrenci) {
@@ -49,6 +50,7 @@ function useMenu(oturum: Oturum): MenuOgesi[] {
       { yol: '/yeni', ad: 'Yeni işlem', ikon: 'arti' },
       { yol: '/randevu', ad: 'Randevular', ikon: 'takvim' },
       { yol: '/profil', ad: 'Profilim', ikon: 'kisi' },
+      { yol: '/bilgilerim', ad: 'Bilgilerim ve burslarım', ikon: 'cuzdan' },
       { yol: '/rehber', ad: 'Rehber ve SSS', ikon: 'kitap' },
     ];
   }
@@ -58,7 +60,10 @@ function useMenu(oturum: Oturum): MenuOgesi[] {
   return [
     { yol: '/', ad: 'İş kuyruğu', ikon: 'gelen', sayi: onay + yanit, vurgu: onay + yanit > 0 },
     { yol: '/ogrencilerim', ad: 'Öğrencilerim', ikon: 'kisiler' },
-    ...(oturum.gorevler?.bolumBaskani ? [{ yol: '/bolum-onaylari', ad: 'Bölüm onayları', ikon: 'onay', sayi: bolumde, vurgu: bolumde > 0 }] : []),
+    ...(oturum.gorevler?.bolumBaskani ? [
+      { yol: '/bolum-onaylari', ad: 'Bölüm onayları', ikon: 'onay', sayi: bolumde, vurgu: bolumde > 0 },
+      { yol: '/bolum-ogrencileri', ad: 'Bölüm öğrencileri', ikon: 'kisiler' },
+    ] : []),
     { yol: '/randevularim', ad: 'Randevular', ikon: 'takvim' },
     { yol: '/arsiv', ad: 'Başvuru arşivi', ikon: 'katman' },
     { yol: '/rehber', ad: 'Rehber ve SSS', ikon: 'kitap' },

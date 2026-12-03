@@ -17,6 +17,7 @@ import { GORUSME_TURLERI } from '@/domain/randevu';
 import type { Basvuru, Danisman, DanisanOgrenci, FormTanimi, Gorusme, Kategori, Ogrenci, Randevu, Talep } from '@/domain/tipler';
 import { DERS_KAYDI, MEZUNIYET_AKTS, mezuniyetDurumu } from '@/domain/danisman';
 import { DanismanNotuKarti, GorusmeGecmisi, GorusmePenceresi } from '@/components/Gorusmeler';
+import { BeyanBilgileri } from '@/components/BeyanBilgileri';
 import {
   useBasvurular, useDanismanOgrencileri, useFormlar, useGorusmeler, useKategoriler, useOturum, useRandevular, useTalepler,
 } from '@/hooks/sorgular';
@@ -402,6 +403,13 @@ function Bilgiler({ veri, ben }: { veri: ProfilVerisi; ben: boolean }) {
           )}
         </div>
       </div>
+      {!ben && veri.danisan && veri.danisan.iliski !== 'vekil' ? <BeyanBilgileri ogrenci={veri.danisan} /> : null}
+      {ben ? (
+        <div className="kart">
+          <div className="kart__bas"><h3>Kişisel bilgiler ve burslar</h3><Link className="btn btn--cizgi btn--sm" to="/bilgilerim"><Ikon ad="yenile" /> Görüntüle ve güncelle</Link></div>
+          <div className="kart__govde"><p className="soluk-metin">Doğum yeri, ailenin yaşadığı il, hane geliri ve aldığın burslar gibi kendi beyan ettiğin bilgiler. Yalnızca danışmanın görür.</p></div>
+        </div>
+      ) : null}
     </div>
   );
 }

@@ -37,6 +37,17 @@ public enum YonlendirmeDurumu { Bekliyor, Sonuclandi }
 
 public enum AtamaNedeni { Yonetici, DanismanDegisikligi }
 
+// ---------- Öğrenci beyan bilgileri ve burs kriterleri ----------
+// Resmi: sağlık kurulu raporu var. Beyan: raporu yok, kendi beyanı.
+public enum EngelDurumu { Yok, Resmi, Beyan }
+
+public enum BarinmaDurumu { Aile, KykYurdu, OzelYurt, Ev, Diger }
+
+public enum AileDurumu { Birlikte, Ayri, BiriVefat, IkisiVefat }
+
+// Burs kriterinin baktığı bilgi. Barinma, AileDurumu, SehitGaziYakini ve Engel seçmeli, diğerleri sayısaldır.
+public enum BursAlani { KisiBasiGelir, Gano, OkuyanKardes, Barinma, AileDurumu, SehitGaziYakini, Engel, MevcutBurs }
+
 public enum BirimTuru { Fakulte, Enstitu, Yuksekokul, Myo, Konservatuvar }
 
 // ---------- Dijital başvurular ----------

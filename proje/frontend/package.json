@@ -13,6 +13,7 @@
     "preview": "vite preview",
     "test": "vitest run",
     "typecheck": "tsc --noEmit",
+    "build:demo": "tsc --noEmit && vite build --mode demo --outDir dist-demo --emptyOutDir",
     "build:backend": "tsc --noEmit && vite build --outDir ../backend/src/OgrenciDanismanlik.Api/wwwroot --emptyOutDir",
     "katalog:aktar": "node scripts/katalog-aktar.mjs",
     "formlar:esle": "node scripts/kaynak-formlar.mjs"

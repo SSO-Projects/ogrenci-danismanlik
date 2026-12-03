@@ -1,0 +1,5 @@
+# Canlı demo (mock verili, backend'siz): Cloudflare Pages projesi.
+# Yayın: proje/yayin/yayin.sh
+name = "ogrenci-danismanlik-demo"
+pages_build_output_dir = "../frontend/dist-demo"
+compatibility_date = "2026-10-01"

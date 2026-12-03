@@ -10,3 +10,11 @@ arastirma/ham-veri/cj.txt
 # tarama betiklerinin kurduğu Python kitaplıkları
 arastirma/ham-veri/arsiv/pylib/
 __pycache__/
+
+# canlı demo derlemesi ve wrangler önbelleği
+proje/frontend/dist-demo/
+.wrangler/
+.dev.vars
+
+# eski veritabanı yedekleri
+*.db.eski-*

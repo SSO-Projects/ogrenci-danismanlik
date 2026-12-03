@@ -86,9 +86,64 @@ export interface DanisanOgrenci extends Ogrenci {
   kayitliAkts: number;      // bu dönem kayıtlı AKTS (OBİS)
   takipBekleyen: number;    // tamamlanmamış görüşme takibi ve sonuçlanmamış yönlendirme sayısı
   danismanNotu?: DanismanNotu; // danışmanın öğrenci hakkındaki kalıcı notu (yalnızca danışman görür)
+  // Öğrencinin kendi beyanı; asıl ve program danışmanı görür, vekil görmez.
+  profil?: OgrenciProfili;
+  burslar?: BursKaydi[];
+  bursPuani?: BursPuani; // güncel kriterlerle sunucuda hesaplanır
 }
 
-export interface DanismanNotu { metin: string; guncelleme: string }
+// yazan: notu son kaydeden danışman. Danışman değişince not yeni danışmana geçer; yeni danışman
+// notu değiştirirse önceki danışmanın yazdığı metin `oncekiler`de adıyla saklanır (silinmez).
+export interface DanismanNotu { metin: string; guncelleme: string; yazan?: string; oncekiler?: EskiNot[] }
+export interface EskiNot { metin: string; guncelleme: string; yazan: string }
+
+// ---------- Öğrenci bilgileri (beyan) ve burslar ----------
+// Bu alanlar OBİS'ten gelmez; öğrenci kendisi yazar. Kan grubu, engel durumu ve şehit/gazi
+// yakınlığı özel nitelikli veridir: yalnızca öğrencinin açık rızasıyla kaydedilir.
+export type KanGrubu = 'A Rh+' | 'A Rh-' | 'B Rh+' | 'B Rh-' | 'AB Rh+' | 'AB Rh-' | '0 Rh+' | '0 Rh-';
+// resmi: sağlık kurulu raporu var. beyan: raporu yok, kendi beyanı.
+export type EngelDurumu = 'yok' | 'resmi' | 'beyan';
+export type BarinmaDurumu = 'aile' | 'kyk-yurdu' | 'ozel-yurt' | 'ev' | 'diger';
+export type AileDurumu = 'birlikte' | 'ayri' | 'biri-vefat' | 'ikisi-vefat';
+
+export interface OgrenciProfili {
+  dogumYeri?: string; // il
+  aileIli?: string;   // ailenin yaşadığı il
+  kanGrubu?: KanGrubu;
+  sehitGaziYakini?: boolean;
+  engel?: EngelDurumu;
+  haneGeliri?: number;   // aylık toplam hane geliri (TL)
+  haneKisi?: number;     // hanede yaşayan kişi sayısı
+  okuyanKardes?: number; // öğrenim gören kardeş sayısı
+  barinma?: BarinmaDurumu;
+  aileDurumu?: AileDurumu;
+  rizaZamani?: string;   // özel nitelikli alanlar için açık rızanın verildiği an
+  guncelleme?: string;
+}
+// riza: özel nitelikli alanlardan biri doluysa zorunlu.
+export type ProfilGirdisi = Omit<OgrenciProfili, 'rizaZamani' | 'guncelleme'> & { riza?: boolean };
+
+// Standart burslar katalogdan seçilir (KYK bursu, öğrenim kredisi…); diğerlerini öğrenci yazar.
+export interface StandartBurs { id: string; kurum: string; ad: string; karsiliksiz: boolean }
+export interface BursKaydi {
+  id: string;
+  standartId?: string; // katalogdaki burs; yoksa öğrencinin eklediği
+  kurum: string;
+  ad: string;
+  karsiliksiz: boolean; // false: geri ödemeli (kredi)
+  aylikTutar: number;   // TL
+}
+export interface BursGirdisi { standartId?: string; kurum?: string; ad?: string; karsiliksiz?: boolean; aylikTutar: number }
+export interface OgrenciBilgileri { profil: OgrenciProfili; burslar: BursKaydi[] }
+
+// Burs değerlendirme kriterleri. Süper yönetici değiştirir; puan her okumada güncel kriterlerle
+// hesaplanır. Sayısal alanlarda kademe aralıkla (enAz ≤ değer ≤ enCok), seçmeli alanlarda `deger` ile eşleşir.
+export type BursAlani = 'kisi-basi-gelir' | 'gano' | 'okuyan-kardes' | 'barinma' | 'aile-durumu' | 'sehit-gazi-yakini' | 'engel' | 'mevcut-burs';
+export interface BursKademesi { etiket: string; puan: number; enAz?: number; enCok?: number; deger?: string }
+export interface BursKriteri { id: string; ad: string; alan: BursAlani; aktif: boolean; kademeler: BursKademesi[] }
+export interface BursKriterleri { kriterler: BursKriteri[]; guncelleme?: string; guncelleyen?: string }
+// puan: 0-100 (toplam / tavan). eksik: bilgisi girilmediği için puanlanamayan kriter adları.
+export interface BursPuani { puan: number; toplam: number; tavan: number; eksik: string[]; kalemler: { kriterId: string; ad: string; etiket?: string; puan: number; enCok: number }[] }
 
 // Danışmanın tuttuğu görüşme kaydı. Yalnızca danışman görür; öğrenciye gösterilmez.
 export type GorusmeKanali = 'yuz-yuze' | 'cevrimici' | 'telefon' | 'eposta';
@@ -226,6 +281,19 @@ export interface GirisSecenekleri {
   ogrenciler: { no: string; ad: string; bolum: string; sinif: number }[];
   danismanlar: { id: string; ad: string; bolum: string; danisanSayisi: number; bolumBaskani?: boolean }[];
   yoneticiler: { id: string; ad: string; gorev: string }[];
+}
+
+// Bölüm başkanının gördüğü bölüm öğrencisi: yalnız kimlik, sınıf, statü ve danışmanı.
+// Akademik durum, talep, başvuru ve not bu listede yoktur (yetki ≠ kişisel veriye genel erişim).
+export interface BolumOgrencisi {
+  no: string;
+  ad: string;
+  bolum: string;
+  sinif: number;
+  statu?: OgrenciStatusu;
+  danismanId?: string; // danışman atanmamışsa yok
+  danismanAd?: string;
+  vekilAd?: string; // danışmanı izindeyse bugünkü vekili
 }
 
 // Danışman oturumunun ek görevleri.
@@ -563,11 +631,19 @@ export interface DanismanlikApi {
   randevuListele(secenek?: { kapsam?: 'benim' | 'danisman' }): Promise<Randevu[]>;
   randevuIptal(id: string): Promise<Randevu>;
   danismanOgrencileri(): Promise<DanisanOgrenci[]>;
+  bolumOgrencileri(): Promise<BolumOgrencisi[]>;
   danismanNotuKaydet(ogrenciNo: string, metin: string): Promise<DanismanNotu | null>; // boş metin notu siler
   gorusmeListele(filtre?: { ogrenciNo?: string }): Promise<Gorusme[]>;
   gorusmeEkle(girdi: GorusmeGirdisi): Promise<Gorusme>;
   gorusmeGuncelle(id: string, girdi: GorusmeGuncelleGirdisi): Promise<Gorusme>;
   istatistikler(): Promise<Istatistikler>;
+  // Öğrencinin kendi beyan bilgileri ve bursları (yalnızca öğrenci)
+  bilgilerim(): Promise<OgrenciBilgileri>;
+  profilKaydet(girdi: ProfilGirdisi): Promise<OgrenciBilgileri>;
+  burslarKaydet(burslar: BursGirdisi[]): Promise<OgrenciBilgileri>;
+  // Burs kriterleri: herkes okur, yalnızca süper yönetici değiştirir
+  bursKriterleri(): Promise<BursKriterleri>;
+  bursKriterleriKaydet(kriterler: BursKriteri[]): Promise<BursKriterleri>;
   formlar(): Promise<FormTanimi[]>;
   basvuruListele(filtre?: BasvuruFiltresi): Promise<Basvuru[]>;
   basvuruGetir(no: string): Promise<Basvuru>;

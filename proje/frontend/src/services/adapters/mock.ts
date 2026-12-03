@@ -8,8 +8,8 @@ import { KATEGORILER } from '@/data/kategoriler';
 import { SSS } from '@/data/sss';
 import { FORMLAR } from '@/data/formlar';
 import {
-  DEMO_DOSYA_ON_EKI, DERS_KAYDI_TOHUM, EK_OGRENCILER, ornekDanismanNotlari, ornekGecmisRandevular, ornekGorusmeler, ornekHocalar, ornekPdf,
-  ornekVeriUret, ornekYoneticiler, type MockBildirim, type MockDosya, type MockDurum, type MockHoca,
+  DEMO_DOSYA_ON_EKI, DERS_KAYDI_TOHUM, EK_OGRENCILER, ornekBursKriterleri, ornekBurslar, ornekDanismanNotlari, ornekGecmisRandevular, ornekGorusmeler, ornekHocalar, ornekPdf,
+  ornekProfiller, ornekVeriUret, ornekYoneticiler, type MockBildirim, type MockDosya, type MockDurum, type MockHoca,
 } from '@/data/ornekVeri';
 import { AKADEMIK_BIRIMLER } from '@/data/akademikBirimler';
 import {
@@ -17,6 +17,8 @@ import {
   statuKapaliMi, vekaletAktifMi, vekaletHatasi,
 } from '@/domain/yonetim';
 import { acikTakipler } from '@/domain/danisman';
+import { bursKriterleriHatasi, bursKriterleriniTemizle, bursPuaniHesapla, burslariKur, ozelAlanDoluMu, profilHatasi, profilTemizle } from '@/domain/burs';
+import { STANDART_BURSLAR } from '@/data/burs';
 import { ACIK_DURUMLAR, DURUMLAR, slaBitisHesapla, talepNoUret } from '@/domain/talep';
 import { slotlariUret } from '@/domain/randevu';
 import {
@@ -26,7 +28,7 @@ import {
 import { normallestir } from '@/core/metin';
 import type {
   AtamaKaydi, AtamaNedeni, Basvuru, BasvuruKanali, Danisman, DanismanlikApi, DanismanlikIliskisi, FormDegerleri, Gorusme, Hoca,
-  KararSifati, Ogrenci, Oturum, Rol, Talep,
+  KararSifati, Ogrenci, OgrenciBilgileri, Oturum, Rol, Talep,
 } from '@/domain/tipler';
 import { ApiHatasi } from '../hata';
 
@@ -60,6 +62,12 @@ function durum(): MockDurum {
       }
       d.atamalar ??= [];
       d.bildirimler ??= [];
+      if (!d.bursKriterleri) { // beyan bilgileri ve burslar sonradan eklendi
+        d.profiller = ornekProfiller();
+        d.burslar = ornekBurslar();
+        d.bursKriterleri = ornekBursKriterleri();
+        yaz(d);
+      }
       return (bellek = d);
     }
   } catch { /* bozuk depo → yeniden üret */ }
@@ -187,6 +195,10 @@ const danisanlarim = (d: MockDurum) => d.ogrenciler.filter((o) => !statuKapaliMi
 const danisanimMi = (d: MockDurum, no: string) => danisanlarim(d).some((o) => o.no === no);
 // Görüşme notu ve danışman notu: asıl ve program danışmanı; vekil görmez (yalnızca işleri yürütür).
 const notErisimi = (d: MockDurum, no: string) => { const o = ogrenciBul(d, no); const i = o && !statuKapaliMi(o.statu) ? iliski(d, o) : null; return !!i && i !== 'vekil'; };
+
+// Öğrencinin beyan bilgileri ve bursları: yalnızca kendisi yazar; asıl ve program danışmanı okur.
+const bilgiler = (d: MockDurum, no: string): OgrenciBilgileri => ({ profil: d.profiller?.[no] ?? {}, burslar: d.burslar?.[no] ?? [] });
+const kriterler = (d: MockDurum) => d.bursKriterleri ?? ornekBursKriterleri();
 
 // ---------- Başvuru yardımcıları (.NET BasvuruServisi'nin davranış şartnamesi) ----------
 const kullaniciKimligi = (d: MockDurum) => (d.rol === 'danisman' ? d.danisman.id : d.rol === 'yonetici' ? hocaYoneticisi(d).id : d.aktifOgrenciNo);
@@ -523,8 +535,33 @@ export const mockApi: DanismanlikApi = {
         takipBekleyen: acikTakipler(benim).length,
         // Vekil, asıl danışmanın kişisel notlarını görmez.
         ...(notGorur && d.danismanNotlari?.[o.no] ? { danismanNotu: d.danismanNotlari[o.no] } : {}),
+        // Beyan bilgileri, burslar ve burs puanı da vekile açılmaz (özel nitelikli veri içerir).
+        ...(notGorur ? { ...bilgiler(d, o.no), bursPuani: bursPuaniHesapla(kriterler(d).kriterler, d.profiller?.[o.no], d.burslar?.[o.no], o.gano) } : {}),
       };
     }));
+  },
+
+  // Bölüm başkanı bölümündeki bütün öğrencileri ve her birinin danışmanını görür. Yalnız kimlik,
+  // sınıf, statü ve danışman döner; kaydı kapananlar listede yoktur. Başkan olmayan danışmana 403.
+  bolumOgrencileri() {
+    const d = durum();
+    if (d.rol !== 'danisman') return hata(403, 'Bu işlem danışmana özeldir.');
+    const ben = hocaBul(d, d.danisman.id);
+    if (!ben?.aktif || !ben.bolumBaskani) return hata(403, 'Bu liste yalnızca bölüm başkanına açık.');
+    const bolum = hocaBolumu(ben);
+    return bekle(d.ogrenciler
+      .filter((o) => o.bolum === bolum && !statuKapaliMi(o.statu))
+      .sort((a, b) => a.ad.localeCompare(b.ad, 'tr'))
+      .map((o) => {
+        const h = hocaBul(d, o.danismanId);
+        const v = aktifVekil(d, o.danismanId);
+        return {
+          no: o.no, ad: o.ad, bolum: o.bolum, sinif: o.sinif,
+          ...(o.statu ? { statu: o.statu } : {}),
+          ...(h ? { danismanId: h.id, danismanAd: hocaAdi(h) } : {}),
+          ...(v ? { vekilAd: hocaAdi(v) } : {}),
+        };
+      }));
   },
 
   // Danışmanın öğrenci hakkındaki kalıcı notu; öğrenciye hiçbir uçta dönmez.
@@ -535,8 +572,16 @@ export const mockApi: DanismanlikApi = {
     if (!notErisimi(d, ogrenciNo)) return hata(403, 'Vekil danışman, asıl danışmanın notunu düzenleyemez.');
     if (metin.length > 4000) return hata(422, 'Not en fazla 4000 karakter olabilir.');
     d.danismanNotlari ??= {};
-    if (!metin.trim()) { delete d.danismanNotlari[ogrenciNo]; yaz(d); return bekle(null); }
-    const not = { metin: metin.trim(), guncelleme: new Date().toISOString() };
+    // Notu başka bir danışman yazdıysa (danışman değişti) eski metin yazarının adıyla saklanır;
+    // yeni danışman üzerine yazsa da silse de kaybolmaz.
+    const eski = d.danismanNotlari[ogrenciNo];
+    const yazan = d.danisman.ad;
+    const oncekiler = [
+      ...(eski && eski.yazan && eski.yazan !== yazan ? [{ metin: eski.metin, guncelleme: eski.guncelleme, yazan: eski.yazan }] : []),
+      ...(eski?.oncekiler ?? []),
+    ];
+    if (!metin.trim() && !oncekiler.length) { delete d.danismanNotlari[ogrenciNo]; yaz(d); return bekle(null); }
+    const not = { metin: metin.trim(), guncelleme: new Date().toISOString(), yazan, ...(oncekiler.length ? { oncekiler } : {}) };
     d.danismanNotlari[ogrenciNo] = not;
     yaz(d);
     return bekle(not);
@@ -578,6 +623,55 @@ export const mockApi: DanismanlikApi = {
     if (g.yonlendirmeSonuc !== undefined && kayit.yonlendirme) kayit.yonlendirme = { ...kayit.yonlendirme, durum: 'sonuclandi', sonuc: g.yonlendirmeSonuc.trim() };
     yaz(d);
     return bekle(kayit);
+  },
+
+  // ---------- Öğrencinin beyan bilgileri ve bursları ----------
+  bilgilerim() {
+    const d = durum();
+    if (d.rol !== 'ogrenci') return hata(403, 'Bu bilgiler yalnızca öğrencinin kendisine açık.');
+    return bekle(bilgiler(d, d.aktifOgrenciNo));
+  },
+
+  profilKaydet(girdi) {
+    const d = durum();
+    if (d.rol !== 'ogrenci') return hata(403, 'Bilgileri yalnızca öğrencinin kendisi günceller.');
+    const g = profilTemizle(girdi);
+    const h = profilHatasi(g);
+    if (h) return hata(400, h);
+    const { riza: _r, ...alanlar } = g; void _r;
+    const simdi = simdiIso();
+    const onceki = d.profiller?.[d.aktifOgrenciNo];
+    d.profiller = { ...d.profiller, [d.aktifOgrenciNo]: { ...alanlar, guncelleme: simdi, ...(ozelAlanDoluMu(alanlar) ? { rizaZamani: onceki?.rizaZamani ?? simdi } : {}) } };
+    yaz(d);
+    return bekle(bilgiler(d, d.aktifOgrenciNo));
+  },
+
+  burslarKaydet(girdiler) {
+    const d = durum();
+    if (d.rol !== 'ogrenci') return hata(403, 'Bursları yalnızca öğrencinin kendisi günceller.');
+    const sonuc = burslariKur(girdiler, STANDART_BURSLAR, (i) => `BR-${Date.now().toString(36)}-${i + 1}`);
+    if ('hata' in sonuc) return hata(400, sonuc.hata);
+    d.burslar = { ...d.burslar, [d.aktifOgrenciNo]: sonuc.burslar };
+    yaz(d);
+    return bekle(bilgiler(d, d.aktifOgrenciNo));
+  },
+
+  // Kriterler kişisel veri değildir: giriş yapan herkes okur (öğrenci puanlamanın nasıl yapıldığını görür).
+  bursKriterleri() {
+    const d = durum();
+    if (!d.girisYapti) return hata(401, 'Giriş yapılmadı.');
+    return bekle(kriterler(d));
+  },
+
+  bursKriterleriKaydet(liste) {
+    const d = durum();
+    const yetki = yoneticiDegil(d);
+    if (yetki) return yetki;
+    const h = bursKriterleriHatasi(liste);
+    if (h) return hata(400, h);
+    d.bursKriterleri = { kriterler: bursKriterleriniTemizle(liste), guncelleme: simdiIso(), guncelleyen: hocaYoneticisi(d).ad };
+    yaz(d);
+    return bekle(d.bursKriterleri);
   },
 
   // ---------- İstatistik ----------

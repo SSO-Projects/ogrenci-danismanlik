@@ -20,6 +20,7 @@ const TalepOlustur = lazy(() => import('@/pages/TalepOlustur'));
 const Basvuru = lazy(() => import('@/pages/Basvuru'));
 const Randevu = lazy(() => import('@/pages/Randevu'));
 const Profil = lazy(() => import('@/pages/Profil'));
+const Bilgilerim = lazy(() => import('@/pages/Bilgilerim'));
 // Danışman
 const DanismanPano = lazy(() => import('@/pages/DanismanPano'));
 const Ogrencilerim = lazy(() => import('@/pages/Ogrencilerim'));
@@ -27,12 +28,14 @@ const DanisanProfili = lazy(() => import('@/pages/Profil').then((m) => ({ defaul
 const DanismanRandevular = lazy(() => import('@/pages/DanismanRandevular'));
 const BasvuruArsivi = lazy(() => import('@/pages/BasvuruArsivi'));
 const BolumOnaylari = lazy(() => import('@/pages/BolumOnaylari'));
+const BolumOgrencileri = lazy(() => import('@/pages/BolumOgrencileri'));
 // Süper yönetici
 const YonetimPano = lazy(() => import('@/pages/yonetim/YonetimPano'));
 const Hocalar = lazy(() => import('@/pages/yonetim/Hocalar'));
 const DanismanAtama = lazy(() => import('@/pages/yonetim/DanismanAtama'));
 const AkademikBirimler = lazy(() => import('@/pages/yonetim/AkademikBirimler'));
 const DanismanDegisikligi = lazy(() => import('@/pages/yonetim/DanismanDegisikligi'));
+const BursKriterleri = lazy(() => import('@/pages/yonetim/BursKriterleri'));
 // Ortak
 const BasvuruDetay = lazy(() => import('@/pages/BasvuruDetay'));
 const Rehber = lazy(() => import('@/pages/Rehber'));
@@ -75,6 +78,7 @@ export default function App() {
           <Route path="danisman-atama" element={<S><DanismanAtama /></S>} />
           <Route path="birimler" element={<S><AkademikBirimler /></S>} />
           <Route path="danisman-degisikligi" element={<S><DanismanDegisikligi /></S>} />
+          <Route path="burs-kriterleri" element={<S><BursKriterleri /></S>} />
           <Route path="basvurular/:no" element={<S><BasvuruDetay /></S>} />
           <Route path="*" element={<S><Bulunamadi /></S>} />
         </Route>
@@ -97,6 +101,7 @@ export default function App() {
             <Route path="talep" element={<S><TalepOlustur /></S>} />
             <Route path="basvuru/:formId?" element={<S><Basvuru /></S>} />
             <Route path="randevu" element={<S><Randevu /></S>} />
+            <Route path="bilgilerim" element={<S><Bilgilerim /></S>} />
             <Route path="profil/:sekme?/:id?" element={<S><EskiProfil /></S>} />
             <Route path="taleplerim/:id?" element={<EskiTalep />} />
           </>
@@ -108,6 +113,7 @@ export default function App() {
             <Route path="randevularim" element={<S><DanismanRandevular /></S>} />
             <Route path="arsiv" element={<S><BasvuruArsivi /></S>} />
             <Route path="bolum-onaylari" element={<S><BolumOnaylari /></S>} />
+            <Route path="bolum-ogrencileri" element={<S><BolumOgrencileri /></S>} />
             <Route path="danisman" element={<Navigate replace to="/" />} />
             <Route path="basvuru/:formId?" element={<S><Basvuru /></S>} />
           </>

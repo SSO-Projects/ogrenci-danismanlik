@@ -1,0 +1,390 @@
+<title>Öğrenci Danışmanlık Sistem Anlatımı</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&family=Source+Sans+3:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* Yerleşim: üstte yapışkan bölüm çubuğu, altında tek sütunda sırayla anlatılan bölümler; her bölüm bir konuşma durağı. */
+:root{
+  --bg:#FFFFFF; --band:#F5F7FA; --card:#FFFFFF; --line:#E1E7EE; --line-2:#CBD5E1;
+  --ink:#0E1A2B; --ink-2:#3A4A5E; --muted:#66768A;
+  --navy:#1C458B; --navy-deep:#122C5C; --navy-soft:#EAF0F9; --navy-line:#B9CBEA; --on-navy:#FFFFFF; --on-navy-2:#CFDCF2;
+  --sun:#FFC90D; --sun-soft:#FFF6D6; --sun-line:#EDD27A; --sun-ink:#6B4E00;
+  --ok:#17694A; --ok-soft:#E6F5EE; --ok-line:#A9DCC3;
+  --display:"Montserrat",ui-sans-serif,system-ui,sans-serif;
+  --body:"Source Sans 3",ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;
+  --bar:54px;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0B1220; --band:#0F1828; --card:#131E31; --line:#22304A; --line-2:#33456A;
+  --ink:#E9EEF6; --ink-2:#B9C5D6; --muted:#8696AD;
+  --navy:#7FA6E6; --navy-deep:#16305F; --navy-soft:#15274A; --navy-line:#2F4C82; --on-navy:#FFFFFF; --on-navy-2:#C5D4EE;
+  --sun:#FFC90D; --sun-soft:#2B2410; --sun-line:#5E4D1A; --sun-ink:#F2CE6B;
+  --ok:#5FD3A2; --ok-soft:#10261E; --ok-line:#1F5A44; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0B1220; --band:#0F1828; --card:#131E31; --line:#22304A; --line-2:#33456A;
+  --ink:#E9EEF6; --ink-2:#B9C5D6; --muted:#8696AD;
+  --navy:#7FA6E6; --navy-deep:#16305F; --navy-soft:#15274A; --navy-line:#2F4C82; --on-navy:#FFFFFF; --on-navy-2:#C5D4EE;
+  --sun:#FFC90D; --sun-soft:#2B2410; --sun-line:#5E4D1A; --sun-ink:#F2CE6B;
+  --ok:#5FD3A2; --ok-soft:#10261E; --ok-line:#1F5A44; color-scheme:dark}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:calc(var(--bar) + env(safe-area-inset-top,0px) + 12px)}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--navy-deep)}
+h1,h2,h3{font-family:var(--display);text-wrap:balance;margin:0;letter-spacing:-.01em}
+p{margin:0}
+:focus-visible{outline:3px solid var(--sun);outline-offset:2px;border-radius:6px}
+.wrap{max-width:1120px;margin:0 auto;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
+
+/* bölüm çubuğu */
+.bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:9;background:var(--navy-deep);color:var(--on-navy)}
+.bar .wrap{display:flex;align-items:center;gap:18px;height:var(--bar)}
+.bar b{font-family:var(--display);font-weight:700;font-size:14px;white-space:nowrap;display:flex;align-items:center;gap:8px}
+.bar b i{width:10px;height:10px;background:var(--sun);transform:rotate(45deg);display:block}
+.bar nav{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;min-width:0}
+.bar nav::-webkit-scrollbar{display:none}
+.bar a{color:var(--on-navy-2);text-decoration:none;font-size:14px;font-weight:600;padding:6px 10px;border-radius:99px;white-space:nowrap}
+.bar a:hover{color:var(--on-navy)}
+.bar a.on{background:var(--sun);color:#1A1400}
+
+/* açılış */
+.hero{background:var(--navy-deep);color:var(--on-navy);margin-top:calc(-1 * env(safe-area-inset-top,0px));padding-top:env(safe-area-inset-top,0px)}
+.hero .wrap{padding-block:56px 60px;display:grid;gap:36px;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);align-items:end}
+.eyebrow{font-family:var(--display);font-size:12.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--sun)}
+.hero h1{font-size:clamp(2rem,1.2rem + 3vw,3.25rem);line-height:1.08;font-weight:800;margin:12px 0 18px}
+.hero p{color:var(--on-navy-2);font-size:19px;max-width:56ch}
+.facts{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.18);border-radius:14px;overflow:hidden}
+.facts div{background:var(--navy-deep);padding:16px 18px}
+.facts b{display:block;font-family:var(--display);font-size:30px;font-weight:800;color:var(--sun);font-variant-numeric:tabular-nums;line-height:1.1}
+.facts span{font-size:14.5px;color:var(--on-navy-2)}
+
+/* bölümler */
+section{padding-block:64px}
+section.alt{background:var(--band)}
+.head{display:grid;gap:10px;margin-bottom:30px;max-width:68ch}
+.head h2{font-size:clamp(1.6rem,1.2rem + 1.4vw,2.2rem);font-weight:800;line-height:1.15}
+.head p{color:var(--ink-2);font-size:18.5px}
+.kicker{font-family:var(--display);font-size:12.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--navy)}
+.grid{display:grid;gap:16px}
+.g2{grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr))}
+.g3{grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr))}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px 22px;min-width:0}
+.card h3{font-size:17.5px;font-weight:700;margin-bottom:6px}
+.card p,.card li{color:var(--ink-2);font-size:16px}
+.card ul{margin:8px 0 0;padding-left:18px;display:grid;gap:5px}
+.tag{display:inline-block;font-family:var(--display);font-size:11.5px;font-weight:700;border-radius:99px;padding:3px 10px;border:1px solid var(--navy-line);background:var(--navy-soft);color:var(--navy);margin-bottom:10px}
+.tag.sun{border-color:var(--sun-line);background:var(--sun-soft);color:var(--sun-ink)}
+.tag.ok{border-color:var(--ok-line);background:var(--ok-soft);color:var(--ok)}
+.tag.plain{border-color:var(--line-2);background:var(--band);color:var(--ink-2)}
+
+/* bugün / sistemle */
+.versus{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:16px}
+.versus .card.now{background:var(--navy-soft);border-color:var(--navy-line)}
+
+/* sekmeler */
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:16px}
+.tabs button,.steps button{font:inherit;font-family:var(--display);font-weight:700;font-size:14.5px;cursor:pointer;border:1px solid var(--line-2);background:var(--card);color:var(--ink-2);border-radius:99px;padding:9px 18px}
+.tabs button[aria-selected="true"]{background:var(--navy-deep);border-color:var(--navy-deep);color:var(--on-navy)}
+.rolebox{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:16px}
+.rolebox .who{background:var(--navy-deep);color:var(--on-navy);border-radius:14px;padding:24px}
+.rolebox .who h3{font-size:24px;font-weight:800;margin-bottom:8px}
+.rolebox .who p{color:var(--on-navy-2)}
+.rolebox .who small{display:block;margin-top:16px;font-size:14.5px;color:var(--sun)}
+.screens{display:grid;gap:8px}
+.screens div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 16px;display:grid;grid-template-columns:150px minmax(0,1fr);gap:12px;align-items:baseline}
+.screens b{font-family:var(--display);font-size:15px}
+.screens span{color:var(--ink-2);font-size:15.5px}
+
+/* yollar */
+.lane{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 20px;display:grid;gap:12px}
+.lane header{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
+.lane header .tag{margin:0}
+.lane header span{color:var(--muted);font-size:15px}
+.flow{display:flex;flex-wrap:wrap;gap:8px;align-items:stretch}
+.flow div{flex:1 1 150px;min-width:0;border:1px solid var(--line);background:var(--band);border-radius:10px;padding:10px 12px}
+.flow div.warn{background:var(--sun-soft);border-color:var(--sun-line)}
+.flow b{display:block;font-family:var(--display);font-size:14.5px}
+.flow span{font-size:14px;color:var(--ink-2)}
+.flow i{align-self:center;color:var(--muted);font-style:normal}
+
+/* dilekçe adımları */
+.steps{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:16px}
+.steps button{display:flex;align-items:center;gap:8px}
+.steps button em{font-style:normal;width:22px;height:22px;border-radius:50%;background:var(--band);color:var(--ink-2);display:grid;place-items:center;font-size:12px}
+.steps button[aria-selected="true"]{background:var(--navy-deep);border-color:var(--navy-deep);color:var(--on-navy)}
+.steps button[aria-selected="true"] em{background:var(--sun);color:#1A1400}
+.stepbox{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:16px}
+.stepbox .card h3{font-size:21px;margin-bottom:10px}
+.stepbox .side{background:var(--sun-soft);border-color:var(--sun-line)}
+.stepbox .side h3{font-size:14px;letter-spacing:.08em;text-transform:uppercase;color:var(--sun-ink)}
+.stepbox .side p{color:var(--ink);font-size:17px}
+
+/* mimari */
+.arch{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr) auto minmax(0,.85fr);gap:12px;align-items:center}
+.arch .col{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;display:grid;gap:8px}
+.arch .col.wait{background:var(--sun-soft);border-color:var(--sun-line)}
+.arch .col>h3{font-size:16px}
+.arch .col>p{font-size:14px;color:var(--muted);margin-bottom:4px}
+.arch .box{border:1px solid var(--line);background:var(--band);border-radius:10px;padding:9px 12px}
+.arch .col.wait .box{background:var(--card);border-color:var(--sun-line)}
+.arch .box b{display:block;font-family:var(--display);font-size:14.5px}
+.arch .box span{font-size:14px;color:var(--ink-2)}
+.arch .arrow{color:var(--navy);font-size:22px;text-align:center}
+.arch .arrow small{display:block;font-size:12.5px;color:var(--muted)}
+
+/* yol haritası */
+.road{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:12px}
+.road .card{border-top:4px solid var(--line-2);padding:16px 18px}
+.road .card.done{border-top-color:var(--ok)}
+.road .card.next{border-top-color:var(--navy)}
+.road .card.wait{border-top-color:var(--sun)}
+.road small{font-family:var(--display);font-size:11.5px;font-weight:700;letter-spacing:.1em;color:var(--navy)}
+.road h3{font-size:16.5px;margin:2px 0 6px}
+.road p{font-size:15px}
+
+.foot{padding-block:28px 40px;color:var(--muted);font-size:14.5px;border-top:1px solid var(--line)}
+
+@media (max-width:820px){
+  .hero .wrap,.rolebox,.stepbox{grid-template-columns:minmax(0,1fr)}
+  .arch{grid-template-columns:minmax(0,1fr)}
+  .arch .arrow{transform:rotate(90deg)}
+  .arch .arrow small{display:none}
+  .screens div{grid-template-columns:minmax(0,1fr);gap:2px}
+  section{padding-block:44px}
+  .bar b span{display:none}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+
+<header class="hero">
+  <div class="wrap">
+    <div>
+      <span class="eyebrow">Selçuk Üniversitesi · Teknoloji Fakültesi pilotu</span>
+      <h1>Dilekçe, soru ve randevu için tek kapı</h1>
+      <p>Öğrenci derdini kendi cümlesiyle yazar ya da kâğıt formun yerine geçen dijital dilekçeyi doldurur. Sistem onu doğru birime götürür, sıranın kimde olduğunu ve ne zaman yanıt alacağını gösterir.</p>
+    </div>
+    <div class="facts" aria-label="Sistemin kapsamı">
+      <div><b>210</b><span>kâğıt form incelendi</span></div>
+      <div><b>32</b><span>dijital dilekçe tanımı</span></div>
+      <div><b>18</b><span>soru konusu, birim ve süresiyle</span></div>
+      <div><b>5</b><span>bölümle pilot</span></div>
+    </div>
+  </div>
+</header>
+
+<div class="bar">
+  <div class="wrap">
+    <b><i></i><span>Öğrenci Danışmanlık</span></b>
+    <nav id="nav" aria-label="Bölümler">
+      <a href="#neden">Neden</a>
+      <a href="#roller">Kim ne yapar</a>
+      <a href="#yol">Öğrencinin yolu</a>
+      <a href="#dilekce">Bir dilekçe</a>
+      <a href="#kurallar">Kurallar</a>
+      <a href="#mimari">Nasıl çalışıyor</a>
+      <a href="#durum">Nerede duruyor</a>
+      <a href="#kurum">Kurumdan beklenen</a>
+    </nav>
+  </div>
+</div>
+
+<main>
+<section id="neden">
+  <div class="wrap">
+    <div class="head">
+      <span class="kicker">Neden</span>
+      <h2>Bugün kâğıt dolaşıyor, öğrenci nerede olduğunu bilmiyor</h2>
+      <p>Değer üç yerden gelir: kâğıt formların dijital tanımlarda birleşmesi, onayın elektronik zincirle verilmesi ve OBİS'te zaten olan bilginin öğrenciye tekrar sorulmaması.</p>
+    </div>
+    <div class="versus">
+      <div class="card">
+        <span class="tag plain">Bugün</span>
+        <h3>Form bul, doldur, imza topla</h3>
+        <ul>
+          <li>Hangi form, hangi birime gidecek; öğrenci kendisi bulur.</li>
+          <li>Kimlik, numara, bölüm her formda yeniden yazılır.</li>
+          <li>Dilekçenin hangi masada beklediği görünmez.</li>
+          <li>Danışman onay, soru ve görüşme notunu ayrı yerlerde tutar.</li>
+        </ul>
+      </div>
+      <div class="card now">
+        <span class="tag">Sistemle</span>
+        <h3>Bir kez yaz, sırayı izle</h3>
+        <ul>
+          <li>Tek arama kutusu: dilekçe mi, soru mu, OBİS işlemi mi sistem söyler.</li>
+          <li>OBİS'te olan bilgi form alanı olarak sorulmaz.</li>
+          <li>Her işte "net cevap": ne oldu, sıra kimde, senden ne bekleniyor.</li>
+          <li>Danışman tek iş kuyruğunda onaylar, yanıtlar, not tutar.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="roller" class="alt">
+  <div class="wrap">
+    <div class="head">
+      <span class="kicker">Kim ne yapar</span>
+      <h2>Üç rol, her biri yalnız kendi kapsamını görür</h2>
+      <p>Rol girişten gelir. Vekil ve bölüm başkanı ayrı birer rol değil, danışmanın o anki sıfatıdır; sunucu her istekte yeniden hesaplar.</p>
+    </div>
+    <div class="tabs" role="tablist" aria-label="Roller" id="roleTabs"></div>
+    <div class="rolebox" id="roleBox" role="tabpanel"></div>
+  </div>
+</section>
+
+<section id="yol">
+  <div class="wrap">
+    <div class="head">
+      <span class="kicker">Öğrencinin yolu</span>
+      <h2>Derdini yazar, sistem üç yoldan birine götürür</h2>
+      <p>Arama Türkçe karakterden bağımsız çalışır. Boşken, işlemler öğrencinin derdine göre gruplanmış bir katalog olarak listelenir.</p>
+    </div>
+    <div class="grid">
+      <div class="lane">
+        <header><span class="tag plain">Harici işlem</span><span>Talep açmadan çözülür</span></header>
+        <div class="flow"><div><b>Resmî sisteme yönlendirir</b><span>OBİS, e-Devlet</span></div><i>→</i><div><b>Talep açılmaz</b><span>Resmî bağlantı verilir</span></div></div>
+      </div>
+      <div class="lane">
+        <header><span class="tag">Soru</span><span>Öğrenci kendi cümlesiyle yazar</span></header>
+        <div class="flow"><div><b>Akıllı yönlendirme</b><span>En yakın 4 konu önerilir</span></div><i>→</i><div class="warn"><b>Acil ifade varsa</b><span>Önce 112, kampüs hatları, PDR</span></div><i>→</i><div><b>KVKK onayı</b><span>Zorunlu</span></div><i>→</i><div><b>Talep açılır</b><span>Numara, birim, yanıt süresi</span></div><i>→</i><div><b>Yazışma</b><span>Gerekirse birime yönlendirme</span></div></div>
+      </div>
+      <div class="lane">
+        <header><span class="tag ok">Dijital dilekçe</span><span>Kâğıt formun yerine geçer</span></header>
+        <div class="flow"><div><b>Form</b><span>OBİS bilgisi sorulmaz</span></div><i>→</i><div><b>Ekler</b><span>En çok 12 MB</span></div><i>→</i><div><b>Gönderim</b><span>Son gün iş takvimiyle hesaplanır</span></div><i>→</i><div><b>Onay zinciri</b><span>Danışman, bölüm, dekanlık</span></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="dilekce" class="alt">
+  <div class="wrap">
+    <div class="head">
+      <span class="kicker">Bir dilekçe</span>
+      <h2>Gönderimden onaylı çıktıya dört durak</h2>
+      <p>Adımlara tıklayarak ilerleyin. Sağdaki kutu, o anda öğrencinin ekranında ne göründüğünü anlatır.</p>
+    </div>
+    <div class="steps" role="tablist" aria-label="Dilekçe adımları" id="stepTabs"></div>
+    <div class="stepbox" id="stepBox" role="tabpanel"></div>
+  </div>
+</section>
+
+<section id="kurallar">
+  <div class="wrap">
+    <div class="head">
+      <span class="kicker">Kurallar</span>
+      <h2>Sistemi güvenilir yapan beş kural</h2>
+      <p>Hepsi kodda ve testlerde karşılığı olan kurallardır; mevzuatı sistem değiştirmez, uygular.</p>
+    </div>
+    <div class="grid g3">
+      <div class="card"><span class="tag">Gizlilik</span><h3>Gizli konu danışmana düşmez</h3><p>Psikolojik danışmanlık, öğrenci hakları, engelli destek ve danışman değişikliği başvurularını danışman göremez; kayıt onun için yok gibidir.</p></div>
+      <div class="card"><span class="tag">Yetki</span><h3>Kararı kimin vereceğini sunucu belirler</h3><p>Vekâlet, bölüm başkanlığı ve tarafsızlık her başvuruda sunucuda hesaplanır. Arayüz yalnız gösterir.</p></div>
+      <div class="card"><span class="tag">Tarafsızlık</span><h3>Aynı kişi art arda iki adımı onaylayamaz</h3><p>Danışman aynı zamanda bölüm başkanıysa ikinci adım yöneticiye düşer. Danışman değişikliği başkanın kendisi hakkındaysa yine öyle.</p></div>
+      <div class="card"><span class="tag">Süre</span><h3>Süre iş günüyle sayılır</h3><p>Hafta sonu ve resmî tatiller atlanır. Yüksek öncelikte süre yarıya iner, acil durumda 4 saattir. Saat dilimi İstanbul.</p></div>
+      <div class="card"><span class="tag">İz</span><h3>Atama geçmişi silinmez</h3><p>Her danışman ataması bir kayıt üretir; kayıt düzenlenemez. Karar, verenin sıfatıyla birlikte yazılır.</p></div>
+      <div class="card"><span class="tag sun">Yönetici</span><h3>Yönetmek, veriyi görmek değildir</h3><p>Süper yönetici hocaları, atamayı ve birimleri yönetir; öğrencinin talep ve başvuru içeriğini görmez.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="mimari" class="alt">
+  <div class="wrap">
+    <div class="head">
+      <span class="kicker">Nasıl çalışıyor</span>
+      <h2>Bir arayüz, tek sunucu, bekleyen üç kurum bağlantısı</h2>
+      <p>Arayüz önce tarayıcıdaki sahte bir backend ile geliştirildi; aynı kurallar sonra aynı testlerle .NET'e taşındı. Bu yüzden iki taraf aynı davranır.</p>
+    </div>
+    <div class="arch">
+      <div class="col"><h3>Tarayıcı</h3><p>React 19 · TypeScript</p>
+        <div class="box"><b>Ekranlar</b><span>Rol başına sayfalar</span></div>
+        <div class="box"><b>Tek veri kapısı</b><span>Bütün istekler buradan geçer</span></div>
+        <div class="box"><b>Adaptör</b><span>Geliştirmede sahte backend, üretimde API</span></div>
+      </div>
+      <div class="arrow">→<small>/api/v1</small></div>
+      <div class="col"><h3>Tek sunucu</h3><p>ASP.NET Core · .NET 10</p>
+        <div class="box"><b>API</b><span>Kimlik, yetki, hata yanıtları</span></div>
+        <div class="box"><b>Servisler ve kurallar</b><span>Kapsam, karar yetkisi, iş takvimi</span></div>
+        <div class="box"><b>Veritabanı</b><span>SQLite: geliştirme ve pilot</span></div>
+      </div>
+      <div class="arrow">→<small>erişim gelince</small></div>
+      <div class="col wait"><h3>Kurum sistemleri</h3><p>BİDB erişimi bekleniyor</p>
+        <div class="box"><b>Selçuk SSO</b><span>Giriş</span></div>
+        <div class="box"><b>OBİS</b><span>Atama, ders kaydı, statü</span></div>
+        <div class="box"><b>SMTP</b><span>E-posta bildirimi</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="durum">
+  <div class="wrap">
+    <div class="head">
+      <span class="kicker">Nerede duruyor</span>
+      <h2>İlk iki aşama bitti, sıra pilot hazırlığında</h2>
+      <p>25 Kasım 2026 itibarıyla arayüzde 93, sunucuda 46 test geçiyor. Kalan iş 24 paket; kurum yanıtı bekleyen 17 açık karar var ve sistem o zamana kadar varsayılanlarla çalışıyor.</p>
+    </div>
+    <div class="road">
+      <div class="card done"><small>AŞAMA 1</small><h3>Arayüz + sahte backend</h3><span class="tag ok">Tamam</span><p>Üç rolün bütün ekranları.</p></div>
+      <div class="card done"><small>AŞAMA 2</small><h3>.NET backend</h3><span class="tag ok">Tamam</span><p>Bütün uçlar gerçek API'de.</p></div>
+      <div class="card next"><small>AŞAMA 3</small><h3>Pilot hazırlığı</h3><span class="tag">Sırada</span><p>Kurum erişimi gerektirmeyen işler: doğrulama sayfası, süre hatırlatmaları, tasarım kapanışı.</p></div>
+      <div class="card wait"><small>AŞAMA 4</small><h3>Kurum entegrasyonu</h3><span class="tag sun">Yanıt bekliyor</span><p>SSO, OBİS eşitleme, e-posta, üretim veritabanı.</p></div>
+      <div class="card"><small>AŞAMA 5</small><h3>Yaygınlaştırma</h3><span class="tag plain">Sonra</span><p>Fakülte yöneticisi rolü, yeni fakülteler.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="kurum" class="alt">
+  <div class="wrap">
+    <div class="head">
+      <span class="kicker">Kurumdan beklenen</span>
+      <h2>Pilotun açılması için dört temas</h2>
+      <p>Bunlar takvimde en uzun bekleyen işler. Yanıt beklenirken kod tarafı ilerliyor.</p>
+    </div>
+    <div class="grid g2">
+      <div class="card"><span class="tag sun">Pilot danışmanları</span><h3>10 soruya yanıt</h3><p>Not devri, vekâleti kimin tanımlayacağı, danışman başına öğrenci sınırı, ders kaydında son gün gibi kuralların kesinleşmesi.</p></div>
+      <div class="card"><span class="tag sun">Bilgi İşlem</span><h3>Erişim talebi</h3><p>Merkezi giriş (SSO) kaydı, OBİS'ten okuma uçları, e-posta gönderimi ve sunucu. Resmî yazıyla istenecek.</p></div>
+      <div class="card"><span class="tag sun">Kurumsal İletişim</span><h3>Logo kullanım onayı</h3><p>Resmî logonun sistemde kullanılması için yazılı onay.</p></div>
+      <div class="card"><span class="tag sun">KVKK ve Hukuk</span><h3>Aydınlatma metni ve saklama süresi</h3><p>Varsayılan: mezuniyet ya da ayrılıştan 10 yıl sonra anonimleştirme. Görüşle kesinleşecek.</p></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<div class="wrap foot">Kaynak: proje deposundaki MIMARI.md, süreç senaryoları ve geliştirici dokümanı (v1.1, 25 Kasım 2026). Mevzuat: Öğrenci Danışmanlığı Yönergesi, Senato 11.09.2025, karar 2025-114.</div>
+
+<script>
+const ROLES=[
+ {ad:'Öğrenci',ozet:'Soru sorar, dijital dilekçe verir, randevu alır ve her işinin net cevabını görür.',kapsam:'Yalnız kendi kayıtlarını görür.',
+  ekran:[['Pano','Senden beklenenler, süreçteki işler, danışman kartı, yaklaşan randevu'],['İşlerim','Soru ve dilekçe tek listede: sıra sende, süreçte, sonuçlanan'],['Yeni işlem','Tek arama ya da derdine göre katalog'],['Randevular','Danışmanın ofis saatinden saat seçer, iptal eder'],['Rehber','Konular ve sık sorulan sorular']]},
+ {ad:'Danışman',ozet:'Tek iş kuyruğunda karar verir ve yanıtlar; görüşme notu, takip ve yönlendirme tutar; risk altındaki öğrencisini erken görür.',kapsam:'Kendi danışanlarını görür. Vekilken vekâlet verenin danışanlarını da görür, ama notlarını göremez.',
+  ekran:[['İş kuyruğu','Onay bekleyen dilekçeler ve yanıt bekleyen sorular; gecikenler üstte, toplu onay'],['Öğrencilerim','Erken uyarı listesi, toplu e-posta, ders kaydı filtresi'],['Danışan profili','Bilgiler, işler, görüşmeler, notlar, mezuniyet denetimi'],['Başvuru arşivi','Kâğıt ya da e-postayla gelen dilekçeyi kaydetme, içe ve dışa aktarma'],['Bölüm onayları','Bölüm başkanı sıfatıyla bekleyen adımlar']]},
+ {ad:'Süper yönetici',ozet:'Öğretim elemanlarını, danışman atamalarını, birimleri ve öğrenci statüsünü yönetir.',kapsam:'Öğrencinin talep ve başvuru içeriğini görmez; yalnız danışman değişikliği başvurusunu birim adına işler.',
+  ekran:[['Öğretim elemanları','Ekleme, pasife alma, vekâlet ve bölüm başkanı tanımı'],['Danışman atama','Toplu atama ve silinmeyen atama geçmişi'],['Akademik birimler','Pilot dışındaki birimler pasif durur'],['Danışman değişikliği','Gizli başvurular, birim adına karar']]}
+];
+const STEPS=[
+ {ad:'Öğrenci gönderir',b:'Formu doldurur ve eklerini yükler',p:'Kimlik, numara, bölüm, sınıf ve danışman bilgisi oturumdan gelir; öğrenci yalnız dilekçeye özgü alanları doldurur. Ekler en çok 12 MB olabilir. Gönderince başvuru numarası ve iş takvimiyle hesaplanmış son gün gösterilir.',g:'Başvuru numarası, son gün ve dilekçenin geçeceği onay zinciri.'},
+ {ad:'Danışman karar verir',b:'İş kuyruğunda onaylar, reddeder ya da iade eder',p:'Dilekçe danışmanın kuyruğuna düşer. Danışman izindeyse vekili karar verir. İade ederse dilekçe öğrenciye döner; öğrenci düzeltip yeniden gönderir ve kaç kez iade edildiği görünür kalır.',g:'İade olursa "Düzeltmen gerekiyor" başlığı ve yapması gereken tek eylem.'},
+ {ad:'Bölüm ve üst makam',b:'Zincirdeki sıradaki makam karar verir',p:'Form tanımına göre sıra Bölüm Başkanlığına, Yönetim Kuruluna, Dekanlığa ya da Öğrenci İşlerine geçer. Aynı kişi art arda iki adımı onaylayamaz; öyle bir durumda adım yöneticiye düşer. Herhangi bir adım reddederse başvuru kapanır.',g:'"Bölüm Başkanlığı inceliyor" gibi, sıranın kimde olduğunu söyleyen başlık.'},
+ {ad:'Sonuç',b:'Onaylı dilekçe ve doğrulama kodu',p:'Son adım onaylayınca öğrenci doğrulama kodlu çıktıyı alır. Kurum dışındaki biri bu kodla yalnız form adını, tarihi ve sonucu görebilecek; kişisel veri gösterilmeyecek. Doğrulama sayfası pilot öncesi yapılacak işlerden.',g:'Onaylandı bilgisi ve çıktı alma eylemi.'}
+];
+const el=(t,c,h)=>{const e=document.createElement(t);if(c)e.className=c;if(h!=null)e.innerHTML=h;return e;};
+function tabs(host,items,render){
+  let cur=0;
+  const btns=items.map((it,i)=>{const b=el('button',null,it.label);b.type='button';b.id=host.id+'-'+i;b.setAttribute('role','tab');b.onclick=()=>set(i,true);
+    b.onkeydown=e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();set((cur+(e.key==='ArrowRight'?1:items.length-1))%items.length,true);}};host.appendChild(b);return b;});
+  function set(i,focus){cur=i;btns.forEach((b,j)=>{b.setAttribute('aria-selected',j===i);b.tabIndex=j===i?0:-1;});render(i);if(focus)btns[i].focus();}
+  set(0);
+}
+const roleBox=document.getElementById('roleBox');
+tabs(document.getElementById('roleTabs'),ROLES.map(r=>({label:r.ad})),i=>{const r=ROLES[i];
+  roleBox.innerHTML=`<div class="who"><h3>${r.ad}</h3><p>${r.ozet}</p><small>${r.kapsam}</small></div><div class="screens">${r.ekran.map(e=>`<div><b>${e[0]}</b><span>${e[1]}</span></div>`).join('')}</div>`;});
+const stepBox=document.getElementById('stepBox');
+tabs(document.getElementById('stepTabs'),STEPS.map((s,i)=>({label:`<em>${i+1}</em>${s.ad}`})),i=>{const s=STEPS[i];
+  stepBox.innerHTML=`<div class="card"><h3>${s.b}</h3><p>${s.p}</p></div><div class="card side"><h3>Öğrencinin ekranında</h3><p>${s.g}</p></div>`;});
+/* bölüm çubuğunda bulunulan yeri işaretle */
+const links=[...document.querySelectorAll('#nav a')];
+const secs=links.map(a=>document.querySelector(a.getAttribute('href')));
+function mark(){const y=scrollY+140;let k=-1;secs.forEach((s,i)=>{if(s.offsetTop<=y)k=i;});links.forEach((a,i)=>a.classList.toggle('on',i===k));}
+addEventListener('scroll',mark,{passive:true});mark();
+</script>

@@ -6,14 +6,16 @@
 
 import { useDeferredValue, useMemo, useState } from 'react';
 import { Link, useNavigate, useSearchParams } from 'react-router';
-import { ondalik } from '@/core/format';
+import { ondalik, sayi } from '@/core/format';
 import { normallestir } from '@/core/metin';
 import { csvOlustur, indir, tarihliAd } from '@/core/disaAktar';
 import { siradaBendeMi } from '@/domain/form';
 import { STATULER, takipEdilirMi } from '@/domain/yonetim';
 import { RISK_DUZEYLERI, riskHesapla, type RiskDuzeyi } from '@/domain/risk';
 import { DERS_KAYDI } from '@/domain/danisman';
-import type { Basvuru, DanismanlikIliskisi, DersKaydiDurumu } from '@/domain/tipler';
+import { AILE_DURUMLARI, BARINMA, ENGEL_DURUMLARI, KAN_GRUPLARI, aylikBursToplami } from '@/domain/burs';
+import { ozellikUyuyor, suzgecSayisi, type OzellikSuzgeci } from '@/domain/ogrenciSuzgeci';
+import type { Basvuru, DanismanlikIliskisi, DersKaydiDurumu, KanGrubu } from '@/domain/tipler';
 import { useBasvurular, useDanismanOgrencileri } from '@/hooks/sorgular';
 import { Ikon } from '@/components/Ikon';
 import { RolKapisi, SayfaBasligi } from '@/components/Sayfa';
@@ -58,6 +60,10 @@ function Liste() {
   const [davetEdilen, setDavetEdilen] = useState<Set<string>>(new Set());
   const sec = (no: string) => setSecili((s) => { const y = new Set(s); if (y.has(no)) y.delete(no); else y.add(no); return y; });
   const [siralama, setSiralama] = useState<Siralama>('risk');
+  const [ozellik, setOzellik] = useState<OzellikSuzgeci>({});
+  const [gelismis, setGelismis] = useState(false);
+  const ozellikDegis = <K extends keyof OzellikSuzgeci>(k: K, v: OzellikSuzgeci[K] | undefined) => setOzellik((x) => ({ ...x, [k]: v }));
+  const sayiOku = (m: string) => { const n = Number(m.replace(',', '.')); return m.trim() === '' || Number.isNaN(n) ? undefined : n; };
   const q = normallestir(useDeferredValue(arama));
 
   const satirlar = useMemo(() => (ogrenciler.data ?? []).map((o) => {
@@ -76,17 +82,20 @@ function Liste() {
     .filter((s) => !sinif || String(s.o.sinif) === sinif)
     .filter((s) => !risk || (s.takip && s.risk.duzey === risk))
     .filter((s) => !dk || s.o.dersKaydi === dk)
+    .filter((s) => ozellikUyuyor(s.o, ozellik))
     .filter((s) => !q || normallestir(`${s.o.ad} ${s.o.no} ${s.o.eposta} ${s.o.danismanNotu?.metin ?? ''}`).includes(q))
     .sort((a, b) => siralama === 'ad' ? a.o.ad.localeCompare(b.o.ad, 'tr')
       : siralama === 'gano' ? a.o.gano - b.o.gano
       : siralama === 'gorusme' ? b.o.sonGorusmeGun - a.o.sonGorusmeGun
       : (b.takip ? b.risk.puan : -1) - (a.takip ? a.risk.puan : -1) || a.o.ad.localeCompare(b.o.ad, 'tr')),
-  [satirlar, sinif, risk, dk, q, siralama]);
+  [satirlar, sinif, risk, dk, q, siralama, ozellik]);
 
   if (ogrenciler.error) return <HataKutusu hata={ogrenciler.error} />;
   if (!ogrenciler.data) return <div className="kart"><Iskelet satir={8} /></div>;
 
   const siniflar = [...new Set(ogrenciler.data.map((o) => o.sinif))].sort();
+  const iller = (alan: 'dogumYeri' | 'aileIli') => [...new Set(ogrenciler.data.map((o) => o.profil?.[alan]).filter((x): x is string => !!x))].sort((a, b) => a.localeCompare(b, 'tr'));
+  const aktifSuzgec = suzgecSayisi(ozellik);
   const ortGano = ogrenciler.data.length ? ogrenciler.data.reduce((a, o) => a + o.gano, 0) / ogrenciler.data.length : 0;
   const yuksek = satirlar.filter((s) => s.takip && s.risk.duzey === 'yuksek').length;
   const bekleyen = satirlar.reduce((a, s) => a + s.onayimda, 0);
@@ -98,9 +107,16 @@ function Liste() {
   // Gerçek sistemde .NET e-posta/bildirim gönderir (POST /danisman/ogrenciler/davet).
   const topluDavet = () => { setDavetEdilen((d) => new Set([...d, ...secilenler.map((s) => s.o.no)])); toast(`${secilenler.length} öğrenci görüşmeye davet edildi`); setSecili(new Set()); };
   const csv = () => indir(csvOlustur([
-    ['Öğrenci No', 'Ad Soyad', 'Bölüm', 'Sınıf', 'GANO', 'AKTS', 'Başarısız ders', 'Devamsızlık uyarısı', 'Son görüşme (gün)', 'Ders kaydı', 'Kayıtlı AKTS', 'Açık talep', 'Onay bekleyen başvuru', 'Risk', 'Risk nedenleri', 'E-posta', 'Telefon', 'Danışman notu'],
+    ['Öğrenci No', 'Ad Soyad', 'Bölüm', 'Sınıf', 'GANO', 'AKTS', 'Başarısız ders', 'Devamsızlık uyarısı', 'Son görüşme (gün)', 'Ders kaydı', 'Kayıtlı AKTS', 'Açık talep', 'Onay bekleyen başvuru', 'Risk', 'Risk nedenleri', 'E-posta', 'Telefon', 'Danışman notu',
+      'Doğum yeri', 'Ailenin ili', 'Kan grubu', 'Şehit/gazi yakını', 'Engel durumu', 'Barınma', 'Aile durumu', 'Hane geliri (TL)', 'Hanedeki kişi', 'Öğrenim gören kardeş',
+      'Burs alıyor', 'Burslar', 'Aylık burs toplamı (TL)', 'Burs puanı'],
     ...(secilenler.length ? secilenler : liste).map((s) => [s.o.no, s.o.ad, s.o.bolum, s.o.sinif, ondalik(s.o.gano), s.o.akts, s.o.basarisizDers, s.o.devamsizlikUyari, s.o.sonGorusmeGun,
-      DERS_KAYDI[s.o.dersKaydi].ad, s.o.kayitliAkts, s.o.acikTalep, s.onayimda, RISK_DUZEYLERI[s.risk.duzey].ad, s.risk.nedenler.join('; '), s.o.eposta, s.telefon ?? '', s.o.danismanNotu?.metin ?? '']),
+      DERS_KAYDI[s.o.dersKaydi].ad, s.o.kayitliAkts, s.o.acikTalep, s.onayimda, RISK_DUZEYLERI[s.risk.duzey].ad, s.risk.nedenler.join('; '), s.o.eposta, s.telefon ?? '', s.o.danismanNotu?.metin ?? '',
+      ...(() => { const p = s.o.profil ?? {}; const b = s.o.burslar; return [
+        p.dogumYeri ?? '', p.aileIli ?? '', p.kanGrubu ?? '', p.sehitGaziYakini === undefined ? '' : p.sehitGaziYakini ? 'Evet' : 'Hayır', p.engel ? ENGEL_DURUMLARI[p.engel] : '',
+        p.barinma ? BARINMA[p.barinma] : '', p.aileDurumu ? AILE_DURUMLARI[p.aileDurumu] : '', p.haneGeliri ?? '', p.haneKisi ?? '', p.okuyanKardes ?? '',
+        b ? (b.length ? 'Evet' : 'Hayır') : '', (b ?? []).map((x) => `${x.kurum}: ${x.ad} (${x.aylikTutar} TL)`).join('; '), b ? aylikBursToplami(b) : '', s.o.bursPuani?.puan ?? '',
+      ]; })()]),
   ]), tarihliAd('ogrencilerim', 'csv'), 'text/csv;charset=utf-8');
 
   return (
@@ -135,8 +151,50 @@ function Liste() {
           <select className="secim" id="o-sira" value={siralama} onChange={(e) => setSiralama(e.target.value as Siralama)}>
             {(Object.keys(SIRALAMALAR) as Siralama[]).map((s) => <option key={s} value={s}>{SIRALAMALAR[s]}</option>)}
           </select>
+          <button type="button" className="btn btn--cizgi btn--sm" aria-expanded={gelismis} aria-controls="o-ozellik" onClick={() => setGelismis((g) => !g)}>
+            <Ikon ad="buyutec" /> Özellik süzgeci{aktifSuzgec ? ` (${aktifSuzgec})` : ''}
+          </button>
           <button type="button" className="btn btn--cizgi btn--sm" onClick={csv} disabled={!liste.length}><Ikon ad="izgara" /> Excel (CSV){secilenler.length ? `: ${secilenler.length} seçili` : ''}</button>
         </div>
+        {gelismis || aktifSuzgec ? (
+          <div className="arac-cubugu arac-cubugu--ikincil ozellik-suzgeci" id="o-ozellik" role="group" aria-label="Özellik süzgeci">
+            <label>GANO en az<input className="girdi" inputMode="decimal" placeholder="örn. 3,5" value={ozellik.ganoEnAz ?? ''} onChange={(e) => ozellikDegis('ganoEnAz', sayiOku(e.target.value))} /></label>
+            <label>GANO en çok<input className="girdi" inputMode="decimal" value={ozellik.ganoEnCok ?? ''} onChange={(e) => ozellikDegis('ganoEnCok', sayiOku(e.target.value))} /></label>
+            <label>Doğum yeri
+              <select className="secim" value={ozellik.dogumYeri ?? ''} onChange={(e) => ozellikDegis('dogumYeri', e.target.value || undefined)}>
+                <option value="">Hepsi</option>{iller('dogumYeri').map((i) => <option key={i}>{i}</option>)}
+              </select>
+            </label>
+            <label>Ailenin yaşadığı il
+              <select className="secim" value={ozellik.aileIli ?? ''} onChange={(e) => ozellikDegis('aileIli', e.target.value || undefined)}>
+                <option value="">Hepsi</option>{iller('aileIli').map((i) => <option key={i}>{i}</option>)}
+              </select>
+            </label>
+            <label>Kan grubu
+              <select className="secim" value={ozellik.kanGrubu ?? ''} onChange={(e) => ozellikDegis('kanGrubu', (e.target.value || undefined) as KanGrubu | undefined)}>
+                <option value="">Hepsi</option>{KAN_GRUPLARI.map((k) => <option key={k}>{k}</option>)}
+              </select>
+            </label>
+            <label>Şehit / gazi yakını
+              <select className="secim" value={ozellik.sehitGazi ?? ''} onChange={(e) => ozellikDegis('sehitGazi', (e.target.value || undefined) as OzellikSuzgeci['sehitGazi'])}>
+                <option value="">Hepsi</option><option value="evet">Evet</option><option value="hayir">Hayır</option>
+              </select>
+            </label>
+            <label>Engel durumu
+              <select className="secim" value={ozellik.engel ?? ''} onChange={(e) => ozellikDegis('engel', (e.target.value || undefined) as OzellikSuzgeci['engel'])}>
+                <option value="">Hepsi</option><option value="var">Engelli (hepsi)</option><option value="resmi">Raporlu</option><option value="beyan">Raporsuz (beyan)</option><option value="yok">Yok</option>
+              </select>
+            </label>
+            <label>Burs
+              <select className="secim" value={ozellik.burs ?? ''} onChange={(e) => ozellikDegis('burs', (e.target.value || undefined) as OzellikSuzgeci['burs'])}>
+                <option value="">Hepsi</option><option value="alan">Burs alanlar</option><option value="almayan">Burs almayanlar</option>
+              </select>
+            </label>
+            <label>Burs puanı en az<input className="girdi" inputMode="numeric" placeholder="örn. 70" value={ozellik.bursPuaniEnAz ?? ''} onChange={(e) => ozellikDegis('bursPuaniEnAz', sayiOku(e.target.value))} /></label>
+            <span className="ozellik-suzgeci__ozet" aria-live="polite">{liste.length} öğrenci</span>
+            {aktifSuzgec ? <button type="button" className="btn-baglanti" onClick={() => setOzellik({})}>Süzgeci temizle</button> : null}
+          </div>
+        ) : null}
         {secilenler.length ? (
           <div className="secim-cubugu" role="region" aria-label="Seçili öğrenciler">
             <span>{secilenler.length} öğrenci seçili</span>
@@ -151,7 +209,7 @@ function Liste() {
           <div className="tablo-sar"><table className="tablo ogrenci-tablo">
             <thead><tr>
               <th><input type="checkbox" aria-label="Listedeki tüm öğrencileri seç" checked={hepsiSecili} onChange={() => setSecili(hepsiSecili ? new Set() : new Set(liste.map((s) => s.o.no)))} /></th>
-              <th>Öğrenci</th><th>Sınıf</th><th>GANO</th><th>AKTS</th><th>Ders kaydı</th><th>Son görüşme</th><th>Bekleyen</th><th>İletişim</th><th>Risk</th>
+              <th>Öğrenci</th><th>Sınıf</th><th>GANO</th><th>AKTS</th><th>Ders kaydı</th><th>Son görüşme</th><th>Bekleyen</th><th>İletişim</th><th>Burs</th><th>Risk</th>
             </tr></thead>
             <tbody>
               {liste.map(({ o, risk: r, takip, onayimda, telefon }) => (
@@ -186,6 +244,10 @@ function Liste() {
                     </div>
                   </td>
                   <td>
+                    {o.bursPuani ? <><span style={{ fontVariantNumeric: 'tabular-nums' }}>{o.bursPuani.puan}</span><span className="soluk-metin"> puan</span></> : '—'}
+                    {o.burslar?.length ? <div className="tablo__alt">{sayi(aylikBursToplami(o.burslar))} TL/ay</div> : null}
+                  </td>
+                  <td>
                     {takip ? <Rozet ton={RISK_DUZEYLERI[r.duzey].ton}>{RISK_DUZEYLERI[r.duzey].ad}</Rozet> : <span className="soluk-metin">Takip dışı</span>}
                     {takip && r.nedenler.length ? <div className="tablo__alt risk-ilk" title={r.nedenler.join(' · ')}>{r.nedenler[0]}{r.nedenler.length > 1 ? ` +${r.nedenler.length - 1}` : ''}</div> : null}
                     {davetEdilen.has(o.no) ? <div className="tablo__alt basari-metin">Görüşmeye çağrıldı</div> : null}
@@ -195,7 +257,7 @@ function Liste() {
             </tbody>
           </table></div>
         ) : <Bos gorsel={<BosKutu />} baslik="Bu filtrede öğrenci yok" />}
-        <div className="gizlilik-notu"><Ikon ad="bilgi" /> Danışman ataması OBİS'ten okunur; değişiklik için Danışman Değişikliği başvurusu ya da OBİS kullanılır. Telefon, öğrencinin Öğrenci Bilgi Formu'ndan gelir.</div>
+        <div className="gizlilik-notu"><Ikon ad="bilgi" /> Danışman ataması OBİS'ten okunur; değişiklik için Danışman Değişikliği başvurusu ya da OBİS kullanılır. Telefon, öğrencinin Öğrenci Bilgi Formu'ndan gelir. Doğum yeri, aile ili, kan grubu, engel, şehit/gazi yakınlığı ve burslar öğrencinin kendi beyanıdır; bilgi girmeyen öğrenci o süzgeçte çıkmaz.</div>
       </div>
     </>
   );

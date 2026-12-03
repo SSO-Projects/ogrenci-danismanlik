@@ -1,0 +1,1689 @@
+<title>Öğrenci Danışmanlık Dev Docs</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* Layout: üç sütunlu doküman sitesi; bölüm menüsü · okuma sütunu · sayfa içi başlıklar. Vurgu: Selçuk mavisi, işaret: Selçuk sarısı. */
+:root{
+  --bg:#FFFFFF; --panel:#F7F9FA; --line:#E4E9EC; --line-2:#D3DBE0;
+  --ink:#0F171C; --ink-2:#3C4A52; --muted:#6F7E87;
+  --accent:#1C458B; --accent-soft:#EAF0F9; --accent-ink:#1C458B; --accent-line:#7E9CD0;
+  --code:#F1F4F8; --hint:#F2F6FC; --hint-line:#D3DFF2; --brand-yellow:#FFC90D;
+  --warn:#FFF7E6; --warn-line:#F0D49A; --warn-ink:#7A5300;
+  --ok:#1F9D63; --mid:#D99A0B; --bad:#D64545;
+  --shadow:rgba(10,25,35,.12);
+  --font:"Plus Jakarta Sans",ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+  --top:60px;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0D1215; --panel:#131A1E; --line:#212B31; --line-2:#2E3A41;
+  --ink:#E8EEF1; --ink-2:#B4C0C7; --muted:#7D8C95;
+  --accent:#7FA6E6; --accent-soft:#142440; --accent-ink:#A9C4F0; --accent-line:#3D6AB3;
+  --code:#172026; --hint:#111E33; --hint-line:#22385C;
+  --warn:#2A2210; --warn-line:#5C4A1C; --warn-ink:#F0C66B;
+  --ok:#3CC487; --mid:#F0B83A; --bad:#F07070; --shadow:rgba(0,0,0,.5); color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0D1215; --panel:#131A1E; --line:#212B31; --line-2:#2E3A41;
+  --ink:#E8EEF1; --ink-2:#B4C0C7; --muted:#7D8C95;
+  --accent:#7FA6E6; --accent-soft:#142440; --accent-ink:#A9C4F0; --accent-line:#3D6AB3;
+  --code:#172026; --hint:#111E33; --hint-line:#22385C;
+  --warn:#2A2210; --warn-line:#5C4A1C; --warn-ink:#F0C66B;
+  --ok:#3CC487; --mid:#F0B83A; --bad:#F07070; --shadow:rgba(0,0,0,.5); color-scheme:dark}
+
+*{box-sizing:border-box}
+html,body{background:var(--bg);color:var(--ink)}
+body{font-family:var(--font);font-size:15.5px;line-height:1.65;-webkit-font-smoothing:antialiased;margin:0}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:30;background:var(--bg)}
+a{color:var(--accent-ink);text-decoration:none}
+a:hover{text-decoration:underline;text-underline-offset:3px}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:4px}
+
+/* üst bar */
+.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;height:var(--top);display:flex;align-items:center;gap:16px;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px));background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:16px;color:var(--ink);letter-spacing:-.01em;white-space:nowrap}
+.brand:hover{text-decoration:none}
+.mark{width:28px;height:28px;border-radius:7px;background:var(--ink);display:grid;place-items:center;flex:none}
+.mark svg{display:block}
+.brand small{font-weight:500;color:var(--muted);font-size:13px}
+.tabs{display:flex;gap:2px;margin-left:8px;height:100%}
+.tabs a{display:flex;align-items:center;padding:0 12px;font-size:14px;font-weight:600;color:var(--muted);border-bottom:2px solid transparent;margin-bottom:-1px;white-space:nowrap}
+.tabs a:hover{color:var(--ink);text-decoration:none}
+.tabs a.on{color:var(--ink);border-bottom-color:var(--accent)}
+.search{position:relative;flex:1;max-width:420px;margin-left:12px}
+.search input{width:100%;height:36px;border:1px solid var(--line-2);border-radius:8px;background:var(--panel);padding:0 64px 0 36px;font:inherit;font-size:14px;color:var(--ink)}
+.search input:focus{outline:none;border-color:var(--accent-line);background:var(--bg);box-shadow:0 0 0 3px var(--accent-soft)}
+.search svg{position:absolute;left:11px;top:10px;color:var(--muted)}
+.search kbd{position:absolute;right:8px;top:7px;font:500 11px var(--mono);color:var(--muted);border:1px solid var(--line-2);border-radius:5px;padding:2px 6px;background:var(--bg)}
+.results{position:absolute;top:42px;left:0;right:0;background:var(--bg);border:1px solid var(--line-2);border-radius:10px;box-shadow:0 12px 32px var(--shadow);max-height:60vh;overflow:auto;padding:6px}
+.results a{display:block;padding:9px 12px;border-radius:7px;color:var(--ink)}
+.results a:hover,.results a.on{background:var(--accent-soft);text-decoration:none}
+.results b{display:block;font-size:14px;font-weight:600}
+.results span{display:block;font-size:12.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.results .none{padding:12px;color:var(--muted);font-size:14px}
+.meta{margin-left:auto;display:flex;align-items:center;gap:8px;font-size:12.5px;color:var(--muted);white-space:nowrap}
+.menu-btn{display:none;appearance:none;border:1px solid var(--line-2);background:var(--bg);color:var(--ink);border-radius:8px;height:36px;width:40px;cursor:pointer;flex:none}
+
+/* gövde */
+.shell{display:grid;grid-template-columns:280px minmax(0,1fr) 230px;max-width:1440px;margin:0 auto}
+.side{position:sticky;top:calc(var(--top) + env(safe-area-inset-top,0px));height:calc(100vh - var(--top));overflow:auto;border-right:1px solid var(--line);padding:20px 12px 40px max(16px,env(safe-area-inset-left,0px));background:var(--bg)}
+.side-tabs{display:none}
+.sec{margin-bottom:6px}
+.sec-h{display:flex;align-items:center;gap:2px}
+.sec-h button{appearance:none;border:0;background:none;width:22px;height:26px;display:grid;place-items:center;color:var(--muted);cursor:pointer;border-radius:5px;flex:none}
+.sec-h button:hover{background:var(--panel);color:var(--ink)}
+.sec-h button svg{transition:transform .15s}
+.sec.closed .sec-h button svg{transform:rotate(-90deg)}
+.sec-h span{flex:1;font-size:13px;font-weight:700;color:var(--ink-2);padding:4px 6px}
+.sec-items{margin:2px 0 10px 12px;border-left:1px solid var(--line);padding-left:4px}
+.sec.closed .sec-items{display:none}
+.sec-items a{display:flex;align-items:center;gap:8px;padding:5px 10px;border-radius:6px;color:var(--ink-2);font-size:14px;line-height:1.4}
+.sec-items a:hover{background:var(--panel);color:var(--ink);text-decoration:none}
+.sec-items a.on{background:var(--accent-soft);color:var(--ink);font-weight:600}
+.sec-items a .t{flex:1}
+.dot{width:7px;height:7px;border-radius:50%;background:var(--mid);flex:none}
+
+main{min-width:0;padding:40px 56px 80px}
+.crumb{font-size:13px;color:var(--muted);margin-bottom:6px}
+article{max-width:780px}
+article h1{font-size:34px;line-height:1.2;letter-spacing:-.02em;margin:0 0 20px;font-weight:800;text-wrap:balance}
+article h2{font-size:22px;letter-spacing:-.01em;margin:44px 0 12px;font-weight:700;scroll-margin-top:80px;text-wrap:balance}
+article h3{font-size:17px;margin:28px 0 8px;font-weight:700;scroll-margin-top:80px}
+article p{margin:0 0 14px;color:var(--ink-2)}
+article p.lead{font-size:17px;color:var(--ink-2);margin-bottom:22px}
+article ul,article ol{padding-left:22px;margin:0 0 16px;color:var(--ink-2)}
+article li{margin:4px 0}
+article strong{color:var(--ink);font-weight:650}
+article code{font-family:var(--mono);font-size:.86em;background:var(--code);border:1px solid var(--line);border-radius:5px;padding:1px 5px;color:var(--ink)}
+article pre{position:relative;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px 16px;overflow:auto;margin:0 0 18px}
+article pre code{background:none;border:0;padding:0;font-size:13px;line-height:1.6}
+.copy{position:absolute;top:8px;right:8px;appearance:none;border:1px solid var(--line-2);background:var(--bg);border-radius:6px;font:500 11.5px var(--font);color:var(--muted);padding:3px 8px;cursor:pointer;opacity:0;transition:opacity .15s}
+pre:hover .copy,.copy:focus{opacity:1}
+.tw{overflow-x:auto;margin:6px 0 20px;border:1px solid var(--line);border-radius:10px}
+table{border-collapse:collapse;width:100%;font-size:14px;font-variant-numeric:tabular-nums}
+th{background:var(--panel);text-align:left;font-weight:650;color:var(--ink);padding:9px 12px;border-bottom:1px solid var(--line);white-space:nowrap}
+td{padding:9px 12px;border-bottom:1px solid var(--line);vertical-align:top;color:var(--ink-2)}
+tr:last-child td{border-bottom:0}
+td code{white-space:nowrap}
+tr.total td{font-weight:700;color:var(--ink);background:var(--panel)}
+blockquote{margin:0 0 18px;padding:12px 16px;border-radius:8px}
+blockquote p{margin:0!important;color:var(--ink)!important}
+blockquote.hint{background:var(--hint);border:1px solid var(--hint-line);border-left:4px solid var(--accent)}
+blockquote.warn{background:var(--warn);border:1px solid var(--warn-line);border-left:4px solid var(--mid)}
+blockquote.warn p{color:var(--ink)!important}
+.formula{font-family:var(--mono);font-size:15px;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:16px 18px;margin:4px 0 18px;overflow-x:auto;line-height:2}
+.formula small{display:block;font-family:var(--font);font-size:12.5px;color:var(--muted);line-height:1.4}
+li.task{list-style:none;margin-left:-22px;display:flex;gap:10px;align-items:flex-start}
+li.task .box{flex:none;width:16px;height:16px;border:1.5px solid var(--line-2);border-radius:4px;margin-top:4px;background:var(--bg)}
+.mmd{border:1px solid var(--line);border-radius:12px;padding:20px;margin:6px 0 22px;overflow-x:auto;background:var(--bg);text-align:center;min-height:60px}
+.mmd svg{max-width:100%;height:auto}
+.mmd.err{font:12px var(--mono);color:var(--ink-2);text-align:left;white-space:pre-wrap}
+.cap{font-size:12.5px;color:var(--muted);margin:-14px 0 20px}
+
+/* rozetler */
+.badge{display:inline-block;font-size:11.5px;font-weight:700;border-radius:99px;padding:2px 9px;border:1px solid var(--line-2);background:var(--panel);color:var(--ink-2);vertical-align:middle;line-height:1.5}
+.badge.locked{background:var(--accent-soft);border-color:var(--accent-line);color:var(--accent-ink)}
+.badge.open{background:var(--warn);border-color:var(--warn-line);color:var(--warn-ink)}
+.pmeta{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;margin:-8px 0 26px;font-size:13px;color:var(--muted)}
+.pmeta .lbl{margin-right:6px}
+.pmeta a{font-family:var(--mono);font-size:12px;border:1px solid var(--line-2);border-radius:5px;padding:1px 6px;margin-right:4px;color:var(--ink-2)}
+.pmeta a:hover{border-color:var(--accent-line);text-decoration:none;background:var(--accent-soft)}
+
+/* kartlar ve ADR */
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px;margin:8px 0 22px}
+.card{display:block;border:1px solid var(--line);border-radius:10px;padding:14px 16px;color:var(--ink);background:var(--bg)}
+.card:hover{border-color:var(--accent-line);background:var(--accent-soft);text-decoration:none}
+.card .ct{font-weight:700;font-size:14.5px;display:flex;justify-content:space-between;gap:8px;align-items:center}
+.card p{margin:4px 0 0;font-size:13.5px;color:var(--muted);line-height:1.45}
+details.adr{border:1px solid var(--line);border-radius:10px;margin:0 0 8px;background:var(--bg)}
+details.adr summary{list-style:none;cursor:pointer;display:flex;gap:12px;align-items:baseline;padding:11px 14px}
+details.adr summary::-webkit-details-marker{display:none}
+details.adr summary:hover{background:var(--panel);border-radius:10px}
+details.adr .num{font:600 12.5px var(--mono);color:var(--muted);flex:none}
+details.adr .t{flex:1;font-weight:600;font-size:14.5px;color:var(--ink)}
+details.adr[open] summary{border-bottom:1px solid var(--line);border-radius:10px 10px 0 0}
+.adr-body{padding:6px 18px 10px}
+.adr-body h4{font-size:13px;margin:14px 0 4px;color:var(--ink);text-transform:uppercase;letter-spacing:.06em}
+.adr-body p{margin:0 0 8px}
+.hide{display:none!important}
+input.filter{width:100%;height:36px;border:1px solid var(--line-2);border-radius:8px;background:var(--panel);padding:0 12px;font:inherit;font-size:14px;color:var(--ink);margin:0 0 14px}
+
+/* iş paketleri, gantt */
+.wps{display:grid;gap:10px;margin:8px 0 20px}
+.wp{display:grid;grid-template-columns:150px minmax(0,1fr);gap:16px;border:1px solid var(--line);border-radius:10px;padding:14px 16px;background:var(--bg)}
+.wp .wl b{display:block;font-size:14px;color:var(--ink)}
+.wp .wl span{display:block;font-size:12.5px;color:var(--muted);line-height:1.4;font-variant-numeric:tabular-nums}
+.wp .wl .w{margin-top:6px;font:600 12px var(--mono);color:var(--accent-ink)}
+.wp p{margin:0 0 6px;font-size:14px}
+.wp ul{margin:0;font-size:14px}
+.gantt{border:1px solid var(--line);border-radius:10px;overflow-x:auto;margin:6px 0 20px}
+.g-in{min-width:640px;display:grid;grid-template-columns:150px repeat(12,minmax(0,1fr))}
+.g-in>div{border-bottom:1px solid var(--line);padding:8px 6px;font-size:12.5px}
+.g-h{background:var(--panel);font:600 11.5px var(--mono);color:var(--muted);text-align:center}
+.g-l{font-weight:600;color:var(--ink);padding-left:12px!important;background:var(--panel)}
+.g-c{position:relative;border-left:1px solid var(--line)}
+.g-bar{position:absolute;top:8px;bottom:8px;left:0;right:0;background:var(--accent);opacity:.85}
+.g-bar.s{border-radius:6px 0 0 6px}.g-bar.e{border-radius:0 6px 6px 0}.g-bar.s.e{border-radius:6px}
+.g-ms{position:absolute;top:50%;left:50%;width:10px;height:10px;background:var(--ink);transform:translate(-50%,-50%) rotate(45deg)}
+
+/* araçlar */
+.lab{border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin:8px 0 22px;background:var(--panel)}
+.lab h4{margin:0 0 4px;font-size:14px;color:var(--ink)}
+.lab .sub{font-size:12.5px;color:var(--muted);margin-bottom:14px}
+.lab-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}
+.fld label{display:block;font-size:12.5px;color:var(--muted);margin-bottom:4px}
+.fld input[type=number]{width:100%;height:34px;border:1px solid var(--line-2);border-radius:7px;background:var(--bg);color:var(--ink);padding:0 10px;font:500 14px var(--mono)}
+.fld input[type=range]{width:100%;accent-color:var(--accent)}
+.fld .v{font:600 13px var(--mono);color:var(--ink);float:right}
+.out{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:16px}
+.o{background:var(--bg);border:1px solid var(--line);border-radius:9px;padding:10px 12px}
+.o span{display:block;font-size:12px;color:var(--muted)}
+.o b{display:block;font:700 20px var(--mono);color:var(--ink);font-variant-numeric:tabular-nums}
+.o small{font-size:12px;color:var(--muted)}
+.o.hl{border-color:var(--accent-line);background:var(--accent-soft)}
+.meter{height:8px;border-radius:99px;background:var(--line);margin-top:6px;overflow:hidden}
+.meter i{display:block;height:100%;border-radius:99px}
+.rec{display:inline-block;margin-top:4px;font:700 12px var(--font);padding:2px 9px;border-radius:99px;border:1px solid var(--line-2)}
+
+.pager{display:grid;grid-template-columns:1fr 1fr;gap:12px;max-width:780px;margin-top:48px}
+.pager a{border:1px solid var(--line);border-radius:10px;padding:14px 16px;color:var(--ink)}
+.pager a:hover{border-color:var(--accent-line);text-decoration:none;background:var(--accent-soft)}
+.pager small{display:block;color:var(--muted);font-size:12.5px}
+.pager b{font-weight:650}
+.pager .next{text-align:right;grid-column:2}
+.foot{max-width:780px;margin-top:28px;padding-top:16px;border-top:1px solid var(--line);font-size:12.5px;color:var(--muted);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+
+.toc{position:sticky;top:calc(var(--top) + env(safe-area-inset-top,0px));height:calc(100vh - var(--top));overflow:auto;padding:40px max(16px,env(safe-area-inset-right,0px)) 40px 8px}
+.toc h5{margin:0 0 8px;font-size:12.5px;font-weight:700;color:var(--muted)}
+.toc a{display:block;font-size:13px;color:var(--muted);padding:3px 0 3px 12px;border-left:1px solid var(--line);line-height:1.4}
+.toc a.l3{padding-left:24px}
+.toc a:hover{color:var(--ink);text-decoration:none}
+.toc a.on{color:var(--ink);border-left:2px solid var(--accent);font-weight:600}
+
+@media (max-width:1180px){.shell{grid-template-columns:260px minmax(0,1fr)}.toc{display:none}.search{max-width:280px}}
+@media (max-width:980px){.tabs{display:none}.side-tabs{display:flex;flex-wrap:wrap;gap:4px;margin-bottom:16px}.side-tabs a{font-size:13px;font-weight:600;padding:4px 10px;border:1px solid var(--line-2);border-radius:99px;color:var(--ink-2)}.side-tabs a.on{background:var(--accent-soft);border-color:var(--accent-line);color:var(--ink)}}
+@media (max-width:860px){
+  .shell{grid-template-columns:minmax(0,1fr)}
+  .side{position:fixed;top:calc(var(--top) + env(safe-area-inset-top,0px));left:0;width:min(300px,86vw);z-index:15;box-shadow:0 10px 40px var(--shadow);transform:translateX(-105%);transition:transform .2s}
+  body.nav-open .side{transform:none}
+  .menu-btn{display:grid;place-items:center}
+  main{padding:24px max(16px,env(safe-area-inset-right,0px)) 64px max(16px,env(safe-area-inset-left,0px))}
+  .top{gap:10px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+  .search{margin-left:0}
+  .search kbd{display:none}
+  .search input{padding-right:12px}
+  .brand small,.meta{display:none}
+  article h1{font-size:28px}
+  .pager{grid-template-columns:1fr}
+  .pager .next{grid-column:1}
+  .wp{grid-template-columns:1fr;gap:8px}
+}
+@media (max-width:420px){.brand .nm{display:none}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+
+<header class="top">
+  <button class="menu-btn" id="menuBtn" aria-label="Menüyü aç"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+  <a class="brand" href="#overview"><span class="mark" style="background:#1C458B"><svg width="16" height="16" viewBox="0 0 24 24"><path d="M12 2l2.6 6.3L21 9l-5 4.4L17.5 21 12 17.3 6.5 21 8 13.4 3 9l6.4-.7z" fill="#FFC90D"/></svg></span><span class="nm">Öğrenci Danışmanlık</span> <small>Dev Docs</small></a>
+  <nav class="tabs" id="tabs" aria-label="Sekmeler"></nav>
+  <div class="search">
+    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+    <input id="q" type="search" placeholder="Dokümanda ara" autocomplete="off" aria-label="Dokümanda ara">
+    <kbd>⌘ K</kbd>
+    <div class="results" id="results" hidden></div>
+  </div>
+  <div class="meta"><span>v1.2 · TR · Pilot</span></div>
+</header>
+<div class="shell">
+  <nav class="side" id="side" aria-label="Doküman menüsü"></nav>
+  <main id="main">
+    <div class="crumb" id="crumb"></div>
+    <article id="doc"></article>
+    <div class="pager" id="pager"></div>
+    <div class="foot"><span>Kaynak: proje/MIMARI.md, arastirma/ ve belgeler/ · Selçuk Üniversitesi Teknoloji Fakültesi pilotu</span><span>v1.2 · 27 Kasım 2026</span></div>
+  </main>
+  <aside class="toc" id="toc"></aside>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mermaid/10.9.1/mermaid.min.js"></script>
+<script>
+/* ---------- yardımcılar ---------- */
+const T=(h,rows,cls)=>`<div class="tw"><table><thead><tr>${h.map(x=>`<th>${x}</th>`).join('')}</tr></thead><tbody>${rows.map(r=>`<tr${r.cls?` class="${r.cls}"`:''}>${(r.c||r).map(c=>`<td>${c}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+const HINT=t=>`<blockquote class="hint"><p>${t}</p></blockquote>`;
+const WARN=t=>`<blockquote class="warn"><p>${t}</p></blockquote>`;
+const MMD=s=>`<div class="mmd" data-src="${encodeURIComponent(s.trim())}"></div>`;
+const L=(id,t)=>`<a href="#${id}">${t}</a>`;
+const B=s=>`<span class="badge ${s==='Kilitli'?'locked':s==='Açık'?'open':''}">${s}</span>`;
+const TASKS=a=>`<ul>${a.map(x=>`<li class="task"><span class="box"></span><span>${x}</span></li>`).join('')}</ul>`;
+const PRE=s=>`<pre><code>${s.trim().replace(/&/g,'&amp;').replace(/</g,'&lt;')}</code></pre>`;
+
+/* ---------- içerik ---------- */
+const SECTIONS=[
+/* ===================== ÜRÜN ===================== */
+{tab:'proje',slug:'s-baslangic',title:'Başlangıç',items:[
+{id:'overview',title:'Genel Bakış',desc:'Ürünün ve teknik yapının tek sayfalık özeti.',status:'',src:['MIMARI §1'],html:`
+<h1>Öğrenci Danışmanlık'a Genel Bakış</h1>
+<p class="lead">Selçuk Üniversitesi öğrencisinin danışmanlık ve öğrenci işleri derdini <strong>tek kapıdan</strong> alan sistem. Öğrenci sorusunu kendi cümlesiyle yazar ya da kâğıt formun yerine geçen <strong>dijital dilekçeyi</strong> doldurur. Sistem onu doğru birime yönlendirir, ne kadar sürede yanıt alacağını ve sırada kimin olduğunu gösterir. Danışman tek bir iş kuyruğunda onaylar, yanıtlar, görüşme notu tutar ve risk altındaki öğrencilerini görür.</p>
+${HINT('Geliştirme için gereken bütün kararlar, sözleşmeler ve plan burada. Burada yazmayan karar geçerli sayılmaz. Bir karar değişecekse önce ADR yazılır. Kod tarafındaki ayrıntılı gerekçeler depodaki <code>proje/MIMARI.md</code> dosyasında durur; bu site onun yerine geçmez, ona yön verir.')}
+<h2>Ürün tek cümlede</h2>
+${T(['Soru','Cevap'],[
+['Kim kullanır?','Öğrenci, akademik danışman (vekil ve bölüm başkanı sıfatlarıyla) ve süper yönetici.'],
+['Öğrenci ne yapar?','Soru sorar (talep), dijital dilekçe verir (başvuru), randevu alır, her işin "net cevabını" görür.'],
+['Danışman ne yapar?','İş kuyruğunda karar verir ve yanıtlar; görüşme notu, takip ve yönlendirme tutar; danışanlarının durumunu izler.'],
+['Değer nereden gelir?','210 kâğıt formun 32 dijital tanımda birleşmesinden, elektronik onay zincirinden ve OBİS\'te zaten olan bilginin tekrar sorulmamasından.'],
+['Kapsam','Bütün birimler tanımlı; pilot yalnız <strong>Teknoloji Fakültesi</strong> (5 bölüm).'],
+['Durum (25 Kasım 2026)','Aşama 1 (arayüz + mock) ve Aşama 2 (.NET backend) bitti. Frontend 93, backend 46 test geçiyor. Kurum entegrasyonları (SSO, OBİS, e-posta) BİDB erişimine bağlı.']
+])}
+<h2>Teknik tek bakışta</h2>
+<p>Mimari: ${L('arch-overview','System Overview')} · Bütün teknolojiler: ${L('stack','Tech Stack')}</p>
+${T(['Katman','Seçim'],[
+['Arayüz','React 19 · TypeScript (strict) · Vite · React Router · TanStack Query · düz CSS + Selçuk token\'ları'],
+['Backend','ASP.NET Core (.NET 10 LTS) · Controllers · Clean Architecture (Domain / Application / Infrastructure / Api)'],
+['Veri','EF Core · SQLite (geliştirme ve pilot) · üretim veritabanı OD-12'],
+['Kimlik','Çerez oturumu; demo girişi (geliştirme); Selçuk SSO (OIDC) OD-11'],
+['Test','Vitest + Testing Library (93) · xUnit + HTTP entegrasyon (46)'],
+['Dağıtım','Tek sunucu: React derlemesi .NET <code>wwwroot</code>\'undan sunulur'],
+['Repo','Monorepo <code>yerdekalmazer/ogrenci-danismanlik</code> (private)']
+])}
+<h2>Nereden başlamalı</h2>
+${T(['Ne yapacaksın','Okuma sırası'],[
+['İlk okuma',`${L('how-to-read','Nasıl Okunur')} → ${L('object-model','Object Model')} → ${L('roles','Roller ve Yetki')} → ${L('core-flows','Core Flows')} → ${L('local-setup','Local Setup')}`],
+['Arayüz işi',`${L('frontend','Frontend')} → ${L('adapter','Adaptör Deseni')} → ${L('surfaces','Surfaces')} → ${L('rule-risk','Risk ve Net Cevap')}`],
+['Backend işi',`${L('backend','Backend')} → ${L('data-model','Data Model')} → ${L('api-standard','API Standard')} → ${L('api-catalog','API Catalog')}`],
+['Kural değişikliği',`${L('rule-approval','Onay Zinciri')} → ${L('rule-sla','SLA ve İş Takvimi')} → ${L('rule-routing','Akıllı Yönlendirme')}`],
+['Kurumla yazışma',`${L('integration-map','Entegrasyon Haritası')} → ${L('external-api','Dış API İstekleri')} → ${L('bidb-requests','BİDB Talep Listesi')} → ${L('open-decisions','Açık Kararlar')}`],
+['Sıradaki iş',`${L('work-packages','Work Packages')} → ${L('pilot-checklist','Pilot Hazırlık')}`]
+])}`},
+{id:'how-to-read',title:'Bu Doküman Nasıl Okunur',desc:'Dil, durum etiketleri, kaynak hiyerarşisi.',status:'',html:`
+<h1>Bu Doküman Nasıl Okunur</h1>
+<h2>Dil kuralı</h2>
+${T(['Ne','Dil'],[
+['Açıklama metni, arayüz metni','Türkçe'],
+['Kod, sınıf, bileşen, CSS sınıfı, endpoint, alan adı','Türkçe ve ASCII (<code>TalepServisi</code>, <code>/api/v1/basvurular</code>, <code>yeniDanismanId</code>). Alan dili Türkçe olduğu için kavramlar çeviri kaybı olmadan eşleşir (ADR-0011).'],
+['JSON','camelCase alanlar; enum değerleri kebab-case (<code>yanit-bekleniyor</code>)'],
+['ADR başlıkları','Türkçe']
+])}
+<h2>Durum etiketleri</h2>
+${T(['Etiket','Anlamı'],[
+[B('Kilitli'),'Karar verildi ve kodda var. Değişmesi yeni ADR ister.'],
+[B('Varsayılan'),'Varsayılanla ilerleniyor; ilgili açık karar kapanınca Kilitli olur.'],
+[B('Açık'),`Karar bekliyor; sahibi, kapanış yolu ve bloke ettiği iş ${L('open-decisions','Açık Kararlar')} sayfasında.`],
+[B('Sonra'),'Pilot kapsamı dışında; tetikleyicisi yazılı.']
+])}
+<h2>Kaynak hiyerarşisi</h2>
+<ol>
+<li><strong>Mevzuat:</strong> Öğrenci Danışmanlığı Yönergesi (Senato 11.09.2025, 2025-114) ve Ön Lisans ve Lisans Eğitim-Öğretim ve Sınav Yönetmeliği. Sistem mevzuatı değiştiremez; madde numaraları <code>[Yönerge Md. 6/3]</code> biçiminde anılır.</li>
+<li><strong>Hocaların ve kurumun kararları:</strong> ${L('open-decisions','Açık Kararlar')} kapandıkça.</li>
+<li><strong>ADR'lar ve bu doküman.</strong></li>
+<li><strong>Kod:</strong> davranış şartnamesi <code>frontend/src/services/adapters/mock.ts</code> ve <code>backend/tests/SurecTestleri.cs</code>.</li>
+</ol>
+<p>Sayfa başındaki <code>MIMARI §12</code> ve <code>Senaryo D9</code> etiketleri depodaki <code>proje/MIMARI.md</code> ve <code>arastirma/Surec Senaryolari.md</code> bölümlerini gösterir.</p>
+<h2>Sürümleme</h2>
+<p>Doküman vMAJOR.MINOR ile sürümlenir. Kilitli bir karar değişirse MAJOR, eklemeler MINOR artar.</p>`},
+{id:'glossary',title:'Glossary',desc:'Terimler ve kod adları.',status:'',html:`
+<h1>Glossary</h1>
+<input class="filter" id="flt" type="search" placeholder="Terim filtrele" aria-label="Terim filtrele">
+${T(['Terim','Kod adı','Anlamı'],[
+['Talep','<code>Talep</code>','Öğrencinin serbest metinle sorduğu soru veya bildirdiği sorun. No biçimi <code>DNS-2026-00046</code>.'],
+['Başvuru (dijital dilekçe)','<code>Basvuru</code>','Bir form tanımına göre doldurulan, onay zincirinden geçen resmî işlem.'],
+['Form tanımı','<code>FormTanimi</code>','Alanlar, ekler, onay zinciri, süre kuralı ve yerine geçtiği kâğıt formlar.'],
+['Kaynak form','<code>KaynakForm</code>','Dijital tanımın yerine geçtiği kâğıt form (<code>belgeler/katalog.json</code>).'],
+['Onay adımı','<code>OnayAdimi</code>','Zincirdeki bir makam: Akademik Danışman, Bölüm Başkanlığı, Fakülte Yönetim Kurulu, Dekanlık / Müdürlük, Öğrenci İşleri.'],
+['Karar sıfatı','<code>KararSifati</code>','Kararı verenin sıfatı: <code>danisman</code>, <code>vekil</code>, <code>bolum-baskani</code>, <code>birim-adina</code>.'],
+['Kategori (konu)','<code>Kategori</code>','Talebin 18 konusundan biri: birim, SLA günü, adımlar, belgeler, anahtar kelimeler, resmî bağlantılar.'],
+['İşlem kataloğu','<code>islemler.ts</code>','Öğrencinin derdine göre 14 grupta işlemler; her kalem bir forma, harici sisteme ya da konuya gider.'],
+['Gizli','<code>gizli: true</code>','Danışmanın göremediği konu veya form (PDR, öğrenci hakları, engelli destek, danışman değişikliği).'],
+['Net cevap','<code>durum.ts</code>','Teknik durum yerine öğrenciye gösterilen başlık, beklenen şey ve tek eylem.'],
+['SLA','<code>slaGun</code>','Kategorinin yanıt süresi (iş günü).'],
+['İş takvimi','<code>IsTakvimi</code>','Hafta sonu ve resmî tatilleri atlayan gün hesabı.'],
+['Hoca','<code>Hoca</code>','Öğretim elemanı; <code>danismanlik</code>, <code>aktif</code>, <code>bolumBaskani</code>, <code>vekalet</code> alanlarıyla.'],
+['Vekâlet','<code>Hoca.vekalet</code>','Bitiş tarihli vekil danışman tanımı.'],
+['Ek danışman','<code>Ogrenci.ekDanismanlar</code>','ÇAP veya yan dal programının danışmanı.'],
+['Atama kaydı','<code>AtamaKaydi</code>','Silinemez danışman atama geçmişi.'],
+['Görüşme','<code>Gorusme</code>','Danışmanın tuttuğu görüşme kaydı: kanal, konu, not, karar, takip, yönlendirme.'],
+['Danışman notu','<code>DanismanNotu</code>','Öğrenci başına kalıcı, öğrenciye hiç dönmeyen not.'],
+['Statü','<code>OgrenciStatusu</code>','aktif, hazirlik, dondurmus, degisimde, mezun, ayrildi, ozel.'],
+['Risk puanı','<code>risk.ts</code>','GANO, başarısız ders, devamsızlık, son görüşme ve açık talepten erken uyarı puanı.'],
+['Adaptör','<code>mock</code> / <code>http</code>','Arayüzün veri erişimi; geliştirmede tarayıcıda sahte backend, üretimde .NET.'],
+['OBİS','–','Öğrenci Bilgi Sistemi; atama, ders kaydı, not ve statünün yetkili kaynağı.'],
+['BİDB','–','Bilgi İşlem Daire Başkanlığı; SSO, OBİS API, sunucu ve SMTP erişiminin sahibi.'],
+['EBYS','–','Elektronik Belge Yönetim Sistemi (enVision); resmî evrak.']
+])}`,init:filterInit},
+{id:'open-decisions',title:'Açık Kararlar',desc:'Hocalarda, kurumda ve BİDB\'de kapanacak kararlar.',status:'Açık',html:`
+<h1>Açık Kararlar</h1>
+<p class="lead">Her satırın bir sahibi, kapanış yolu ve bloke ettiği iş var. Kapanana kadar sistem <strong>varsayılanla</strong> çalışır; varsayılanların çoğu kodda zaten uygulanmış durumda. Kapanan satır ADR'a ve ${L('changelog','Changelog')}'a taşınır.</p>
+${T(['#','Konu','Varsayılan (kodda)','Sahip','Kapanış yolu','Bloke ettiği'],[
+['OD-1','Danışman atamasının tek kaynağı','Pilotta sistem tutar; her değişiklik "OBİS\'e işlendi mi?" ile izlenir; OBİS bağlanınca OBİS kazanır','ÖİDB + BİDB','Hocalara soru 8; BİDB R1/R7 yanıtı','WP-16, WP-17'],
+['OD-2','Danışman değişince görüşme notlarının devri','Kararlar ve takipler devredilir; serbest not devredilmez; danışman şikâyetinde hiçbir not devredilmez','Pilot danışmanları','Hocalara soru 1','WP-07'],
+['OD-3','Danışman aynı zamanda bölüm başkanıysa ikinci onay','Adım tarafsızlık için yöneticiye düşer (D9)','Bölüm başkanları + Dekanlık','Hocalara soru 3','WP-12'],
+['OD-4','Yetki katmanları','Süper yönetici + bölüm başkanı sıfatı; fakülte yöneticisi yok','Dekanlık','Pilot sonrası genişleme kararı','WP-12, ikinci fakülte'],
+['OD-5','Danışman başına öğrenci sınırı','Zorunlu sınır yok; bölüm bazında uyarı eşiği 40','Bölüm başkanları','Hocalara soru 5','WP-13'],
+['OD-6','Vekâleti kim tanımlar','Süper yönetici','Dekanlık','Hocalara soru 4','–'],
+['OD-7','Hazırlık öğrencisine danışman atanır mı','Atanır; risk listesine girmez','ÖİDB','Hocalara soru 6','–'],
+['OD-8','ÇAP / yan dal danışmanını kim onaylar','Süper yönetici atar','Bölüm başkanları','Hocalara soru 7','WP-12'],
+['OD-9','Ders kaydı son günü onaylamayan danışman','Son güne 2 iş günü kala hatırlatma; son gün bölüm başkanına eskalasyon','Bölüm başkanları','Hocalara soru 9','WP-05'],
+['OD-10','Kayıt saklama süresi','Mezuniyet veya ayrılıştan 10 yıl sonra anonimleştirme','KVKK irtibat kişisi + Hukuk','Hocalara soru 10; KVKK görüşü','WP-18'],
+['OD-11','Selçuk SSO ve OBİS API erişimi','Demo girişi; SSO claim eşlemesi hazır','BİDB','Resmî yazı + R0–R7 talep listesi','WP-15, WP-16, üretim'],
+['OD-12','Üretim barındırma ve veritabanı','BİDB sunucusu, tek uygulama (API + wwwroot), PostgreSQL','BİDB','Altyapı görüşmesi','WP-21, üretim'],
+['OD-13','E-posta gönderimi','Uygulama içi bildirim; e-posta yok','BİDB','SMTP relay (noreply) talebi W4','WP-14'],
+['OD-14','EBYS ile ilişki','Onaylı dilekçe PDF + doğrulama kodu; EBYS\'ye kurum içi süreçle','BİDB + EBYS tedarikçisi','W2 değerlendirmesi','–'],
+['OD-15','Resmî logo kullanımı','Resmî logo kullanılıyor (MIMARI §3)','Kurumsal İletişim','Yazılı kullanım onayı','Yayın'],
+['OD-16','Arayüz tasarımı','OBİS düzeni varsayılan; 20 tasarım seçicide','Taha','Pilot danışmanlarına 2–3 adayı göster, sen seç','WP-22'],
+['OD-17','Dosya depolama ve virüs taraması','Dosya içerikleri veritabanında, 12 MB sınır; tarama yok','BİDB','Altyapı görüşmesi','WP-21, üretim']
+])}
+<p class="cap">ÖİDB: Öğrenci İşleri Daire Başkanlığı · BİDB: Bilgi İşlem Daire Başkanlığı.</p>
+<h2>Varsayılanla ilerleme kuralı</h2>
+<ul>
+<li>Açık karara bağlı bir WP varsayılanla <code>Ready</code> olabilir; commit mesajına "OD-n varsayılanıyla" yazılır.</li>
+<li>Varsayılan değeri değişebilecek kurallar (eşik, süre, kim onaylar) kodda tek yerdedir: <code>domain/*.ts</code> ⇄ <code>Domain/*Kurallari.cs</code> çifti ya da <code>appsettings.json</code>.</li>
+<li>Hocalara sorulacak 10 soru <code>arastirma/Surec Senaryolari.md</code> §I'dadır; yanıt geldikçe ilgili OD kapanır.</li>
+</ul>`}
+]},
+{tab:'proje',slug:'s-urun-ref',title:'Product Reference',items:[
+{id:'object-model',title:'Object Model',desc:'Varlıklar ve ilişkileri.',status:'Kilitli',src:['MIMARI §12, §16'],html:`
+<h1>Object Model</h1>
+${MMD(`erDiagram
+  BIRIM ||--o{ HOCA : "bölüm"
+  BIRIM ||--o{ OGRENCI : "bölüm"
+  HOCA ||--o{ OGRENCI : "danışman"
+  OGRENCI ||--o{ EK_DANISMAN : "ÇAP / yan dal"
+  OGRENCI ||--o{ TALEP : acar
+  OGRENCI ||--o{ BASVURU : verir
+  OGRENCI ||--o{ RANDEVU : alir
+  HOCA ||--o{ RANDEVU : "ofis saati"
+  KATEGORI ||--o{ TALEP : konu
+  FORM_TANIMI ||--o{ BASVURU : form
+  BASVURU ||--o{ DOSYA : ek
+  HOCA ||--o{ GORUSME : tutar
+  OGRENCI ||--o{ ATAMA_KAYDI : gecmis
+  KISI ||--o{ BILDIRIM : alir`)}
+${T(['Varlık','Ne','Kaynak (pilot)','Kaynak (hedef)'],[
+['<code>Ogrenci</code>','No, ad, bölüm, sınıf, statü, GANO, ders kaydı, danışman, ek danışmanlar','Tohum + yönetici','OBİS (salt okunur)'],
+['<code>Hoca</code>','Unvan, ad, kurumsal e-posta (tekil), bölüm, ofis, ofis saatleri, danışmanlık, aktif, bölüm başkanı, vekâlet','Yönetici','SSO + personel sistemi; danışmanlık alanları bizde'],
+['<code>Yonetici</code>','Süper yönetici','Tohum','SSO rolü'],
+['<code>Kategori</code>, <code>Sss</code>, <code>Duyuru</code>','Talep kataloğu','<code>frontend/src/data</code> → tohum','Yönetim ekranı (WP-19)'],
+['<code>FormTanimi</code>','32 dijital dilekçe tanımı','<code>data/formlar.ts</code> → tohum','Aynı'],
+['<code>Talep</code>','Soru; mesajlar, geçmiş, SLA, birim, gizlilik','Bizde','Bizde'],
+['<code>Basvuru</code>','Dilekçe; form değerleri, ekler, onay adımları, geçmiş, kanal, doğrulama kodu','Bizde','Bizde (EBYS OD-14)'],
+['<code>Dosya</code>, <code>DosyaIcerigi</code>','Ek üst verisi ve içeriği','SQLite','Nesne depolama (OD-17)'],
+['<code>Randevu</code>','Öğrenci, danışman, başlangıç, tür, konu, durum','Bizde','Bizde'],
+['<code>Gorusme</code>, <code>DanismanNotu</code>','Danışmanlık kayıtları','Bizde','Bizde'],
+['<code>AtamaKaydi</code>','Eski/yeni danışman, neden, gerekçe, yapan, kaynak başvuru','Bizde','Bizde + OBİS\'e işlendi işareti'],
+['<code>Bildirim</code>','Uygulama içi bildirim','Bizde','+ e-posta (OD-13)']
+])}
+<h2>Değişmezler</h2>
+<ul>
+<li><code>Talep</code> ve <code>Basvuru</code> durumu yalnız kendi metotlarıyla değişir ve her değişiklik geçmişe yazılır (ADR-0006).</li>
+<li>Atama yalnız tek yoldan yapılır; her atama bir <code>AtamaKaydi</code> üretir. Kayıt silinmez ve düzenlenmez.</li>
+<li>Hoca silinmez; pasife alınır. Danışanı olan hoca pasife alınamaz ve danışmanlıktan çıkarılamaz.</li>
+<li>Öğrenciden OBİS'te olan bilgi (kimlik, no, bölüm, sınıf, GANO, danışman) form alanı olarak sorulmaz.</li>
+</ul>`},
+{id:'roles',title:'Roller ve Yetki',desc:'Kim neyi görür, neyi yapar.',status:'Kilitli',src:['MIMARI §12.2, §16','Senaryo E1'],adr:['0008','0009'],html:`
+<h1>Roller ve Yetki</h1>
+<p class="lead">Rol oturumdan gelir; sıfat (vekil, bölüm başkanı, birim adına) her istekte sunucuda hesaplanır. Arayüz yalnız gösterir, asıl yetki .NET'tedir.</p>
+${T(['Rol / sıfat','Kaynak','Kapsam'],[
+['Öğrenci (<code>ogrenci</code>)','Oturum','Yalnız kendisi'],
+['Danışman (<code>danisman</code>)','Oturum','<code>danismanId</code>\'si kendisi olan öğrenciler + ek danışmanı olduğu programlar'],
+['Vekil','<code>Hoca.vekalet</code>, tarih aralığı','Vekâlet verenin danışanları; not göremez'],
+['Bölüm başkanı','<code>Hoca.bolumBaskani</code>','Bölümün "Bölüm Başkanlığı" adımları'],
+['Süper yönetici (<code>yonetici</code>)','Oturum','Hocalar, atama, birimler, statü; öğrenci verisi yok']
+])}
+<h2>Erişim matrisi</h2>
+${T(['Kaynak','Öğrenci','Danışman','Vekil','Bölüm başkanı','Yönetici'],[
+['Kendi talepleri','✓','–','–','–','–'],
+['Danışanın talebi (gizli değil)','–','✓','✓','–','403'],
+['Gizli talep (PDR, haklar)','✓ kendi','404','404','404','403'],
+['Danışanın başvurusu','✓ kendi','✓','✓ karar','Bölüm adımı','–'],
+['Danışman değişikliği başvurusu','✓ kendi','404','404','✓ (kendisi hakkında değilse)','✓ birim adına'],
+['Görüşme notları','–','✓','403','–','–'],
+['Danışman notu','hiçbir uçta dönmez','✓','403','–','–'],
+['Randevu','✓ kendi','✓ kendi','✓ vekâlet','–','–'],
+['Hoca yönetimi, atama, statü','–','–','–','–','✓'],
+['Atama geçmişi','–','–','–','–','✓']
+])}
+<h2>Kurallar</h2>
+<ul>
+<li>Erişilemeyen kayıt <strong>404</strong> döner (varlığı bile sızdırılmaz); rol yanlışsa 403, oturum yoksa 401.</li>
+<li>Frontend'in gönderdiği <code>?kapsam=</code> yok sayılır; kapsamı sunucu belirler.</li>
+<li>Danışanların "açık talep" sayısına gizli talepler girmez.</li>
+<li>Yönetim yetkisi kişisel veriye erişim yetkisi değildir: yönetici talep ve başvuru içeriği görmez; yalnız danışman değişikliği formunu birim adına işler.</li>
+<li>Bir kişinin birden çok rolü olması (danışman + bölüm başkanı) sıfat olarak çözülür; rol seçici yok (WP-11).</li>
+</ul>`},
+{id:'surfaces',title:'Surfaces',desc:'Rol başına ekranlar ve rotalar.',status:'Kilitli',src:['MIMARI §15'],html:`
+<h1>Surfaces</h1>
+<h2>Öğrenci</h2>
+${T(['Rota','Ekran','Ne yapar'],[
+['<code>/</code>','Pano','Senden beklenenler (net cevap + tek eylem), süreçtekiler, danışman kartı, yaklaşan randevu, takvim'],
+['<code>/islerim</code>','İşlerim','Talep + başvuru tek liste: Sıra sende / Süreçte / Sonuçlanan'],
+['<code>/yeni</code>','Yeni işlem','Tek arama; boşken "Ya da derdini seç" kataloğu; dilekçe mi soru mu sistem söyler'],
+['<code>/talep</code>','Soru sor','3 adımlı sihirbaz; <code>?q=</code> metin, <code>?k=</code> konu'],
+['<code>/talepler/:id</code>','Talep detayı','Yazışma, zaman çizelgesi, net cevap'],
+['<code>/basvuru/:formId?</code>','Dijital dilekçe','Form, ekler, son gün, onay zinciri önizlemesi'],
+['<code>/basvurular/:no</code>','Başvuru detayı','Adımlar, kararlar, düzeltme, geri çekme, çıktı'],
+['<code>/randevu</code>','Randevular','Slot seçimi, iptal'],
+['<code>/rehber</code>','Rehber','Konu + SSS, Türkçe karakterden bağımsız arama']
+])}
+<h2>Danışman</h2>
+${T(['Rota','Ekran','Ne yapar'],[
+['<code>/</code>','İş kuyruğu','Onay bekleyen dilekçeler + yanıt bekleyen sorular; gecikenler üstte; yan panelde karar/yanıt; arama, toplu onay; sağ sütun: bugün, takipler, ders kaydı dönemi, dikkat'],
+['<code>/ogrencilerim</code>','Öğrencilerim','Erken uyarı, seçim, toplu e-posta (BCC), ders kaydı filtresi'],
+['<code>/ogrenci/:no/:sekme?</code>','Danışan profili','Bilgiler, işler, görüşmeler, notlarım, mezuniyet denetimi'],
+['<code>/randevularim</code>','Randevular','Takvim'],
+['<code>/arsiv</code>','Başvuru arşivi','İçe/dışa aktarma, kâğıt kayıt'],
+['<code>/bolum-onaylari</code>','Bölüm onayları','Bölüm başkanı sıfatıyla bekleyen adımlar'],
+['<code>/basvuru/:formId?</code>','Öğrenci adına dilekçe','Kâğıt veya e-postayla gelen dilekçeyi kaydetme']
+])}
+<h2>Süper yönetici</h2>
+${T(['Rota','Ekran'],[
+['<code>/</code>','Genel bakış'],
+['<code>/hocalar</code>','Öğretim elemanları (ekle, düzenle, pasife al, vekâlet, bölüm başkanı)'],
+['<code>/danisman-atama</code>','Toplu danışman ataması + atama geçmişi'],
+['<code>/birimler</code>','Akademik birimler (pilot dışı birimler pasif)'],
+['<code>/danisman-degisikligi</code>','Gizli danışman değişikliği başvuruları (birim adına)']
+])}
+<p>Eski adresler (<code>/taleplerim/:id</code>, <code>/profil/...</code>, <code>/danisman</code>) yeni yerlerine yönlenir. Tasarım seçici (sağ alt) OD-16 kapanınca kalkar.</p>`},
+{id:'states',title:'States',desc:'Talep, başvuru, adım, randevu, statü.',status:'Kilitli',src:['MIMARI §9','Enumlar.cs'],html:`
+<h1>States</h1>
+<h2>Talep</h2>
+${MMD(`stateDiagram-v2
+  [*] --> alindi
+  alindi --> inceleniyor
+  inceleniyor --> yonlendirildi: birime yönlendir
+  inceleniyor --> yanit_bekleniyor: öğrenciden bilgi
+  yanit_bekleniyor --> inceleniyor: öğrenci yanıtladı (otomatik)
+  inceleniyor --> cozuldu
+  yonlendirildi --> cozuldu
+  cozuldu --> kapandi`)}
+<p>Öğrenci yalnız <code>cozuldu</code> yapabilir. Danışmanın mesajı durumu değiştirmez. Kapalı talebe mesaj yazılamaz.</p>
+<h2>Başvuru ve adım</h2>
+${MMD(`stateDiagram-v2
+  [*] --> onayda
+  onayda --> duzeltme: adım iade
+  duzeltme --> onayda: öğrenci yeniden gönderir
+  onayda --> onaylandi: son adım onay
+  onayda --> reddedildi: herhangi adım ret
+  onayda --> geri_cekildi: öğrenci (karar öncesi)
+  duzeltme --> geri_cekildi`)}
+${T(['Adım durumu','Anlamı'],[
+['<code>sirada</code>','Önceki adım bitmedi'],['<code>bekliyor</code>','Karar bu adımda'],['<code>onaylandi</code>','–'],['<code>reddedildi</code>','Başvuru kapanır'],['<code>iade</code>','Başvuru düzeltmeye döner; kaç kez iade edildiği görünür']
+])}
+<h2>Diğer</h2>
+${T(['Nesne','Değerler'],[
+['Randevu','<code>onaylandi</code>, <code>iptal</code>'],
+['Öğrenci statüsü','<code>aktif</code>, <code>hazirlik</code>, <code>dondurmus</code>, <code>degisimde</code>, <code>mezun</code>, <code>ayrildi</code>, <code>ozel</code>'],
+['Ders kaydı','<code>onayli</code>, <code>onay-bekliyor</code>, <code>kayit-yok</code>'],
+['Başvuru kanalı','<code>sistem</code>, <code>kagit</code>, <code>eposta</code>, <code>ice-aktarim</code>'],
+['Öncelik','<code>normal</code>, <code>yuksek</code>, <code>acil</code>'],
+['Yönlendirme sonucu','<code>bekliyor</code>, <code>sonuclandi</code>']
+])}
+<h2>Statünün etkisi</h2>
+${T(['Statü','Etki'],[
+['mezun, ayrildi','Açık başvurular geri çekilir, talepler kapanır, gelecek randevular iptal; yeni işlem açılamaz; danışman listesinden çıkar'],
+['dondurmus, degisimde, hazirlik','İşlem açabilir; risk listesine girmez'],
+['ozel','Normal akış']
+])}`},
+{id:'core-flows',title:'Core Flows',desc:'CF-01 – CF-18.',status:'Kilitli',html:`
+<h1>Core Flows</h1>
+<p class="lead">Testler akış numarasıyla adlandırılır. Durum sütunu bugünkü karşılığı gösterir.</p>
+${T(['CF','Akış','Aktör','Durum'],[
+['CF-01','Giriş ve çıkış (demo / SSO)','Herkes','Demo var; SSO OD-11'],
+['CF-02','Yeni işlem: tek arama, katalogdan seçim','Öğrenci','Var'],
+['CF-03','Soru sorma: akıllı yönlendirme, acil durum, KVKK onayı','Öğrenci','Var'],
+['CF-04','Talep yazışması, durum, birime yönlendirme','Öğrenci, danışman','Var'],
+['CF-05','Dijital dilekçe: form, ekler, son gün','Öğrenci','Var'],
+['CF-06','Onay zinciri: onay, ret, iade, düzeltme, geri çekme','Danışman, bölüm başkanı, yönetici','Var'],
+['CF-07','Kâğıt / e-posta dilekçesini kaydetme, toplu içe aktarma','Danışman','Var'],
+['CF-08','Randevu alma ve iptal','Öğrenci','Var'],
+['CF-09','İş kuyruğu ve toplu onay','Danışman','Var'],
+['CF-10','Görüşme notu, takip, yönlendirme','Danışman','Var'],
+['CF-11','Öğrencilerim: erken uyarı, toplu e-posta','Danışman','Var (e-posta istemcisi BCC)'],
+['CF-12','Danışman değişikliği (gizli)','Öğrenci → bölüm başkanı / yönetici','Var'],
+['CF-13','Hoca yönetimi, danışman ataması, atama geçmişi','Yönetici','Var'],
+['CF-14','Vekâlet','Yönetici, vekil','Var'],
+['CF-15','Öğrenci statüsü değişikliği','Yönetici','Var (OBİS gelince otomatik, WP-16)'],
+['CF-16','ÇAP / yan dal danışmanı','Yönetici, öğrenci','Var'],
+['CF-17','Bildirimler','Herkes','Uygulama içi var; e-posta OD-13'],
+['CF-18','Onaylı dilekçe çıktısı ve doğrulama','Öğrenci, kurum dışı','Kod var; doğrulama sayfası WP-01']
+])}
+<h2>CF-05 + CF-06 Dijital dilekçe</h2>
+${MMD(`sequenceDiagram
+  participant O as Öğrenci
+  participant A as Arayüz
+  participant API as .NET API
+  participant D as Danışman / Bölüm Bşk.
+  O->>A: Form seç (/basvuru/:formId)
+  A->>API: POST /dosyalar (ekler, ≤12 MB)
+  A->>API: POST /basvurular {formId, degerler, ekler, program?}
+  API-->>A: 201 + no; son gün iş takvimiyle
+  API->>D: Bildirim; kuyrukta (karar yetkisi sunucuda)
+  D->>API: POST /basvurular/{no}/karar {karar, not}
+  alt iade
+    API-->>O: Düzeltmen gerekiyor
+    O->>API: PUT /basvurular/{no}
+  else onay (son adım)
+    API-->>O: Onaylandı + doğrulama kodlu çıktı
+  end`)}
+<h2>CF-12 Danışman değişikliği</h2>
+<ol>
+<li>Öğrenci gizli formu doldurur; mevcut danışman başvuruyu ve gerekçeyi göremez (404).</li>
+<li>Zincir: Bölüm Başkanlığı → Dekanlık [Yönerge Md. 6/3-4]. Başkan değişiklik kendisi hakkındaysa adım yöneticiye düşer.</li>
+<li>Son adımda <code>yeniDanismanId</code> zorunlu (aktif, danışmanlık yapan, mevcuttan farklı). Karar ve atama birlikte uygulanır; atama başarısızsa karar da kaydedilmez.</li>
+<li>Atama kaydı yazılır; açık dilekçeler yeni danışmana devredilir; eski danışmanla gelecek randevular iptal edilir.</li>
+<li>Bildirim: öğrenciye yeni danışman ve ofis bilgisi; yeni danışmana "yeni danışan"; eski danışmana yalnız "başka bir danışmana atandı".</li>
+</ol>`}
+]},
+{tab:'proje',slug:'s-gereksinim',title:'Requirements',items:[
+{id:'stories',title:'User Stories',desc:'Akış başına hikâye ve kabul kriterleri.',status:'Kilitli',html:`
+<h1>User Stories</h1>
+<input class="filter" id="flt" type="search" placeholder="Hikâyelerde ara" aria-label="Hikâyelerde ara">
+${T(['CF','Hikâye','Kabul kriterleri'],[
+['CF-02','Öğrenci olarak derdimi bir kez yazıp ne yapmam gerektiğini öğrenmek istiyorum.','Tek arama kutusu; sonuç dilekçe, soru ya da harici sistem (OBİS, e-Devlet) olarak ayrılır. Harici işlemlerde "talep açmadan çözebilirsin" ve resmî bağlantı. Arama Türkçe karakterden bağımsız.'],
+['CF-03','Öğrenci olarak sorumu kendi cümlemle yazmak ve doğru birime gitmesini istiyorum.',`En yüksek 4 konu önerilir; puan ≥ 4 "güçlü", ≥ 2 "olası". Acil ifade varsa sonuçtan önce 112 ve kampüs hatları. Gizli konularda gizlilik kilitli. KVKK onayı zorunlu. Taslak sessionStorage'da.`],
+['CF-04','Öğrenci olarak sorumun nerede olduğunu ve benden ne beklendiğini görmek istiyorum.','Net cevap kartı; "Senden yanıt bekleniyor" uyarısı; yanıtım talebi otomatik "İnceleniyor"a döndürür; gönderim başarısızsa metin silinmez.'],
+['CF-05','Öğrenci olarak kâğıt dilekçe yerine formu sistemden vermek istiyorum.','OBİS bilgisi sorulmaz; ekler ≤ 12 MB; son gün iş takvimiyle hesaplanıp gösterilir; aynı formdan açık başvuru varsa uyarı (WP-02).'],
+['CF-06','Danışman olarak dilekçeye tek ekrandan karar vermek istiyorum.','Onayla / Reddet / İade; not; karar sıfatıyla yazılır ("Bölüm Başkanlığı (kaydeden: …)"); toplu onay; <code>?durum=onayimda</code> yalnız karar verebileceklerimi getirir.'],
+['CF-07','Danışman olarak kâğıtla gelen dilekçeyi kaydetmek istiyorum.','Kanal "kâğıt" görünür; toplu içe aktarmada satır bazında hata raporu.'],
+['CF-08','Öğrenci olarak danışmanımın uygun saatinden randevu almak istiyorum.','Slotlar ofis saatinden, tatiller atlanır; en çok 30 gün; dolu saat 409 "Bu saat az önce doldu"; gizli konuya randevu yok; vekâlette vekilin saatleri.'],
+['CF-09','Danışman olarak bugün ne yapmam gerektiğini tek listede görmek istiyorum.','Dilekçe + soru tek liste; süresi geçen ve son günü yakın olan üstte; PDR ve haklar talepleri hiç düşmez.'],
+['CF-10','Danışman olarak görüşmelerimi ve takiplerimi kaydetmek istiyorum.','Kanal, konu, not, karar, takip tarihi, yönlendirilen birim, bağlı randevu; takip tamamlama; vekil göremez.'],
+['CF-11','Danışman olarak risk altındaki öğrencimi erken görmek istiyorum.','Risk puanı GANO, başarısız ders, devamsızlık, son görüşme, açık talepten; dondurmuş/değişim/hazırlık listeye girmez; CSV dışa aktarma.'],
+['CF-12','Öğrenci olarak danışmanımın haberi olmadan değişiklik istemek istiyorum.','Akış Core Flows\'ta; gerekçe yalnız denetim kaydında.'],
+['CF-13','Yönetici olarak hocaları ve atamaları yönetmek istiyorum.','E-posta <code>.edu.tr</code> ve tekil; pilot dışı birime kayıt yok; danışanı olan hoca pasife alınamaz; elle atamada açıklama ≥ 5 karakter; bölüm uyuşmazlığı uyarı.'],
+['CF-14','Yönetici olarak izindeki danışmana vekil tanımlamak istiyorum.','Başlangıç-bitiş dahil; <code>vekalet</code> alanı yoksa değişmez, null ise kaldırılır.'],
+['CF-15','Yönetici olarak öğrenci statüsünü işlemek istiyorum.','Mezun/ayrılan için açık işler kapanır; açıklama zorunlu.'],
+['CF-16','Öğrenci olarak ÇAP dilekçemin ÇAP danışmanına gitmesini istiyorum.','Program seçimi; danışman adımı o programın danışmanına.'],
+['CF-17','Herkes olarak bana ait olayları görmek istiyorum.','Yalnız kendi bildirimlerim; zil 60 sn\'de bir tazelenir; okundu toplu.'],
+['CF-18','Kurum dışı kişi olarak onaylı dilekçenin gerçek olduğunu doğrulamak istiyorum.','Çıktıda doğrulama kodu; <code>/dogrula/:kod</code> yalnız form adı, tarih ve sonuç gösterir (WP-01).']
+])}`,init:filterInit},
+{id:'dod',title:'Definition of Done',desc:'Bir iş ne zaman bitti sayılır.',status:'Kilitli',src:['MIMARI §14'],html:`
+<h1>Definition of Done</h1>
+${TASKS(['Kabul kriterlerinin her biri testle kanıtlandı: kural ise domain testi, akış ise <code>SurecTestleri.cs</code> veya arayüz akış testi.','<code>npm run typecheck</code>, <code>npm test</code>, <code>dotnet build -warnaserror</code>, <code>dotnet test</code> geçti.','<strong>Mock ve .NET aynı davranıyor:</strong> kural mock.ts\'te ve .NET\'te aynı; ikisinin testi var.','Sözleşme değiştiyse <code>Dtolar.cs</code> ⇄ <code>tipler.ts</code> aynı commit\'te.','Katalog değiştiyse <code>npm run katalog:aktar</code> çalıştırıldı; JSON elle düzenlenmedi.','Şema değiştiyse EF göçü eklendi ve dolu bir <code>odm.db</code> üzerinde yükseltme denendi.','Arayüzde boş, yükleniyor, hata durumları ve erişilebilirlik (odak, aria) kontrol edildi.','<code>MIMARI.md</code> ve bu doküman güncellendi; karar değiştiyse ADR.'])}
+<h2>Tür bazlı ekler</h2>
+${T(['Tür','Ek koşul'],[
+['Yeni uç','Yetki (401/403/404) testleri; ProblemDetails Türkçe mesaj'],
+['Gizlilik içeren özellik','Danışman, vekil ve yönetici için görünmezlik testi'],
+['Süre hesabı','Hafta sonu ve resmî tatil testi'],
+['Form tanımı','Yönetmelik madde numarası ve kaynak kâğıt form eşlemesi (<code>npm run formlar:esle</code>)']
+])}`},
+{id:'nfr',title:'Non-Functional Requirements',desc:'Performans, güvenlik, erişilebilirlik.',status:'Kilitli',html:`
+<h1>Non-Functional Requirements</h1>
+<h2>Performans (pilot: tek fakülte)</h2>
+${T(['Metrik','Hedef'],[
+['API okuma p95','&lt; 300 ms'],['API yazma p95','&lt; 500 ms'],['Dosya yükleme (12 MB)','&lt; 3 s yerel ağda'],['İlk açılış (derlenmiş arayüz)','&lt; 2 s'],['Ölçek','5 bölüm, birkaç bin öğrenci; istek başına hocalar ve öğrenciler belleğe alınır (ADR-0015)']
+])}
+<h2>Güvenlik</h2>
+<ul>
+<li>Çerez: <code>HttpOnly</code>, <code>SameSite=Lax</code>, HTTPS arkasında Secure, 8 saat kayan süre.</li>
+<li>Hata yanıtları RFC 9457; beklenmeyen hatada ayrıntı yalnız günlükte.</li>
+<li>React kaçışlama; <code>dangerouslySetInnerHTML</code> yalnız sabit SVG ikonlarında.</li>
+<li>Dış bağlantılar <code>rel="noopener noreferrer"</code> ile yeni sekmede.</li>
+<li>Üretim paketine mock adaptörü ve demo verisi girmez.</li>
+</ul>
+<h2>Erişilebilirlik</h2>
+<p>WCAG AA kontrast; sarı odak halkası; "İçeriğe atla"; yerleşik <code>&lt;dialog&gt;</code>; <code>aria-live</code> toast; alan hataları <code>aria-describedby</code> ile; <code>prefers-reduced-motion</code>; erişilebilirlik menüsü (sesli okuma, disleksi dostu, yüksek kontrast, yazı boyutu %80–200).</p>
+<h2>Uyumluluk</h2>
+<p>Güncel Chrome, Edge, Firefox, Safari; 360 px'ten geniş ekranlar.</p>`},
+{id:'kvkk',title:'KVKK ve Gizlilik',desc:'Kişisel veri kuralları.',status:'Kilitli',src:['Senaryo G, F8'],html:`
+<h1>KVKK ve Gizlilik</h1>
+${T(['Kural','Uygulama'],[
+['Gizli konular','PDR, öğrenci hakları, engelli destek, danışman değişikliği danışmana düşmez; danışmana 404'],
+['Yönetici','Yönetim yetkisi kişisel veri erişimi değildir'],
+['Danışman notu','Öğrenciye hiçbir uçta dönmez; vekil göremez'],
+['Veli','Veli rolü yok; reşit öğrencinin verisi veliye verilmez'],
+['Engel durumu','Yalnız bayrak, açık rızayla; ayrıntı alınmaz'],
+['Taslak','Gönderilmemiş form taslağı yalnız sessionStorage; sekme kapanınca silinir'],
+['Saklama','OD-10 varsayılanı: mezuniyet/ayrılıştan 10 yıl sonra anonimleştirme (WP-18)'],
+['Erişim hakkı (md. 11)','Öğrenci bütün kayıtlarını dışa aktarabilir (WP-20)'],
+['Dışa aktarma kaydı','Danışmanın öğrenci listesi dışa aktarması kayda geçer (WP-20)'],
+['Akıllı yönlendirme','Tarayıcıda çalışır; metin dışarı gitmez']
+])}`},
+{id:'catalog',title:'Katalog',desc:'Konular, işlemler, formlar.',status:'Kilitli',src:['data/kategoriler.ts','data/islemler.ts','data/formlar.ts'],html:`
+<h1>Katalog</h1>
+<p class="lead">Tek kaynak <code>frontend/src/data/*.ts</code>. Mock doğrudan okur; <code>npm run katalog:aktar</code> backend tohum JSON'larını üretir (ADR-0013).</p>
+<h2>Talep konuları (18)</h2>
+${T(['id','Konu','Birim','SLA (iş günü)'],[
+['ders-kaydi','Ders Kaydı ve Ders Seçimi','Akademik Danışman','2'],
+['not-itiraz','Not ve Sınav İtirazı','Bölüm Başkanlığı','5'],
+['devamsizlik','Devamsızlık ve Mazeret','Akademik Danışman','3'],
+['muafiyet','Muafiyet ve İntibak','Fakülte Muafiyet ve İntibak Komisyonu','10'],
+['gecis','Yatay Geçiş, ÇAP ve Yandal','Öğrenci İşleri Daire Başkanlığı','7'],
+['staj','Staj ve İşyeri Eğitimi','Bölüm Staj Komisyonu','5'],
+['burs','Burs, Harç ve Katkı Payı','SKS Daire Başkanlığı','5'],
+['psikolojik','Psikolojik Danışmanlık (gizli)','PDR Merkezi','2'],
+['saglik','Sağlık ve Engelsiz Kampüs','Engelsiz Üniversite Birimi','3'],
+['barinma','Barınma ve Yurt','SKS Daire Başkanlığı','5'],
+['kariyer','Kariyer ve İş Hayatı','Kariyer Planlama Merkezi','5'],
+['degisim','Erasmus ve Değişim','Dış İlişkiler Ofisi','7'],
+['mezuniyet','Mezuniyet ve Diploma','Öğrenci İşleri Daire Başkanlığı','5'],
+['belge','Belge Talepleri','Öğrenci İşleri Daire Başkanlığı','2'],
+['teknik','OBS, E-posta ve Teknik Destek','BİDB','1'],
+['akademik','Akademik Başarı ve Ders Tekrarı','Akademik Danışman','3'],
+['hak','Öğrenci Hakları ve Şikâyet (gizli)','Öğrenci Hakları Birimi','3'],
+['sosyal','Kulüpler ve Sosyal Yaşam','Öğrenci Toplulukları Koordinatörlüğü','7']
+])}
+<h2>Dijital dilekçeler (32)</h2>
+${T(['Grup','Adet','Örnekler'],[
+['Ders ve kayıt','8','Ekle-bırak, mazeretli kayıt, üst yarıyıldan ders, çakışan ders'],
+['Sınav ve not','5','Mazeret sınavı, maddi hata itirazı, tek / üç ders, ek sınav, muafiyet'],
+['Kayıt durumu','6','Kayıt dondurma, yatay geçişe engel yoktur, ÇAP / yan dal, özel öğrenci, yaz okulu'],
+['Staj ve değişim','2','Zorunlu staj, Erasmus / Farabi bölüm onayı'],
+['Ücret ve belge','5','Harç iadesi, diploma kaybı'],
+['Genel','6','Danışman değişikliği (gizli), engelli destek (gizli), genel dilekçe']
+])}
+<p><code>yontem: 'harici'</code> olan tanımlar (ör. ders kaydı onayı OBİS'te, belge e-Devlet'te) dilekçe açtırmaz; öğrenciyi resmî sisteme yönlendirir. Onay makamları: Akademik Danışman, Bölüm Başkanlığı, Fakülte Yönetim Kurulu, Dekanlık / Müdürlük, Öğrenci İşleri.</p>
+<h2>İşlem kataloğu</h2>
+<p><code>data/islemler.ts</code>: öğrencinin derdine göre 14 grup ("Derslerimi seçmek, eklemek ya da bırakmak" gibi). Her kalem bir forma, konuya ya da harici sisteme gider ve bugünkü durumunu (<code>kagit</code>, <code>kismi</code>…) taşır.</p>
+<h2>Bağlantılar</h2>
+<p>Genel sistemler <code>config.ts</code>'te; konuya özel resmî bağlantılar <code>Kategori.baglantilar</code>'da. Bağlantılar yılda bir kontrol edilir (Runbook).</p>`},
+{id:'form-archive',title:'Form Arşivi',desc:'Selçuk sitelerinden çekilen bütün form, mevzuat ve rehberler.',status:'Kilitli',src:['belgeler/katalog.json','belgeler/README.md','kaynakFormlar.json'],html:`
+<h1>Form Arşivi</h1>
+<p class="lead">Selçuk Üniversitesi birim sayfalarından 1 Ekim 2026'da çekilen bütün belgeler: 260 katalog satırı, 221 form, 21 mevzuat belgesi, 18 rehber ve duyuru. Dijital dilekçe tanımları bu arşivden çıkarıldı; her kâğıt formun hangi dijital dilekçeye karşılık geldiği son sütunda.</p>
+${HINT('Dosyaların kendisi depoda <code>belgeler/</code> altında: <code>formlar/&lt;birim&gt;/</code>, <code>mevzuat/</code>, <code>rehberler/</code>, düz metinleri <code>metin/</code> altında. Bu sayfa <code>belgeler/katalog.json</code> dosyasından üretildi; satırdaki bağlantı formun yayımlandığı resmî sayfaya gider.')}
+<h2>Sayılar</h2>
+${T(['Ölçü','Sayı'],[['Katalog satırı','260'],['Form','221 (indirilen 210)'],['Mevzuat','21'],['Rehber ve duyuru','18'],['İndirilemeyen bağlantı','15'],['Danışman imzası isteyen form','59'],['Danışman imzası istemeyen form','149'],['İmza durumu belirsiz form','13'],['Bir dijital dilekçeyle eşleşen kâğıt form','145'],['Dijital dilekçe tanımı','32']])}
+<h2>Birimlere göre</h2>
+${T(["Birim", "Form", "Mevzuat", "Rehber", "İndirilemeyen"],[["Teknoloji Fakültesi", "17", "–", "–", "–"], ["Ziraat Fakültesi", "27", "–", "–", "–"], ["Edebiyat Fakültesi", "29", "1", "–", "–"], ["Akşehir Mühendislik ve Mimarlık Fakültesi", "17", "–", "–", "–"], ["Akşehir İktisadi ve İdari Bilimler Fakültesi", "36", "2", "5", "1"], ["Tıp Fakültesi", "23", "–", "1", "–"], ["Sarayönü Meslek Yüksekokulu", "24", "–", "–", "–"], ["Teknoloji Fak. Bilgisayar Mühendisliği", "8", "2", "5", "–"], ["Erasmus Koordinatörlüğü", "21", "–", "5", "9"], ["Farabi Değişim Programı", "8", "–", "–", "–"], ["Engelli Öğrenci Birimi Koordinatörlüğü", "8", "–", "–", "5"], ["Sağlık, Kültür ve Spor Daire Başkanlığı", "1", "–", "–", "–"], ["Fen Fakültesi", "1", "–", "–", "–"], ["Teknoloji Fak. Elektrik-Elektronik Mühendisliği", "–", "–", "1", "–"], ["Fen Bilimleri Enstitüsü", "1", "–", "–", "–"], ["Mevzuat Bilgi Sistemi (mevzuat.gov.tr)", "–", "1", "–", "–"], ["Öğrenci İşleri Daire Başkanlığı", "–", "15", "1", "–"], {"cls": "total", "c": ["Toplam", "221", "21", "18", "15"]}])}
+<h2>İşlem türüne göre formlar</h2>
+<p>Üçüncü sütun, o türdeki kâğıt formlardan kaçının bir dijital dilekçe tanımına bağlandığını gösterir.</p>
+${T(["İşlem türü", "Kâğıt form", "Dijitale bağlanan"],[["Erasmus / Farabi", "31", "5"], ["Diğer", "27", "5"], ["Ders kaydı", "20", "20"], ["Mezuniyet ve diploma", "15", "12"], ["Staj", "15", "8"], ["Tek / üç ders, ek sınav", "14", "12"], ["Yatay geçiş", "13", "2"], ["Not itirazı", "11", "7"], ["Muafiyet ve intibak", "8", "8"], ["Mazeret sınavı", "8", "8"], ["Kayıt silme, ilişik kesme", "8", "8"], ["Engelli destek", "8", "8"], ["Genel dilekçe", "7", "7"], ["Harç iadesi", "7", "7"], ["Kayıt dondurma", "7", "7"], ["Ekle-bırak", "6", "6"], ["Özel öğrenci", "5", "4"], ["Kimlik kartı", "4", "4"], ["Yaz okulu", "3", "3"], ["ÇAP / yan dal", "2", "2"], ["Belge, vekâlet", "1", "1"], ["SKS", "1", "1"]])}
+<h2>Bütün belgeler</h2>
+<div id="forms"></div>
+<h2>Okurken</h2>
+<ul>
+<li><strong>Kod</strong> birimin kendi form kodudur (TF-ÖİŞL-xx, FRMxx, ZF-xx); kodu olmayan formda boş kalır.</li>
+<li><strong>Danışman imzası</strong> formun metninden çıkarıldı; "belirsiz" olanlar elle bakılması gerekenlerdir.</li>
+<li><strong>Dijital karşılığı</strong> boşsa form henüz bir dijital dilekçe tanımına bağlanmamıştır. Bağlama <code>npm run formlar:esle</code> ile yenilenir.</li>
+<li><strong>İndirilemedi</strong> satırlarında kaynak bağlantı ölü ya da sunucu yanıt vermedi; ayrıntı <code>belgeler/README.md</code> dosyasında.</li>
+</ul>`,init:formsInit}
+]},
+{tab:'proje',slug:'s-kurallar',title:'Business Rules',items:[
+{id:'rule-approval',title:'Onay Zinciri ve Karar Yetkisi',desc:'Kim, hangi adımda, hangi sıfatla karar verir.',status:'Kilitli',src:['MIMARI §16.2','Senaryo D'],adr:['0016','0017'],html:`
+<h1>Onay Zinciri ve Karar Yetkisi</h1>
+<p class="lead">Karar yetkisi her başvuruda sunucuda hesaplanır ve <code>kararYetkim</code>, <code>kararSifati</code> alanlarıyla döner. Arayüz karar panelini ve "sırada" sayılarını buna göre gösterir.</p>
+${T(['Adım rolü','Kim karar verir','Sıfat'],[
+['<code>danisman</code>','Başvurunun danışmanı (ÇAP/yan dalda programın danışmanı)','<code>danisman</code>'],
+['<code>danisman</code>, vekâlet aktif','Vekil','<code>vekil</code>'],
+['Bölüm Başkanlığı','Bölümün başkanı','<code>bolum-baskani</code>'],
+['Bölüm Başkanlığı, başkan önceki adımı onayladı veya talep kendisi hakkında','Yönetici (D9)','<code>birim-adina</code>'],
+['Bölüm Başkanlığı, başkan yok','Danışman (geçiş dönemi)','<code>birim-adina</code>'],
+['Yönetim Kurulu, Dekanlık, Öğrenci İşleri','Pilotta danışman veya yönetici birim adına; karar no ve tarihi girilir','<code>birim-adina</code>']
+])}
+<h2>Kenar durumları</h2>
+${T(['#','Durum','Kural','Durum'],[
+['D1','Başvuru sürerken danışman değişti','Bekleyen danışman adımı yeni danışmana; verilmiş onay eski adla','Var'],
+['D2','Onaycı pasife alındı','Bekleyen adım bölüm başkanına veya yeni danışmana; yönetici uyarılır','WP-03'],
+['D3','Onaycı yanıt vermiyor','Süreye 2 iş günü kala hatırlatma, bitince eskalasyon','WP-05'],
+['D4','İade ve yeniden gönderim','İade sayısı görünür','Var'],
+['D5','Geri çekme','Yalnız karar verilmeden önce','Var'],
+['D6','Statü değişti','Açık başvurular kendiliğinden kapanır, gerekçe yazılır','Mezun/ayrılan var; dondurma WP-04'],
+['D7','Aynı formdan iki başvuru','Uyarı','WP-02'],
+['D8','Kâğıt / e-posta','Danışman kaydeder; kanal görünür','Var'],
+['D9','Kendi kendine onay','Aynı kişi ardışık iki adımı onaylayamaz','Var (OD-3)'],
+['D10','Yönetim kurulu kararı','Karar no ve tarihi; tek kararla toplu onay','Kısmen; WP-06'],
+['D11','Danışmanın göremeyeceği başvurular','Gizli formlar','Var'],
+['D12','Doğrulama kodu','Çıktıda kod; doğrulama sayfası','WP-01'],
+['D13','Hatalı karar düzeltme','Gerekçe ve iz kaydıyla yalnız üst yetkili','WP-08']
+])}`},
+{id:'rule-sla',title:'SLA ve İş Takvimi',desc:'Yanıt süresi, son gün, tatiller.',status:'Kilitli',src:['MIMARI §9, §16.2'],adr:['0018'],html:`
+<h1>SLA ve İş Takvimi</h1>
+<ul>
+<li>Yanıt süresi = kategorinin <code>slaGun</code>'ü kadar <strong>iş günü</strong>; Yüksek öncelikte yarıya iner; Acil'de 4 saat.</li>
+<li>İş günü: hafta sonu ve resmî tatiller atlanır (<code>domain/takvim.ts</code> ⇄ <code>Domain/Takvim/IsTakvimi</code>, tatiller <code>tatiller.json</code>).</li>
+<li>Kalan &lt; 24 saat sarı, geçmişse kırmızı.</li>
+<li>Saat dilimi <code>Europe/Istanbul</code> (<code>Kurum:SaatDilimi</code>); sunucu nerede çalışırsa çalışsın.</li>
+<li>Dilekçe son günü form tanımının <code>sure</code> kuralından iş takvimiyle hesaplanır.</li>
+<li>Randevu slotları da tatilleri atlar.</li>
+<li>Gerçek hesap .NET'tedir; arayüzdeki kopya yalnız tahmini gösterim ve mock içindir.</li>
+</ul>
+${WARN('Tatil listesi 2026–2027 için tanımlı. Her akademik yıl başında genişletilir (Runbook: yıllık bakım).')}
+<h2>Hatırlatma ve eskalasyon (WP-05)</h2>
+${T(['Olay','Ne zaman','Kime'],[
+['Talep SLA yaklaşıyor','Kalan 1 iş günü','Danışman'],
+['Talep SLA doldu','Süre bitince','Danışman + bölüm başkanı'],
+['Onay adımı süresi yaklaşıyor','2 iş günü kala','Onaycı'],
+['Onay adımı süresi doldu','Süre bitince','Bölüm başkanı (OD-9)']
+])}`},
+{id:'rule-routing',title:'Akıllı Yönlendirme',desc:'Serbest metin → konu, acil durum.',status:'Kilitli',src:['MIMARI §8'],adr:['0019'],html:`
+<h1>Akıllı Yönlendirme</h1>
+<p><code>domain/yonlendirme.ts</code>, saf ve deterministik; tarayıcıda çalışır.</p>
+<ol>
+<li>Metin normalleştirilir (<code>İtirazımı</code> → <code>itirazimi</code>).</li>
+<li>Her kategorinin anahtar kelimeleri puanlanır: çok kelimeli ifade tam geçerse +3; kelime eşit ya da ek almış hali +2; kısmi +1.</li>
+<li>En yüksek 4 kategori döner; puan ≥ 4 güçlü, ≥ 2 olası.</li>
+<li>Acil ifade listesi ayrıca taranır ("yaşamak istemiyorum", "taciz" …) → sonuçtan önce 112, kampüs hatları, PDR.</li>
+<li>Öncelik metinden önerilir ("son gün" → Yüksek); öğrenci elle seçerse öneri üzerine yazmaz.</li>
+</ol>
+<p>Aynı imzayla ileride <code>POST /yonlendir</code> servisi ya da bir dil modeli konabilir (Sonra).</p>`},
+{id:'rule-delegation',title:'Vekâlet, Atama, Statü',desc:'İlişki kuralları.',status:'Kilitli',src:['MIMARI §16.1–16.2'],html:`
+<h1>Vekâlet, Atama, Statü</h1>
+<h2>Atama</h2>
+<ul>
+<li>Tek atama yolu: elle atama ve danışman değişikliği onayı aynı fonksiyondan geçer → <code>danismanId</code> değişir, <code>AtamaKaydi</code> yazılır, üç taraf bildirilir.</li>
+<li>Yalnız aktif ve danışmanlık yapan hocaya; bölüm uyuşmazlığı uyarıdır.</li>
+<li>Devir: ana programın açık dilekçeleri yeni danışmana; eski danışmanla gelecek randevular iptal ve bildirim.</li>
+</ul>
+<h2>Vekâlet</h2>
+<ul>
+<li><code>{vekilId, bas, bit, neden}</code>, tarihler dahil.</li>
+<li>Vekil onay verir, talepleri yanıtlar; randevular vekilin ofis saatlerinden.</li>
+<li>Vekil görüşme notlarını ve danışman notunu göremez (403).</li>
+<li>Oturumda danışmana <code>gorevler.vekaletler</code>, öğrenciye <code>vekilDanisman</code>.</li>
+</ul>
+<h2>Bölüm başkanı</h2>
+<p>Bölümde tek. Tarafsızlık kuralı ${L('rule-approval','Onay Zinciri')}'nde.</p>
+<h2>Statü</h2>
+<p>Statünün etkisi ${L('states','States')}'te. OBİS bağlanınca statü oradan okunur (WP-16).</p>`},
+{id:'rule-risk',title:'Risk ve Net Cevap',desc:'Erken uyarı ve öğrenciye gösterilen durum.',status:'Kilitli',src:['domain/risk.ts','domain/durum.ts'],html:`
+<h1 id="net-cevap">Risk ve Net Cevap</h1>
+<h2>Erken uyarı</h2>
+<p><code>domain/risk.ts</code>: GANO, başarısız ders, devamsızlık, son görüşmeden geçen gün ve açık talepten puan. Ağırlıklar dosyadadır. Dondurmuş, değişimde ve hazırlıktaki öğrenciler listeye girmez. Kişisel veri dışarı çıkmadığı için arayüzde hesaplanır (ADR-0019).</p>
+<h2>Net cevap</h2>
+<p><code>domain/durum.ts</code>: her talep ve başvuru için başlık ("Düzeltmen gerekiyor", "Bölüm Başkanlığı inceliyor"), ne beklendiği cümlesi, varsa karar alıntısı ve tek eylem. Teknik durum adı öğrenciye gösterilmez.</p>`}
+]},
+
+/* ===================== MÜHENDİSLİK ===================== */
+{tab:'muh',slug:'s-mimari',title:'Architecture',items:[
+{id:'arch-overview',title:'System Overview',desc:'Bileşenler ve çalışma biçimleri.',status:'Kilitli',src:['MIMARI §2, §6, §12'],html:`
+<h1>System Overview</h1>
+${MMD(`flowchart LR
+  subgraph Tarayici["Tarayıcı"]
+    UI["React SPA"] --> H["hooks/sorgular.ts"] --> S["services/api.ts"]
+    S -->|VITE_API_MODU=mock| M["adapters/mock.ts (localStorage)"]
+    S -->|VITE_API_MODU=http| HT["adapters/http.ts"]
+  end
+  HT -->|"/api/v1 (çerez)"| API["ASP.NET Core Api"]
+  API --> APP["Application servisleri + Baglam"]
+  APP --> DOM["Domain (kurallar)"]
+  APP --> INF["Infrastructure: EF Core"]
+  INF --> DB[("SQLite odm.db")]
+  API -.-> SSO["Selçuk SSO (OD-11)"]
+  APP -.-> OBIS["OBİS API (WP-16)"]
+  APP -.-> SMTP["SMTP relay (OD-13)"]`)}
+<h2>Çalışma biçimleri</h2>
+${T(['Biçim','Komutlar','Adres','Ne zaman'],[
+['Yalnız arayüz (mock)','<code>cd frontend && npm run dev</code>','localhost:8890','Arayüz işi; backend gerekmez'],
+['Arayüz + gerçek API','<code>dotnet run --project src/OgrenciDanismanlik.Api</code> + <code>npm run dev:api</code>','localhost:8890 (API :5080)','Günlük geliştirme; Vite /api\'yi .NET\'e vekil eder'],
+['Tek sunucu','<code>npm run build:backend</code> + <code>dotnet run</code>','localhost:5080','Yayına en yakın']
+])}
+<h2>Mimari kurallar</h2>
+<ol>
+<li>Bileşen → <code>hooks/sorgular.ts</code> → <code>services/api.ts</code> → adaptör. Bileşen servisi doğrudan çağırmaz.</li>
+<li><code>domain/</code> React, ağ ve depo bilmez.</li>
+<li>Backend bağımlılık yönü: Api → Infrastructure → Application → Domain.</li>
+<li>Kapsamı ve yetkiyi sunucu belirler.</li>
+<li>Mock, .NET'in davranış şartnamesidir: aynı kural iki tarafta aynı testle sınanır.</li>
+</ol>`},
+{id:'frontend',title:'Frontend',desc:'Klasörler, durum yönetimi, kurallar.',status:'Kilitli',src:['MIMARI §4–§6'],adr:['0001','0002','0003'],html:`
+<h1>Frontend</h1>
+${PRE(`frontend/src/
+  main.tsx          QueryClient + Router + Toast
+  App.tsx           Rol başına yönlendirme tablosu (tembel sayfalar)
+  config.ts         Kurum bilgileri, resmî sistemler, acil hatlar, API modu
+  core/             format, metin (Türkçe normalleştirme), dilekce, disaAktar, zip, tasarim
+  domain/           SAF kurallar: tipler (★ sözleşme), yonlendirme, talep, randevu,
+                    risk, takvim, durum, form, danisman, yonetim
+  data/             Katalog + demo (yalnız mock ve katalog:aktar okur)
+  services/         api.ts, hata.ts, adapters/{mock,http}.ts
+  hooks/            sorgular.ts (★ tek veri kapısı), useHareketAzalt
+  components/       UygulamaKabugu, Sayfa, Katman, TalepParcalari, BasvuruParcalari,
+                    IslemKatalogu, Gorusmeler, Bildirimler, Erisilebilirlik, TasarimSecici …
+  pages/            Rota başına bir bileşen
+  styles/           tokens → base → layout → components → pages; kabuk.css, tasarimlar.css
+  test/             Kurulum + kullanıcı akışı testleri`)}
+<h2>Sunucu durumu (TanStack Query)</h2>
+<ul>
+<li>Katalog ve oturum <code>staleTime: Infinity</code>; diğerleri 30 sn.</li>
+<li>Mutasyon sonrası tazeleme merkezi (<code>useTalepTazele</code> vb.).</li>
+<li>4xx yeniden denenmez; ağ/5xx 2 kez.</li>
+<li>Giriş/çıkışta önbellek temizlenir; çıkışta sayfalar ekrandan kalktıktan sonra.</li>
+</ul>
+<h2>Form durumu</h2>
+<p>Sihirbazlar <code>useReducer</code>; doğrulama saf fonksiyon; taslak sessionStorage.</p>
+<h2>Kurallar</h2>
+<ul>
+<li>Bileşen dosyaları PascalCase, saf modüller camelCase; CSS BEM benzeri; renkler yalnız <code>tokens.css</code>.</li>
+<li><code>useEffect</code> gövdeleri her zaman süslü parantezli (Chrome 153 <code>scrollTo</code> Promise hatası).</li>
+<li>Durum kütüphanesi ve UI kütüphanesi yok.</li>
+<li>Gradient yok; düz renk + düşük opaklıkta yıldız deseni.</li>
+</ul>`},
+{id:'adapter',title:'Adaptör Deseni',desc:'Mock ve http aynı arayüz.',status:'Kilitli',src:['MIMARI §6.1'],adr:['0004'],html:`
+<h1>Adaptör Deseni</h1>
+<p><code>domain/tipler.ts</code>'teki <code>DanismanlikApi</code> arayüzü arayüzün backend'den beklediği bütün fonksiyonları tanımlar. <code>mock.ts</code> ve <code>http.ts</code> onu uygular; biri eksikse derleme durur.</p>
+${T(['Mod','Ayar','Davranış'],[
+['mock','<code>.env.development</code>: <code>VITE_API_MODU=mock</code>','Veri localStorage\'da; her çağrı 150 ms bekler ve kopya döner; "Demo verisini sıfırla"'],
+['http','<code>.env.production</code> / <code>--mode api</code>','İstekler <code>/api/v1</code>\'e; ProblemDetails → <code>ApiHatasi</code>']
+])}
+<ul>
+<li>Seçim derleme anında sabittir; <code>sideEffects</code> ile üretim paketine mock, demo ve katalog girmez.</li>
+<li>Mock, .NET'in <strong>davranış şartnamesidir</strong>: yeni kural önce mock'ta yazılır ve testlenir, sonra .NET'e aynı testle taşınır.</li>
+<li>Eski sürümler <code>public/surumler/{ilk,v2,v3}</code> altında kendi mock anahtarlarıyla durur (OD-16 kapanınca kaldırılır).</li>
+</ul>`},
+{id:'backend',title:'Backend',desc:'Clean Architecture ve kararlar.',status:'Kilitli',src:['MIMARI §12'],adr:['0005','0006','0007','0010'],html:`
+<h1>Backend</h1>
+${PRE(`backend/
+  OgrenciDanismanlik.slnx
+  Directory.Build.props        net10.0, nullable, TreatWarningsAsErrors
+  dotnet-tools.json            dotnet-ef
+  src/
+    OgrenciDanismanlik.Domain/          bağımlılıksız
+      Ortak/        Enumlar, Hatalar (IsKurali / Bulunamadi / Cakisma / Yetki)
+      Katalog/      Kategori, Sss, Duyuru
+      Kisiler/      Ogrenci, Hoca, Yonetici, YonetimKurallari
+      Talepler/     Talep, TalepKurallari, TalepSayaci
+      Basvurular/   Basvuru (durum makinesi), FormTanimi, FormKurallari
+      Randevular/   Randevu, SlotUretici
+      Danismanlik/  Gorusme, DanismanNotu, AtamaKaydi, Bildirim
+      Takvim/       IsTakvimi + tatiller.json
+    OgrenciDanismanlik.Application/
+      Soyutlamalar/ IUygulamaVeritabani, IAktifKullanici, KurumAyarlari
+      Sozlesme/     Dtolar.cs (= tipler.ts), Esleme.cs
+      Servisler/    Baglam, Talep, Basvuru, Randevu, Katalog, Yonetim, Diger (Dosya, Danışman, Bildirim)
+    OgrenciDanismanlik.Infrastructure/
+      Veritabani/   UygulamaDbContext, Gocler/ (Pilot)
+      Tohum/        kategoriler, sss, formlar, birimler, demo (.json, gömülü), TohumVerisi
+    OgrenciDanismanlik.Api/
+      Program.cs, Altyapi/ (Kimlik, HataIsleyici), Controllers/
+  tests/OgrenciDanismanlik.Tests/  DomainTestleri, SurecTestleri, ApiTestleri`)}
+<h2><code>Baglam</code></h2>
+<p>İstek başına ilişki, vekâlet, karar yetkisi ve erişim kurallarını tutar (mock'un yardımcılarıyla birebir). Pilotta hocalar ve öğrenciler istek başına belleğe alınır; büyüyünce sorgular daraltılır, kurallar değişmez (WP-21).</p>
+<h2>Kararlar</h2>
+${T(['Karar','Neden'],[
+['Controllers','<code>[ApiController]</code> doğrulamayı ProblemDetails\'e çevirir; kurum BT ekiplerine tanıdık'],
+['Zengin alan modeli','Durum yalnız metotlarla değişir, geçmiş unutulamaz'],
+['Repository, AutoMapper, MediatR yok','Bu ölçekte tekrar üretir; elle eşleme API\'ye çıkan alanı açık gösterir'],
+['DateTimeOffset → long','SQLite\'ta sıralama ve karşılaştırma veritabanında'],
+['Enum veritabanında metin','Okunur; üye eklemek eski kaydı kaydırmaz'],
+['Talep no: yıllık sayaç + iyimser kilit','Çakışmada 3 kez yeniden dener'],
+['Randevu çakışması iki katmanda','Servis 409 + filtreli benzersiz indeks'],
+['TimeProvider','Testte saat sabitlenir'],
+['Otomatik göç + "eksikse tamamla" tohum','Yükseltmede veritabanı silinmez; üretimde göç ayrı adım']
+])}`},
+{id:'data-model',title:'Data Model',desc:'Tablolar ve saklama biçimi.',status:'Kilitli',src:['UygulamaDbContext.cs'],html:`
+<h1>Data Model</h1>
+${T(['DbSet','İçerik','Not'],[
+['<code>Kategoriler</code>, <code>Sss</code>, <code>Duyurular</code>','Katalog','Tohumdan; bağlantılar kategoride'],
+['<code>Ogrenciler</code>','Öğrenci','Ek danışmanlar JSON sütunu'],
+['<code>Hocalar</code>','Öğretim elemanı','Ofis saatleri ve vekâlet JSON sütunu'],
+['<code>Yoneticiler</code>','Süper yönetici','–'],
+['<code>Talepler</code>','Talep + mesajlar + geçmiş + ekler','Owned koleksiyonlarda tek sütun gölge anahtar'],
+['<code>TalepSayaclari</code>','Yıllık talep no sayacı','İyimser kilit'],
+['<code>Randevular</code>','Randevu','<code>(DanismanId, Bas)</code> filtreli benzersiz indeks (onaylılar)'],
+['<code>Basvurular</code>','Başvuru','Onay adımları ve form değerleri JSON sütunu'],
+['<code>Dosyalar</code>, <code>DosyaIcerikleri</code>','Ek üst verisi ve içerik','İçerik ayrı tabloda (OD-17)'],
+['<code>Gorusmeler</code>, <code>DanismanNotlari</code>','Danışmanlık kayıtları','–'],
+['<code>AtamaKayitlari</code>','Atama geçmişi','Silinmez, güncellenmez'],
+['<code>Bildirimler</code>','Bildirim','Alıcı bazlı'],
+['<code>Sayaclar</code>','Diğer numaralandırmalar','–']
+])}
+<h2>Göç</h2>
+${PRE(`dotnet ef migrations add <Ad> -p src/OgrenciDanismanlik.Infrastructure \\
+  -s src/OgrenciDanismanlik.Api -o Veritabani/Gocler`)}
+<p>Şema şu an tek göç: <code>Pilot</code>. Eski şemalı <code>odm.db</code> silinir; uygulama açılışta demo verisiyle kurar. Pilot verisi gelmeye başladıktan sonra her şema değişikliği göçle yapılır, veritabanı silinmez.</p>`},
+{id:'api-standard',title:'API Standard',desc:'Sözleşme kuralları.',status:'Kilitli',src:['MIMARI §12.4'],html:`
+<h1>API Standard</h1>
+${T(['Konu','Standart'],[
+['Kök','<code>/api/v1</code>'],
+['Alanlar','camelCase; null alanlar yazılmaz'],
+['Enum','kebab-case küçük harf (<code>yanit-bekleniyor</code>)'],
+['Tarih','<code>DateTimeOffset</code>, ISO 8601, <code>+03:00</code>'],
+['Doğrulama','Kurucu parametresindeki DataAnnotations; Türkçe mesaj <code>errors.{Alan}[]</code>'],
+['Hata','RFC 9457 <code>application/problem+json</code>'],
+['Oluşturma','201 + <code>Location</code>'],
+['Erişilemeyen kayıt','404'],
+['Tanımsız /api adresi','JSON 404 (SPA\'ya düşmez)'],
+['Sözleşme dosyaları','<code>Application/Sozlesme/Dtolar.cs</code> ⇄ <code>frontend/src/domain/tipler.ts</code>; aynı commit'],
+['OpenAPI','<code>/openapi/v1.json</code> (geliştirme)']
+])}
+<h2>Kimlik</h2>
+<ul>
+<li>Çerez oturumu; claim'ler <code>rol</code>, <code>ad</code>, <code>ogrenciNo</code> / <code>danismanId</code>.</li>
+<li><code>Demo:Etkin</code> yalnız Development'ta: <code>GET /oturum/demo-hesaplar</code> + <code>POST /oturum/giris</code>. Üretimde <code>/oturum</code> giriş yoksa 401.</li>
+<li>SSO geldiğinde aynı claim'ler üretilir; başka kod değişmez (WP-15).</li>
+</ul>`},
+{id:'api-catalog',title:'API Catalog',desc:'Bütün uç noktalar.',status:'Kilitli',html:`
+<h1>API Catalog</h1>
+<input class="filter" id="flt" type="search" placeholder="Uç ara" aria-label="Uç ara">
+${T(['Metot','Yol','Yetki','Not'],[
+['GET','<code>/oturum</code>','herkes','Giriş yoksa 401'],
+['GET','<code>/oturum/demo-hesaplar</code>','herkes','Yalnız demo'],
+['POST','<code>/oturum/giris</code>','herkes','Yalnız demo'],
+['POST','<code>/oturum/rol</code>','herkes','Yalnız demo'],
+['POST','<code>/oturum/cikis</code>','giriş','204'],
+['GET','<code>/kategoriler</code>, <code>/sss</code>, <code>/duyurular</code>, <code>/istatistikler</code>, <code>/formlar</code>, <code>/birimler</code>','herkes','Kişisel veri yok'],
+['GET','<code>/talepler?durum=&kategoriId=&arama=</code>','giriş','Kapsam rolden; yönetici 403'],
+['GET','<code>/talepler/{id}</code>','giriş','Erişemediği 404'],
+['POST','<code>/talepler</code>','öğrenci','201; no, SLA, birim sunucuda'],
+['POST','<code>/talepler/{id}/mesajlar</code>','öğrenci, danışman','Kapalıya 400'],
+['PATCH','<code>/talepler/{id}/durum</code>','öğrenci (cozuldu) / danışman','–'],
+['POST','<code>/talepler/{id}/yonlendir</code>','danışman','Tanımsız birim 400'],
+['GET','<code>/randevular/slotlar?gunSayisi=</code>','öğrenci','≤ 30 gün'],
+['POST','<code>/randevular</code>','öğrenci','Ofis saati dışı / gizli konu 400; dolu 409'],
+['GET','<code>/randevular</code>','giriş','Kendi'],
+['POST','<code>/randevular/{id}/iptal</code>','sahibi','–'],
+['GET','<code>/danisman/ogrenciler</code>','danışman','Açık talep (gizli hariç), ders kaydı, takip, not'],
+['PUT','<code>/danisman/ogrenciler/{no}/not</code>','danışman','Boş metin siler; vekil 403'],
+['GET','<code>/danisman/gorusmeler?ogrenciNo=</code>','danışman','Vekil 403'],
+['POST','<code>/danisman/gorusmeler</code>','danışman','–'],
+['PATCH','<code>/danisman/gorusmeler/{id}</code>','danışman','<code>takipTamam</code> / <code>yonlendirmeSonuc</code>'],
+['GET','<code>/basvurular?durum=onayimda</code>','giriş','Karar yetkim olanlar'],
+['GET','<code>/basvurular/{no}</code>','giriş','<code>kararYetkim</code>, <code>kararSifati</code>'],
+['POST','<code>/basvurular</code>','öğrenci / danışman (öğrenci adına)','–'],
+['PUT','<code>/basvurular/{no}</code>','öğrenci','Düzeltme sonrası yeniden gönderim'],
+['POST','<code>/basvurular/{no}/karar</code>','danışman / yönetici','Son onayda <code>yeniDanismanId</code> (danışman değişikliği)'],
+['POST','<code>/basvurular/{no}/geri-cek</code>','öğrenci','Karar öncesi'],
+['POST','<code>/basvurular/ice-aktar</code>','danışman','Satır bazında hata'],
+['POST','<code>/dosyalar</code>','giriş','≤ 12 MB'],
+['GET','<code>/dosyalar/{id}</code>','yetkili','İndirme'],
+['GET / POST','<code>/yonetim/hocalar</code>','yönetici','400: doğrulama, aynı e-posta, pilot dışı birim'],
+['PUT','<code>/yonetim/hocalar/{id}</code>','yönetici','Danışanı varken pasife alma 400; <code>vekalet</code> null kaldırır'],
+['GET','<code>/yonetim/ogrenciler</code>','yönetici','Yalnız kimlik, bölüm, sınıf, danışman'],
+['POST','<code>/yonetim/danisman-atama</code>','yönetici','<code>{ogrenciNolar, hocaId, aciklama≥5}</code>'],
+['GET','<code>/yonetim/atama-gecmisi?ogrenciNo=</code>','yönetici','Yeniden eskiye'],
+['PUT','<code>/yonetim/ogrenciler/{no}/statu</code>','yönetici','<code>{statu, aciklama}</code>'],
+['PUT','<code>/yonetim/ogrenciler/{no}/ek-danismanlar</code>','yönetici','ÇAP / yan dal'],
+['GET','<code>/bildirimler</code>','giriş','Kendi'],
+['POST','<code>/bildirimler/okundu</code>','giriş','<code>{idler?}</code>'],
+['GET','<code>/saglik</code>','herkes','–']
+])}
+<h2>Eklenecek uçlar</h2>
+${T(['Uç','WP'],[
+['<code>GET /dogrula/{kod}</code> (herkese açık, kişisel veri yok)','WP-01'],
+['<code>POST /danisman/ogrenciler/davet</code>','WP-14'],
+['<code>POST /basvurular/{no}/karar-duzelt</code>','WP-08'],
+['<code>POST /yonetim/hocalar/ice-aktar</code> (CSV)','WP-10'],
+['<code>GET /yonetim/obis-islenecek</code>, <code>POST …/islendi</code>','WP-17'],
+['<code>GET /ben/disa-aktar</code> (KVKK md. 11)','WP-20']
+])}`,init:filterInit},
+{id:'stack',title:'Tech Stack',desc:'Bağımlılıklar ve neden.',status:'Kilitli',src:['MIMARI §4'],html:`
+<h1>Tech Stack</h1>
+${T(['Katman','Teknoloji','Neden'],[
+['Arayüz','React 19, TypeScript strict (<code>noUncheckedIndexedAccess</code>)','Durumlu formlar ve çekmeceler; sözleşme derlemede yakalanır'],
+['Derleme','Vite','Hızlı dev sunucu, /api proxy, statik çıktı .NET wwwroot\'a'],
+['Yönlendirme','React Router','Paylaşılabilir adresler (bildirimdeki bağlantı)'],
+['Sunucu verisi','TanStack Query','Önbellek, yeniden deneme, tazeleme'],
+['Stil','Düz CSS + token','Selçuk paleti birebir; kütüphane gerekmez'],
+['Test (UI)','Vitest + Testing Library','Vite yapılandırması ortak'],
+['Backend','.NET 10 LTS, ASP.NET Core Controllers','Kasım 2028\'e kadar destek'],
+['ORM','EF Core + SQLite','Kurulumsuz; üretimde sağlayıcı değişir'],
+['Test (API)','xUnit + gerçek Program.cs + geçici SQLite','HTTP üzerinden süreç testleri'],
+['Yazı tipi','Montserrat','Selçuk kurumsal']
+])}`}
+]},
+{tab:'muh',slug:'s-entegrasyon',title:'Integrations',items:[
+{id:'integration-map',title:'Entegrasyon Haritası',desc:'Hangi veri nereden gelir.',status:'Varsayılan',src:['API ve Tek Kaynak Haritası'],html:`
+<h1>Entegrasyon Haritası</h1>
+${WARN(`OBİS'in açık API'si yok; erişim BİDB'den resmî yazıyla istenecek (${L('open-decisions','OD-11')}). Bu sayfa hedef durumu tanımlar.`)}
+${T(['Veri','Yetkili kaynak','Bizde','Erişim','WP'],[
+['Kimlik doğrulama','SSO','Yalnız oturum','OIDC authorization code + PKCE','WP-15'],
+['Ad, no, e-posta, birim, rol','SSO bilgi alanları','Önbellek, düzenlenemez','Giriş anında','WP-15'],
+['Danışman ataması','OBİS','Salt okunur (OD-1)','API + gecelik eşitleme; çakışmada OBİS kazanır','WP-16'],
+['Ders kaydı + onay','OBİS','Salt okunur','Kayıt döneminde 15 dk','WP-16'],
+['Transkript, GANO, AKTS','OBİS','Salt okunur','İstek anında','WP-16'],
+['Statü','OBİS','Salt okunur','API / webhook','WP-16'],
+['Akademik takvim','Senato (SELBİS rehberi)','Önbellek','<code>/api/rehber</code> herkese açık JSON','Sonra'],
+['E-posta','Zimbra','–','BİDB SMTP relay (noreply)','WP-14'],
+['Push','SÜMOB','–','Notification, yetkili erişim','Sonra'],
+['Randevu, görüşme, not, yönlendirme','Biz','Bizde yazılır','–','–'],
+['Dilekçe','EBYS','Taslak + durum + onaylı PDF','İlk aşamada PDF; sonra enVision API (OD-14)','Sonra'],
+['Engel durumu','Engelli Öğrenci Otomasyonu','Yalnız bayrak, açık rıza','–','Sonra']
+])}
+<h2>Yazmayacağımız yerler</h2>
+<ul>
+<li>Ders kaydı onayı OBİS'e yazılmaz (W1, yüksek risk); öğrenciye OBİS derin bağlantısı verilir.</li>
+<li>YÖKSİS'ten okunmaz (OBİS'ten beslenir).</li>
+<li>KPS / MERNİS gereksiz; SSO yeterli.</li>
+</ul>`},
+{id:'bidb-requests',title:'BİDB Talep Listesi',desc:'İstenecek uçlar ve erişimler.',status:'Açık',src:['API ve Tek Kaynak Haritası §4'],html:`
+<h1>BİDB Talep Listesi</h1>
+<h2>Okuma</h2>
+${T(['#','Uç','Alanlar','Sıklık'],[
+['R0','SSO client kaydı','authorization_code + PKCE; scope\'lar <code>openid profile Roles RegistrationNumber Email BirimKod AltBirimKod OgrenciTipi</code>; servis için client_credentials','–'],
+['R1','<code>GET /danismanlar/{sicil}/ogrenciler</code>','ogrNo, ad, program, sınıf, statü','Günde 1 + istek anında'],
+['R2','<code>GET /ogrenciler/{no}/ozet</code>','GANO, AKTS, yarıyıl, statü','İstek anında'],
+['R3','<code>GET /ogrenciler/{no}/transkript</code>','ders, dönem, not, AKTS, tekrar','İstek anında'],
+['R4','<code>GET /ogrenciler/{no}/ders-kaydi?donem=</code>','dersler, onay, kilit, maks AKTS','Kayıt döneminde 15 dk'],
+['R5','<code>GET /programlar/{kod}/mufredat</code>','ders, yarıyıl, AKTS, Z/S, ön koşul','Haftada 1'],
+['R6','<code>GET /akademik-takvim?yil=</code>','yapılandırılmış olaylar','Günde 1'],
+['R7','Değişiklik akışı / webhook','danışman ve statü değişikliği','Olay bazlı']
+])}
+<h2>Yazma / erişim</h2>
+${T(['#','Talep','Not'],[
+['W1','Ders kaydı onayının OBİS\'e yazılması','İlk aşamada önerilmez'],
+['W2','EBYS\'de evrak oluşturma','Tedarikçi işi (OD-14)'],
+['W3','SÜMOB Notification','Push'],
+['W4','SMTP relay (noreply)','OD-13']
+])}
+<p>Bu liste resmî yazının ekidir. Yanıt geldikçe OD-11, OD-12, OD-13 kapanır ve ilgili WP'ler Ready olur.</p>`},
+{id:'external-api',title:'Dış API İstekleri',desc:'Dışarıdan alacağımız ve dışarıya göndereceğimiz her istek.',status:'Açık',src:['API ve Tek Kaynak Haritası','Ham rapor 3'],html:`
+<h1>Dış API İstekleri</h1>
+<p class="lead">Sistemin kendi dışındaki bir sistemle konuşacağı her istek tek listede: nereden, hangi uçtan, hangi alanları alıyoruz, ne sıklıkla, bizde nereye yazılıyor ve bugün ne durumda. Kendi uçlarımız ${L('api-catalog','API Catalog')}'da; burada yalnız dış sistemler var.</p>
+${WARN(`Bugün gerçekten çağrılabilen yalnız iki şey var: SSO'nun keşif belgesi ve SELBİS rehber ucu. OBİS'in yayımlanmış bir API'si yok; R1–R7 satırları <strong>bizim önerdiğimiz</strong> sözleşmedir, BİDB yanıtına göre yol ve alan adları değişebilir (${L('open-decisions','OD-11')}).`)}
+<h2>Durum etiketleri</h2>
+${T(['Etiket','Anlamı'],[
+[`<span class="badge locked">Doğrulandı</span>`,`Herkese açık GET ile bakıldı, uç var ve yanıt veriyor. Kimlik doğrulama denemesi yapılmadı.`],
+[`<span class="badge open">İstenecek</span>`,`Uç yok ya da bize kapalı; BİDB'den resmî yazıyla istenecek.`],
+[`<span class="badge">Sonra</span>`,`Pilot kapsamı dışında.`],
+[`<span class="badge">Kullanılmayacak</span>`,`Bilerek dışarıda bırakıldı; nedeni yazılı.`]
+])}
+<h2>Özet</h2>
+<input class="filter" id="flt" type="search" placeholder="Sistem, uç ya da alan ara" aria-label="Dış isteklerde ara">
+${T(['#','Sistem','Yön','Ne alıyoruz / gönderiyoruz','Durum','WP'],[
+[`S1`,`SSO`,`Okuma`,`Keşif belgesi: uç adresleri, anahtarlar`,`Doğrulandı`,`WP-15`],
+[`S2`,`SSO`,`Okuma`,`Giriş: kimlik, rol, numara, e-posta, birim`,`İstenecek (R0)`,`WP-15`],
+[`S3`,`SSO`,`Okuma`,`Servis belirteci (sunucudan sunucuya)`,`İstenecek (R0)`,`WP-16`],
+[`S4`,`SSO`,`Gelen`,`Arka kanal çıkış bildirimi`,`İstenecek (R0)`,`WP-15`],
+[`R1`,`OBİS`,`Okuma`,`Danışmanın öğrenci listesi`,`İstenecek`,`WP-16`],
+[`R2`,`OBİS`,`Okuma`,`Öğrenci özeti: GANO, AKTS, yarıyıl, statü`,`İstenecek`,`WP-16`],
+[`R3`,`OBİS`,`Okuma`,`Transkript`,`İstenecek`,`WP-16`],
+[`R4`,`OBİS`,`Okuma`,`Ders kaydı ve onay durumu`,`İstenecek`,`WP-16`],
+[`R5`,`OBİS`,`Okuma`,`Müfredat`,`İstenecek`,`Sonra`],
+[`R6`,`OBİS / Senato`,`Okuma`,`Yapılandırılmış akademik takvim`,`İstenecek`,`Sonra`],
+[`R7`,`OBİS`,`Gelen`,`Danışman ve statü değişikliği bildirimi`,`İstenecek`,`WP-16`],
+[`A1`,`SELBİS`,`Okuma`,`Rehber ve akademik takvim metni`,`Doğrulandı`,`Sonra`],
+[`A2`,`Bologna / ders içerikleri`,`Okuma`,`Program, ders, AKTS, zorunlu/seçmeli`,`Doğrulandı (HTML, API değil)`,`Sonra`],
+[`W4`,`E-posta (Zimbra)`,`Gönderme`,`Bildirim e-postası`,`İstenecek`,`WP-14`],
+[`W3`,`SÜMOB`,`Gönderme`,`Mobil anlık bildirim`,`İstenecek`,`Sonra`],
+[`W2`,`EBYS (enVision)`,`Gönderme`,`Onaylı dilekçeden evrak oluşturma`,`İstenecek`,`Sonra`],
+[`G1`,`Microsoft Graph`,`Gönderme`,`Randevuya Teams toplantı bağlantısı`,`Sonra`,`–`],
+[`W1`,`OBİS`,`Yazma`,`Ders kaydı onayının OBİS'e yazılması`,`Kullanılmayacak`,`–`]
+])}
+<p class="cap">Yön: Okuma = biz çağırır, veri alırız · Gelen = karşı sistem bizi çağırır · Gönderme / Yazma = biz karşı sistemde bir şey oluştururuz.</p>
+
+<h2>SSO: Merkezi Giriş</h2>
+<p>Standart OpenID Connect. Kimlik doğrulama ve kişinin temel bilgileri buradan gelir; e-Devlet ile giriş de bu sistemin içinde. OBİS bu sisteme bağlı değil, yani SSO girişi OBİS verisine erişim vermez.</p>
+${T(['#','İstek','Ne zaman','Aldığımız','Bizde nereye'],[
+[`S1`,`<code>GET https://sso.selcuk.edu.tr/.well-known/openid-configuration</code>`,`Uygulama açılışında, önbellekli`,`Yetkilendirme, belirteç, kullanıcı bilgisi ve çıkış uçlarının adresleri; imza anahtarlarının adresi; desteklenen akışlar ve scope'lar`,`Yalnız yapılandırma; saklanmaz`],
+[`S2`,`Yetkilendirme kodu akışı + PKCE (adresler S1'den okunur)`,`Her girişte`,`Kimlik belirteci ve aşağıdaki bilgi alanları`,`Oturum çerezi: <code>rol</code>, <code>ad</code>, <code>ogrenciNo</code> ya da <code>danismanId</code>`],
+[`S3`,`<code>client_credentials</code> ile servis belirteci, scope <code>api1.read</code>`,`OBİS çağrılarından önce, süresi dolunca yenilenir`,`Erişim belirteci`,`Yalnız bellekte`],
+[`S4`,`Arka kanal çıkış (back-channel logout)`,`Kişi SSO'dan çıkınca`,`Oturumu kapatılacak kişinin kimliği`,`İlgili oturum çerezi geçersiz kılınır`]
+])}
+<h3>İstenecek scope'lar ve karşılıkları</h3>
+${T(['Scope','Aldığımız bilgi','Bizdeki alan','Not'],[
+[`<code>openid</code>, <code>profile</code>`,`Kişinin kimliği ve adı`,`<code>ad</code>`,`Zorunlu`],
+[`<code>Roles</code>`,`Öğrenci / personel rolü`,`<code>rol</code>`,`Süper yönetici rolünün nasıl taşınacağı BİDB ile konuşulacak`],
+[`<code>RegistrationNumber</code>`,`Öğrenci numarası ya da sicil`,`<code>Ogrenci.no</code> / hoca eşleşmesi`,`Hoca kaydı kurumsal e-postayla eşleşir`],
+[`<code>Email</code>`,`Kurumsal e-posta`,`<code>eposta</code>`,`Hoca eşleşmesinin anahtarı`],
+[`<code>BirimKod</code>, <code>AltBirimKod</code>`,`Fakülte ve bölüm kodu`,`<code>birimId</code>, <code>bolumId</code>`,`Kod eşleme tablosu gerekir`],
+[`<code>OgrenciTipi</code>`,`Öğrenci tipi`,`Statü için yardımcı`,`Asıl statü OBİS'ten (R2)`]
+])}
+<p>SSO'da ayrıca <code>UnitNames</code>, <code>GSM</code>, <code>EmailUid</code>, <code>PersonelJobrecordtipi</code>, <code>BirimAdi</code>, <code>AltBirimAdi</code> scope'ları var. Veriyi en aza indirmek için bunları istemiyoruz; telefon numarası öğrencinin kendi doldurduğu bilgi formundan okunur.</p>
+<h3>İstemci kaydı (R0)</h3>
+${T(['Kalem','İstenen'],[
+[`İstemci adı`,`<code>DanismanlikApp</code>`],
+[`Akışlar`,`<code>authorization_code</code> + PKCE (kullanıcı girişi), <code>client_credentials</code> (servis), <code>refresh_token</code>`],
+[`Yönlendirme adresleri`,`Üretim alan adı belli olunca verilecek (${L('open-decisions','OD-12')})`],
+[`Çıkış`,`Arka kanal çıkış adresi`]
+])}
+
+<h2>OBİS: okuma uçları</h2>
+<p>Hepsi salt okuma, servis belirteciyle (S3) çağrılır. Yollar önerimizdir. Veri yalnız kapsamdaki öğrenciler için istenir; çakışmada OBİS kazanır.</p>
+${T(['#','Önerilen uç','Aldığımız alanlar','Sıklık','Bizde nereye','Bugün ne kullanıyoruz'],[
+[`R1`,`<code>GET /danismanlar/{sicil}/ogrenciler</code>`,`ogrNo, ad, program, sınıf, statü`,`Günde 1 + istek anında`,`<code>Ogrenci</code> kaydı ve <code>danismanId</code>; Öğrencilerim listesi`,`Tohum verisi + yöneticinin elle ataması`],
+[`R2`,`<code>GET /ogrenciler/{no}/ozet</code>`,`GANO, toplam ve dönem AKTS, yarıyıl, statü`,`İstek anında`,`<code>gano</code>, <code>akts</code>, <code>sinif</code>, <code>statu</code>; risk puanı`,`Tohum verisi; statüyü yönetici işler`],
+[`R3`,`<code>GET /ogrenciler/{no}/transkript</code>`,`ders kodu, dönem, harf notu, AKTS, tekrar bilgisi`,`İstek anında`,`<code>basarisizDers</code> sayısı; danışan profilindeki mezuniyet denetimi`,`Tohum verisi`],
+[`R4`,`<code>GET /ogrenciler/{no}/ders-kaydi?donem=</code>`,`dersler, onay durumu, kilit, en çok AKTS`,`Kayıt döneminde 15 dakikada bir`,`<code>dersKaydi</code>, <code>kayitliAkts</code>; ders kaydı süzgeci ve hatırlatmalar`,`Tohum verisi`],
+[`R5`,`<code>GET /programlar/{kod}/mufredat?giris_yili=</code>`,`ders, yarıyıl, AKTS, zorunlu/seçmeli, ön koşul`,`Haftada 1`,`Mezuniyet denetimi için önbellek`,`Yok`],
+[`R6`,`<code>GET /akademik-takvim?yil=</code>`,`yapılandırılmış olaylar (başlangıç, bitiş, tür)`,`Günde 1`,`Ders kaydı dönemi, dilekçe son günleri`,`Elle girilen takvim ve tatil listesi`],
+[`R7`,`Değişiklik akışı ya da webhook`,`danışman değişikliği, statü değişikliği (ogrNo, eski, yeni, tarih)`,`Olay bazlı`,`<code>AtamaKaydi</code> + statü etkileri (açık işlerin kapanması)`,`Yönetici elle işler`]
+])}
+<h3>Açık kalan alanlar</h3>
+<ul>
+<li><strong>Devamsızlık uyarısı.</strong> Risk puanı <code>devamsizlikUyari</code> alanını kullanıyor, ama R1–R7'de karşılığı yok. Kaynağı BİDB'ye sorulacak; yoksa risk hesabından çıkarılır.</li>
+<li><strong>ÇAP ve yan dal programı.</strong> Ek danışman atamasının OBİS'te tutulup tutulmadığı bilinmiyor; R1'in ek programları döndürmesi istenecek.</li>
+<li><strong>Ön koşullar.</strong> OBİS'te olduğu tahmin; Bologna sayfalarında görülmedi.</li>
+<li><strong>Kilit.</strong> OBİS, danışman öğrencinin ders kaydı sayfasını açınca o öğrenciyi kilitliyor. R4'ün okuma yaparken kilit koymaması şart olarak yazılacak.</li>
+</ul>
+
+<h2>Diğer okuma kaynakları</h2>
+${T(['#','İstek','Aldığımız','Kimlik','Not'],[
+[`A1`,`<code>GET https://selbis.selcuk.edu.tr/api/rehber?lang=tr</code>`,`Rehber içerikleri ve akademik takvim metni (JSON)`,`Yok, herkese açık`,`Takvim serbest metin; tarihleri güvenle çıkarmak için R6 gerekir. O gelene kadar takvim elle girilir.`],
+[`A2`,`Bologna / ders içerikleri sayfaları`,`Program, ders, AKTS, zorunlu/seçmeli, öğrenme çıktıları`,`Yok, herkese açık`,`API değil HTML. Müfredat için kısa vadeli kaynak; kalıcı çözüm R5.`]
+])}
+
+<h2>Bizim gönderdiğimiz istekler</h2>
+${T(['#','Sistem','İstek','Gönderdiğimiz','Ne zaman','Durum'],[
+[`W4`,`E-posta`,`BİDB SMTP relay, gönderen <code>noreply</code>`,`Alıcı kurumsal e-posta, konu, şablon metni, sisteme dönüş bağlantısı. Gizli konularda içerik yazılmaz, yalnız "yeni bir bildirimin var".`,`Bildirim doğduğunda; süre hatırlatmaları`,`İstenecek (${L('open-decisions','OD-13')})`],
+[`W3`,`SÜMOB`,`Notification uçları: <code>send</code>, <code>send-bulk</code>, <code>send-topic</code>, <code>send-by-tc</code>, <code>send-by-email</code>`,`Alıcı e-postası, başlık, kısa metin. Yalnız <code>send-by-email</code> kullanılır; T.C. kimlik numarası tutmuyoruz.`,`E-postayla aynı olaylar`,`Sonra; yetkili erişim istenecek`],
+[`W2`,`EBYS`,`Dış sistemden evrak oluşturma`,`Onaylı dilekçenin PDF'i, form adı, öğrenci, karar bilgisi`,`Son onaydan sonra`,`Sonra; uç doğrulanmadı (${L('open-decisions','OD-14')})`],
+[`G1`,`Microsoft Graph`,`Çevrim içi toplantı oluşturma`,`Randevu saati ve iki katılımcı`,`Çevrim içi randevu alınınca`,`Sonra; kiracı yöneticisinin onayı gerekir`]
+])}
+${WARN(`SÜMOB'un Swagger belgesi herkese açık ve belgede hiçbir güvenlik şeması tanımlı değil. Uçları denemedik. Erişim isterken bunu BİDB'ye ayrıca bildirmek gerekir.`)}
+
+<h2>Bilerek kullanmayacaklarımız</h2>
+${T(['Sistem','Ne','Neden'],[
+[`OBİS (W1)`,`Ders kaydı onayının OBİS'e yazılması`,`OBİS'in kilit düzenine dokunuyor, yüksek risk. Öğrenci ve danışman OBİS'e derin bağlantıyla gönderilir.`],
+[`OBİS sayfaları`,`<code>/DersOnay/Index</code>, <code>/DersOnay/ogrenciDersOnay</code>, <code>/Personel/OgrenciNot</code> gibi sayfaların taranması`,`API değil, giriş CAPTCHA'lı; sayfayı açmak öğrenciyi kilitliyor. Üründe kullanılamaz.`],
+[`YÖKSİS`,`Ulusal öğrenci kaydı (SOAP)`,`OBİS'ten besleniyor; aynı veriyi kaynağından okuyoruz.`],
+[`KPS / MERNİS`,`Nüfus ve adres`,`Gereksiz; kimlik SSO'dan geliyor.`],
+[`e-Yazışma / KEP`,`Kurumlar arası yazışma`,`Öğrenci dilekçesi kurum içi iştir, EBYS'de yürür.`],
+[`İYE staj, yatay geçiş, ayrılış sistemleri`,`Kendi süreçleri`,`API izi yok; öğrenciye yalnız resmî bağlantı verilir.`],
+[`Engelli Öğrenci Otomasyonu`,`Engel durumu ayrıntısı`,`Özel nitelikli veri. Yalnız açık rızayla bir işaret tutulur, ayrıntı alınmaz.`],
+[`Erasmus Without Paper`,`Öğrenim anlaşması`,`Selçuk'un sağlayıcısı bilinmiyor; kapsam dışı.`]
+])}
+
+<h2>Her dış istekte geçerli kurallar</h2>
+<ul>
+<li><strong>Tek kaynak.</strong> Bir veri kendi sisteminde bir kez girilir; biz okuruz, düzenlemeyiz. Bizim kaynak olduğumuz veriler yalnız görüşme, not, randevu, yönlendirme, hatırlatma ve dilekçe taslağıdır.</li>
+<li><strong>En az veri.</strong> Yalnız kapsamdaki öğrenciler, alan bazında yetki. Dayanak: KVKK m.5/2-ç (yönetmelikteki danışmanlık görevi) ve m.5/2-e.</li>
+<li><strong>Erişim kaydı.</strong> Hangi öğrencinin hangi verisinin ne zaman çekildiği kayda geçer.</li>
+<li><strong>Dış sistem yokken çalışma.</strong> OBİS yanıt vermezse son eşitlenen veri "şu tarihte güncellendi" notuyla gösterilir; sistem durmaz.</li>
+<li><strong>Kimlik bilgisi.</strong> İstemci sırrı ve servis belirteci yalnız sunucuda durur; tarayıcıya hiç inmez.</li>
+</ul>
+
+<h2>Doğrulanamayanlar</h2>
+<ul>
+<li>OBİS'in arkasında bir iç web servis olup olmadığı; SSO'daki <code>api1</code> ve <code>api2</code> scope'larının neye karşılık geldiği.</li>
+<li>SÜMOB Notification uçlarının gerçekte kimlik doğrulaması isteyip istemediği.</li>
+<li>enVision'ın dış sistemden evrak oluşturma ucu.</li>
+<li>Talebin muhatabı: araştırmadaki BİDB birim ve kişi bilgileri 2023 tarihli rapordan; güncelliği doğrulanmalı. Talep, Rektörlük üzerinden EBYS yazısıyla yapılır.</li>
+</ul>
+<p>Talep yazısının eki olan kısa liste ${L('bidb-requests','BİDB Talep Listesi')}'nde, verinin kimde durduğu ${L('integration-map','Entegrasyon Haritası')}'nda.</p>`,init:filterInit}
+]},
+{tab:'muh',slug:'s-akis',title:'Engineering Workflow',items:[
+{id:'repo',title:'Repo',desc:'Depo yapısı.',status:'Kilitli',html:`
+<h1>Repo</h1>
+${PRE(`ogrenci-danismanlik/                 github.com/yerdekalmazer/ogrenci-danismanlik (private, main)
+  README.md
+  proje/
+    MIMARI.md                          ★ her kararın gerekçesi
+    DEVAM.md                           kaldığımız yer
+    frontend/                          React (:8890)
+    backend/                           .NET 10 (:5080)
+    arsiv/                             eski sürümler (tar.gz)
+  belgeler/                            210 form, 20 mevzuat, 14 rehber; katalog.json/csv; metin/
+  arastirma/                           boşluk listesi, süreç senaryoları, API haritası, ham-raporlar/
+  dokumanlar/                          tanıtım ve ihtiyaç analizi PDF'leri`)}
+<p><code>.gitignore</code> dışarıda tutar: <code>arastirma/ham-veri/dkk</code> (üçüncü taraf klon), çerez dosyası, <code>arsiv/pylib</code>, <code>odm.db</code>, <code>wwwroot</code>.</p>`},
+{id:'local-setup',title:'Local Setup',desc:'Çalıştırma.',status:'Kilitli',src:['MIMARI §11'],html:`
+<h1>Local Setup</h1>
+<h2>Gereksinimler</h2>
+<p>Node.js (26 ile denendi) · .NET SDK 10 (10.0.401) · Git. .NET sudo'suz kurulabilir: <code>dotnet-install.sh</code> → <code>~/.dotnet</code>; <code>DOTNET_ROOT</code> ve <code>PATH</code> kabuk dosyasına.</p>
+<h2>Adımlar</h2>
+${PRE(`git clone git@github.com:yerdekalmazer/ogrenci-danismanlik.git
+cd ogrenci-danismanlik/proje
+
+# yalnız arayüz
+cd frontend && npm install && npm run dev            # http://localhost:8890
+
+# gerçek API ile
+cd backend && dotnet run --project src/OgrenciDanismanlik.Api   # :5080, odm.db + demo tohumu
+cd frontend && npm run dev:api                                   # /api → :5080
+
+# tek sunucu
+cd frontend && npm run build:backend
+cd backend && dotnet run --project src/OgrenciDanismanlik.Api   # http://localhost:5080`)}
+${T(['Komut','Ne yapar'],[
+['<code>npm test</code> / <code>npm run typecheck</code>','Vitest / tsc'],
+['<code>dotnet test</code>','xUnit'],
+['<code>npm run katalog:aktar</code>','data/*.ts → backend tohum JSON\'ları + tatiller.json'],
+['<code>npm run formlar:esle</code>','Dijital form ↔ kâğıt form eşlemesi (kaynakFormlar.json)'],
+['<code>rm backend/src/OgrenciDanismanlik.Api/odm.db*</code>','Veritabanını sıfırla (geliştirme)']
+])}
+<h2>Demo hesapları</h2>
+<p>Giriş ekranında Öğrenci, Danışman, Yönetici sekmeleri; hazır hesaplardan biri seçilir. Demo tarihleri yüklenirken bugüne kaydırılır.</p>`},
+{id:'testing',title:'Testing Strategy',desc:'Katmanlar.',status:'Kilitli',html:`
+<h1>Testing Strategy</h1>
+${T(['Katman','Araç','Kapsam','Bugün'],[
+['Domain (TS)','Vitest','yonlendirme, talep, randevu, risk, takvim, form, durum, yonetim','<code>domain/__tests__</code>'],
+['Akış (UI)','Vitest + Testing Library','Kullanıcı akışları, rol geçişi, önbellek temizliği','<code>src/test</code>'],
+['Domain (C#)','xUnit','SLA, talep no, durum geçişleri, slot, form kuralları','<code>DomainTestleri.cs</code>'],
+['Süreç (HTTP)','xUnit + gerçek Program.cs + geçici SQLite','Vekâlet, D9, danışman değişikliği, statü, devir, gizlilik','<code>SurecTestleri.cs</code>'],
+['API','xUnit','201/400/401/403/404/409, ProblemDetails, kebab-case','<code>ApiTestleri.cs</code>']
+])}
+<p>Toplam: frontend 93, backend 46 (25 Kasım 2026).</p>
+<h2>Kurallar</h2>
+<ul>
+<li>Gizlilik ve yetki içeren her özellik için "görmemesi gereken rol" testi zorunlu.</li>
+<li>Mock ile .NET arasında davranış farkı bulunursa önce iki tarafa aynı test eklenir.</li>
+<li>Bir hata düzeltilirken regresyon testi önce kırmızı görülür.</li>
+<li>Her test kendi geçici veritabanıyla çalışır; saat <code>TimeProvider</code> ile sabitlenir.</li>
+</ul>`},
+{id:'workflow',title:'Git ve Kendi İncelemen',desc:'Commit düzeni ve inceleme listesi.',status:'Kilitli',html:`
+<h1>Git ve Kendi İncelemen</h1>
+${T(['Konu','Kural'],[
+['Dal','Doğrudan <code>main</code>. Birden çok oturuma yayılan ya da riskli işte kısa dal (<code>wp-05-sla</code>), bitince birleştir.'],
+['Commit','Türkçe, kapsamlı başlık: <code>Arayüz: …</code>, <code>.NET: …</code>, <code>Belgeler: …</code>. Commit mesajında WP numarası ve gerekiyorsa "OD-n varsayılanıyla".'],
+['Push','Her oturum sonunda <code>git push</code>; depo tek yedek değil ama en güncel kopya.'],
+['CI','WP-23 ile GitHub Actions: inceleyen ikinci kişi olmadığı için güvenlik ağı CI\'dır.'],
+['Sözleşme','<code>Dtolar.cs</code> ⇄ <code>tipler.ts</code> aynı commit\'te.']
+])}
+<h2>Commit öncesi kendi inceleme listen</h2>
+${TASKS([
+'<code>npm run typecheck && npm test</code> ve <code>dotnet build -warnaserror && dotnet test</code> geçti.',
+'Mock ve .NET aynı davranıyor; yeni kuralın iki tarafta testi var.',
+'Gizlilik varsa "görmemesi gereken rol" testi yazıldı (danışman, vekil, yönetici).',
+'<code>npm run dev:api</code> ile gerçek API\'ye karşı ekranda bir kez tıklandı.',
+'Katalog değiştiyse <code>katalog:aktar</code> çalıştı; şema değiştiyse göç eklendi.',
+'Diff\'e bir kez baştan sona bakıldı: unutulan <code>console.log</code>, yorum satırı, sabit sayı yok.',
+'<code>MIMARI.md</code> ve <code>DEVAM.md</code> güncel.'
+])}
+<h2>Yapay zekâ ile çalışırken</h2>
+<ul>
+<li>Oturum başında ajana <code>DEVAM.md</code>, <code>MIMARI.md</code> ve bu sitenin ilgili sayfası verilir.</li>
+<li>Ajan çıktısı da aynı inceleme listesinden geçer; testi olmayan kural birleşmez.</li>
+<li>Bir kural değişiyorsa önce ADR, sonra kod.</li>
+</ul>`},
+{id:'release',title:'Release ve Deploy',desc:'Yayın biçimi.',status:'Varsayılan',src:['MIMARI §12.6'],html:`
+<h1>Release ve Deploy</h1>
+${WARN(`Üretim ortamı BİDB kararına bağlı (${L('open-decisions','OD-12')}).`)}
+<ol>
+<li><code>npm run build:backend</code> → React derlemesi <code>Api/wwwroot</code>'a.</li>
+<li><code>dotnet publish -c Release</code>.</li>
+<li><code>ASPNETCORE_ENVIRONMENT=Production</code> (demo kapalı), bağlantı dizesi, HTTPS arkasında.</li>
+<li>Göçler ayrı adımda: migration bundle veya <code>dotnet ef database update</code>.</li>
+<li>Tek sunucu, tek alan adı → CORS ve üçüncü taraf çerez sorunu yok.</li>
+</ol>
+<h2>Sürümler</h2>
+${T(['Sürüm','İçerik'],[
+['Aşama 1','Arayüz + mock (tamam)'],
+['Aşama 2','.NET backend, bütün uçlar (tamam, 25 Kasım 2026)'],
+['Aşama 3','Pilot hazırlığı: kurum erişimi gerektirmeyen işler (WP-01 – WP-13, WP-19 – WP-23)'],
+['Aşama 4','Kurum entegrasyonu: SSO, OBİS, e-posta, üretim (WP-14 – WP-18)'],
+['Aşama 5','Yaygınlaştırma: fakülte yöneticisi, yeni fakülteler']
+])}`}
+]},
+{tab:'muh',slug:'s-guvenlik',title:'Security',items:[
+{id:'security',title:'Güvenlik',desc:'Kimlik, oturum, hata, dosya.',status:'Kilitli',src:['MIMARI §6.5, §12.3'],html:`
+<h1>Güvenlik</h1>
+${T(['Konu','Uygulama'],[
+['Oturum','Çerez HttpOnly, SameSite=Lax (CSRF), Secure (HTTPS), 8 saat kayan'],
+['API davranışı','Giriş sayfasına yönlendirme yok; 401/403'],
+['Yetki','Controller <code>[Authorize(Roles)]</code> + Baglam erişim kuralları'],
+['Gizlilik','Erişilemeyen kayıt 404'],
+['Hata','ProblemDetails; ayrıntı yalnız günlükte'],
+['XSS','React kaçışlama; kullanıcı girdisi innerHTML\'e ulaşmaz'],
+['Dosya','12 MB sınır; tür kontrolü; üretimde virüs taraması (OD-17)'],
+['Çıkış','Önbellekteki önceki kullanıcı verisi silinir'],
+['Demo','Yalnız Development']
+])}`},
+{id:'audit',title:'Denetim Kaydı',desc:'Neyin izi tutulur.',status:'Kilitli',src:['Senaryo E2.10, G6'],html:`
+<h1>Denetim Kaydı</h1>
+${T(['Olay','Bugün','Hedef'],[
+['Danışman ataması','<code>AtamaKaydi</code> (silinemez)','+ OBİS\'e işlendi işareti (WP-17)'],
+['Talep / başvuru değişiklikleri','Geçmiş kaydı (varlık içinde)','Aynı'],
+['Karar','Sıfat ve kaydeden ile','+ karar düzeltme izi (WP-08)'],
+['Hoca değişiklikleri','Yok','Silinemez günlük (WP-09)'],
+['Dışa aktarma','Yok','Kim, ne zaman, ne (WP-20)'],
+['Kayıt görüntüleme','Yok','Sonra: kim hangi talebi ne zaman gördü']
+])}`}
+]},
+
+/* ===================== TESLİM ===================== */
+{tab:'teslim',slug:'s-plan',title:'Delivery Plan',items:[
+{id:'planning-model',title:'Çalışma Modeli',desc:'Tek geliştirici için iş akışı.',status:'Kilitli',html:`
+<h1>Çalışma Modeli</h1>
+<p class="lead">Proje tek kişiyle (Taha) yürür. Bu yüzden plan ekip senkronu, inceleme kuyruğu ya da iş dağıtımı içermez. Yerlerine üç şey var: sıralı bir iş listesi, bağlamı oturumlar arasında taşıyan <code>DEVAM.md</code> ve hatayı yakalayan testler.</p>
+<h2>Bir çalışma oturumu</h2>
+${TASKS([
+'<code>proje/DEVAM.md</code>\'yi oku: kaldığın yer, yarım iş, sıradaki WP.',
+`Sıradaki WP'yi ${L('work-packages','Work Packages')}'tan al; Ready değilse (açık karar, bağımlılık) bir sonrakine geç.`,
+'Kuralı önce mock\'ta ve <code>domain/</code> testinde yaz, sonra .NET\'e aynı testle taşı.',
+`Kendi kendine inceleme listesini uygula (${L('workflow','Git ve Kendi İncelemen')}).`,
+'Commit at; <code>DEVAM.md</code>\'yi güncelle: ne bitti, ne yarım, sıradaki adım.'
+])}
+<h2>Boyut</h2>
+${T(['Boyut','Tanım'],[['S','Bir oturum (yarım gün); tek kural veya ekran, iki tarafta'],['M','2–3 oturum; kural + uç + ekran + testler'],['L','Bölünür; tek seferde başlanmaz']])}
+<h2>Definition of Ready</h2>
+${TASKS(['Bağımlı WP\'ler Done.','İlgili CF, senaryo maddesi (D/E/F/G) ve kabul kriterleri belli.','Açık karar bağımlılığı yok ya da varsayılanla ilerleme notu var.','Boyut S veya M.'])}
+<h2>İş takibi</h2>
+<p>Ayrı bir araç yok. Durumun tek kaydı iki yerde: bu sitedeki ${L('work-packages','Work Packages')} tablosu (Done olanlar Changelog'a) ve depodaki <code>DEVAM.md</code>. Kurumdan gelen yanıtlar (hocalar, BİDB) ${L('open-decisions','Açık Kararlar')}'a işlenir.</p>
+<h2>Kurumla temas</h2>
+<p>Kod dışındaki işler de senin üzerinde: hocalara 10 sorunun sorulması, BİDB yazısı, Kurumsal İletişim ve KVKK görüşü. Bunlar takvimde en uzun bekleyen işler olduğu için Aşama 3'ün başında başlatılır; yanıt beklenirken kod işleri sürer.</p>`},
+{id:'work-packages',title:'Work Packages',desc:'Kalan iş: WP-01 – WP-23.',status:'Kilitli',html:`
+<h1>Work Packages</h1>
+<p class="lead">Tek geliştirici olduğun için paketler paralel değil sırayla yapılır. Sahip sütunu yok; hepsi senin. Kurum yanıtı bekleyenler (OD bağımlı) yanıt gelene kadar atlanır.</p>
+<h2>Önerilen sıra</h2>
+<ol>
+<li><strong>Güvenlik ağı:</strong> WP-23 (CI).</li>
+<li><strong>Pilotu açan işler:</strong> WP-01, WP-05, WP-22.</li>
+<li><strong>Dilekçe kenar durumları:</strong> WP-02, WP-03, WP-04, WP-08, WP-06.</li>
+<li><strong>Yönetici kolaylıkları:</strong> WP-09, WP-10, WP-11, WP-13, WP-17, WP-19, WP-24.</li>
+<li><strong>KVKK:</strong> WP-20, sonra OD-10 kapanınca WP-18.</li>
+<li><strong>Kurum yanıtı gelince:</strong> WP-15 → WP-16, WP-14, WP-21; OD-2 kapanınca WP-07.</li>
+<li><strong>Yaygınlaştırma:</strong> WP-12.</li>
+</ol>
+<input class="filter" id="flt" type="search" placeholder="WP, senaryo veya konu ara" aria-label="WP ara">
+${T(['WP','Başlık','Kaynak','Aşama','Boyut','Bağımlı / OD','Kabul'],[
+['WP-01','Doğrulama sayfası <code>/dogrula/:kod</code>','D12, CF-18','3','S','–','Kod ile form adı, tarih, sonuç; kişisel veri yok; yanlış kod 404'],
+['WP-02','Aynı formdan açık başvuru uyarısı','D7','3','S','–','Gönderimde uyarı; öğrenci yine de gönderebilir; iki tarafta test'],
+['WP-03','Pasif onaycının bekleyen adımı','D2','3','S','–','Adım bölüm başkanına veya yeni danışmana; yönetici bildirimi'],
+['WP-04','Statü değişiminde başvuru kapanışı (dondurma, sildirme)','D6','3','S','–','Gerekçeli kapanış; öğrenci bildirimi'],
+['WP-05','SLA zamanlayıcısı: hatırlatma ve eskalasyon','D3, F5','3','M','OD-9','<code>BackgroundService</code>; SLA ve Onay Zinciri sayfasındaki 4 olay; tatil takvimiyle; idempotent'],
+['WP-06','Yönetim kurulu kararıyla toplu onay','D10','3','M','–','Bir karar no + tarihle çoklu başvuru'],
+['WP-07','Danışman değişince not devri','OD-2, G3','3','M','OD-2','Kararlar ve takipler devredilir; serbest not "devret" ile; şikâyette hiç'],
+['WP-08','Karar düzeltme','D13','3','M','–','Yalnız üst yetkili; gerekçe zorunlu; iz kaydı; öğrenci bildirimi'],
+['WP-09','Hoca değişiklik günlüğü','E2.10','3','S','–','Silinemez; kim, ne, ne zaman'],
+['WP-10','Toplu hoca içe aktarma (CSV)','E2.9','3','M','–','Satır bazında hata raporu; e-posta tekilliği'],
+['WP-11','Çoklu rol / sıfat menüsü','E2.1','3','M','–','Danışman + bölüm başkanı tek menüde; her işte sıfat kaydı'],
+['WP-12','Fakülte yöneticisi rolü','E1, OD-4','5','L','OD-3, OD-4, OD-8','Kendi fakültesi; hoca kaydı, atama onayı'],
+['WP-13','Danışman başına öğrenci uyarı eşiği','OD-5','3','S','OD-5','Bölüm ayarı; atamada uyarı'],
+['WP-14','E-posta bildirimi + toplu davet','F1, F4, F6','4','M','OD-13','SMTP relay; şablonlar; <code>POST /danisman/ogrenciler/davet</code>; iletişim tercihi'],
+['WP-15','Selçuk SSO (OIDC)','CF-01','4','M','OD-11','Code + PKCE; aynı claim\'ler; e-posta ile hoca eşleşmesi'],
+['WP-16','OBİS eşitleme (R1–R4, R7)','G1','4','L','OD-1, OD-11','Gecelik + istek anında; çakışmada OBİS kazanır; fark raporu'],
+['WP-17','"OBİS\'e işlenecek" listesi','G2','3','S','OD-1','Atama sonrası liste; ÖİDB işledi diye işaretler'],
+['WP-18','Saklama ve anonimleştirme işi','G4','4','M','OD-10','Süre dolanlar anonimleşir; rapor'],
+['WP-19','Katalog yönetim ekranı','MIMARI §12.7','3','M','–','Kategori, SSS, duyuru düzenleme; tohum ezmez'],
+['WP-20','KVKK dışa aktarma ve aktarım kaydı','G5, G6','3','M','–','Öğrenci bütün kayıtlarını ZIP alır; danışman CSV aktarımı kayda geçer'],
+['WP-21','Üretim veritabanı ve dosya depolama','OD-12, OD-17','4','M','OD-12, OD-17','PostgreSQL sağlayıcısı + göçler; nesne depolama + tarama; Baglam sorguları daraltılır'],
+['WP-22','Tasarım kapanışı','OD-16','3','S','OD-16','Seçilen tasarım varsayılan; seçici ve eski sürümler kaldırılır'],
+['WP-23','CI (GitHub Actions)','–','3','S','–','typecheck, npm test, dotnet build -warnaserror, dotnet test her PR\'da'],
+['WP-24','Ofis saati değişikliği ve izin bilgisi','F2, F3','3','S','–','Etkilenen randevusu olana bildirim; izindeki danışmana mesajda otomatik bilgi']
+])}
+${MMD(`flowchart LR
+  WP23 --> WP01 & WP02 & WP03 & WP04
+  WP05 --> WP14
+  WP15 --> WP16 --> WP17
+  WP21 --> URETIM["Üretim"]
+  WP14 --> URETIM
+  WP15 --> URETIM
+  WP22 --> PILOT["Pilot açılış"]
+  WP01 --> PILOT
+  WP05 --> PILOT`)}`,init:filterInit},
+{id:'pilot-checklist',title:'Pilot Hazırlık',desc:'Teknoloji Fakültesi pilotundan önce.',status:'Kilitli',html:`
+<h1>Pilot Hazırlık</h1>
+<p>Listenin iki yarısı da senin üzerinde; kurum tarafındaki maddeler yanıt beklediği için önce başlatılır.</p>
+<h2>Kurum tarafı</h2>
+${TASKS(['Hocalara 10 soru soruldu; OD-2, 3, 5, 6, 7, 8, 9, 10 kapandı veya varsayılan onaylandı','Kurumsal İletişim logo onayı (OD-15)','BİDB resmî yazısı gönderildi (R0–R7, W4)','KVKK aydınlatma metni hukuktan geçti','Pilot bölümlerin hoca listesi ve danışman atamaları hazır'])}
+<h2>Sistem tarafı</h2>
+${TASKS(['WP-01, WP-05, WP-22, WP-23 Done','Tatil takvimi akademik yılı kapsıyor','44 resmî bağlantı yeniden doğrulandı','Demo kapalı üretim yapılandırması denendi','Yedekleme ve geri dönüş denendi','Kullanıcı rehberi (öğrenci, danışman, yönetici) hazır'])}`},
+{id:'risks',title:'Risks',desc:'Riskler.',status:'Kilitli',html:`
+<h1>Risks</h1>
+${T(['Risk','Etki','Tedbir'],[
+['Tek geliştirici: bağlam kaybı, ara verme','Yarım iş unutulur, karar tekrar tartışılır','Her oturum sonunda DEVAM.md; kararlar ADR\'da; kural testsiz birleşmez'],
+['Tek geliştirici: kod incelemesi yok','Hata fark edilmeden kalır','CI (WP-23), kendi inceleme listesi, mock–.NET çift testi'],
+['Kurum işleri senin üzerinde','Yanıtlar gecikir, kod bekler','Yazışmalar Aşama 3 başında; Aşama 3 işleri kurum erişiminden bağımsız'],
+['BİDB erişimi gecikir','SSO, OBİS, e-posta yok','Pilot demo/yerel hesaplarla, atama sistemde (OD-1 varsayılanı); Aşama 3 işleri bağımsız'],
+['Hocaların yanıtı değişik çıkar','Kural değişir','Kurallar tek yerde; varsayılanlar config ve domain dosyasında'],
+['Mock ile .NET ayrışır','Arayüz testte geçer, gerçekte kırılır','Aynı kural için iki tarafta test; dev:api ile elle tur'],
+['Kâğıt formların dijital karşılığı eksik','Öğrenci kâğıda döner','<code>formlar:esle</code> raporu; 210 formun eşlemesi takip'],
+['Ölçek','Fakülteler eklenince bellek','WP-21 sorgu daraltma'],
+['Kişisel veri sızıntısı','KVKK','Gizlilik testleri DoD\'da zorunlu']
+])}`}
+]},
+{tab:'teslim',slug:'s-operasyon',title:'Operations',items:[
+{id:'runbooks',title:'Runbooks',desc:'Bakım işleri.',status:'Kilitli',src:['MIMARI §13'],html:`
+<h1>Runbooks</h1>
+${T(['İş','Ne zaman','Adımlar'],[
+['Katalog güncelleme','Konu, SSS, form değişince','<code>data/*.ts</code> düzenle → <code>npm run katalog:aktar</code> → testler → commit'],
+['Tatil takvimi','Her akademik yıl başı','<code>data</code> tatil listesi → <code>katalog:aktar</code> → <code>tatiller.json</code>'],
+['Resmî bağlantı kontrolü','Yılda bir (akademik takvim PDF\'i değişir)','<code>config.ts</code> ve <code>Kategori.baglantilar</code> adresleri tek tek açılır'],
+['Veritabanı sıfırlama','Yalnız geliştirme','<code>rm odm.db*</code>; açılışta demo tohumu'],
+['Yükseltme','Her sürüm','Göç ayrı adımda; tohum "eksikse tamamla", elle değişiklik ezilmez'],
+['Kurum bilgisi değişikliği','Gerektikçe','<code>config.ts → KURUM</code>'],
+['Renk / logo','Gerektikçe','<code>styles/tokens.css</code>, <code>public/logo</code>']
+])}`}
+]},
+
+/* ===================== KARARLAR ===================== */
+{tab:'kararlar',slug:'s-kararlar',title:'Decisions',items:[
+{id:'decisions',title:'Decisions (ADR)',desc:'Mimari ve ürün kararları.',status:'',html:`
+<h1>Decisions</h1>
+<p class="lead">Her kayıt bağlamı, kararı ve sonuçları tutar. Ayrıntılı gerekçe <code>MIMARI.md</code>'dedir.</p>
+<input class="filter" id="flt" type="search" placeholder="Kararlarda ara" aria-label="Kararlarda ara">
+<div id="adrs"></div>`,init:adrInit},
+{id:'references',title:'Kaynak Belgeler',desc:'Mevzuat ve araştırma.',status:'',html:`
+<h1>Kaynak Belgeler</h1>
+<input class="filter" id="flt" type="search" placeholder="Belge ara" aria-label="Belge ara">
+<div id="refs"></div>`,init:refsInit},
+{id:'changelog',title:'Changelog',desc:'Doküman sürüm geçmişi.',status:'',html:`
+<h1>Changelog</h1>
+${T(['Sürüm','Tarih','Değişiklik'],[
+['v1.2','27 Kasım 2026','Dış API İstekleri sayfası eklendi: SSO, OBİS, SELBİS, e-posta, SÜMOB, EBYS ve kullanılmayacak sistemler tek listede. Form Arşivi sayfası eklendi: çekilen 260 belge, süzgeçli tablo ve dijital dilekçe eşlemesi.'],
+['v1.1','25 Kasım 2026','Tek geliştirici düzenine göre güncellendi: Çalışma Modeli, Git ve Kendi İncelemen, yapay zekâ ile çalışma, tek kişi riskleri. Ekip senkronu, PR incelemesi ve iş dağıtımı kaldırıldı.'],
+['v1.0','25 Kasım 2026','İlk sürüm. MIMARI.md, süreç senaryoları ve API haritasından; Aşama 1–2 Kilitli, 17 açık karar, 24 WP.']
+])}`}
+]}
+];
+
+const ADRS=[
+['0001','React 19 + TypeScript strict','Durumlu formlar; C# DTO\'larıyla alan alan eşleşme gerekli.','React 19, TS strict + noUncheckedIndexedAccess.','Sözleşme hataları derlemede.','MIMARI §4'],
+['0002','Vite, Next.js değil','Sunucu .NET; SSR için Node gerekmez.','Vite; statik çıktı wwwroot\'a.','Tek sunucu dağıtımı.','MIMARI §4'],
+['0003','Durum ve UI kütüphanesi yok','Sunucu verisi TanStack Query\'de; Selçuk görünümü birebir.','Redux/Zustand, MUI/Ant yok; düz CSS + token.','Daha az bağımlılık.','MIMARI §4'],
+['0004','Adaptör deseni ve mock şartname','Backend gelmeden arayüz gelişmeli; sonra davranış birebir taşınmalı.','DanismanlikApi arayüzü; mock ve http; mock davranış şartnamesi.','Yeni kural önce mock\'ta, sonra aynı testle .NET\'te.','MIMARI §6.1'],
+['0005','.NET 10 LTS, Controllers, Clean Architecture','Kurum BT ekiplerine tanıdık; uzun destek.','Domain / Application / Infrastructure / Api; Controllers.','Repository, AutoMapper, MediatR yok.','MIMARI §12.2'],
+['0006','Zengin alan modeli','Geçmişe yazmayı unutmak hata üretir.','Talep ve Basvuru durumu yalnız metotlarla değişir.','Demo verisi de metotlarla üretilir.','MIMARI §12.2'],
+['0007','EF Core + SQLite (geliştirme ve pilot)','Kurulumsuz.','SQLite; üretimde sağlayıcı değişir (OD-12).','DateTimeOffset long, enum metin.','MIMARI §12.2'],
+['0008','Kapsamı sunucu belirler, erişilemeyen 404','Varlık sızdırılmamalı.','?kapsam= yok sayılır; başkasının kaydı 404.','Gizli sayılar açık talebe girmez.','MIMARI §12.2'],
+['0009','Yönetim yetkisi ≠ kişisel veri erişimi','Süper yönetici öğrenci içeriğine ihtiyaç duymaz.','Yönetici talep ve başvuru görmez; yalnız danışman değişikliğini birim adına işler.','–','MIMARI §16'],
+['0010','Çerez oturumu, demo yalnız Development','SPA ve API aynı alan adında.','HttpOnly, SameSite=Lax; SSO aynı claim\'leri üretecek.','SSO geçişi tek noktada.','MIMARI §12.3'],
+['0011','Türkçe kod adları','Alan dili Türkçe; çeviri kaybı.','Kod, sınıf, CSS Türkçe ve ASCII.','–','MIMARI §14'],
+['0012','Selçuk görsel dili, gradient yok','Kurumsal tanınırlık.','selcuk-colors paleti, Montserrat, düz renk + yıldız deseni.','Logo OD-15.','MIMARI §3'],
+['0013','Katalog tek kaynak: data/*.ts','İki yerde tutulan katalog ayrışır.','katalog:aktar backend JSON\'larını üretir; JSON elle düzenlenmez.','Tohum "eksikse tamamla".','MIMARI §12.2, §16.3'],
+['0014','OBİS bilgisi sorulmaz','Tek veri girişi; kâğıt formlardaki tekrar.','Kimlik, no, bölüm, sınıf, GANO, danışman oturumdan.','–','formlar.ts'],
+['0015','Pilot: istek başına bellek','Tek fakülte ölçeği.','Baglam hocaları ve öğrencileri belleğe alır.','Büyüyünce sorgular daralır (WP-21).','MIMARI §16.3'],
+['0016','Karar yetkisi sunucuda','Vekâlet, başkanlık, tarafsızlık arayüzde güvenilmez.','kararYetkim + kararSifati her başvuruda; ?durum=onayimda.','Arayüz yalnız gösterir.','MIMARI §16.2'],
+['0017','Tarafsızlık (D9)','Aynı kişi ardışık iki adımı onaylamamalı.','Adım yöneticiye düşer (OD-3 varsayılanı).','–','Senaryo D9','Önerildi'],
+['0018','İş takvimi ve İstanbul saati','SLA ve son gün resmî takvime uymalı.','Hafta sonu + resmî tatil atlanır; Europe/Istanbul.','Yıllık tatil bakımı.','MIMARI §9, §16.2'],
+['0019','Yönlendirme ve risk tarayıcıda','Açıklanabilir, çevrimdışı, veri dışarı gitmez.','Kural tabanlı puanlama; risk puanı arayüzde.','İleride aynı imzayla servis.','MIMARI §8, §12.7'],
+['0020','Tek atama yolu ve atama kaydı','Elle atama ile başvuru onayı ayrışmamalı.','Tek fonksiyon; AtamaKaydi silinmez; üç taraf bildirimi; gerekçe yalnız kayıtta.','–','MIMARI §16.1'],
+['0021','Danışman değişikliği gizli','Danışman hakkındaki talebi görmemeli.','Form gizli; zincir Bölüm Başkanlığı → Dekanlık; son onay atamayı değiştirir.','–','MIMARI §16.1'],
+['0022','Vekâlet bitiş tarihli, not görmez','Uzun izinde onay verilmeli; gizlilik korunmalı.','Vekil onay ve yanıt verir; not 403.','OD-6.','MIMARI §16.2','Önerildi'],
+['0023','Atama tek kaynağı pilotta sistem','OBİS API yok.','Sistem tutar; OBİS\'e işlendi işareti; OBİS gelince OBİS kazanır.','OD-1.','Senaryo 0.1','Önerildi'],
+['0024','Tek sunucu dağıtımı','CORS ve çerez sorunları.','React wwwroot\'tan; tanımsız /api JSON 404.','–','MIMARI §12.6']
+];
+
+const REFS=[
+['Selçuk Üniversitesi Senatosu','2025','Öğrenci Danışmanlığı Yönergesi (Senato 11.09.2025, karar 2025-114). belgeler/mevzuat',''],
+['Selçuk Üniversitesi','2023','Ön Lisans ve Lisans Eğitim-Öğretim ve Sınav Yönetmeliği (RG 07.05.2023, son değişiklik 24.07.2025). belgeler/metin/mevzuat',''],
+['Proje deposu','2026','Form arşivi: 210 form, 20 mevzuat belgesi, 14 rehber; belgeler/katalog.json ve katalog.csv',''],
+['Proje deposu','2026','Selçuk Danışmanlık Dijital Boşluk Listesi. arastirma/',''],
+['Proje deposu','2026','Danışmanlık sürecinin bütün senaryoları (Süreç Senaryoları). arastirma/',''],
+['Proje deposu','2026','API envanteri ve tek kaynak haritası. arastirma/',''],
+['Proje deposu','2026','Ham raporlar 1–4: Danışmanlık yönergesi ve sistemler; dijital yapılamayan işlemler; BİDB API ve entegrasyon noktaları; form arşivi indirme. arastirma/ham-raporlar/',''],
+['Proje deposu','2026','MIMARI.md (mimari ve kararlar) ve DEVAM.md (kaldığımız yer). proje/',''],
+['Proje deposu','2026','Selçuk Akademik Danışmanlık İhtiyaç Analizi; Proje Tanıtımı; Platform ve Entegrasyon (PDF). dokumanlar/','']
+];
+
+/* ---------- sayfa araçları ---------- */
+const FORM_PAGES=["Teknoloji Fak. EEM bölümü (doğrudan dosya bağlantısı)", "https://mevzuat.gov.tr ; https://selcuk.edu.tr/birim/sayfa/5360/yonetmelik-7387", "https://selcuk.edu.tr/birim/fen/5333 (doğrudan dosya bağlantısı)", "https://selcuk.edu.tr/birim/icerik/5350/ders-kaydi-ve-danisman-onaylari-hakkinda-duyuru-43169", "https://selcuk.edu.tr/birim/icerik/6465/2026---2027-ders-kaydi-duyurusu-82447", "https://selcuk.edu.tr/birim/index/5360", "https://selcuk.edu.tr/birim/sayfa/5323/genel-formlar-9430", "https://selcuk.edu.tr/birim/sayfa/5331/ogrenci-icin-5229", "https://selcuk.edu.tr/birim/sayfa/5337/formlar-12672", "https://selcuk.edu.tr/birim/sayfa/5337/formlar-12672 ; https://selcuk.edu.tr/birim/sayfa/5337/ogrenci-dilekce-ornekleri-13745", "https://selcuk.edu.tr/birim/sayfa/5337/ogrenci-dilekce-ornekleri-13745", "https://selcuk.edu.tr/birim/sayfa/5340/dilekce-ornekleri-6579", "https://selcuk.edu.tr/birim/sayfa/5344/ogrenci-isleri-form-dilekceler-5989", "https://selcuk.edu.tr/birim/sayfa/5348/ogrenci-dilekceleri-17967", "https://selcuk.edu.tr/birim/sayfa/5348/ogrenci-dilekceleri-17967 ; https://selcuk.edu.tr/birim/icerik/6465/2026---2027-ders-kaydi-duyurusu-82447", "https://selcuk.edu.tr/birim/sayfa/5350/aciklanmayan-nota-itiraz-dilekce-formu-3064", "https://selcuk.edu.tr/birim/sayfa/5350/af-kanunu-dilekcesi-3060", "https://selcuk.edu.tr/birim/sayfa/5350/bilimsel-etik-formu-3068", "https://selcuk.edu.tr/birim/sayfa/5350/ders-ekleme-birakma-dilekcesi-3042", "https://selcuk.edu.tr/birim/sayfa/5350/ders-muafiyet-dilekcesi-3043", "https://selcuk.edu.tr/birim/sayfa/5350/ders-telafi-formu-3066", "https://selcuk.edu.tr/birim/sayfa/5350/ek-1-madde-yatay-gecis-dilekcesi-3044", "https://selcuk.edu.tr/birim/sayfa/5350/ek-sinav-ders-dilekcesi-3073", "https://selcuk.edu.tr/birim/sayfa/5350/erasmus-basvuru-dilekcesi-3047", "https://selcuk.edu.tr/birim/sayfa/5350/erasmus-ders-dilekcesi-3048", "https://selcuk.edu.tr/birim/sayfa/5350/harc-iade-dilekcesi-3049", "https://selcuk.edu.tr/birim/sayfa/5350/kayip-diploma-dilekcesi-3051", "https://selcuk.edu.tr/birim/sayfa/5350/kayip-kimlik-dilekcesi-3052", "https://selcuk.edu.tr/birim/sayfa/5350/kayit-dondurma-dilekcesi-3053", "https://selcuk.edu.tr/birim/sayfa/5350/kendi-istegi-ile-kayit-silme-dilekcesi-3058", "https://selcuk.edu.tr/birim/sayfa/5350/kendi-istegi-ile-kayit-silme-dilekcesi-e-devlet-formu-3059", "https://selcuk.edu.tr/birim/sayfa/5350/maddi-hata-dilekceleri-tutanagi-formu-3063", "https://selcuk.edu.tr/birim/sayfa/5350/maddi-hata-dilekcesi-3050", "https://selcuk.edu.tr/birim/sayfa/5350/mazeretli-ders-kaydi-dilekcesi-3054", "https://selcuk.edu.tr/birim/sayfa/5350/mazeretli-sinav-hakki-dilekcesi-3055", "https://selcuk.edu.tr/birim/sayfa/5350/mezuniyet-ayrilis-ilisik-kesme-otomasyonu-3089", "https://selcuk.edu.tr/birim/sayfa/5350/mezuniyet-ilisik-kesme-belgesi-3061", "https://selcuk.edu.tr/birim/sayfa/5350/ogrenci-genel-amacli-dilekce-formu-11317", "https://selcuk.edu.tr/birim/sayfa/5350/ogrenci-istek-ve-oneri-formu-3046", "https://selcuk.edu.tr/birim/sayfa/5350/ozel-ogrenci-dilekcesi-giden-ogrenci-3045", "https://selcuk.edu.tr/birim/sayfa/5350/proje-oneri-formu-3069", "https://selcuk.edu.tr/birim/sayfa/5350/sinav-evraki-teslim-formu-3065", "https://selcuk.edu.tr/birim/sayfa/5350/sinav-yoklama-tutanagi-formu-3062", "https://selcuk.edu.tr/birim/sayfa/5350/sinif-temsilcisi-secimi-3067", "https://selcuk.edu.tr/birim/sayfa/5350/tek-ders-sinavi-dilekcesi-3056", "https://selcuk.edu.tr/birim/sayfa/5350/telafi-dersi-dilekcesi-3071", "https://selcuk.edu.tr/birim/sayfa/5350/yatay-gecis-dilekcesi-3057", "https://selcuk.edu.tr/birim/sayfa/5350/yaz-okulu-dilekcesi-baska-universitelerin-yaz-okulundan-ders-almak-isteyenler-icin-3070", "https://selcuk.edu.tr/birim/sayfa/5355/ogrenci-asistanlik-atamasi-5458", "https://selcuk.edu.tr/birim/sayfa/5360/ikinci-kez-duzenlenen-diploma-1947", "https://selcuk.edu.tr/birim/sayfa/5360/uygulama-esaslari-7389", "https://selcuk.edu.tr/birim/sayfa/5360/yonerge-7388", "https://selcuk.edu.tr/birim/sayfa/5371/formlar-211", "https://selcuk.edu.tr/birim/sayfa/5463/belgeler-2333", "https://selcuk.edu.tr/birim/sayfa/5473/belgeler-7506", "https://selcuk.edu.tr/birim/sayfa/5473/belgeler-7506 ; https://selcuk.edu.tr/birim/sayfa/5473/belgeler-7531", "https://selcuk.edu.tr/birim/sayfa/5473/belgeler-7531", "https://selcuk.edu.tr/birim/sayfa/5477/akademisyen-bilgilendirme-formu-3369", "https://selcuk.edu.tr/birim/sayfa/5477/akran-destegi-basvuru-formu-3373", "https://selcuk.edu.tr/birim/sayfa/5477/engelli-ogrenci-bilgi-formu-3368", "https://selcuk.edu.tr/birim/sayfa/5477/etkinlik-ve-egitim-degerlendirme-formu-3370", "https://selcuk.edu.tr/birim/sayfa/5477/etkinlik-ve-egitim-katilim-formu-3371", "https://selcuk.edu.tr/birim/sayfa/5477/isaret-dili-tercumani-talep-formu-3374", "https://selcuk.edu.tr/birim/sayfa/5477/kitap-talep-formu-3372", "https://selcuk.edu.tr/birim/sayfa/5477/sesli-betimleme-hizmeti-talep-formu-3375", "https://selcuk.edu.tr/birim/sayfa/6465/staj-13359"];
+const FORM_ROWS=[["Teknoloji Fakültesi","TF-ÖİŞL-01","Genel Ögrenci Dilekçesi","Genel dilekçe","Form","evet","","Genel Amaçlı Dilekçe","İndirildi",13],["Teknoloji Fakültesi","TF-ÖİŞL-02","Ders Ekleme Çıkarma Dilekçesi","Ekle-bırak","Form","evet","Bölüm Başkanı","Ders Ekleme / Bırakma","İndirildi",13],["Teknoloji Fakültesi","TF-ÖİŞL-03","İntibak - Ders Muafiyet Talep Dilekçesi","Muafiyet ve intibak","Form","hayır","","Ders Muafiyeti ve İntibak","İndirildi",13],["Teknoloji Fakültesi","TF-ÖİŞL-04","Mazertli Ders Kaydı Dilekçesi","Ders kaydı","Form","evet","Bölüm Başkanı","Mazeretli Ders Kaydı","İndirildi",13],["Teknoloji Fakültesi","TF-ÖİŞL-05","Not Yükseltme İçin Ders Alma Dilekçesi","Ders kaydı","Form","evet","","Not Yükseltmek İçin Ders Tekrarı","İndirildi",13],["Teknoloji Fakültesi","TF-ÖİŞL-06","Üst Yarıyıldan Ders alma Dilekçesi","Ders kaydı","Form","evet","","Üst Yarıyıldan Ders Alma","İndirildi",13],["Teknoloji Fakültesi","TF-ÖİŞL-07","Sınav Soncuna Maddi Hata İtirazı Dilekçesi","Not itirazı","Form","hayır","Bölüm Başkanı; Dekan; Öğrenci İşleri; Öğretim Elemanı / Ders Sorumlusu","Sınav Sonucuna Maddi Hata İtirazı","İndirildi",13],["Teknoloji Fakültesi","TF-ÖİŞL-08","Üç Ders Sinav Başvuru Dilekçesi","Tek / üç ders, ek sınav","Form","evet","Öğrenci İşleri","Tek / Üç Ders Sınavı","İndirildi",13],["Teknoloji Fakültesi","TF-ÖİŞL-09","Mazeret Sınavı Dilekçesi","Mazeret sınavı","Form","hayır","","Mazeret Sınavı (Ara Sınav)","İndirildi",13],["Teknoloji Fakültesi","TF-ÖİŞL-10","Harç İade Talebi Dilekçesi","Harç iadesi","Form","hayır","Dekan","Harç / Katkı Payı İadesi","İndirildi",13],["Teknoloji Fakültesi","TF-ÖİŞL-11","İlişik Kesme Dilekçesi","Kayıt silme, ilişik kesme","Form","evet","Bölüm Başkanı; Fakülte Sekreteri; Öğrenci İşleri; Kütüphane","Kendi İsteğiyle Kayıt Sildirme","İndirildi",13],["Teknoloji Fakültesi","TF-ÖİŞL-12","Zayi Diploma Talebi","Mezuniyet ve diploma","Form","hayır","","Diploma Kaybı (İkinci Nüsha)","İndirildi",13],["Teknoloji Fakültesi","TF-ÖİŞL-13","Ögrenci Bilgi Formu","Diğer","Form","hayır","","Öğrenci Bilgi Formu","İndirildi",14],["Teknoloji Fakültesi","TF-ÖİŞL-14","Bölum Dışı Ders Alma Dilekçesi","Ders kaydı","Form","evet","Bölüm Başkanı; Dekan; Öğretim Elemanı / Ders Sorumlusu","Bölüm Dışından Ders Alma","İndirildi",13],["Teknoloji Fakültesi","TF-ÖİŞL-15","Kayıt Dondurma Dilekçesi","Kayıt dondurma","Form","evet","","Kayıt Dondurma","İndirildi",13],["Teknoloji Fakültesi","TF-ÖİŞL-16","Stajyer Ücretlerine İşsizlik Katkı Dilekçesi","Staj","Form","hayır","","Zorunlu Staj Başvurusu","İndirildi",13],["Teknoloji Fakültesi","TF-ÖİŞL-17","Ek Sınav Başvuru Dilekçesi","Tek / üç ders, ek sınav","Form","evet","Öğrenci İşleri","Ek Sınav (Azami Süre Sonu)","İndirildi",13],["Ziraat Fakültesi","ZF-01","Ders Muafiyet İntibak Dilekçesi","Muafiyet ve intibak","Form","hayır","Dekan; Öğrenci İşleri","Ders Muafiyeti ve İntibak","İndirildi",11],["Ziraat Fakültesi","ZF-02","Kayıt Dondurma Dilekçesi","Kayıt dondurma","Form","hayır","Dekan; Öğrenci İşleri","Kayıt Dondurma","İndirildi",11],["Ziraat Fakültesi","ZF-03","Genel Amaçlı Ögrenci Dilekçesi","Genel dilekçe","Form","hayır","Dekan","Genel Amaçlı Dilekçe","İndirildi",11],["Ziraat Fakültesi","ZF-04","Ders Ekleme Çikarma Dilekçesi","Ekle-bırak","Form","evet","Bölüm Başkanı; Dekan","Ders Ekleme / Bırakma","İndirildi",11],["Ziraat Fakültesi","ZF-05","Mazeretli Ders Kaydı Dilekçesi","Ders kaydı","Form","evet","Bölüm Başkanı; Dekan","Mazeretli Ders Kaydı","İndirildi",11],["Ziraat Fakültesi","ZF-06","Not Yükseltmek İçin Dersi Tekrar Alma Dilekçesi","Ders kaydı","Form","evet","Bölüm Başkanı; Dekan","Not Yükseltmek İçin Ders Tekrarı","İndirildi",11],["Ziraat Fakültesi","ZF-07","Sınav Sonucu Maddi Hata Değerlendirme Dilekçesi","Not itirazı","Form","hayır","Dekan; Öğrenci İşleri; Öğretim Elemanı / Ders Sorumlusu","Sınav Sonucuna Maddi Hata İtirazı","İndirildi",11],["Ziraat Fakültesi","ZF-08","Mazeret Sınavına Başvuru Dilekçesi","Mazeret sınavı","Form","evet","Bölüm Başkanı; Dekan","Mazeret Sınavı (Ara Sınav)","İndirildi",11],["Ziraat Fakültesi","ZF-09","Harç İade Dilekçesi","Harç iadesi","Form","hayır","Dekan","Harç / Katkı Payı İadesi","İndirildi",11],["Ziraat Fakültesi","ZF-10","Yatay Geçiş Başvuru Dilekçesi","Yatay geçiş","Form","hayır","Dekan","","İndirildi",11],["Ziraat Fakültesi","ZF-11","İlişik Kesme Dilekçesi (Kayıt Sildirme)","Kayıt silme, ilişik kesme","Form","hayır","Dekan; Fakülte Sekreteri; Öğrenci İşleri; Kütüphane","Kendi İsteğiyle Kayıt Sildirme","İndirildi",11],["Ziraat Fakültesi","ZF-12","İlişik Kesme Dilekçesi (Mezuniyet)","Mezuniyet ve diploma","Form","evet","Bölüm Başkanı; Dekan; Fakülte Sekreteri; Öğrenci İşleri; Kütüphane","Mezuniyet / İlişik Kesme","İndirildi",11],["Ziraat Fakültesi","ZF-13","Diploma Kaybı Dilekçesi","Mezuniyet ve diploma","Form","hayır","Dekan","Diploma Kaybı (İkinci Nüsha)","İndirildi",11],["Ziraat Fakültesi","ZF-14","Çakışan Dersler Dilekçesi","Ders kaydı","Form","evet","Bölüm Başkanı; Dekan","Çakışan Ders Alma","İndirildi",11],["Ziraat Fakültesi","ZF-15","Yatay Geçiş Engeli Yoktur Dilekçesi","Yatay geçiş","Form","evet","Bölüm Başkanı; Dekan; Fakülte Sekreteri; Öğrenci İşleri; Kütüphane","Yatay Geçişe Engel Yoktur Yazısı","İndirildi",11],["Ziraat Fakültesi","ZF-16","Üç Ders Sınavı Başvuru Dilekçesi","Tek / üç ders, ek sınav","Form","evet","Bölüm Başkanı; Dekan","Tek / Üç Ders Sınavı","İndirildi",11],["Ziraat Fakültesi","ZF-17","Danışman Onaylı Genel Amaçlı Öğrenci Dilekçesi","Genel dilekçe","Form","evet","Dekan","Genel Amaçlı Dilekçe","İndirildi",11],["Ziraat Fakültesi","ZF-18","Kod Değişikliği Sebebiyle Devam Durumunun Düzeltilmesi Dilekçesi","Ders kaydı","Form","evet","Dekan; Öğrenci İşleri","Devam Durumu Düzeltme","İndirildi",11],["Ziraat Fakültesi","ZF-19","Öğrenci Kimliğinin Kaybedilmesi Dilekçesi (Kayıt Sildirme)","Kimlik kartı","Form","hayır","Dekan","Öğrenci Kimlik Kartı (Kayıp / Yenileme)","İndirildi",11],["Ziraat Fakültesi","ZF-20","Öğrenci Kimliğinin Kaybedilmesi Dilekçesi (Mezun Öğrenci)","Kimlik kartı","Form","hayır","Dekan","Öğrenci Kimlik Kartı (Kayıp / Yenileme)","İndirildi",11],["Ziraat Fakültesi","ZF-21","Üst Yarıyıldan Ders Alma Dilekçesi","Ders kaydı","Form","evet","Bölüm Başkanı; Dekan","Üst Yarıyıldan Ders Alma","İndirildi",11],["Ziraat Fakültesi","ZF-22","Ek Sınav Başvuru Dilekçesi","Tek / üç ders, ek sınav","Form","evet","Bölüm Başkanı; Dekan","Ek Sınav (Azami Süre Sonu)","İndirildi",11],["Ziraat Fakültesi","ZF-23","Özel Öğrenci Dilekçesi (Giden Öğrenci)","Özel öğrenci","Form","evet","Dekan; Öğrenci İşleri","Özel Öğrenci (Başka Üniversitede Ders)","İndirildi",11],["Ziraat Fakültesi","ZF-24","Özel Öğrenci Dilekçesi (Gelen Öğrenci)","Özel öğrenci","Form","evet","Dekan; Öğrenci İşleri; Yönetim Kurulu","","İndirildi",11],["Ziraat Fakültesi","ZF-25","Yaz Okulu Başvuru Dilekçesi","Yaz okulu","Form","hayır","Dekan; Öğrenci İşleri","Başka Üniversitede Yaz Okulu","İndirildi",11],["Ziraat Fakültesi","ZF-26","Yan Dal Programına Başvuru Dilekçesi","ÇAP / yan dal","Form","hayır","Dekan; Öğrenci İşleri","Çift Ana Dal / Yan Dal Başvurusu","İndirildi",11],["Ziraat Fakültesi","ZF-27","Çift Ana Dal Programına Başvuru Dilekçesi","ÇAP / yan dal","Form","hayır","Dekan; Öğrenci İşleri","Çift Ana Dal / Yan Dal Başvurusu","İndirildi",11],["Edebiyat Fakültesi","","Devamsızlık Düzeltme Dilekçe Örneği","Diğer","Form","hayır","Dekan; Öğretim Elemanı / Ders Sorumlusu","Devam Durumu Düzeltme","İndirildi",8],["Edebiyat Fakültesi","","Ek Sınav Sonuç Yazma Listesi","Tek / üç ders, ek sınav","Form","hayır","Bölüm Başkanı; Öğretim Elemanı / Ders Sorumlusu","","İndirildi",8],["Edebiyat Fakültesi","","Maddi Hata Tutanak Dilekçe Örneği","Not itirazı","Form","hayır","Öğretim Elemanı / Ders Sorumlusu","","İndirildi",8],["Edebiyat Fakültesi","","Muafiyet Tablosu","Muafiyet ve intibak","Form","evet","","Ders Muafiyeti ve İntibak","İndirildi",8],["Edebiyat Fakültesi","","Not Düzeltme Örneği","Not itirazı","Form","hayır","Bölüm Başkanı; Öğretim Elemanı / Ders Sorumlusu","","İndirildi",8],["Edebiyat Fakültesi","","Okutulacak Dersler Şablonu","Diğer","Form","hayır","","","İndirildi",8],["Edebiyat Fakültesi","","Özel Öğrenci Başvuru Formu","Özel öğrenci","Form","hayır","","Özel Öğrenci (Başka Üniversitede Ders)","İndirildi",8],["Edebiyat Fakültesi","","Sınav Evrakları Teslim Tutanağı (Bölümler İçin)","Diğer","Form","hayır","Öğrenci İşleri; Öğretim Elemanı / Ders Sorumlusu","","İndirildi",8],["Edebiyat Fakültesi","","Staj Beyan ve Taahhütname (Sağlık Hizmeti Alan)","Staj","Form","hayır","Dekan; Koordinatör","Zorunlu Staj Başvurusu","İndirildi",9],["Edebiyat Fakültesi","","Tek Ders Sonuç Yazma Listesi","Tek / üç ders, ek sınav","Form","hayır","Bölüm Başkanı; Öğretim Elemanı / Ders Sorumlusu","","İndirildi",8],["Edebiyat Fakültesi","","Yatay Geçiş İntibak Tablosu","Yatay geçiş","Form","evet","","","İndirildi",8],["Edebiyat Fakültesi","","Ders ekleme-Bırakma dilekçesi","Ekle-bırak","Form","evet","Dekan","Ders Ekleme / Bırakma","İndirildi",10],["Edebiyat Fakültesi","","Diploma (Zayi) dilekçesi","Mezuniyet ve diploma","Form","hayır","Dekan","Diploma Kaybı (İkinci Nüsha)","İndirildi",10],["Edebiyat Fakültesi","","Ek sınav başvuru dilekçesi","Tek / üç ders, ek sınav","Form","evet","Dekan; Öğretim Elemanı / Ders Sorumlusu","Ek Sınav (Azami Süre Sonu)","İndirildi",10],["Edebiyat Fakültesi","","Harç iade dilekçesi (%10)","Harç iadesi","Form","hayır","Dekan","Harç / Katkı Payı İadesi","İndirildi",10],["Edebiyat Fakültesi","","Harç iadesi dilekçesi (Fazla harç)","Harç iadesi","Form","hayır","Dekan","Harç / Katkı Payı İadesi","İndirildi",10],["Edebiyat Fakültesi","","Kayıt sildirme dilekçesi","Kayıt silme, ilişik kesme","Form","evet","Bölüm Başkanı; Dekan; Fakülte Sekreteri; Öğrenci İşleri; Kütüphane","Kendi İsteğiyle Kayıt Sildirme","İndirildi",10],["Edebiyat Fakültesi","","Maddi hata dilekçesi","Not itirazı","Form","hayır","Dekan; Müdür (YO/MYO/Enstitü); Öğretim Elemanı / Ders Sorumlusu; Yönetim Kurulu","Sınav Sonucuna Maddi Hata İtirazı","İndirildi",10],["Edebiyat Fakültesi","","Mazeret sınavı dilekçesi","Mazeret sınavı","Form","evet","Dekan; Müdür (YO/MYO/Enstitü)","Mazeret Sınavı (Ara Sınav)","İndirildi",10],["Edebiyat Fakültesi","","Mazeretli ders kaydı dilekçesi","Ders kaydı","Form","evet","Dekan","Mazeretli Ders Kaydı","İndirildi",10],["Edebiyat Fakültesi","","Muafiyet dilekçesi","Muafiyet ve intibak","Form","evet","Dekan","Ders Muafiyeti ve İntibak","İndirildi",10],["Edebiyat Fakültesi","","Not yükseltmek için alttan ders alma dilekçesi","Ders kaydı","Form","evet","Dekan","Not Yükseltmek İçin Ders Tekrarı","İndirildi",10],["Edebiyat Fakültesi","","Staj Başvuru Forma (Psikoloji)","Staj","Form","hayır","Dekan; Öğrenci İşleri; Staj Komisyonu; Kütüphane","Zorunlu Staj Başvurusu","İndirildi",10],["Edebiyat Fakültesi","","Staj Seferberliği için Mesleki Staj Sözleşmesi","Staj","Form","hayır","Bölüm Başkanı; Dekan; Öğrenci İşleri; Kütüphane","Zorunlu Staj Başvurusu","İndirildi",10],["Edebiyat Fakültesi","","Staj Seferberliği için Mesleki Staj Sözleşmesi","Staj","Form","hayır","Bölüm Başkanı; Dekan; Öğrenci İşleri; Kütüphane","","İndirildi",10],["Edebiyat Fakültesi","","Üç Ders Sınav Dilekçesi","Tek / üç ders, ek sınav","Form","evet","Dekan; Öğretim Elemanı / Ders Sorumlusu","Tek / Üç Ders Sınavı","İndirildi",10],["Edebiyat Fakültesi","","Üst sınıftan ders alma dilekçesi","Ders kaydı","Form","evet","Dekan","Üst Yarıyıldan Ders Alma","İndirildi",10],["Edebiyat Fakültesi","","Yatay geçiş ek madde 1 (ÖSYM taban puanına göre)","Yatay geçiş","Form","hayır","Dekan","","İndirildi",10],["Edebiyat Fakültesi","","Yaz okulu 2020 (Diğer üniversitelerden alınacak ders)","Yaz okulu","Form","hayır","Bölüm Başkanı; Dekan","Başka Üniversitede Yaz Okulu","İndirildi",10],["Akşehir Mühendislik ve Mimarlık Fakültesi","","Üç Ders Sinav Basvuru Dilekçesi","Tek / üç ders, ek sınav","Form","evet","Öğrenci İşleri; Öğretim Elemanı / Ders Sorumlusu","Tek / Üç Ders Sınavı","İndirildi",7],["Akşehir Mühendislik ve Mimarlık Fakültesi","","Mezuniyet Formu","Mezuniyet ve diploma","Form","evet","Bölüm Başkanı; Dekan; Fakülte Sekreteri; Öğrenci İşleri; Kütüphane","Mezuniyet / İlişik Kesme","İndirildi",7],["Akşehir Mühendislik ve Mimarlık Fakültesi","","Ders Ekleme Çıkarma Dilekçesi","Ekle-bırak","Form","evet","Bölüm Başkanı; Dekan","Ders Ekleme / Bırakma","İndirildi",7],["Akşehir Mühendislik ve Mimarlık Fakültesi","","Mazeretli Vize Sınav Dilekçesi","Mazeret sınavı","Form","hayır","Dekan","Mazeret Sınavı (Ara Sınav)","İndirildi",7],["Akşehir Mühendislik ve Mimarlık Fakültesi","","Mazeretli Ders Kaydı Dilekçesi","Ders kaydı","Form","evet","Bölüm Başkanı; Anabilim Dalı Başkanı","Mazeretli Ders Kaydı","İndirildi",7],["Akşehir Mühendislik ve Mimarlık Fakültesi","","Ders Muafiyet Dilekçesi","Muafiyet ve intibak","Form","hayır","Bölüm Başkanı","Ders Muafiyeti ve İntibak","İndirildi",7],["Akşehir Mühendislik ve Mimarlık Fakültesi","","Kayıt Dondurma Dilekçesi","Kayıt dondurma","Form","hayır","Dekan; Yönetim Kurulu","Kayıt Dondurma","İndirildi",7],["Akşehir Mühendislik ve Mimarlık Fakültesi","","Kayıt Sildirme Dilekçesi","Kayıt silme, ilişik kesme","Form","hayır","Dekan; Kütüphane","Kendi İsteğiyle Kayıt Sildirme","İndirildi",7],["Akşehir Mühendislik ve Mimarlık Fakültesi","","Harç İade Dilekçesi","Harç iadesi","Form","hayır","Dekan","Harç / Katkı Payı İadesi","İndirildi",7],["Akşehir Mühendislik ve Mimarlık Fakültesi","","Maddi Hata Dilekçesi","Not itirazı","Form","hayır","Dekan; Öğretim Elemanı / Ders Sorumlusu","Sınav Sonucuna Maddi Hata İtirazı","İndirildi",7],["Akşehir Mühendislik ve Mimarlık Fakültesi","","Kayıp Diploma Dilekçesi","Mezuniyet ve diploma","Form","hayır","Dekan","Diploma Kaybı (İkinci Nüsha)","İndirildi",7],["Akşehir Mühendislik ve Mimarlık Fakültesi","","Yatay Geçiş Dilekçesi","Yatay geçiş","Form","hayır","","","İndirildi",7],["Akşehir Mühendislik ve Mimarlık Fakültesi","","Yatay Geçiş Yapmasında Sakınca Yoktur Dilekçesi","Yatay geçiş","Form","hayır","Dekan","Yatay Geçişe Engel Yoktur Yazısı","İndirildi",7],["Akşehir Mühendislik ve Mimarlık Fakültesi","","Vekaletname Öğrenci belgesi Transkript","Belge, vekâlet","Form","hayır","","Öğrenci Belgesi ve Transkript","İndirildi",7],["Akşehir Mühendislik ve Mimarlık Fakültesi","","Ögrenci Bilgi Formu","Diğer","Form","hayır","","Öğrenci Bilgi Formu","İndirildi",7],["Akşehir Mühendislik ve Mimarlık Fakültesi","","Öğrenci Toplulukları Formu","Diğer","Form","belirsiz","","","İndirildi",7],["Akşehir Mühendislik ve Mimarlık Fakültesi","","Yeni Kayıt Dilekçe Formu","Diğer","Form","hayır","Dekan; Fakülte Sekreteri","","İndirildi",7],["Akşehir İktisadi ve İdari Bilimler Fakültesi","","Üst Yarıyıldan Ders Alma Dilekçesi","Ders kaydı","Form","evet","Dekan","Üst Yarıyıldan Ders Alma","İndirildi",3],["Akşehir İktisadi ve İdari Bilimler Fakültesi","","Başarılı Olduğu Dersi Alttan Tekrar Alma Dilekçesi","Ders kaydı","Form","evet","Dekan","Not Yükseltmek İçin Ders Tekrarı","İndirildi",3],["Akşehir İktisadi ve İdari Bilimler Fakültesi","","Başarılı Olunan Dersi Tekrar Alma ve Bir Üst Yarıyıldan Ders Alma Hakkında","Ders kaydı","Rehber","","","","İndirildi",3],["Akşehir İktisadi ve İdari Bilimler Fakültesi","","İşletme Bölümü Danışman Bilgileri","Diğer","Rehber","","","","İndirildi",3],["Akşehir İktisadi ve İdari Bilimler Fakültesi","","Maliye Bölümü Danışman Bilgileri","Diğer","Rehber","","","","İndirildi",3],["Akşehir İktisadi ve İdari Bilimler Fakültesi","","Ders Kaydı ve Tarihleri Duyurusu (GÜZ DÖNEMİ)","Ders kaydı","Rehber","","","","İndirildi",3],["Akşehir İktisadi ve İdari Bilimler Fakültesi","FRM45","Açıklanmayan Nota İtiraz Dilekçe Formu","Not itirazı","Form","hayır","Dekan; Öğretim Elemanı / Ders Sorumlusu","Sınav Sonucuna Maddi Hata İtirazı","İndirildi",15],["Akşehir İktisadi ve İdari Bilimler Fakültesi","FRM25","Af Kanunu Dilekçe","Diğer","Form","hayır","Dekan","","İndirildi",16],["Akşehir İktisadi ve İdari Bilimler Fakültesi","","Bilimsel etik","Diğer","Form","hayır","","","İndirildi",17],["Akşehir İktisadi ve İdari Bilimler Fakültesi","FRM02","Ders Ekleme Çıkarma Dilekçesi","Ekle-bırak","Form","hayır","Dekan","Ders Ekleme / Bırakma","İndirildi",18],["Akşehir İktisadi ve İdari Bilimler Fakültesi","FRM03","Ders Muafiyet Dilekçesi","Muafiyet ve intibak","Form","hayır","Dekan","Ders Muafiyeti ve İntibak","İndirildi",19],["Akşehir İktisadi ve İdari Bilimler Fakültesi","FRM47","Ders Telafi Formu","Diğer","Form","hayır","Dekan; Yönetim Kurulu","","İndirildi",20],["Akşehir İktisadi ve İdari Bilimler Fakültesi","FRM05","EK1 Madde Yatay Geçiş Dilekçesi","Yatay geçiş","Form","hayır","Dekan","","İndirildi",21],["Akşehir İktisadi ve İdari Bilimler Fakültesi","","Ek Sınav Ders Dilekçesi","Tek / üç ders, ek sınav","Form","evet","Dekan","Ek Sınav (Azami Süre Sonu)","İndirildi",22],["Akşehir İktisadi ve İdari Bilimler Fakültesi","FRM06","Erasmus Başvuru Dilekçesi","Erasmus / Farabi","Form","hayır","Dekan","","İndirildi",23],["Akşehir İktisadi ve İdari Bilimler Fakültesi","FRM07","Erasmus Ders Dilekçesi","Erasmus / Farabi","Form","hayır","Dekan","Erasmus / Farabi Bölüm Onayı","İndirildi",24],["Akşehir İktisadi ve İdari Bilimler Fakültesi","FRM08","Harç İade Dilekçesi","Harç iadesi","Form","hayır","Dekan","Harç / Katkı Payı İadesi","İndirildi",25],["Akşehir İktisadi ve İdari Bilimler Fakültesi","FRM09","Kayıp Diploma Dilekçesi","Mezuniyet ve diploma","Form","hayır","Dekan","Diploma Kaybı (İkinci Nüsha)","İndirildi",26],["Akşehir İktisadi ve İdari Bilimler Fakültesi","FRM10","Kayıp Kimlik Dilekçesi","Kimlik kartı","Form","hayır","Dekan","Öğrenci Kimlik Kartı (Kayıp / Yenileme)","İndirildi",27],["Akşehir İktisadi ve İdari Bilimler Fakültesi","FRM11","Kayıt Dondurma Dilekçesi","Kayıt dondurma","Form","hayır","Dekan","Kayıt Dondurma","İndirildi",28],["Akşehir İktisadi ve İdari Bilimler Fakültesi","FRM21","Kendi İsteği İle Kayıt Silme","Kayıt silme, ilişik kesme","Form","hayır","Dekan; Kütüphane","Kendi İsteğiyle Kayıt Sildirme","İndirildi",29],["Akşehir İktisadi ve İdari Bilimler Fakültesi","FRM22","Kendi İsteği İle Kayıt Silme Dilekçesi (E-DEVLET)","Kayıt silme, ilişik kesme","Form","hayır","Dekan","Kendi İsteğiyle Kayıt Sildirme","İndirildi",30],["Akşehir İktisadi ve İdari Bilimler Fakültesi","FRM44","Maddi Hata Dilekçeleri Tutanağı Formu","Not itirazı","Form","hayır","Öğretim Elemanı / Ders Sorumlusu","","İndirildi",31],["Akşehir İktisadi ve İdari Bilimler Fakültesi","FRM23","Maddi Hata Dilekçesi","Not itirazı","Form","hayır","Dekan; Öğretim Elemanı / Ders Sorumlusu","Sınav Sonucuna Maddi Hata İtirazı","İndirildi",32],["Akşehir İktisadi ve İdari Bilimler Fakültesi","FRM15","Mazeret Ders Kaydı Dilekçe","Ders kaydı","Form","evet","Dekan","Mazeretli Ders Kaydı","İndirildi",33],["Akşehir İktisadi ve İdari Bilimler Fakültesi","FRM16","Mazeret Sınavı Başvuru Dilekçesi","Mazeret sınavı","Form","hayır","Dekan; Öğretim Elemanı / Ders Sorumlusu","Mazeret Sınavı (Ara Sınav)","İndirildi",34],["Akşehir İktisadi ve İdari Bilimler Fakültesi","","Mezuniyet-Ayrılış-İlişik Kesme Otomasyonu","Mezuniyet ve diploma","Rehber","","","","İndirildi",35],["Akşehir İktisadi ve İdari Bilimler Fakültesi","FRM31","Mezuniyet dilekçe formu","Mezuniyet ve diploma","Form","evet","Bölüm Başkanı; Fakülte Sekreteri; Öğrenci İşleri; Kütüphane","Mezuniyet / İlişik Kesme","İndirildi",36],["Akşehir İktisadi ve İdari Bilimler Fakültesi","","Öğrenci Genel Amaçlı Dilekçe Formu","Genel dilekçe","Form","hayır","","Genel Amaçlı Dilekçe","İndirildi",37],["Akşehir İktisadi ve İdari Bilimler Fakültesi","FRM24","Öğrenci İstek ve Öneri Formu","Genel dilekçe","Form","hayır","","İstek, Öneri ve Şikâyet","İndirildi",38],["Akşehir İktisadi ve İdari Bilimler Fakültesi","","Özel Öğrenci Dilekçesi (Giden Öğrenci)","Özel öğrenci","Form","evet","Bölüm Başkanı","Özel Öğrenci (Başka Üniversitede Ders)","İndirildi",39],["Akşehir İktisadi ve İdari Bilimler Fakültesi","","Proje Öneri Formu","Diğer","Form","evet","","","İndirildi",40],["Akşehir İktisadi ve İdari Bilimler Fakültesi","","Sınav Evrakı Teslim Formu","Diğer","Form","hayır","Öğretim Elemanı / Ders Sorumlusu","","İndirildi",41],["Akşehir İktisadi ve İdari Bilimler Fakültesi","FRM41","Sınav Yoklama Tutanağı Formu","Diğer","Form","hayır","Öğretim Elemanı / Ders Sorumlusu","","İndirildi",42],["Akşehir İktisadi ve İdari Bilimler Fakültesi","FRM38","Sınıf Temsilcisi Seçimi","Diğer","Form","hayır","Dekan; Öğretim Elemanı / Ders Sorumlusu","","İndirildi",43],["Akşehir İktisadi ve İdari Bilimler Fakültesi","FRM18","Tek Ders Dilekçesi","Tek / üç ders, ek sınav","Form","evet","Dekan; Öğretim Elemanı / Ders Sorumlusu","Tek / Üç Ders Sınavı","İndirildi",44],["Akşehir İktisadi ve İdari Bilimler Fakültesi","","Telafi Ders Dilekçesi","Diğer","Form","hayır","Bölüm Başkanı","","İndirildi",45],["Akşehir İktisadi ve İdari Bilimler Fakültesi","FRM19","Yatay Geçiş Dilekçesi","Yatay geçiş","Form","hayır","Dekan","","İndirildi",46],["Akşehir İktisadi ve İdari Bilimler Fakültesi","FORM-2","Yaz Okulu Dilekçesi (Başka Üniversitenin Yaz Okulundan Ders Alacaklar)","Yaz okulu","Form","hayır","Bölüm Başkanı; Dekan","Başka Üniversitede Yaz Okulu","İndirildi",47],["Tıp Fakültesi","","Öğretim Elemanlarının Vermiş Oldukları Dersler","Diğer","Rehber","","","","İndirildi",12],["Tıp Fakültesi","","Kayıt Bilgi Formu","Diğer","Form","hayır","Öğrenci İşleri","Öğrenci Bilgi Formu","İndirildi",12],["Tıp Fakültesi","","Genel Öğrenci Dilekçesi","Genel dilekçe","Form","hayır","","Genel Amaçlı Dilekçe","İndirildi",12],["Tıp Fakültesi","","Vize Mazeret Sınavı Talebi Dilekçesi","Mazeret sınavı","Form","hayır","Dekan; Öğretim Elemanı / Ders Sorumlusu","Mazeret Sınavı (Ara Sınav)","İndirildi",12],["Tıp Fakültesi","","Mazeretli Ders Kaydı","Ders kaydı","Form","hayır","","Mazeretli Ders Kaydı","İndirildi",12],["Tıp Fakültesi","","Tek Ders Dilekçesi","Tek / üç ders, ek sınav","Form","hayır","Öğrenci İşleri","Tek / Üç Ders Sınavı","İndirildi",12],["Tıp Fakültesi","","Kayıt Dondurma Dilekçesi","Kayıt dondurma","Form","hayır","","Kayıt Dondurma","İndirildi",12],["Tıp Fakültesi","","Ara Bütünleme Talep Dilekçesi","Mazeret sınavı","Form","hayır","Öğrenci İşleri; Koordinatör","Mazeret Sınavı (Ara Sınav)","İndirildi",12],["Tıp Fakültesi","","Harç İadesi","Harç iadesi","Form","hayır","Dekan","Harç / Katkı Payı İadesi","İndirildi",12],["Tıp Fakültesi","","Diploma Kaybı","Mezuniyet ve diploma","Form","hayır","","Diploma Kaybı (İkinci Nüsha)","İndirildi",12],["Tıp Fakültesi","","Muafiyet Talep Dilekçesi","Muafiyet ve intibak","Form","hayır","","Ders Muafiyeti ve İntibak","İndirildi",12],["Tıp Fakültesi","","Kayıt Sildirme Formu","Kayıt silme, ilişik kesme","Form","hayır","Dekan; Kütüphane","Kendi İsteğiyle Kayıt Sildirme","İndirildi",12],["Tıp Fakültesi","","İntörnlüğe Başlama Dilekçesi","Staj","Form","hayır","Dekan; Öğrenci İşleri; Koordinatör","","İndirildi",12],["Tıp Fakültesi","","Toplantı Katılım İzin Formu","Diğer","Form","hayır","Dekan","","İndirildi",12],["Tıp Fakültesi","","Yatay Geçiş Kesin Kayıt Dilekçesi","Yatay geçiş","Form","hayır","","","İndirildi",12],["Tıp Fakültesi","","Kurumlararası Yatay Geçiş Başvuru Dilekçesi","Yatay geçiş","Form","hayır","Öğrenci İşleri","","İndirildi",12],["Tıp Fakültesi","","Ek Madde 1 Yatay Geçiş Başvuru Dilekçesi","Yatay geçiş","Form","hayır","Öğrenci İşleri","","İndirildi",12],["Tıp Fakültesi","","Özel Öğrenci Başvuru Dilekçesi","Özel öğrenci","Form","hayır","","Özel Öğrenci (Başka Üniversitede Ders)","İndirildi",12],["Tıp Fakültesi","","Mezuniyet İlişik Kesme Formu","Mezuniyet ve diploma","Form","hayır","Dekan; Öğrenci İşleri; Koordinatör; Kütüphane","Mezuniyet / İlişik Kesme","İndirildi",12],["Tıp Fakültesi","","Mezuniyet İlişik Kesme Formu 2","Mezuniyet ve diploma","Form","hayır","","Mezuniyet / İlişik Kesme","İndirildi",12],["Tıp Fakültesi","","Mezuniyet Beyannamesi (2 Adet Alınacak)","Mezuniyet ve diploma","Form","hayır","","","İndirildi",12],["Tıp Fakültesi","","Mezuniyet Adres Bilgi Formu","Mezuniyet ve diploma","Form","hayır","","","İndirildi",12],["Tıp Fakültesi","","Mezun Kimlik Bilgileri Formu","Mezuniyet ve diploma","Form","hayır","","","İndirildi",12],["Sarayönü Meslek Yüksekokulu","FORM02","Mazeretli Ders Kaydı","Ders kaydı","Form","evet","Bölüm Başkanı; Öğrenci İşleri","Mazeretli Ders Kaydı","İndirildi",52],["Sarayönü Meslek Yüksekokulu","FORM03","Mazeret Sınavına Başvuru","Mazeret sınavı","Form","hayır","Öğrenci İşleri","Mazeret Sınavı (Ara Sınav)","İndirildi",52],["Sarayönü Meslek Yüksekokulu","FORM06","Zorunlu Staj Formu","Staj","Form","hayır","","Zorunlu Staj Başvurusu","İndirildi",52],["Sarayönü Meslek Yüksekokulu","FORM07","Öğrenci İlişik Kesme","Kayıt silme, ilişik kesme","Form","evet","Bölüm Başkanı; Öğrenci İşleri; Kütüphane","Kendi İsteğiyle Kayıt Sildirme","İndirildi",52],["Sarayönü Meslek Yüksekokulu","FORM08","Stajyer Ücretlerine İşsiszlik Fonu Katkısı Bilgi Formu","Staj","Form","hayır","","Zorunlu Staj Başvurusu","İndirildi",52],["Sarayönü Meslek Yüksekokulu","FORM09","Tek ve Üç Ders Sınavı Başvuru Formu","Tek / üç ders, ek sınav","Form","evet","Öğrenci İşleri","Tek / Üç Ders Sınavı","İndirildi",52],["Sarayönü Meslek Yüksekokulu","FORM10","Ek Madde 1 Yatay Geçiş Dilekçesi","Yatay geçiş","Form","hayır","","","İndirildi",52],["Sarayönü Meslek Yüksekokulu","FORM11","Ek sınav dilekçe örneği","Tek / üç ders, ek sınav","Form","hayır","","Ek Sınav (Azami Süre Sonu)","İndirildi",52],["Sarayönü Meslek Yüksekokulu","FORM14","Öğrenci istek ve öneri formu","Genel dilekçe","Form","hayır","","Genel Amaçlı Dilekçe","İndirildi",52],["Sarayönü Meslek Yüksekokulu","FORM15","Diploma kayıp dilekçe formu","Mezuniyet ve diploma","Form","hayır","","Diploma Kaybı (İkinci Nüsha)","İndirildi",52],["Sarayönü Meslek Yüksekokulu","FORM16","Kayıt dondurma dilekçe formu","Kayıt dondurma","Form","hayır","Yönetim Kurulu","Kayıt Dondurma","İndirildi",52],["Sarayönü Meslek Yüksekokulu","FORM17","Kimlik kaybetme dilekçe formu","Kimlik kartı","Form","hayır","","Öğrenci Kimlik Kartı (Kayıp / Yenileme)","İndirildi",52],["Sarayönü Meslek Yüksekokulu","FORM18","Muafiyet dilekçe formu","Muafiyet ve intibak","Form","hayır","","Ders Muafiyeti ve İntibak","İndirildi",52],["Sarayönü Meslek Yüksekokulu","FORM19","Sınav notuna itiraz dilekçe formu","Not itirazı","Form","hayır","Dekan; Öğretim Elemanı / Ders Sorumlusu; Yönetim Kurulu","Sınav Sonucuna Maddi Hata İtirazı","İndirildi",52],["Sarayönü Meslek Yüksekokulu","FORM20","Yeni Kayıt Dilekçe Formu","Diğer","Form","hayır","","","İndirildi",52],["Sarayönü Meslek Yüksekokulu","FORM24","Yatay geçiş dilekçe formu","Yatay geçiş","Form","hayır","","","İndirildi",52],["Sarayönü Meslek Yüksekokulu","FORM01","Not Girisi Düzeltme","Not itirazı","Form","hayır","Bölüm Başkanı; Öğretim Elemanı / Ders Sorumlusu","","İndirildi",52],["Sarayönü Meslek Yüksekokulu","SMYOFRM-4","Sınav Evrakı Teslim Formu","Diğer","Form","hayır","Bölüm Başkanı; Öğrenci İşleri; Öğretim Elemanı / Ders Sorumlusu","","İndirildi",52],["Sarayönü Meslek Yüksekokulu","","İzin Formu (2022)","Diğer","Form","hayır","Bölüm Başkanı; Müdür (YO/MYO/Enstitü)","","İndirildi",52],["Sarayönü Meslek Yüksekokulu","FORM21","Görev Süresi Uzatma Dilekçesi","Diğer","Form","hayır","Öğretim Elemanı / Ders Sorumlusu","","İndirildi",52],["Sarayönü Meslek Yüksekokulu","FORM22","Görev Süresi Uzatma Faaliyet Raporu","Diğer","Form","evet","Bölüm Başkanı; Anabilim Dalı Başkanı; Dekan","","İndirildi",52],["Sarayönü Meslek Yüksekokulu","","Etkinlik Talep Formu","Diğer","Form","hayır","Bölüm Başkanı; Öğretim Elemanı / Ders Sorumlusu","","İndirildi",52],["Sarayönü Meslek Yüksekokulu","","Bina İçi ve Bina Dışı İmkanların Kullanım İzin Formu","Diğer","Form","hayır","","","İndirildi",52],["Sarayönü Meslek Yüksekokulu","FORM23","Ders Telafi Formu","Diğer","Form","hayır","Dekan; Yönetim Kurulu","","İndirildi",52],["Teknoloji Fak. Bilgisayar Mühendisliği","","Ders Kaydı Danışman Onay Formu","Ders kaydı","Form","evet","","Ders Kaydı Danışman Onayı","İndirildi",4],["Teknoloji Fak. Bilgisayar Mühendisliği","","2026-2027 Akademik Takvim","Diğer","Rehber","","","","İndirildi",4],["Teknoloji Fak. Bilgisayar Mühendisliği","","3. ve 4. Sınıf Seçmeli Dersler Duyurusu","Ders kaydı","Rehber","","","","İndirildi",4],["Teknoloji Fak. Bilgisayar Mühendisliği","","Bilgisayar Mühendisliği Staj Yönergesi","Mevzuat","Mevzuat","","","","İndirildi",65],["Teknoloji Fak. Bilgisayar Mühendisliği","","Bilgisayar Mühendisliği Staj Uygulama Esasları","Mevzuat","Mevzuat","","","","İndirildi",65],["Teknoloji Fak. Bilgisayar Mühendisliği","","Staj Akış Diyagramı","Staj","Rehber","","","","İndirildi",65],["Teknoloji Fak. Bilgisayar Mühendisliği","","Staj Rehberi","Staj","Rehber","","","","İndirildi",65],["Teknoloji Fak. Bilgisayar Mühendisliği","","Staj Sıkça Sorulan Sorular","Staj","Rehber","","","","İndirildi",65],["Teknoloji Fak. Bilgisayar Mühendisliği","FORM1","Staj Başvuru Formu","Staj","Form","hayır","","Zorunlu Staj Başvurusu","İndirildi",65],["Teknoloji Fak. Bilgisayar Mühendisliği","FORM2","Staj Kabul Formu","Staj","Form","hayır","Dekan; Staj Komisyonu","Zorunlu Staj Başvurusu","İndirildi",65],["Teknoloji Fak. Bilgisayar Mühendisliği","FORM3","Staj Devam Formu","Staj","Form","evet","Staj Komisyonu","","İndirildi",65],["Teknoloji Fak. Bilgisayar Mühendisliği","FORM4","Staj Değerlendirme Formu","Staj","Form","evet","Bölüm Başkanı; Staj Komisyonu","","İndirildi",65],["Teknoloji Fak. Bilgisayar Mühendisliği","FORM7","Staj İptal Formu","Staj","Form","hayır","","","İndirildi",65],["Teknoloji Fak. Bilgisayar Mühendisliği","","Rapor Kapağı","Staj","Form","hayır","İşyeri Yetkilisi","","İndirildi",65],["Teknoloji Fak. Bilgisayar Mühendisliği","","Rapor Sayfası","Staj","Form","belirsiz","","","İndirildi",65],["Erasmus Koordinatörlüğü","","Ek Hibe Talep Formu (Özel İhtiyaç Desteği)","Erasmus / Farabi","Form","belirsiz","","","İndirilemedi",54],["Erasmus Koordinatörlüğü","","Sample Letter of Invitation (Internship)","Erasmus / Farabi","Form","belirsiz","","","İndirilemedi",54],["Erasmus Koordinatörlüğü","","Bölüm Uygunluk Yazısı","Erasmus / Farabi","Form","hayır","Bölüm Başkanı; Koordinatör; Staj Komisyonu","Erasmus / Farabi Bölüm Onayı","İndirildi",54],["Erasmus Koordinatörlüğü","","Learning Agreement for Traineeships","Erasmus / Farabi","Form","hayır","","","İndirildi",54],["Erasmus Koordinatörlüğü","","Learning Agreement for Traineeships Guidelines","Erasmus / Farabi","Rehber","belirsiz","","","İndirilemedi",54],["Erasmus Koordinatörlüğü","","Erasmus Staj Kodları (ISCED vb.)","Erasmus / Farabi","Rehber","belirsiz","","","İndirilemedi",54],["Erasmus Koordinatörlüğü","","Erasmus Staj Kodları (ISCED vb.)","Erasmus / Farabi","Rehber","belirsiz","","","İndirilemedi",54],["Erasmus Koordinatörlüğü","","Erasmus Öğrenci Beyannamesi","Erasmus / Farabi","Form","hayır","Kütüphane","","İndirildi",54],["Erasmus Koordinatörlüğü","","Hesap Bildirim Dilekçesi (Avro)","Erasmus / Farabi","Form","hayır","Koordinatör","","İndirildi",54],["Erasmus Koordinatörlüğü","","Feragat Dilekçesi","Erasmus / Farabi","Form","belirsiz","","","İndirilemedi",54],["Erasmus Koordinatörlüğü","","Yurt Dilekçesi","Erasmus / Farabi","Form","belirsiz","","","İndirilemedi",54],["Erasmus Koordinatörlüğü","","Europass CV Template","Erasmus / Farabi","Form","belirsiz","","","İndirilemedi",54],["Erasmus Koordinatörlüğü","","Taahhütname","Erasmus / Farabi","Form","hayır","Koordinatör","","İndirildi",55],["Erasmus Koordinatörlüğü","","Ek Hibe Talep Formu (Özel İhtiyaç Desteği)","Erasmus / Farabi","Form","hayır","Koordinatör","","İndirildi",54],["Erasmus Koordinatörlüğü","","Europass CV template","Erasmus / Farabi","Form","hayır","","","İndirildi",54],["Erasmus Koordinatörlüğü","","Online Learning Agreement (OLA) Doldurma Klavuzu","Erasmus / Farabi","Rehber","","","","İndirildi",56],["Erasmus Koordinatörlüğü","","Hesap Bildirim Dilekçesi","Erasmus / Farabi","Form","hayır","Koordinatör","","İndirildi",56],["Erasmus Koordinatörlüğü","","Feragat Dilekçesi","Erasmus / Farabi","Form","hayır","Koordinatör","","İndirildi",56],["Erasmus Koordinatörlüğü","","Yurt Dilekçesi","Erasmus / Farabi","Form","hayır","Koordinatör","","İndirildi",56],["Erasmus Koordinatörlüğü","","Bölüm Uygunluk Yazısı","Erasmus / Farabi","Form","evet","Bölüm Başkanı; Koordinatör","","İndirildi",56],["Erasmus Koordinatörlüğü","","Bölüm Onay Yazısı","Erasmus / Farabi","Form","hayır","Bölüm Başkanı; Koordinatör","Erasmus / Farabi Bölüm Onayı","İndirildi",56],["Erasmus Koordinatörlüğü","","Ek Hibe Talep Formu (Özel İhtiyaç Desteği)","Erasmus / Farabi","Form","belirsiz","","","İndirilemedi",56],["Erasmus Koordinatörlüğü","","Katılım Sertifikası","Erasmus / Farabi","Form","hayır","","","İndirildi",56],["Erasmus Koordinatörlüğü","","After the Mobility","Erasmus / Farabi","Form","hayır","","","İndirildi",56],["Erasmus Koordinatörlüğü","","During the Mobility sending","Erasmus / Farabi","Form","hayır","","","İndirildi",56],["Erasmus Koordinatörlüğü","","Öğrenci Değişimi Not Değişim Tablosu","Erasmus / Farabi","Rehber","","","","İndirildi",56],["Farabi Değişim Programı","","Öğrenci Başvuru Formu","Erasmus / Farabi","Form","hayır","Bölüm Başkanı; Koordinatör","","İndirildi",53],["Farabi Değişim Programı","","Öğrenci Beyannamesi","Erasmus / Farabi","Form","hayır","Koordinatör","","İndirildi",53],["Farabi Değişim Programı","","Öğrenci Feragat Dilekçesi","Erasmus / Farabi","Form","hayır","Koordinatör","","İndirildi",53],["Farabi Değişim Programı","","Öğrenci İlişik Kesme Formu","Erasmus / Farabi","Form","hayır","Koordinatör","","İndirildi",53],["Farabi Değişim Programı","","Öğrenci Nihai Raporu","Erasmus / Farabi","Form","hayır","Kütüphane","","İndirildi",53],["Farabi Değişim Programı","","Öğrenci Öğrenim Protokolü Formu","Erasmus / Farabi","Form","hayır","Bölüm Başkanı; Koordinatör","Erasmus / Farabi Bölüm Onayı","İndirildi",53],["Farabi Değişim Programı","","Öğrenci Yükümlülük Sözleşmesi","Erasmus / Farabi","Form","hayır","Koordinatör; İşyeri Yetkilisi","","İndirildi",53],["Farabi Değişim Programı","","Öğrenim Protokolü Ekle-Sil Formu","Erasmus / Farabi","Form","hayır","Bölüm Başkanı; Koordinatör","Erasmus / Farabi Bölüm Onayı","İndirildi",53],["Engelli Öğrenci Birimi Koordinatörlüğü","","Akademisyen Bilgilendirme Formu","Engelli destek","Form","belirsiz","","Engelli Öğrenci Destek Talebi","İndirilemedi",57],["Engelli Öğrenci Birimi Koordinatörlüğü","","Akran Desteği Formu","Engelli destek","Form","hayır","Koordinatör","Engelli Öğrenci Destek Talebi","İndirildi",58],["Engelli Öğrenci Birimi Koordinatörlüğü","","Engelli Öğrenci Bilgi Formu","Engelli destek","Form","evet","Koordinatör; Kütüphane","Engelli Öğrenci Destek Talebi","İndirildi",59],["Engelli Öğrenci Birimi Koordinatörlüğü","","Etkinlik -Eğitim Değerlendirme Formu","Engelli destek","Form","belirsiz","","Engelli Öğrenci Destek Talebi","İndirilemedi",60],["Engelli Öğrenci Birimi Koordinatörlüğü","","Etkinlik ve Eğitim Katılım Formu","Engelli destek","Form","belirsiz","","Engelli Öğrenci Destek Talebi","İndirilemedi",61],["Engelli Öğrenci Birimi Koordinatörlüğü","","İşaret Dili Tercümanı Talep Formu","Engelli destek","Form","belirsiz","","Engelli Öğrenci Destek Talebi","İndirilemedi",62],["Engelli Öğrenci Birimi Koordinatörlüğü","","Kitap Talep Formu","Engelli destek","Form","belirsiz","","Engelli Öğrenci Destek Talebi","İndirilemedi",63],["Engelli Öğrenci Birimi Koordinatörlüğü","","Etkinlik -Eğitim İçin Sesli Betimleme Hizmeti Talep Formu","Engelli destek","Form","hayır","Koordinatör","Engelli Öğrenci Destek Talebi","İndirildi",64],["Sağlık, Kültür ve Spor Daire Başkanlığı","FORM-1","Kısmi Zamanlı Öğrenci İş Başvuru Formu","SKS","Form","hayır","","Kısmi Zamanlı Öğrenci Çalışması","İndirildi",48],["Akşehir İktisadi ve İdari Bilimler Fakültesi","","Üstten Ders Alma Dilekçesi","Ders kaydı","Form","evet","Anabilim Dalı Başkanı; Dekan","Üst Yarıyıldan Ders Alma","İndirildi",3],["Akşehir İktisadi ve İdari Bilimler Fakültesi","FRM01","Yeni Kayıt Dilekçe Formu","Diğer","Form","hayır","Dekan","","İndirildi",3],["Akşehir İktisadi ve İdari Bilimler Fakültesi","","Selçuk Üniversitesi Öğrenci Danışmanlığı Yönergesi","Mevzuat","Mevzuat","belirsiz","","","İndirilemedi",30],["Akşehir İktisadi ve İdari Bilimler Fakültesi","","Ulusal Staj Programı Uygulama Yönergesi","Mevzuat","Mevzuat","","","","İndirildi",3],["Tıp Fakültesi","","Ders Değişikliği Talep Formu","Ekle-bırak","Form","hayır","Dekan; Öğretim Elemanı / Ders Sorumlusu; Koordinatör","Ders Ekleme / Bırakma","İndirildi",12],["Fen Fakültesi","FF.09","Kayıt Dondurma Başvurusu","Kayıt dondurma","Form","evet","Dekan; Yönetim Kurulu","Kayıt Dondurma","İndirildi",2],["Teknoloji Fak. Elektrik-Elektronik Mühendisliği","","Ders Kayıt Rehberi","Diğer","Rehber","","","","İndirildi",0],["Fen Bilimleri Enstitüsü","FBE-40","Danışman Değişikliği Formu","Diğer","Form","evet","Anabilim Dalı Başkanı","Danışman Değişikliği","İndirildi",6],["Mevzuat Bilgi Sistemi (mevzuat.gov.tr)","","Selçuk Üniversitesi Ön Lisans ve Lisans Eğitim-Öğretim ve Sınav Yönetmeliği (Mevzuat.gov.tr)","Mevzuat","Mevzuat","","","","İndirildi",1],["Edebiyat Fakültesi","","S.Ü. Muafiyet ve İntibak Yönergesi (Edebiyat Fak. kopyası)","Mevzuat","Mevzuat","","","","İndirildi",10],["Öğrenci İşleri Daire Başkanlığı","","Selçuk Üniversitesi Haklı ve Geçerli Mazeretler Yönergesi","Mevzuat","Mevzuat","","","","İndirildi",51],["Öğrenci İşleri Daire Başkanlığı","","Selçuk Üniversitesi Diploma, Diploma Eki ve Diğer Belgelerin Düzenlenmesine İlişkin Yönerge","Mevzuat","Mevzuat","","","","İndirildi",51],["Öğrenci İşleri Daire Başkanlığı","","Selçuk Üniversitesi Öğrenci Danışmanlığı Yönergesi","Mevzuat","Mevzuat","","","","İndirildi",51],["Öğrenci İşleri Daire Başkanlığı","","Selçuk Üniversitesi Yan Dal Yönergesi","Mevzuat","Mevzuat","","","","İndirildi",51],["Öğrenci İşleri Daire Başkanlığı","","Selçuk Üniversitesi Ön Lisans ve Lisans Programları Ölçme ve Değerlendirme Esasları Yönergesi","Mevzuat","Mevzuat","","","","İndirildi",51],["Öğrenci İşleri Daire Başkanlığı","","Selçuk Üniversitesi Yaz Okulu Yönergesi","Mevzuat","Mevzuat","","","","İndirildi",51],["Öğrenci İşleri Daire Başkanlığı","","Selçuk Üniversitesi Özel Öğrenci Yönergesi","Mevzuat","Mevzuat","","","","İndirildi",51],["Öğrenci İşleri Daire Başkanlığı","","Selçuk Üniversitesi Çift Ana Dal Yönergesi","Mevzuat","Mevzuat","","","","İndirildi",51],["Öğrenci İşleri Daire Başkanlığı","","Selçuk Üniversitesi Muafiyet ve İntibak Yönergesi","Mevzuat","Mevzuat","","","","İndirildi",51],["Öğrenci İşleri Daire Başkanlığı","","Selçuk Üniversitesi Azami Süre Sonu Ek Sınavlarla İlgili Uygulama Esasları","Mevzuat","Mevzuat","","","","İndirildi",50],["Öğrenci İşleri Daire Başkanlığı","","Selçuk Üniversitesi Yaz Okulu Uygulama Esasları","Mevzuat","Mevzuat","","","","İndirildi",50],["Öğrenci İşleri Daire Başkanlığı","","Güz ve Bahar Dönemi Ek Madde 1 Uygulama İlkeleri","Mevzuat","Mevzuat","","","","İndirildi",50],["Öğrenci İşleri Daire Başkanlığı","","Kurumlar Arası Yatay Geçiş Uygulama İlkeleri","Mevzuat","Mevzuat","","","","İndirildi",50],["Öğrenci İşleri Daire Başkanlığı","","Kurum İçi (Üniversite İçi) Yatay Geçiş Uygulama İlkeleri","Mevzuat","Mevzuat","","","","İndirildi",50],["Öğrenci İşleri Daire Başkanlığı","","7592 Sayılı Kanun Geçici Madde 85 (Öğrenim Affı) Usul ve Esasları","Mevzuat","Mevzuat","","","","İndirildi",5],["Öğrenci İşleri Daire Başkanlığı","","İkinci Kez Düzenlenen Diploma (Kayıp Diploma Süreci) - sayfa metni","Mezuniyet ve diploma","Rehber","","","","Sayfa metni",49]];
+
+function formsInit(doc){
+  const host=doc.querySelector('#forms');
+  const uniq=i=>[...new Set(FORM_ROWS.map(r=>r[i]))].sort((a,b)=>a.localeCompare(b,'tr'));
+  const sel=(id,lbl,all,vals)=>`<select id="${id}" aria-label="${lbl}" class="filter" style="width:auto;flex:1 1 180px;margin:0"><option value="">${all}</option>${vals.map(v=>`<option>${esc(v)}</option>`).join('')}</select>`;
+  host.innerHTML=`<div style="display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px"><input class="filter" id="f-q" type="search" placeholder="Ad, kod ya da imza ara" aria-label="Belgelerde ara" style="flex:2 1 240px;margin:0">${sel('f-tur','Tür','Tüm türler',uniq(4))}${sel('f-birim','Birim','Tüm birimler',uniq(0))}${sel('f-islem','İşlem türü','Tüm işlem türleri',uniq(3))}${sel('f-dij','Dijital karşılığı','Dijital: hepsi',['Bağlanmış','Bağlanmamış'])}</div><p class="cap" id="f-n" style="margin:0 0 8px"></p><div class="tw"><table><thead><tr><th>Birim</th><th>Belge</th><th>İşlem türü</th><th>Danışman imzası</th><th>Diğer imzalar</th><th>Dijital karşılığı</th><th>Durum</th></tr></thead><tbody id="f-b"></tbody></table></div>`;
+  const g=id=>doc.querySelector('#'+id);
+  const run=()=>{
+    const q=g('f-q').value.toLocaleLowerCase('tr').trim(),tur=g('f-tur').value,b=g('f-birim').value,is=g('f-islem').value,dj=g('f-dij').value;
+    const rs=FORM_ROWS.filter(r=>(!tur||r[4]===tur)&&(!b||r[0]===b)&&(!is||r[3]===is)&&(!dj||(dj==='Bağlanmış')===!!r[7])&&(!q||(r[1]+' '+r[2]+' '+r[6]+' '+r[7]).toLocaleLowerCase('tr').includes(q)));
+    g('f-n').textContent=`${rs.length} / ${FORM_ROWS.length} belge`;
+    g('f-b').innerHTML=rs.map(r=>`<tr><td>${esc(r[0])}</td><td><a href="${esc(FORM_PAGES[r[9]])}" target="_blank" rel="noopener noreferrer">${esc(r[2])}</a>${r[1]?`<br><code>${esc(r[1])}</code>`:''}${r[4]!=='Form'?` <span class="badge">${r[4]}</span>`:''}</td><td>${esc(r[3])}</td><td>${esc(r[5])||'–'}</td><td>${esc(r[6])||'–'}</td><td>${r[7]?esc(r[7]):'–'}</td><td>${r[8]==='İndirildi'?'İndirildi':`<span class="badge open">${r[8]}</span>`}</td></tr>`).join('')||'<tr><td colspan="7">Bu süzgece uyan belge yok.</td></tr>';
+  };
+  ['f-q','f-tur','f-birim','f-islem','f-dij'].forEach(id=>g(id).addEventListener('input',run)); run();
+}
+
+function filterInit(doc){
+  const f=doc.querySelector('#flt'); if(!f) return;
+  f.oninput=()=>{const v=f.value.toLocaleLowerCase('tr').trim();
+    doc.querySelectorAll('tbody tr, details.adr, li.ref').forEach(el=>el.classList.toggle('hide',!!v&&!el.textContent.toLocaleLowerCase('tr').includes(v)));};
+}
+function adrInit(doc){
+  doc.querySelector('#adrs').innerHTML=ADRS.map(a=>`<details class="adr" id="adr-${a[0]}"><summary><span class="num">ADR-${a[0]}</span><span class="t">${a[1]}</span>${a[6]?'<span class="badge open">'+a[6]+'</span>':'<span class="badge locked">Kabul</span>'}</summary><div class="adr-body"><h4>Bağlam</h4><p>${a[2]}</p><h4>Karar</h4><p>${a[3]}</p><h4>Sonuçlar</h4><p>${a[4]}</p><h4>Kaynak</h4><p><code>${a[5]}</code></p></div></details>`).join('');
+  filterInit(doc);
+  if(pendingAdr){const d=doc.querySelector('#adr-'+pendingAdr); if(d){d.open=true; setTimeout(()=>d.scrollIntoView({block:'start'}),30);} pendingAdr=null;}
+}
+function refsInit(doc){
+  doc.querySelector('#refs').innerHTML='<ol>'+REFS.map(r=>`<li class="ref" style="margin:0 0 10px"><strong>${r[0]}</strong> ${r[1]}. ${r[2]}${r[3]?` <a href="https://doi.org/${r[3]}" target="_blank" rel="noopener">doi:${r[3]}</a>`:''}</li>`).join('')+'</ol>';
+  filterInit(doc);
+}
+const num=id=>parseFloat(document.getElementById(id).value)||0;
+const fmt=(x,d=1)=>Number.isFinite(x)?x.toLocaleString('tr-TR',{minimumFractionDigits:d,maximumFractionDigits:d}):'–';
+function etaInit(doc){
+  const ids=['e-m','e-n','e-d','e-p','e-t','e-w'];
+  const run=()=>{
+    const m=num('e-m'),n=num('e-n'),d=num('e-d')*0.0254,p=num('e-p')*100,t=num('e-t'),pel=num('e-w');
+    const rho=p/(287.05*(t+273.15)), A=n*Math.PI*(d/2)**2, T=m*9.80665, pid=T**1.5/Math.sqrt(2*rho*A), eta=pid/pel;
+    doc.querySelector('#e-out').innerHTML=`
+      <div class="o"><span>Hava yoğunluğu ρ</span><b>${fmt(rho,3)}</b><small>kg/m³</small></div>
+      <div class="o"><span>Toplam disk alanı A</span><b>${fmt(A,3)}</b><small>m²</small></div>
+      <div class="o"><span>İtki T ≈ m·g</span><b>${fmt(T,1)}</b><small>N</small></div>
+      <div class="o"><span>İdeal hover gücü P<sub>id</sub></span><b>${fmt(pid,0)}</b><small>W</small></div>
+      <div class="o hl"><span>İtki verimliliği η</span><b>${fmt(eta,2)}</b><small>P<sub>id</sub> / P<sub>el</sub></small></div>`;
+  };
+  ids.forEach(i=>doc.querySelector('#'+i).addEventListener('input',run)); run();
+}
+function endInit(doc){
+  const ids=['r-c','r-u','r-r','r-k','r-p','r-d','r-v','r-w'];
+  const gauss=()=>{let u=0,v=0;while(!u)u=Math.random();while(!v)v=Math.random();return Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*v);};
+  const q=(a,p)=>a[Math.min(a.length-1,Math.max(0,Math.floor(p*(a.length-1))))];
+  const model=(C,U,R,k,P,D,V,W)=>{const Ek=C*(1-k/100)-U-R, ve=Math.max(0.5,V-W), Eeve=P*(D/ve)/3600; return [Ek/P*60,(Ek-Eeve)/P*60];};
+  const run=()=>{
+    const C=num('r-c'),U=num('r-u'),R=num('r-r'),k=num('r-k'),P=num('r-p'),D=num('r-d'),V=num('r-v'),W=num('r-w');
+    const [t0,s0]=model(C,U,R,k,P,D,V,W);
+    const N=4000,ts=[],ss=[];
+    for(let i=0;i<N;i++){const r=model(C*(1+0.03*gauss()),U,R,k*(1+0.2*gauss()),P*(1+0.05*gauss()),D,V,W+1.5*gauss());ts.push(r[0]);ss.push(r[1]);}
+    ts.sort((a,b)=>a-b);ss.sort((a,b)=>a-b);
+    const lo=q(ss,0.05);
+    const rec=lo<=0.5?['RTL önerilir','var(--bad)']:lo<=2?['Dönüşe hazırlan','var(--mid)']:['Süre yeterli','var(--ok)'];
+    doc.querySelector('#r-out').innerHTML=`
+      <div class="o"><span>Kullanılabilir enerji E<sub>kul</sub></span><b>${fmt(C*(1-k/100)-U-R,1)}</b><small>Wh</small></div>
+      <div class="o"><span>Kalan uçuş süresi</span><b>${fmt(t0,1)} dk</b><small>%90: ${fmt(q(ts,0.05),1)} – ${fmt(q(ts,0.95),1)}</small></div>
+      <div class="o"><span>Güvenli dönüş için kalan</span><b>${fmt(s0,1)} dk</b><small>%90: ${fmt(lo,1)} – ${fmt(q(ss,0.95),1)}</small></div>
+      <div class="o hl"><span>Kararda kullanılan alt sınır</span><b>${fmt(lo,1)} dk</b><span class="rec" style="color:${rec[1]};border-color:${rec[1]}">${rec[0]}</span></div>`;
+  };
+  ids.forEach(i=>doc.querySelector('#'+i).addEventListener('input',run)); run();
+  const s=doc.querySelector('#lab-end .sub'); s.innerHTML+=' Örnek σ: kapasite %3, iç direnç düzeltmesi %20, güç %5, rüzgâr 1,5 m/s; 4000 örnek. Öneri etiketindeki eşikler (0,5 ve 2 dk) yalnız gösterim içindir.';
+}
+function issInit(doc){
+  const ks=[['s-b','Batarya'],['s-i','İtki'],['s-t','Titreşim'],['s-n','Navigasyon']];
+  const col=v=>v<40?'var(--bad)':v<70?'var(--mid)':'var(--ok)';
+  const run=()=>{
+    const v=ks.map(([id])=>{const x=num(id);doc.querySelector('#'+id+'-v').textContent=x;return x;});
+    const geo=Math.pow(v.reduce((a,b)=>a*Math.max(b,0),1),1/4), ari=v.reduce((a,b)=>a+b,0)/4;
+    const crit=ks.filter((k,i)=>v[i]<40).map(k=>k[1]);
+    doc.querySelector('#s-out').innerHTML=`
+      <div class="o hl"><span>İSS (geometrik)</span><b>${fmt(geo,0)}</b><div class="meter"><i style="width:${geo}%;background:${col(geo)}"></i></div></div>
+      <div class="o"><span>Aritmetik ortalama</span><b>${fmt(ari,0)}</b><div class="meter"><i style="width:${ari}%;background:${col(ari)}"></i></div></div>
+      <div class="o"><span>Bağımsız kritik uyarı</span><b style="font-size:15px;color:${crit.length?'var(--bad)':'var(--ok)'}">${crit.length?crit.join(', '):'Yok'}</b><small>örnek eşik: alt skor &lt; 40</small></div>`;
+  };
+  ks.forEach(([id])=>doc.querySelector('#'+id).addEventListener('input',run)); run();
+}
+function ganttInit(doc){
+  const rows=[['İP1',1,2],['İP2',2,6],['İP3',4,7],['İP4',6,9],['İP5',8,12]];
+  const ms={1:'WP-00, v0.1',2:'v0.2 sahada, sabit referans',6:'104 uçuş, v0.4',8:'Canlı hat, v0.5',9:'v0.6, doğrulama',12:'v1.0.0'};
+  let h='<div class="g-in"><div class="g-h" style="text-align:left;padding-left:12px">İş paketi</div>';
+  for(let m=1;m<=12;m++) h+=`<div class="g-h">${m}</div>`;
+  rows.forEach(([n,s,e])=>{h+=`<div class="g-l">${n} <span style="font-weight:400;color:var(--muted)">${s}–${e}. ay</span></div>`;
+    for(let m=1;m<=12;m++) h+=`<div class="g-c">${m>=s&&m<=e?`<span class="g-bar${m===s?' s':''}${m===e?' e':''}"></span>`:''}</div>`;});
+  h+='<div class="g-l" style="border-bottom:0">Kilometre taşı</div>';
+  for(let m=1;m<=12;m++) h+=`<div class="g-c" style="border-bottom:0;min-height:34px">${ms[m]?`<span class="g-ms" title="${ms[m]}"></span>`:''}</div>`;
+  doc.querySelector('#gantt').innerHTML=h+'</div>';
+}
+
+/* ---------- gezinme ---------- */
+const TABS=[{id:'proje',label:'Ürün',home:'overview'},{id:'muh',label:'Mühendislik',home:'arch-overview'},{id:'teslim',label:'Teslim',home:'planning-model'},{id:'kararlar',label:'Kararlar',home:'decisions'}];
+const PAGES=[],byId={};
+SECTIONS.forEach(s=>s.items.forEach(it=>{it.section=s;it.adr=it.adr||[];it.src=it.src||[];PAGES.push(it);byId[it.id]=it;}));
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const store={get(k){try{return JSON.parse(localStorage.getItem(k));}catch(e){return null;}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v));}catch(e){}}};
+let closed=store.get('odm.closed')||{}, cur=null, pendingAdr=null;
+
+function renderTabs(){
+  const html=TABS.map(t=>`<a href="#${t.home}" class="${cur&&t.id===cur.section.tab?'on':''}">${t.label}</a>`).join('');
+  $('tabs').innerHTML=html; return html;
+}
+function renderSide(){
+  const secs=SECTIONS.filter(s=>s.tab===cur.section.tab);
+  $('side').innerHTML=`<div class="side-tabs">${renderTabs()}</div>`+secs.map(s=>{
+    const isClosed=s===cur.section?false:(closed[s.slug]??false);
+    return `<div class="sec ${isClosed?'closed':''}" data-s="${s.slug}"><div class="sec-h"><button type="button" aria-label="${esc(s.title)} aç/kapat" aria-expanded="${!isClosed}"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m6 9 6 6 6-6"/></svg></button><span>${esc(s.title)}</span></div>
+    <div class="sec-items">${s.items.map(it=>`<a href="#${it.id}" class="${it===cur?'on':''}"><span class="t">${esc(it.title)}</span>${it.status==='Açık'?'<span class="dot" title="Açık karar"></span>':''}</a>`).join('')}</div></div>`;
+  }).join('');
+  $('side').querySelectorAll('.sec-h button').forEach(b=>b.onclick=()=>{
+    const el=b.closest('.sec');el.classList.toggle('closed');const c=el.classList.contains('closed');
+    b.setAttribute('aria-expanded',!c);closed[el.dataset.s]=c;store.set('odm.closed',closed);});
+}
+function metaLine(p){
+  const parts=[];
+  if(p.status) parts.push(B(p.status));
+  if(p.src.length) parts.push(`<span><span class="lbl">Öneri</span>${p.src.map(s=>`<code>${s}</code>`).join(' ')}</span>`);
+  if(p.adr.length) parts.push(`<span><span class="lbl">ADR</span>${p.adr.map(a=>`<a href="#decisions" data-adr="${a}">${a}</a>`).join('')}</span>`);
+  return parts.length?`<div class="pmeta">${parts.join('')}</div>`:'';
+}
+const slug=s=>s.toLocaleLowerCase('tr').replace(/<[^>]+>/g,'').replace(/[çğıöşü]/g,c=>({'ç':'c','ğ':'g','ı':'i','ö':'o','ş':'s','ü':'u'}[c])).replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+function cssVar(n){return getComputedStyle(document.documentElement).getPropertyValue(n).trim();}
+let mseq=0;
+async function renderMermaid(root){
+  const nodes=root.querySelectorAll('.mmd'); if(!nodes.length) return;
+  if(window.mermaid){
+    mermaid.initialize({startOnLoad:false,securityLevel:'strict',theme:'base',themeVariables:{
+      fontFamily:'Plus Jakarta Sans, sans-serif',fontSize:'13px',primaryColor:cssVar('--accent-soft'),primaryBorderColor:cssVar('--accent-line'),
+      primaryTextColor:cssVar('--ink'),lineColor:cssVar('--muted'),secondaryColor:cssVar('--panel'),tertiaryColor:cssVar('--bg'),
+      background:cssVar('--bg'),mainBkg:cssVar('--accent-soft'),nodeBorder:cssVar('--accent-line'),clusterBkg:cssVar('--panel'),
+      edgeLabelBackground:cssVar('--bg'),textColor:cssVar('--ink'),labelTextColor:cssVar('--ink')},
+      flowchart:{htmlLabels:true,curve:'basis'}});
+  }
+  for(const n of nodes){
+    const src=decodeURIComponent(n.dataset.src);
+    if(!window.mermaid){n.classList.add('err');n.textContent=src;continue;}
+    try{const {svg}=await mermaid.render('m'+(++mseq),src);n.innerHTML=svg;}catch(e){n.classList.add('err');n.textContent=src;}
+  }
+}
+function show(){
+  let id=(location.hash||'').slice(1);
+  cur=byId[id]||PAGES[0];
+  renderTabs();renderSide();
+  const doc=$('doc');
+  $('crumb').textContent=`${TABS.find(t=>t.id===cur.section.tab).label} / ${cur.section.title}`;
+  doc.innerHTML=cur.html.replace(/(<h1[^>]*>.*?<\/h1>)/,`$1${metaLine(cur)}`);
+  doc.querySelectorAll('h2,h3').forEach(h=>{if(!h.id)h.id=slug(h.textContent);});
+  doc.querySelectorAll('a[data-adr]').forEach(a=>a.addEventListener('click',()=>{pendingAdr=a.dataset.adr;}));
+  doc.querySelectorAll('pre').forEach(pre=>{
+    const b=document.createElement('button');b.className='copy';b.type='button';b.textContent='Kopyala';
+    b.onclick=()=>{const t=pre.querySelector('code')?.innerText||pre.innerText;
+      const sel=()=>{const r=document.createRange();r.selectNodeContents(pre.querySelector('code')||pre);const s=getSelection();s.removeAllRanges();s.addRange(r);};
+      try{navigator.clipboard.writeText(t).then(()=>{b.textContent='Kopyalandı';setTimeout(()=>b.textContent='Kopyala',1400);}).catch(sel);}catch(e){sel();}};
+    pre.appendChild(b);});
+  if(cur.init) cur.init(doc);
+  renderMermaid(doc);
+  // toc
+  const hs=[...doc.querySelectorAll('h2,h3')].filter(h=>!h.closest('details'));
+  $('toc').innerHTML=hs.length?'<h5>Bu sayfada</h5>'+hs.map(h=>`<a href="#${cur.id}" data-t="${h.id}" class="${h.tagName==='H3'?'l3':''}">${esc(h.textContent)}</a>`).join(''):'';
+  $('toc').querySelectorAll('a').forEach(a=>a.onclick=e=>{e.preventDefault();const t=$(a.dataset.t);if(t)t.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});});
+  // pager
+  const i=PAGES.indexOf(cur),prev=PAGES[i-1],next=PAGES[i+1];
+  $('pager').innerHTML=(prev?`<a href="#${prev.id}"><small>Önceki</small><b>${esc(prev.title)}</b></a>`:'<span></span>')+(next?`<a class="next" href="#${next.id}"><small>Sonraki</small><b>${esc(next.title)}</b></a>`:'');
+  document.body.classList.remove('nav-open');
+  if(!pendingAdr) window.scrollTo(0,0);
+  spy();
+}
+function spy(){
+  const links=[...$('toc').querySelectorAll('a')]; if(!links.length) return;
+  let on=links[0];
+  for(const a of links){const h=$(a.dataset.t); if(h&&h.getBoundingClientRect().top<120) on=a;}
+  links.forEach(a=>a.classList.toggle('on',a===on));
+}
+addEventListener('scroll',spy,{passive:true});
+addEventListener('hashchange',show);
+$('menuBtn').onclick=()=>document.body.classList.toggle('nav-open');
+
+/* ---------- arama ---------- */
+const IDX=PAGES.map(p=>{const d=document.createElement('div');d.innerHTML=p.html;
+  let extra=''; if(p.id==='decisions') extra=ADRS.map(a=>a.join(' ')).join(' '); if(p.id==='references') extra=REFS.map(r=>r.join(' ')).join(' '); if(p.id==='form-archive') extra=FORM_ROWS.map(r=>r.slice(0,8).join(' ')).join(' ');
+  return {p,t:p.title.toLocaleLowerCase('tr'),x:(d.textContent+' '+extra).replace(/<[^>]+>/g,' ').replace(/\s+/g,' ')};});
+const q=$('q'),res=$('results');let sel=0,hits=[];
+function search(){
+  const v=q.value.toLocaleLowerCase('tr').trim();
+  if(!v){res.hidden=true;return;}
+  hits=IDX.map(e=>{const xi=e.x.toLocaleLowerCase('tr').indexOf(v);const s=(e.t.includes(v)?10:0)+(xi>=0?1:0);return {e,s,xi};}).filter(h=>h.s>0).sort((a,b)=>b.s-a.s).slice(0,8);
+  sel=0;
+  res.innerHTML=hits.length?hits.map((h,i)=>{const sn=h.xi>=0?h.e.x.slice(Math.max(0,h.xi-30),h.xi+70):h.e.p.desc;
+    return `<a href="#${h.e.p.id}" class="${i===0?'on':''}"><b>${esc(h.e.p.title)}</b><span>${esc(sn)}</span></a>`;}).join(''):'<div class="none">Sonuç yok</div>';
+  res.hidden=false;
+}
+q.addEventListener('input',search);
+q.addEventListener('keydown',e=>{
+  const as=[...res.querySelectorAll('a')];
+  if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();if(!as.length)return;sel=(sel+(e.key==='ArrowDown'?1:-1)+as.length)%as.length;as.forEach((a,i)=>a.classList.toggle('on',i===sel));}
+  else if(e.key==='Enter'&&as[sel]){location.hash=as[sel].getAttribute('href');res.hidden=true;q.blur();}
+  else if(e.key==='Escape'){res.hidden=true;q.blur();}
+});
+res.addEventListener('click',()=>{res.hidden=true;q.value='';});
+document.addEventListener('click',e=>{if(!e.target.closest('.search'))res.hidden=true;});
+document.addEventListener('keydown',e=>{if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==='k'){e.preventDefault();q.focus();q.select();}});
+
+show();
+</script>

@@ -40,7 +40,7 @@ public static class Esleme
     public static GorusmeDto Dto(this Gorusme g) =>
         new(g.Id, g.OgrenciNo, g.OgrenciAd, g.Tarih, g.Kanal, g.KategoriId, g.Not, g.Kararlar, g.TakipTarihi, g.TakipTamam, g.Yonlendirme, g.RandevuId, g.Yazan);
 
-    public static DanismanNotuDto Dto(this DanismanNotu n) => new(n.Metin, n.Guncelleme);
+    public static DanismanNotuDto Dto(this DanismanNotu n) => new(n.Metin, n.Guncelleme, n.Yazan, n.Oncekiler.Count > 0 ? n.Oncekiler : null);
 
     public static AtamaKaydiDto Dto(this AtamaKaydi a) =>
         new(a.Id, a.Zaman, a.OgrenciNo, a.OgrenciAd, a.EskiDanismanId, a.EskiDanismanAd, a.YeniDanismanId, a.YeniDanismanAd, a.Neden, a.Aciklama, a.Yapan, a.BasvuruNo);

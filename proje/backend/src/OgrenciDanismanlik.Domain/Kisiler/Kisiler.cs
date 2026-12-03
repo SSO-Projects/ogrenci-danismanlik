@@ -1,4 +1,5 @@
 using System.Text.Json.Serialization;
+using OgrenciDanismanlik.Domain.Burslar;
 using OgrenciDanismanlik.Domain.Ortak;
 
 namespace OgrenciDanismanlik.Domain.Kisiler;
@@ -24,6 +25,10 @@ public sealed class Ogrenci
     // OBİS'ten okunan bu dönemin ders kaydı durumu ve kayıtlı AKTS.
     public DersKaydiDurumu DersKaydi { get; set; } = DersKaydiDurumu.Onayli;
     public int KayitliAkts { get; set; } = 30;
+    // Öğrencinin kendi beyanı ve aldığı burslar. Öğrenci DTO'suna girmez (oturum ve yönetim uçlarına
+    // sızmaz); yalnızca öğrencinin kendisine ve asıl/program danışmanına ayrı uçlardan döner.
+    public OgrenciProfili? Profil { get; set; }
+    public List<BursKaydi> Burslar { get; set; } = [];
 
     public bool KayitKapali => YonetimKurallari.StatuKapaliMi(Statu);
 }

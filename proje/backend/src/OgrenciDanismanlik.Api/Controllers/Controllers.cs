@@ -96,6 +96,10 @@ public sealed class DanismanController(DanismanServisi danisman) : ControllerBas
     [HttpGet("ogrenciler")]
     public Task<IReadOnlyList<DanisanOgrenciDto>> Ogrenciler(CancellationToken ct) => danisman.Ogrenciler(ct);
 
+    // Yalnız bölüm başkanı: bölümün bütün öğrencileri ve danışmanları (kimlik, sınıf, statü).
+    [HttpGet("bolum-ogrencileri")]
+    public Task<IReadOnlyList<BolumOgrencisiDto>> BolumOgrencileri(CancellationToken ct) => danisman.BolumOgrencileri(ct);
+
     // Boş metin notu siler; yanıt 204 (gövdesiz).
     [HttpPut("ogrenciler/{no}/not")]
     public Task<DanismanNotuDto?> NotKaydet(string no, NotGirdisi girdi, CancellationToken ct) => danisman.NotKaydet(no, girdi.Metin, ct);
@@ -109,6 +113,27 @@ public sealed class DanismanController(DanismanServisi danisman) : ControllerBas
 
     [HttpPatch("gorusmeler/{id}")]
     public Task<GorusmeDto> GorusmeGuncelle(string id, GorusmeGuncelleGirdisi girdi, CancellationToken ct) => danisman.GorusmeGuncelle(id, girdi, ct);
+}
+
+// Öğrencinin kendi beyan bilgileri ve bursları; burs kriterleri (herkes okur, süper yönetici yazar).
+[ApiController, Authorize]
+[Route("api/v1")]
+public sealed class BursController(BursServisi burs) : ControllerBase
+{
+    [HttpGet("ogrenci/bilgiler")]
+    public Task<OgrenciBilgileriDto> Bilgilerim(CancellationToken ct) => burs.Bilgilerim(ct);
+
+    [HttpPut("ogrenci/profil")]
+    public Task<OgrenciBilgileriDto> ProfilKaydet(ProfilGirdisi girdi, CancellationToken ct) => burs.ProfilKaydet(girdi, ct);
+
+    [HttpPut("ogrenci/burslar")]
+    public Task<OgrenciBilgileriDto> BurslarKaydet(BurslarGirdisi girdi, CancellationToken ct) => burs.BurslarKaydet(girdi.Burslar, ct);
+
+    [HttpGet("burs-kriterleri")]
+    public Task<BursKriterleriDto> Kriterler(CancellationToken ct) => burs.Kriterler(ct);
+
+    [HttpPut("yonetim/burs-kriterleri")]
+    public Task<BursKriterleriDto> KriterleriKaydet(BursKriterleriGirdisi girdi, CancellationToken ct) => burs.KriterleriKaydet(girdi.Kriterler, ct);
 }
 
 [ApiController, Authorize]

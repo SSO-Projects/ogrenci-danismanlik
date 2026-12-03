@@ -6,6 +6,7 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { api } from '@/services/api';
 import type {
+  BursGirdisi, BursKriteri, ProfilGirdisi,
   DanismanAtamaGirdisi, EkDanisman, HocaGirdisi, HocaGuncelleGirdisi, StatuGirdisi,
   GirisGirdisi, GorusmeGirdisi, GorusmeGuncelleGirdisi,
   BasvuruFiltresi, BasvuruGuncelleGirdisi, BasvuruOlusturGirdisi, IceAktarimSatiri, KararGirdisi,
@@ -25,6 +26,7 @@ export const anahtar = {
   randevuListe: (kapsam: 'benim' | 'danisman') => ['randevular', 'liste', kapsam] as const,
   slotlar: ['randevular', 'slotlar'] as const,
   danismanOgrencileri: ['danisman', 'ogrenciler'] as const,
+  bolumOgrencileri: ['danisman', 'bolum-ogrencileri'] as const,
   gorusmeler: ['danisman', 'gorusmeler'] as const,
   gorusmeListe: (ogrenciNo?: string) => ['danisman', 'gorusmeler', ogrenciNo ?? 'tumu'] as const,
   formlar: ['formlar'] as const,
@@ -36,6 +38,8 @@ export const anahtar = {
   yonetimOgrencileri: ['yonetim', 'ogrenciler'] as const,
   atamaGecmisi: (ogrenciNo?: string) => ['yonetim', 'atama-gecmisi', ogrenciNo ?? 'tumu'] as const,
   bildirimler: ['bildirimler'] as const,
+  bilgilerim: ['ogrenci', 'bilgiler'] as const,
+  bursKriterleri: ['burs-kriterleri'] as const,
 };
 
 const SABIT = { staleTime: Infinity }; // katalog verisi oturum boyunca değişmez
@@ -78,8 +82,11 @@ export const useRandevular = (kapsam: 'benim' | 'danisman') =>
   useQuery({ queryKey: anahtar.randevuListe(kapsam), queryFn: () => api.randevuListele({ kapsam }) });
 export const useSlotlar = () => useQuery({ queryKey: anahtar.slotlar, queryFn: () => api.randevuSlotlari({ gunSayisi: 10 }) });
 export const useDanismanOgrencileri = () => useQuery({ queryKey: anahtar.danismanOgrencileri, queryFn: api.danismanOgrencileri });
+export const useBolumOgrencileri = (etkin = true) => useQuery({ queryKey: anahtar.bolumOgrencileri, queryFn: api.bolumOgrencileri, enabled: etkin });
 export const useGorusmeler = (ogrenciNo?: string) =>
   useQuery({ queryKey: anahtar.gorusmeListe(ogrenciNo), queryFn: () => api.gorusmeListele(ogrenciNo ? { ogrenciNo } : {}) });
+export const useBilgilerim = () => useQuery({ queryKey: anahtar.bilgilerim, queryFn: api.bilgilerim });
+export const useBursKriterleri = () => useQuery({ queryKey: anahtar.bursKriterleri, queryFn: api.bursKriterleri });
 export const useFormlar = () => useQuery({ queryKey: anahtar.formlar, queryFn: api.formlar, ...SABIT });
 export const useBasvurular = (f: BasvuruFiltresi = {}, etkin = true) => useQuery({ queryKey: anahtar.basvuruListe(f), queryFn: () => api.basvuruListele(f), enabled: etkin });
 export const useBasvuru = (no: string | null | undefined) =>
@@ -273,5 +280,23 @@ export function useDanismanNotu(ogrenciNo: string) {
   return useMutation({
     mutationFn: (metin: string) => api.danismanNotuKaydet(ogrenciNo, metin),
     onSuccess: () => qc.invalidateQueries({ queryKey: anahtar.danismanOgrencileri }),
+  });
+}
+
+// ---------- Öğrenci bilgileri, burslar ve burs kriterleri ----------
+export function useProfilKaydet() {
+  const qc = useQueryClient();
+  return useMutation({ mutationFn: (g: ProfilGirdisi) => api.profilKaydet(g), onSuccess: (v) => qc.setQueryData(anahtar.bilgilerim, v) });
+}
+export function useBurslarKaydet() {
+  const qc = useQueryClient();
+  return useMutation({ mutationFn: (b: BursGirdisi[]) => api.burslarKaydet(b), onSuccess: (v) => qc.setQueryData(anahtar.bilgilerim, v) });
+}
+// Kriter değişince danışmanın listesindeki burs puanları da yeniden hesaplanır.
+export function useBursKriterleriKaydet() {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: (k: BursKriteri[]) => api.bursKriterleriKaydet(k),
+    onSuccess: (v) => { qc.setQueryData(anahtar.bursKriterleri, v); void qc.invalidateQueries({ queryKey: anahtar.danismanOgrencileri }); },
   });
 }

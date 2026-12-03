@@ -83,11 +83,17 @@ export const httpApi: DanismanlikApi = {
   randevuIptal: (id) => istek(`/randevular/${kodla(id)}/iptal`, { method: 'POST' }),
 
   danismanOgrencileri: () => istek('/danisman/ogrenciler'),
+  bolumOgrencileri: () => istek('/danisman/bolum-ogrencileri'),
   danismanNotuKaydet: (no, metin) => istek(`/danisman/ogrenciler/${encodeURIComponent(no)}/not`, { method: 'PUT', govde: { metin } }),
   gorusmeListele: (filtre = {}) => istek('/danisman/gorusmeler', { sorgu: filtre }),
   gorusmeEkle: (girdi) => istek('/danisman/gorusmeler', { method: 'POST', govde: girdi }),
   gorusmeGuncelle: (id, girdi) => istek(`/danisman/gorusmeler/${encodeURIComponent(id)}`, { method: 'PATCH', govde: girdi }),
   istatistikler: () => istek('/istatistikler'),
+  bilgilerim: () => istek('/ogrenci/bilgiler'),
+  profilKaydet: (girdi) => istek('/ogrenci/profil', { method: 'PUT', govde: girdi }),
+  burslarKaydet: (burslar) => istek('/ogrenci/burslar', { method: 'PUT', govde: { burslar } }),
+  bursKriterleri: () => istek('/burs-kriterleri'),
+  bursKriterleriKaydet: (kriterler) => istek('/yonetim/burs-kriterleri', { method: 'PUT', govde: { kriterler } }),
 
   formlar: () => istek('/formlar'),
   basvuruListele: (filtre = {}) => istek('/basvurular', { sorgu: { ...filtre } }),

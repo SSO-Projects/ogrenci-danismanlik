@@ -1,5 +1,6 @@
 using Microsoft.EntityFrameworkCore;
 using OgrenciDanismanlik.Domain.Basvurular;
+using OgrenciDanismanlik.Domain.Burslar;
 using OgrenciDanismanlik.Domain.Danismanlik;
 using OgrenciDanismanlik.Domain.Katalog;
 using OgrenciDanismanlik.Domain.Kisiler;
@@ -31,6 +32,7 @@ public interface IUygulamaVeritabani
     DbSet<AtamaKaydi> AtamaKayitlari { get; }
     DbSet<Bildirim> Bildirimler { get; }
     DbSet<Sayac> Sayaclar { get; }
+    DbSet<BursKriterSeti> BursKriterSetleri { get; }
 
     Task<int> SaveChangesAsync(CancellationToken ct = default);
 
@@ -55,6 +57,9 @@ public interface ISabitKatalog
 {
     IReadOnlyList<FormTanimi> Formlar { get; }
     IReadOnlyList<AkademikBirim> Birimler { get; }
+    IReadOnlyList<StandartBurs> StandartBurslar { get; }
+    IReadOnlyList<BursKriteri> VarsayilanBursKriterleri { get; } // süper yönetici değiştirene kadar geçerli
+    IReadOnlyList<string> Iller { get; }
 }
 
 public sealed class KurumAyarlari

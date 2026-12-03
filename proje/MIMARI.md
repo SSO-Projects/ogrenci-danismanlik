@@ -361,7 +361,10 @@ backend/
 | `GET /randevular` | giriş yapmış | Öğrenci kendi, danışman kendi randevuları |
 | `POST /randevular/{id}/iptal` | sahibi | |
 | `GET /danisman/ogrenciler` | danışman | Açık talep sayısı (gizliler hariç); OBİS'ten ders kaydı durumu (`dersKaydi`, `kayitliAkts`); son görüşme günü görüşme kayıtlarıyla güncellenir; `takipBekleyen`; `danismanNotu` |
-| `PUT /danisman/ogrenciler/{no}/not` | danışman | Öğrenci hakkındaki kalıcı not; boş metin siler; öğrenciye hiçbir uçta dönmez (henüz .NET'te yok) |
+| `PUT /danisman/ogrenciler/{no}/not` | danışman | Öğrenci hakkındaki kalıcı not; yazanın adıyla saklanır, danışman değişince yeni danışmana geçer (eski metin `oncekiler`de kalır); öğrenciye hiçbir uçta dönmez |
+| `GET /ogrenci/bilgiler` · `PUT /ogrenci/profil` · `PUT /ogrenci/burslar` | öğrenci | Öğrencinin beyan bilgileri ve bursları; özel nitelikli alanlar (kan grubu, engel, şehit/gazi yakınlığı) açık rıza ister |
+| `GET /burs-kriterleri` | giriş yapan herkes | Güncel burs değerlendirme kriterleri |
+| `PUT /yonetim/burs-kriterleri` | süper yönetici | Kriterleri ve puanları değiştirir; puanlar her okumada güncel kriterlerle hesaplanır |
 | `GET /danisman/gorusmeler?ogrenciNo=` | danışman | Görüşme kayıtları, yeniden eskiye; öğrenciye 403 (henüz .NET'te yok) |
 | `POST /danisman/gorusmeler` | danışman | Görüşme notu: kanal, konu, not, karar, takip tarihi, yönlendirilen birim, bağlı randevu (henüz .NET'te yok) |
 | `PATCH /danisman/gorusmeler/{id}` | danışman | `takipTamam` ya da `yonlendirmeSonuc` (henüz .NET'te yok) |
@@ -498,3 +501,14 @@ Bu uçlar .NET'te de var (bkz. §16.3); davranış şartnamesi `services/adapter
 - **Kalıcılık:** SQLite. İç içe değer nesneleri (onay adımları, form değerleri, ofis saatleri, vekâlet, ek danışmanlar) JSON sütunlarında tutulur. Dosya içerikleri ayrı tabloda. Şema tek göç: `Pilot`.
 - **Pilot basitleştirmesi:** hocalar ve öğrenciler istek başına belleğe alınır (tek fakülte ölçeği). Büyüyünce `Baglam` sorguları daraltılır, kurallar değişmez.
 - **Hâlâ dışarıda (üniversite erişimi gerekir):** OBİS eşitlemesi (öğrenci, statü, atama), Selçuk SSO, e-posta bildirimi.
+
+### 16.4 Öğrenci beyan bilgileri, burslar ve burs puanı (27 Kasım 2026)
+
+- **Beyan bilgileri** (`Bilgilerim ve burslarım`, öğrenci): doğum yeri, ailenin ili, hane geliri ve kişi sayısı, öğrenim gören kardeş, barınma, aile durumu; isteğe bağlı kan grubu, engel durumu (raporlu / beyan), şehit-gazi yakınlığı. Son üçü özel nitelikli veridir: açık rıza olmadan kaydedilmez (`rizaZamani`). OBİS'ten gelmez, öğrenci yazar.
+- **Kim görür:** yalnızca öğrencinin asıl ve program danışmanı (`GET /danisman/ogrenciler` içinde `profil`, `burslar`, `bursPuani`). Vekil, bölüm başkanı ve süper yönetici göremez; `OgrenciDto`'ya girmez (oturum ve yönetim uçlarına sızmaz).
+- **Burslar:** standart burslar katalogdan (`data/burs.ts → STANDART_BURSLAR`; adı, kurumu, karşılıksız/kredi türü sabit), diğerlerini öğrenci kurum ve adıyla yazar. Her kayıtta aylık tutar tutulur.
+- **Burs puanı** (`domain/burs.ts` ⇄ `Domain/Burslar/BursKurallari`): her etkin kriterde ilk eşleşen kademenin puanı toplanır, 100 üzerinden toplam/tavan. Kriterler veridir: süper yönetici `Burs kriterleri` sayfasından kriter ekler, kapatır, kademe ve puan değiştirir; kod değişmez. Başlangıç değerleri (`VARSAYILAN_BURS_KRITERLERI`) örnektir.
+- **Özellik süzgeci** (`Öğrencilerim`, `domain/ogrenciSuzgeci.ts`): GANO aralığı, doğum yeri, aile ili, kan grubu, şehit/gazi yakını, engel (raporlu / beyan), burs alan-almayan, burs puanı eşiği. Bilgi girmemiş öğrenci o süzgeçte eşleşmez. Excel (CSV) aktarımı süzülen listeyi bu alanlarla birlikte verir.
+- **Not devri:** görüşme kayıtları ve danışman notu öğrenciye bağlıdır; danışman değişince yeni danışman görür. Her kayıt yazan danışmanın adını taşır; yeni danışman notu değiştirse de eski danışmanın metni silinmez.
+- Göç: `BeyanVeBurs` (Ogrenciler.Profil/Burslar, DanismanNotlari.Yazan/Oncekiler, BursKriterSetleri). Testler: `src/test/burs.test.tsx`, `BursTestleri.cs`.
+

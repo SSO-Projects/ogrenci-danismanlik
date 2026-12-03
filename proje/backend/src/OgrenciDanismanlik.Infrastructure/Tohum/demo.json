@@ -1,5 +1,5 @@
 {
-  "uretim": "2026-11-25T00:52:02.636Z",
+  "uretim": "2026-11-27T15:55:35.188Z",
   "sonTalepSira": 45,
   "sonBasvuruSira": 14,
   "hocalar": [
@@ -108,8 +108,8 @@
       "olusturma": "2026-09-01T09:00:00+03:00",
       "vekalet": {
         "vekilId": "d3",
-        "bas": "2026-11-22",
-        "bit": "2026-12-25",
+        "bas": "2026-11-24",
+        "bit": "2026-12-27",
         "neden": "Doğum izni"
       }
     },
@@ -405,26 +405,26 @@
       "iletisim": "sistem",
       "ekler": [],
       "atananBirim": "Akademik Danışman",
-      "olusturma": "2026-11-23T18:52:02.636Z",
-      "guncelleme": "2026-11-24T04:52:02.636Z",
-      "slaBitis": "2026-11-25T18:52:02.636Z",
+      "olusturma": "2026-11-26T09:55:35.188Z",
+      "guncelleme": "2026-11-26T19:55:35.188Z",
+      "slaBitis": "2026-11-30T09:55:35.188Z",
       "gecmis": [
         {
-          "zaman": "2026-11-23T18:52:02.636Z",
+          "zaman": "2026-11-26T09:55:35.188Z",
           "tur": "durum",
           "durum": "alindi",
           "metin": "Talep oluşturuldu ve otomatik olarak yönlendirildi.",
           "yazar": "Sistem"
         },
         {
-          "zaman": "2026-11-23T22:52:02.636Z",
+          "zaman": "2026-11-26T13:55:35.188Z",
           "tur": "durum",
           "durum": "inceleniyor",
           "metin": "Danışman talebi incelemeye aldı.",
           "yazar": "Dr. Öğr. Üyesi Murat Demir"
         },
         {
-          "zaman": "2026-11-24T04:52:02.636Z",
+          "zaman": "2026-11-26T19:55:35.188Z",
           "tur": "durum",
           "durum": "yanit-bekleniyor",
           "metin": "Öğrenciden ek bilgi istendi.",
@@ -434,7 +434,7 @@
       "mesajlar": [
         {
           "id": "m1",
-          "zaman": "2026-11-24T04:52:02.636Z",
+          "zaman": "2026-11-26T19:55:35.188Z",
           "yazar": "danisman",
           "yazarAd": "Dr. Öğr. Üyesi Murat Demir",
           "metin": "Kontenjan artırımı için bölüm başkanlığına yazacağım. Staj takviminin bu dersle bağlantısını birkaç cümleyle açıklar mısın? Talebe eklerim."
@@ -454,19 +454,19 @@
       "iletisim": "sistem",
       "ekler": [],
       "atananBirim": "Bölüm Staj Komisyonu",
-      "olusturma": "2026-11-22T18:52:02.636Z",
-      "guncelleme": "2026-11-23T08:52:02.636Z",
-      "slaBitis": "2026-11-27T18:52:02.636Z",
+      "olusturma": "2026-11-25T09:55:35.188Z",
+      "guncelleme": "2026-11-25T23:55:35.188Z",
+      "slaBitis": "2026-12-02T09:55:35.188Z",
       "gecmis": [
         {
-          "zaman": "2026-11-22T18:52:02.636Z",
+          "zaman": "2026-11-25T09:55:35.188Z",
           "tur": "durum",
           "durum": "alindi",
           "metin": "Talep oluşturuldu ve otomatik olarak yönlendirildi.",
           "yazar": "Sistem"
         },
         {
-          "zaman": "2026-11-23T08:52:02.636Z",
+          "zaman": "2026-11-25T23:55:35.188Z",
           "tur": "yonlendirme",
           "durum": "yonlendirildi",
           "metin": "Bölüm Staj Komisyonu'na yönlendirildi.",
@@ -476,7 +476,7 @@
       "mesajlar": [
         {
           "id": "m2",
-          "zaman": "2026-11-23T08:52:02.636Z",
+          "zaman": "2026-11-25T23:55:35.188Z",
           "yazar": "danisman",
           "yazarAd": "Dr. Öğr. Üyesi Murat Demir",
           "metin": "Talebini staj komisyonuna ilettim, SGK girişini onlar yapacak."
@@ -496,19 +496,19 @@
       "iletisim": "sistem",
       "ekler": [],
       "atananBirim": "Öğrenci İşleri Daire Başkanlığı",
-      "olusturma": "2026-11-15T00:52:02.636Z",
-      "guncelleme": "2026-11-16T16:52:02.636Z",
-      "slaBitis": "2026-11-17T00:52:02.636Z",
+      "olusturma": "2026-11-17T15:55:35.188Z",
+      "guncelleme": "2026-11-19T07:55:35.188Z",
+      "slaBitis": "2026-11-19T15:55:35.188Z",
       "gecmis": [
         {
-          "zaman": "2026-11-15T00:52:02.636Z",
+          "zaman": "2026-11-17T15:55:35.188Z",
           "tur": "durum",
           "durum": "alindi",
           "metin": "Talep oluşturuldu ve otomatik olarak yönlendirildi.",
           "yazar": "Sistem"
         },
         {
-          "zaman": "2026-11-16T16:52:02.636Z",
+          "zaman": "2026-11-19T07:55:35.188Z",
           "tur": "durum",
           "durum": "cozuldu",
           "metin": "Belgeler hazırlandı, Öğrenci İşleri bankosundan teslim alınabilir.",
@@ -518,7 +518,7 @@
       "mesajlar": [
         {
           "id": "m3",
-          "zaman": "2026-11-16T16:52:02.636Z",
+          "zaman": "2026-11-19T07:55:35.188Z",
           "yazar": "birim",
           "yazarAd": "Öğrenci İşleri",
           "metin": "İki adet onaylı transkriptin hazır. Kimliğinle bankodan teslim alabilirsin."
@@ -538,12 +538,12 @@
       "iletisim": "sistem",
       "ekler": [],
       "atananBirim": "Akademik Danışman",
-      "olusturma": "2026-11-24T19:52:02.636Z",
-      "guncelleme": "2026-11-24T19:52:02.636Z",
-      "slaBitis": "2026-11-26T19:52:02.636Z",
+      "olusturma": "2026-11-27T10:55:35.188Z",
+      "guncelleme": "2026-11-27T10:55:35.188Z",
+      "slaBitis": "2026-12-01T10:55:35.188Z",
       "gecmis": [
         {
-          "zaman": "2026-11-24T19:52:02.636Z",
+          "zaman": "2026-11-27T10:55:35.188Z",
           "tur": "durum",
           "durum": "alindi",
           "metin": "Talep oluşturuldu ve otomatik olarak yönlendirildi.",
@@ -565,19 +565,19 @@
       "iletisim": "sistem",
       "ekler": [],
       "atananBirim": "Akademik Danışman",
-      "olusturma": "2026-11-21T06:52:02.636Z",
-      "guncelleme": "2026-11-21T06:52:02.636Z",
-      "slaBitis": "2026-11-25T06:52:02.636Z",
+      "olusturma": "2026-11-23T21:55:35.188Z",
+      "guncelleme": "2026-11-23T21:55:35.188Z",
+      "slaBitis": "2026-11-26T21:55:35.188Z",
       "gecmis": [
         {
-          "zaman": "2026-11-21T06:52:02.636Z",
+          "zaman": "2026-11-23T21:55:35.188Z",
           "tur": "durum",
           "durum": "alindi",
           "metin": "Talep oluşturuldu ve otomatik olarak yönlendirildi.",
           "yazar": "Sistem"
         },
         {
-          "zaman": "2026-11-22T02:52:02.636Z",
+          "zaman": "2026-11-24T17:55:35.188Z",
           "tur": "durum",
           "durum": "inceleniyor",
           "metin": "Danışman talebi incelemeye aldı.",
@@ -599,12 +599,12 @@
       "iletisim": "sistem",
       "ekler": [],
       "atananBirim": "Bölüm Başkanlığı",
-      "olusturma": "2026-11-24T04:52:02.636Z",
-      "guncelleme": "2026-11-24T04:52:02.636Z",
-      "slaBitis": "2026-12-01T04:52:02.636Z",
+      "olusturma": "2026-11-26T19:55:35.188Z",
+      "guncelleme": "2026-11-26T19:55:35.188Z",
+      "slaBitis": "2026-12-03T19:55:35.188Z",
       "gecmis": [
         {
-          "zaman": "2026-11-24T04:52:02.636Z",
+          "zaman": "2026-11-26T19:55:35.188Z",
           "tur": "durum",
           "durum": "alindi",
           "metin": "Talep oluşturuldu ve otomatik olarak yönlendirildi.",
@@ -626,12 +626,12 @@
       "iletisim": "sistem",
       "ekler": [],
       "atananBirim": "Akademik Danışman",
-      "olusturma": "2026-11-24T22:52:02.636Z",
-      "guncelleme": "2026-11-24T22:52:02.636Z",
-      "slaBitis": "2026-11-26T22:52:02.636Z",
+      "olusturma": "2026-11-27T13:55:35.188Z",
+      "guncelleme": "2026-11-27T13:55:35.188Z",
+      "slaBitis": "2026-12-01T13:55:35.188Z",
       "gecmis": [
         {
-          "zaman": "2026-11-24T22:52:02.636Z",
+          "zaman": "2026-11-27T13:55:35.188Z",
           "tur": "durum",
           "durum": "alindi",
           "metin": "Talep oluşturuldu ve otomatik olarak yönlendirildi.",
@@ -653,19 +653,19 @@
       "iletisim": "sistem",
       "ekler": [],
       "atananBirim": "Dış İlişkiler Ofisi",
-      "olusturma": "2026-11-18T18:52:02.636Z",
-      "guncelleme": "2026-11-20T00:52:02.636Z",
-      "slaBitis": "2026-11-27T18:52:02.636Z",
+      "olusturma": "2026-11-21T09:55:35.188Z",
+      "guncelleme": "2026-11-22T15:55:35.188Z",
+      "slaBitis": "2026-12-01T09:55:35.188Z",
       "gecmis": [
         {
-          "zaman": "2026-11-18T18:52:02.636Z",
+          "zaman": "2026-11-21T09:55:35.188Z",
           "tur": "durum",
           "durum": "alindi",
           "metin": "Talep oluşturuldu ve otomatik olarak yönlendirildi.",
           "yazar": "Sistem"
         },
         {
-          "zaman": "2026-11-20T00:52:02.636Z",
+          "zaman": "2026-11-22T15:55:35.188Z",
           "tur": "durum",
           "durum": "cozuldu",
           "metin": "Anlaşma imzalandı.",
@@ -675,7 +675,7 @@
       "mesajlar": [
         {
           "id": "m4",
-          "zaman": "2026-11-20T00:52:02.636Z",
+          "zaman": "2026-11-22T15:55:35.188Z",
           "yazar": "danisman",
           "yazarAd": "Dr. Öğr. Üyesi Murat Demir",
           "metin": "Anlaşman imzalandı, Dış İlişkiler Ofisi'ne iletildi."
@@ -689,133 +689,133 @@
       "danismanId": "d1",
       "ogrenciNo": "2023010245",
       "ogrenciAd": "Elif Kaya",
-      "bas": "2026-11-04T07:00:00.000Z",
+      "bas": "2026-11-06T07:00:00.000Z",
       "sureDk": 20,
       "kategoriId": "staj",
       "not": "",
       "tur": "yuzyuze",
       "durum": "onaylandi",
-      "olusturma": "2026-10-26T06:00:00.000Z"
+      "olusturma": "2026-10-28T06:00:00.000Z"
     },
     {
       "id": "R91",
       "danismanId": "d1",
       "ogrenciNo": "2023010203",
       "ogrenciAd": "Mehmet Öztürk",
-      "bas": "2026-11-23T11:00:00.000Z",
+      "bas": "2026-11-25T11:00:00.000Z",
       "sureDk": 20,
       "kategoriId": "akademik",
       "not": "",
       "tur": "yuzyuze",
       "durum": "onaylandi",
-      "olusturma": "2026-10-26T06:00:00.000Z"
+      "olusturma": "2026-10-28T06:00:00.000Z"
     },
     {
       "id": "R92",
       "danismanId": "d1",
       "ogrenciNo": "2023010284",
       "ogrenciAd": "Emre Koç",
-      "bas": "2026-11-19T07:00:00.000Z",
+      "bas": "2026-11-21T07:00:00.000Z",
       "sureDk": 20,
       "kategoriId": "kariyer",
       "not": "",
       "tur": "cevrimici",
       "durum": "onaylandi",
-      "olusturma": "2026-10-26T06:00:00.000Z"
+      "olusturma": "2026-10-28T06:00:00.000Z"
     },
     {
       "id": "R100",
       "danismanId": "d1",
       "ogrenciNo": "2023010112",
       "ogrenciAd": "Ahmet Yılmaz",
-      "bas": "2026-11-25T11:20:00.000Z",
+      "bas": "2026-11-30T07:20:00.000Z",
       "sureDk": 20,
       "kategoriId": "akademik",
       "not": "Ders planlaması",
       "tur": "yuzyuze",
       "durum": "onaylandi",
-      "olusturma": "2026-11-24T12:52:02.636Z"
+      "olusturma": "2026-11-27T03:55:35.188Z"
     },
     {
       "id": "R101",
       "danismanId": "d1",
       "ogrenciNo": "2023010245",
       "ogrenciAd": "Elif Kaya",
-      "bas": "2026-11-25T12:00:00.000Z",
+      "bas": "2026-11-30T08:00:00.000Z",
       "sureDk": 20,
       "kategoriId": "ders-kaydi",
       "not": "Kontenjan sorunu hakkında görüşme",
       "tur": "cevrimici",
       "durum": "onaylandi",
-      "olusturma": "2026-11-24T12:52:02.636Z"
+      "olusturma": "2026-11-27T03:55:35.188Z"
     },
     {
       "id": "R102",
       "danismanId": "d1",
       "ogrenciNo": "2023010256",
       "ogrenciAd": "Burak Şahin",
-      "bas": "2026-11-25T12:20:00.000Z",
+      "bas": "2026-11-30T08:20:00.000Z",
       "sureDk": 20,
       "kategoriId": "devamsizlik",
       "not": "",
       "tur": "yuzyuze",
       "durum": "onaylandi",
-      "olusturma": "2026-11-24T12:52:02.636Z"
+      "olusturma": "2026-11-27T03:55:35.188Z"
     },
     {
       "id": "R103",
       "danismanId": "d1",
       "ogrenciNo": "2023010299",
       "ogrenciAd": "Deniz Kurt",
-      "bas": "2026-11-26T06:40:00.000Z",
+      "bas": "2026-12-02T11:40:00.000Z",
       "sureDk": 20,
       "kategoriId": "not-itiraz",
       "not": "",
       "tur": "cevrimici",
       "durum": "onaylandi",
-      "olusturma": "2026-11-24T12:52:02.636Z"
+      "olusturma": "2026-11-27T03:55:35.188Z"
     }
   ],
   "duyurular": [
     {
       "id": "n1",
       "tur": "takvim",
-      "tarih": "2026-11-28T00:52:02.636Z",
+      "tarih": "2026-11-30T15:55:35.188Z",
       "baslik": "Ekle-bırak haftası başlıyor",
       "ozet": "Ders ekleme ve bırakma işlemleri danışman onayıyla yapılabilir."
     },
     {
       "id": "n2",
       "tur": "takvim",
-      "tarih": "2026-12-07T00:52:02.636Z",
+      "tarih": "2026-12-09T15:55:35.188Z",
       "baslik": "Muafiyet başvurularının son günü",
       "ozet": "Yeni kayıtlı ve yatay geçişle gelen öğrenciler için."
     },
     {
       "id": "n3",
       "tur": "takvim",
-      "tarih": "2026-12-21T00:52:02.636Z",
+      "tarih": "2026-12-23T15:55:35.188Z",
       "baslik": "Ara sınav haftası",
       "ozet": "Sınav programı bölüm sayfalarında ilan edilecek."
     },
     {
       "id": "n4",
       "tur": "duyuru",
-      "tarih": "2026-11-23T18:52:02.636Z",
+      "tarih": "2026-11-26T09:55:35.188Z",
       "baslik": "Danışman ofis saatleri güncellendi",
       "ozet": "Randevu sayfasından yeni saatleri görebilirsin."
     },
     {
       "id": "n5",
       "tur": "duyuru",
-      "tarih": "2026-11-22T00:52:02.636Z",
+      "tarih": "2026-11-24T15:55:35.188Z",
       "baslik": "Sınav kaygısı atölyesi — PDR Merkezi",
       "ozet": "Ücretsiz, ön kayıtlı, 20 kişilik gruplarla."
     },
     {
       "id": "n6",
       "tur": "duyuru",
-      "tarih": "2026-11-20T00:52:02.636Z",
+      "tarih": "2026-11-22T15:55:35.188Z",
       "baslik": "Kısmi zamanlı çalışma başvuruları açıldı",
       "ozet": "Başvurular SKS üzerinden dönem sonuna kadar."
     }
@@ -839,7 +839,7 @@
           "BİL305 İşletim Sistemleri",
           "MAT201 Olasılık ve İstatistik"
         ],
-        "mazeretBitis": "2026-11-23",
+        "mazeretBitis": "2026-11-25",
         "mazeret": "Ara sınav haftasında üç gün hastanede yattım; taburcu belgem ve raporum ekte."
       },
       "ekler": [
@@ -851,7 +851,7 @@
             "boyut": 671,
             "tur": "application/pdf",
             "sha256": "demo-dosyasi",
-            "yukleme": "2026-11-24T04:52:02.636Z"
+            "yukleme": "2026-11-26T19:55:35.188Z"
           }
         }
       ],
@@ -879,13 +879,13 @@
       "kanal": "sistem",
       "gizli": false,
       "danismanId": "d1",
-      "sonTarih": "2026-11-30",
+      "sonTarih": "2026-12-02",
       "dogrulamaKodu": "DEMO-0012",
-      "olusturma": "2026-11-24T04:52:02.636Z",
-      "guncelleme": "2026-11-24T04:52:02.636Z",
+      "olusturma": "2026-11-26T19:55:35.188Z",
+      "guncelleme": "2026-11-26T19:55:35.188Z",
       "gecmis": [
         {
-          "zaman": "2026-11-24T04:52:02.636Z",
+          "zaman": "2026-11-26T19:55:35.188Z",
           "metin": "Başvuru gönderildi; Akademik Danışman onayına iletildi.",
           "yazar": "Elif Kaya"
         }
@@ -908,8 +908,8 @@
         "stajTuru": "Staj 1",
         "kurum": "Konya Teknokent Yazılım A.Ş.",
         "adres": "Selçuk Üniversitesi Teknokent, Selçuklu / Konya",
-        "baslangic": "2027-01-09",
-        "bitis": "2027-02-08"
+        "baslangic": "2027-01-11",
+        "bitis": "2027-02-10"
       },
       "ekler": [
         {
@@ -920,7 +920,7 @@
             "boyut": 676,
             "tur": "application/pdf",
             "sha256": "demo-dosyasi",
-            "yukleme": "2026-11-22T02:52:02.636Z"
+            "yukleme": "2026-11-24T17:55:35.188Z"
           }
         }
       ],
@@ -932,7 +932,7 @@
           "durum": "onaylandi",
           "karar": {
             "yazar": "Dr. Öğr. Üyesi Murat Demir",
-            "zaman": "2026-11-22T12:52:02.636Z",
+            "zaman": "2026-11-25T03:55:35.188Z",
             "not": ""
           }
         },
@@ -953,18 +953,18 @@
       "kanal": "sistem",
       "gizli": false,
       "danismanId": "d1",
-      "sonTarih": "2026-12-10",
+      "sonTarih": "2026-12-12",
       "dogrulamaKodu": "DEMO-0010",
-      "olusturma": "2026-11-22T02:52:02.636Z",
-      "guncelleme": "2026-11-22T12:52:02.636Z",
+      "olusturma": "2026-11-24T17:55:35.188Z",
+      "guncelleme": "2026-11-25T03:55:35.188Z",
       "gecmis": [
         {
-          "zaman": "2026-11-22T02:52:02.636Z",
+          "zaman": "2026-11-24T17:55:35.188Z",
           "metin": "Başvuru gönderildi; Akademik Danışman onayına iletildi.",
           "yazar": "Elif Kaya"
         },
         {
-          "zaman": "2026-11-22T12:52:02.636Z",
+          "zaman": "2026-11-25T03:55:35.188Z",
           "metin": "Akademik Danışman onayladı; Bölüm Staj Komisyonu onayına geçti.",
           "yazar": "Dr. Öğr. Üyesi Murat Demir"
         }
@@ -999,7 +999,7 @@
           "durum": "onaylandi",
           "karar": {
             "yazar": "Dr. Öğr. Üyesi Murat Demir",
-            "zaman": "2026-11-08T18:52:02.636Z",
+            "zaman": "2026-11-11T09:55:35.188Z",
             "not": "Bilgiler alındı."
           }
         }
@@ -1009,16 +1009,16 @@
       "gizli": false,
       "danismanId": "d1",
       "dogrulamaKodu": "DEMO-0007",
-      "olusturma": "2026-11-08T08:52:02.636Z",
-      "guncelleme": "2026-11-08T18:52:02.636Z",
+      "olusturma": "2026-11-10T23:55:35.188Z",
+      "guncelleme": "2026-11-11T09:55:35.188Z",
       "gecmis": [
         {
-          "zaman": "2026-11-08T08:52:02.636Z",
+          "zaman": "2026-11-10T23:55:35.188Z",
           "metin": "Başvuru gönderildi; Akademik Danışman (bilgi alındı) onayına iletildi.",
           "yazar": "Elif Kaya"
         },
         {
-          "zaman": "2026-11-08T18:52:02.636Z",
+          "zaman": "2026-11-11T09:55:35.188Z",
           "metin": "Akademik Danışman (bilgi alındı) onayladı; başvuru sonuçlandı.",
           "yazar": "Dr. Öğr. Üyesi Murat Demir"
         }
@@ -1050,7 +1050,7 @@
           "durum": "iade",
           "karar": {
             "yazar": "Dr. Öğr. Üyesi Murat Demir",
-            "zaman": "2026-11-24T20:52:02.636Z",
+            "zaman": "2026-11-27T11:55:35.188Z",
             "not": "Kaç adet ve hangi dilde (Türkçe/İngilizce) olacağını metne ekler misin?"
           }
         },
@@ -1066,16 +1066,16 @@
       "gizli": false,
       "danismanId": "d1",
       "dogrulamaKodu": "DEMO-0014",
-      "olusturma": "2026-11-24T16:52:02.636Z",
-      "guncelleme": "2026-11-24T20:52:02.636Z",
+      "olusturma": "2026-11-27T07:55:35.188Z",
+      "guncelleme": "2026-11-27T11:55:35.188Z",
       "gecmis": [
         {
-          "zaman": "2026-11-24T16:52:02.636Z",
+          "zaman": "2026-11-27T07:55:35.188Z",
           "metin": "Başvuru gönderildi; Akademik Danışman onayına iletildi.",
           "yazar": "Elif Kaya"
         },
         {
-          "zaman": "2026-11-24T20:52:02.636Z",
+          "zaman": "2026-11-27T11:55:35.188Z",
           "metin": "Akademik Danışman düzeltme için iade etti: Kaç adet ve hangi dilde (Türkçe/İngilizce) olacağını metne ekler misin?",
           "yazar": "Dr. Öğr. Üyesi Murat Demir"
         }
@@ -1130,11 +1130,11 @@
       "gizli": false,
       "danismanId": "d1",
       "dogrulamaKodu": "DEMO-0013",
-      "olusturma": "2026-11-24T18:52:02.636Z",
-      "guncelleme": "2026-11-24T18:52:02.636Z",
+      "olusturma": "2026-11-27T09:55:35.188Z",
+      "guncelleme": "2026-11-27T09:55:35.188Z",
       "gecmis": [
         {
-          "zaman": "2026-11-24T18:52:02.636Z",
+          "zaman": "2026-11-27T09:55:35.188Z",
           "metin": "Başvuru gönderildi; Akademik Danışman onayına iletildi.",
           "yazar": "Ahmet Yılmaz"
         }
@@ -1156,7 +1156,7 @@
       "degerler": {
         "ders": "FİZ102 Fizik II",
         "sinavTuru": "Yarıyıl sonu (final)",
-        "ilanTarihi": "2026-11-24",
+        "ilanTarihi": "2026-11-26",
         "gerekce": "3. sorunun puanı toplama eklenmemiş görünüyor; sınav kâğıdımın yeniden incelenmesini istiyorum."
       },
       "ekler": [],
@@ -1184,13 +1184,13 @@
       "kanal": "sistem",
       "gizli": false,
       "danismanId": "d1",
-      "sonTarih": "2026-12-01",
+      "sonTarih": "2026-12-03",
       "dogrulamaKodu": "DEMO-0009",
-      "olusturma": "2026-11-24T06:52:02.636Z",
-      "guncelleme": "2026-11-24T06:52:02.636Z",
+      "olusturma": "2026-11-26T21:55:35.188Z",
+      "guncelleme": "2026-11-26T21:55:35.188Z",
       "gecmis": [
         {
-          "zaman": "2026-11-24T06:52:02.636Z",
+          "zaman": "2026-11-26T21:55:35.188Z",
           "metin": "Başvuru gönderildi; Akademik Danışman onayına iletildi.",
           "yazar": "Deniz Kurt"
         }
@@ -1226,7 +1226,7 @@
             "boyut": 665,
             "tur": "application/pdf",
             "sha256": "demo-dosyasi",
-            "yukleme": "2026-11-22T22:52:02.636Z"
+            "yukleme": "2026-11-25T13:55:35.188Z"
           }
         }
       ],
@@ -1238,7 +1238,7 @@
           "durum": "iade",
           "karar": {
             "yazar": "Dr. Öğr. Üyesi Murat Demir",
-            "zaman": "2026-11-23T18:52:02.636Z",
+            "zaman": "2026-11-26T09:55:35.188Z",
             "not": "Yüklenen belgenin tarihi okunmuyor; daha net bir tarama yükle."
           }
         },
@@ -1254,16 +1254,16 @@
       "gizli": false,
       "danismanId": "d1",
       "dogrulamaKodu": "DEMO-0011",
-      "olusturma": "2026-11-22T22:52:02.636Z",
-      "guncelleme": "2026-11-23T18:52:02.636Z",
+      "olusturma": "2026-11-25T13:55:35.188Z",
+      "guncelleme": "2026-11-26T09:55:35.188Z",
       "gecmis": [
         {
-          "zaman": "2026-11-22T22:52:02.636Z",
+          "zaman": "2026-11-25T13:55:35.188Z",
           "metin": "Başvuru gönderildi; Akademik Danışman onayına iletildi.",
           "yazar": "Burak Şahin"
         },
         {
-          "zaman": "2026-11-23T18:52:02.636Z",
+          "zaman": "2026-11-26T09:55:35.188Z",
           "metin": "Akademik Danışman düzeltme için iade etti: Yüklenen belgenin tarihi okunmuyor; daha net bir tarama yükle.",
           "yazar": "Dr. Öğr. Üyesi Murat Demir"
         }
@@ -1300,7 +1300,7 @@
             "boyut": 676,
             "tur": "application/pdf",
             "sha256": "demo-dosyasi",
-            "yukleme": "2026-11-12T12:52:02.636Z"
+            "yukleme": "2026-11-15T03:55:35.188Z"
           }
         }
       ],
@@ -1312,7 +1312,7 @@
           "durum": "onaylandi",
           "karar": {
             "yazar": "Dr. Öğr. Üyesi Murat Demir",
-            "zaman": "2026-11-13T08:52:02.636Z",
+            "zaman": "2026-11-15T23:55:35.188Z",
             "not": ""
           }
         },
@@ -1323,7 +1323,7 @@
           "durum": "onaylandi",
           "karar": {
             "yazar": "Bölüm Değişim Koordinatörü",
-            "zaman": "2026-11-16T16:52:02.636Z",
+            "zaman": "2026-11-19T07:55:35.188Z",
             "not": ""
           }
         },
@@ -1334,7 +1334,7 @@
           "durum": "onaylandi",
           "karar": {
             "yazar": "Bölüm Başkanlığı",
-            "zaman": "2026-11-18T18:52:02.636Z",
+            "zaman": "2026-11-21T09:55:35.188Z",
             "not": "Uygundur.",
             "kararNo": "2026/41"
           }
@@ -1345,26 +1345,26 @@
       "gizli": false,
       "danismanId": "d1",
       "dogrulamaKodu": "DEMO-0008",
-      "olusturma": "2026-11-12T12:52:02.636Z",
-      "guncelleme": "2026-11-18T18:52:02.636Z",
+      "olusturma": "2026-11-15T03:55:35.188Z",
+      "guncelleme": "2026-11-21T09:55:35.188Z",
       "gecmis": [
         {
-          "zaman": "2026-11-12T12:52:02.636Z",
+          "zaman": "2026-11-15T03:55:35.188Z",
           "metin": "Başvuru gönderildi; Akademik Danışman onayına iletildi.",
           "yazar": "Selin Aydın"
         },
         {
-          "zaman": "2026-11-13T08:52:02.636Z",
+          "zaman": "2026-11-15T23:55:35.188Z",
           "metin": "Akademik Danışman onayladı; Bölüm Değişim Koordinatörü onayına geçti.",
           "yazar": "Dr. Öğr. Üyesi Murat Demir"
         },
         {
-          "zaman": "2026-11-16T16:52:02.636Z",
+          "zaman": "2026-11-19T07:55:35.188Z",
           "metin": "Bölüm Değişim Koordinatörü onayladı; Bölüm Başkanlığı onayına geçti.",
           "yazar": "Bölüm Değişim Koordinatörü"
         },
         {
-          "zaman": "2026-11-18T18:52:02.636Z",
+          "zaman": "2026-11-21T09:55:35.188Z",
           "metin": "Bölüm Başkanlığı onayladı; başvuru sonuçlandı.",
           "yazar": "Bölüm Başkanlığı"
         }
@@ -1401,11 +1401,11 @@
       "gizli": true,
       "danismanId": "d1",
       "dogrulamaKodu": "DEMO-0006",
-      "olusturma": "2026-11-20T20:52:02.636Z",
-      "guncelleme": "2026-11-20T20:52:02.636Z",
+      "olusturma": "2026-11-23T11:55:35.188Z",
+      "guncelleme": "2026-11-23T11:55:35.188Z",
       "gecmis": [
         {
-          "zaman": "2026-11-20T20:52:02.636Z",
+          "zaman": "2026-11-23T11:55:35.188Z",
           "metin": "Başvuru gönderildi; Engelli Öğrenci Birimi onayına iletildi.",
           "yazar": "Mehmet Öztürk"
         }
@@ -1448,11 +1448,11 @@
       "gizli": true,
       "danismanId": "d1",
       "dogrulamaKodu": "DEMO-0005",
-      "olusturma": "2026-11-23T18:52:02.636Z",
-      "guncelleme": "2026-11-23T18:52:02.636Z",
+      "olusturma": "2026-11-26T09:55:35.188Z",
+      "guncelleme": "2026-11-26T09:55:35.188Z",
       "gecmis": [
         {
-          "zaman": "2026-11-23T18:52:02.636Z",
+          "zaman": "2026-11-26T09:55:35.188Z",
           "metin": "Başvuru gönderildi; Bölüm Başkanlığı onayına iletildi.",
           "yazar": "Ahmet Yılmaz"
         }
@@ -1466,7 +1466,7 @@
       "boyut": 671,
       "tur": "application/pdf",
       "sha256": "demo-dosyasi",
-      "yukleme": "2026-11-24T04:52:02.636Z",
+      "yukleme": "2026-11-26T19:55:35.188Z",
       "yukleyen": "2023010245"
     },
     {
@@ -1475,7 +1475,7 @@
       "boyut": 676,
       "tur": "application/pdf",
       "sha256": "demo-dosyasi",
-      "yukleme": "2026-11-22T02:52:02.636Z",
+      "yukleme": "2026-11-24T17:55:35.188Z",
       "yukleyen": "2023010245"
     },
     {
@@ -1484,7 +1484,7 @@
       "boyut": 665,
       "tur": "application/pdf",
       "sha256": "demo-dosyasi",
-      "yukleme": "2026-11-22T22:52:02.636Z",
+      "yukleme": "2026-11-25T13:55:35.188Z",
       "yukleyen": "2023010256"
     },
     {
@@ -1493,7 +1493,7 @@
       "boyut": 676,
       "tur": "application/pdf",
       "sha256": "demo-dosyasi",
-      "yukleme": "2026-11-12T12:52:02.636Z",
+      "yukleme": "2026-11-15T03:55:35.188Z",
       "yukleyen": "2023010270"
     }
   ],
@@ -1509,25 +1509,25 @@
       "ogrenciNo": "2023010245",
       "ogrenciAd": "Elif Kaya",
       "yazan": "Dr. Öğr. Üyesi Murat Demir",
-      "tarih": "2026-11-04T00:52:02.636Z",
+      "tarih": "2026-11-06T15:55:35.188Z",
       "kanal": "yuz-yuze",
       "kategoriId": "staj",
       "randevuId": "R90",
       "not": "Yaz stajı için iki firma arasında kararsız. Staj yönergesini birlikte okuduk.",
       "kararlar": "Staj yeri kesinleşince başvuru formunu sistemden verecek.",
-      "takipTarihi": "2026-11-30T00:52:02.636Z"
+      "takipTarihi": "2026-12-02T15:55:35.188Z"
     },
     {
       "id": "G-2",
       "ogrenciNo": "2023010112",
       "ogrenciAd": "Ahmet Yılmaz",
       "yazan": "Dr. Öğr. Üyesi Murat Demir",
-      "tarih": "2026-07-28T00:52:02.636Z",
+      "tarih": "2026-07-30T15:55:35.188Z",
       "kanal": "yuz-yuze",
       "kategoriId": "akademik",
       "not": "İki dersten kaldı, devamsızlık sorunu var. Çalışma düzeni kurmakta zorlanıyor.",
       "kararlar": "PDR Merkezi'ne yönlendirildi. Bir sonraki dönem başında tekrar görüşülecek.",
-      "takipTarihi": "2026-11-15T00:52:02.636Z",
+      "takipTarihi": "2026-11-17T15:55:35.188Z",
       "yonlendirme": {
         "birim": "Psikolojik Danışmanlık ve Rehberlik Merkezi",
         "durum": "bekliyor"
@@ -1538,7 +1538,7 @@
       "ogrenciNo": "2023010299",
       "ogrenciAd": "Deniz Kurt",
       "yazan": "Dr. Öğr. Üyesi Murat Demir",
-      "tarih": "2026-10-06T00:52:02.636Z",
+      "tarih": "2026-10-08T15:55:35.188Z",
       "kanal": "cevrimici",
       "kategoriId": "kariyer",
       "not": "Mezuniyet sonrası yüksek lisans ile iş arasında kararsız.",
@@ -1554,7 +1554,7 @@
       "ogrenciNo": "2023010221",
       "ogrenciAd": "Ayşe Çelik",
       "yazan": "Dr. Öğr. Üyesi Murat Demir",
-      "tarih": "2026-11-10T00:52:02.636Z",
+      "tarih": "2026-11-12T15:55:35.188Z",
       "kanal": "telefon",
       "kategoriId": "ders-kaydi",
       "not": "Üst yarıyıldan ders alma koşullarını sordu; GANO 2,95 olduğu için koşul sağlanmıyor.",
@@ -1564,22 +1564,217 @@
   "danismanNotlari": {
     "2023010112": {
       "metin": "Yarı zamanlı çalışıyor, sabah derslerine yetişmekte zorlanıyor. Ders programını öğleden sonraya kaydırmak için yardım istedi.",
-      "guncelleme": "2026-10-26T00:52:02.636Z"
+      "guncelleme": "2026-10-28T15:55:35.188Z",
+      "yazan": "Dr. Öğr. Üyesi Murat Demir"
     },
     "2023010270": {
       "metin": "Erasmus'a gitmek istiyor (Almanya). Dil belgesi bekleniyor.",
-      "guncelleme": "2026-08-27T00:52:02.636Z"
+      "guncelleme": "2026-08-29T15:55:35.188Z",
+      "yazan": "Dr. Öğr. Üyesi Murat Demir"
     }
   },
   "bildirimler": [
     {
       "id": "b1",
       "alici": "yonetici:*",
-      "zaman": "2026-11-23T18:52:02.636Z",
+      "zaman": "2026-11-26T09:55:35.188Z",
       "okundu": false,
       "baslik": "Yeni danışman değişikliği talebi",
       "metin": "Ahmet Yılmaz (2023010112) danışman değişikliği istedi.",
       "baglanti": "/danisman-degisikligi"
     }
-  ]
+  ],
+  "profiller": {
+    "2023010112": {
+      "dogumYeri": "Ankara",
+      "aileIli": "Ankara",
+      "kanGrubu": "0 Rh+",
+      "sehitGaziYakini": false,
+      "engel": "yok",
+      "haneGeliri": 18000,
+      "haneKisi": 5,
+      "okuyanKardes": 2,
+      "barinma": "ev",
+      "aileDurumu": "ayri",
+      "guncelleme": "2026-11-07T15:55:35.188Z",
+      "rizaZamani": "2026-11-07T15:55:35.188Z"
+    },
+    "2023010187": {
+      "dogumYeri": "İzmir",
+      "aileIli": "Ankara",
+      "kanGrubu": "AB Rh+",
+      "sehitGaziYakini": true,
+      "engel": "yok",
+      "haneGeliri": 30000,
+      "haneKisi": 3,
+      "okuyanKardes": 0,
+      "barinma": "kyk-yurdu",
+      "aileDurumu": "biri-vefat",
+      "guncelleme": "2026-11-07T15:55:35.188Z",
+      "rizaZamani": "2026-11-07T15:55:35.188Z"
+    },
+    "2023010203": {
+      "dogumYeri": "Karaman",
+      "aileIli": "Karaman",
+      "kanGrubu": "B Rh+",
+      "sehitGaziYakini": false,
+      "engel": "resmi",
+      "haneGeliri": 22000,
+      "haneKisi": 4,
+      "okuyanKardes": 1,
+      "barinma": "kyk-yurdu",
+      "aileDurumu": "birlikte",
+      "guncelleme": "2026-11-07T15:55:35.188Z",
+      "rizaZamani": "2026-11-07T15:55:35.188Z"
+    },
+    "2023010221": {
+      "dogumYeri": "Ankara",
+      "aileIli": "Konya",
+      "haneGeliri": 55000,
+      "haneKisi": 4,
+      "okuyanKardes": 1,
+      "barinma": "aile",
+      "aileDurumu": "birlikte",
+      "guncelleme": "2026-11-07T15:55:35.188Z"
+    },
+    "2023010245": {
+      "dogumYeri": "Konya",
+      "aileIli": "Konya",
+      "kanGrubu": "A Rh+",
+      "sehitGaziYakini": false,
+      "engel": "yok",
+      "haneGeliri": 42000,
+      "haneKisi": 4,
+      "okuyanKardes": 1,
+      "barinma": "aile",
+      "aileDurumu": "birlikte",
+      "guncelleme": "2026-11-07T15:55:35.188Z",
+      "rizaZamani": "2026-11-07T15:55:35.188Z"
+    },
+    "2023010256": {
+      "dogumYeri": "Şanlıurfa",
+      "aileIli": "Şanlıurfa",
+      "kanGrubu": "A Rh-",
+      "sehitGaziYakini": false,
+      "engel": "beyan",
+      "haneGeliri": 20000,
+      "haneKisi": 7,
+      "okuyanKardes": 3,
+      "barinma": "ozel-yurt",
+      "aileDurumu": "birlikte",
+      "guncelleme": "2026-11-07T15:55:35.188Z",
+      "rizaZamani": "2026-11-07T15:55:35.188Z"
+    },
+    "2023010270": {
+      "dogumYeri": "Antalya",
+      "aileIli": "Antalya",
+      "kanGrubu": "AB Rh+",
+      "sehitGaziYakini": false,
+      "engel": "yok",
+      "haneGeliri": 90000,
+      "haneKisi": 3,
+      "okuyanKardes": 0,
+      "barinma": "ev",
+      "aileDurumu": "birlikte",
+      "guncelleme": "2026-11-07T15:55:35.188Z",
+      "rizaZamani": "2026-11-07T15:55:35.188Z"
+    },
+    "2023010305": {
+      "dogumYeri": "Aksaray",
+      "aileIli": "Aksaray",
+      "kanGrubu": "0 Rh-",
+      "sehitGaziYakini": true,
+      "engel": "yok",
+      "haneGeliri": 16000,
+      "haneKisi": 6,
+      "okuyanKardes": 2,
+      "barinma": "kyk-yurdu",
+      "aileDurumu": "biri-vefat",
+      "guncelleme": "2026-11-07T15:55:35.188Z",
+      "rizaZamani": "2026-11-07T15:55:35.188Z"
+    }
+  },
+  "burslar": {
+    "2023010112": [
+      {
+        "id": "BR-2023010112-1",
+        "standartId": "kyk-kredi",
+        "kurum": "Gençlik ve Spor Bakanlığı (KYK)",
+        "ad": "KYK Öğrenim Kredisi",
+        "karsiliksiz": false,
+        "aylikTutar": 3000
+      }
+    ],
+    "2023010187": [
+      {
+        "id": "BR-2023010187-1",
+        "standartId": "kyk-burs",
+        "kurum": "Gençlik ve Spor Bakanlığı (KYK)",
+        "ad": "KYK Bursu",
+        "karsiliksiz": true,
+        "aylikTutar": 3000
+      },
+      {
+        "id": "BR-2023010187-2",
+        "standartId": "tubitak-2205",
+        "kurum": "TÜBİTAK",
+        "ad": "2205 Lisans Burs Programı",
+        "karsiliksiz": true,
+        "aylikTutar": 4500
+      }
+    ],
+    "2023010203": [
+      {
+        "id": "BR-2023010203-1",
+        "standartId": "kyk-burs",
+        "kurum": "Gençlik ve Spor Bakanlığı (KYK)",
+        "ad": "KYK Bursu",
+        "karsiliksiz": true,
+        "aylikTutar": 3000
+      }
+    ],
+    "2023010256": [
+      {
+        "id": "BR-2023010256-1",
+        "standartId": "kyk-kredi",
+        "kurum": "Gençlik ve Spor Bakanlığı (KYK)",
+        "ad": "KYK Öğrenim Kredisi",
+        "karsiliksiz": false,
+        "aylikTutar": 3000
+      },
+      {
+        "id": "BR-2023010256-2",
+        "kurum": "Şanlıurfa Eğitim Vakfı",
+        "ad": "Başarı Bursu",
+        "karsiliksiz": true,
+        "aylikTutar": 2000
+      }
+    ],
+    "2023010305": [
+      {
+        "id": "BR-2023010305-1",
+        "standartId": "kyk-burs",
+        "kurum": "Gençlik ve Spor Bakanlığı (KYK)",
+        "ad": "KYK Bursu",
+        "karsiliksiz": true,
+        "aylikTutar": 3000
+      },
+      {
+        "id": "BR-2023010305-2",
+        "standartId": "vgm",
+        "kurum": "Vakıflar Genel Müdürlüğü",
+        "ad": "Yükseköğrenim Bursu",
+        "karsiliksiz": true,
+        "aylikTutar": 2500
+      },
+      {
+        "id": "BR-2023010305-3",
+        "standartId": "su-yemek",
+        "kurum": "Selçuk Üniversitesi (SKS)",
+        "ad": "Yemek Bursu",
+        "karsiliksiz": true,
+        "aylikTutar": 0
+      }
+    ]
+  }
 }

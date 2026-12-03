@@ -6,6 +6,7 @@ using Microsoft.EntityFrameworkCore;
 using OgrenciDanismanlik.Application.Ortak;
 using OgrenciDanismanlik.Application.Soyutlamalar;
 using OgrenciDanismanlik.Domain.Basvurular;
+using OgrenciDanismanlik.Domain.Burslar;
 using OgrenciDanismanlik.Domain.Danismanlik;
 using OgrenciDanismanlik.Domain.Katalog;
 using OgrenciDanismanlik.Domain.Kisiler;
@@ -41,6 +42,9 @@ public sealed class SabitKatalog : ISabitKatalog
 {
     public IReadOnlyList<FormTanimi> Formlar { get; } = Kaynak.Oku<List<FormTanimi>>("formlar.json");
     public IReadOnlyList<AkademikBirim> Birimler { get; } = Kaynak.Oku<List<AkademikBirim>>("birimler.json");
+    public IReadOnlyList<StandartBurs> StandartBurslar { get; } = Kaynak.Oku<List<StandartBurs>>("standart-burslar.json");
+    public IReadOnlyList<BursKriteri> VarsayilanBursKriterleri { get; } = Kaynak.Oku<List<BursKriteri>>("burs-kriterleri.json");
+    public IReadOnlyList<string> Iller { get; } = Kaynak.Oku<List<string>>("iller.json");
 }
 
 // Boş veritabanına ilk veriyi yazar.
@@ -116,7 +120,7 @@ public static partial class TohumVerisi
     private sealed record RandevuTohum(string Id, string DanismanId, string OgrenciNo, string OgrenciAd, DateTimeOffset Bas, int SureDk,
         string KategoriId, string Not, GorusmeTuru Tur, RandevuDurumu Durum, DateTimeOffset Olusturma);
     private sealed record DersKaydiTohum(DersKaydiDurumu Durum, int Akts);
-    private sealed record NotTohum(string Metin, DateTimeOffset Guncelleme);
+    private sealed record NotTohum(string Metin, DateTimeOffset Guncelleme, string? Yazan);
 
     public static async Task DemoYukle(UygulamaDbContext db, TimeZoneInfo dilim, DateTimeOffset simdi, CancellationToken ct = default)
     {
@@ -133,8 +137,14 @@ public static partial class TohumVerisi
 
         var dersKaydi = Bolum<Dictionary<string, DersKaydiTohum>>("dersKaydi");
         var ogrenciler = Bolum<List<Ogrenci>>("ogrenciler");
+        var profiller = Bolum<Dictionary<string, OgrenciProfili>>("profiller");
+        var burslar = Bolum<Dictionary<string, List<BursKaydi>>>("burslar");
         foreach (var o in ogrenciler)
+        {
             if (dersKaydi.TryGetValue(o.No, out var dk)) { o.DersKaydi = dk.Durum; o.KayitliAkts = dk.Akts; }
+            if (profiller.TryGetValue(o.No, out var p)) o.Profil = p;
+            if (burslar.TryGetValue(o.No, out var b)) o.Burslar = b;
+        }
         db.Ogrenciler.AddRange(ogrenciler);
 
         foreach (var t in Bolum<List<TalepTohum>>("talepler"))
@@ -157,7 +167,7 @@ public static partial class TohumVerisi
 
         db.Gorusmeler.AddRange(Bolum<List<Gorusme>>("gorusmeler"));
         foreach (var (no, n) in Bolum<Dictionary<string, NotTohum>>("danismanNotlari"))
-            db.DanismanNotlari.Add(new DanismanNotu { OgrenciNo = no, Metin = n.Metin, Guncelleme = n.Guncelleme });
+            db.DanismanNotlari.Add(new DanismanNotu { OgrenciNo = no, Metin = n.Metin, Guncelleme = n.Guncelleme, Yazan = n.Yazan });
         db.Bildirimler.AddRange(Bolum<List<Bildirim>>("bildirimler"));
 
         var yil = TimeZoneInfo.ConvertTime(simdi, dilim).Year;

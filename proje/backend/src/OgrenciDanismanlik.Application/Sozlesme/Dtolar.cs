@@ -1,6 +1,7 @@
 using System.ComponentModel.DataAnnotations;
 using System.Text.Json;
 using OgrenciDanismanlik.Domain.Basvurular;
+using OgrenciDanismanlik.Domain.Burslar;
 using OgrenciDanismanlik.Domain.Danismanlik;
 using OgrenciDanismanlik.Domain.Kisiler;
 using OgrenciDanismanlik.Domain.Ortak;
@@ -45,7 +46,24 @@ public record OgrenciDto
     public IReadOnlyList<EkDanisman>? EkDanismanlar { get; init; }
 }
 
-public sealed record DanismanNotuDto(string Metin, DateTimeOffset Guncelleme);
+public sealed record DanismanNotuDto(string Metin, DateTimeOffset Guncelleme, string? Yazan = null, IReadOnlyList<EskiNot>? Oncekiler = null);
+
+// ---------- Öğrenci beyan bilgileri ve burslar ----------
+public sealed record OgrenciBilgileriDto(OgrenciProfili Profil, IReadOnlyList<BursKaydi> Burslar);
+
+// Riza: özel nitelikli alanlardan (kan grubu, engel, şehit/gazi yakınlığı) biri doluysa zorunlu.
+public sealed record ProfilGirdisi(string? DogumYeri, string? AileIli, string? KanGrubu, bool? SehitGaziYakini, EngelDurumu? Engel,
+    decimal? HaneGeliri, int? HaneKisi, int? OkuyanKardes, BarinmaDurumu? Barinma, AileDurumu? AileDurumu, bool? Riza);
+
+public sealed record BurslarGirdisi(IReadOnlyList<BursKurallari.BursGirdisi>? Burslar);
+
+public sealed record BursKriterleriDto(IReadOnlyList<BursKriteri> Kriterler, DateTimeOffset? Guncelleme, string? Guncelleyen);
+
+public sealed record BursKriterleriGirdisi(IReadOnlyList<BursKriteri>? Kriterler);
+
+// Bölüm başkanının gördüğü bölüm öğrencisi: yalnız kimlik, sınıf, statü ve danışmanı.
+// Akademik durum, talep, başvuru ve not bu listede yoktur.
+public sealed record BolumOgrencisiDto(string No, string Ad, string Bolum, int Sinif, OgrenciStatusu Statu, string? DanismanId, string? DanismanAd, string? VekilAd);
 
 public sealed record DanisanOgrenciDto : OgrenciDto
 {
@@ -57,6 +75,10 @@ public sealed record DanisanOgrenciDto : OgrenciDto
     public int KayitliAkts { get; init; }
     public int TakipBekleyen { get; init; }
     public DanismanNotuDto? DanismanNotu { get; init; }
+    // Öğrencinin beyanı, bursları ve güncel kriterlerle hesaplanan burs puanı; vekile dönmez.
+    public OgrenciProfili? Profil { get; init; }
+    public IReadOnlyList<BursKaydi>? Burslar { get; init; }
+    public BursPuani? BursPuani { get; init; }
 }
 
 public record DanismanDto

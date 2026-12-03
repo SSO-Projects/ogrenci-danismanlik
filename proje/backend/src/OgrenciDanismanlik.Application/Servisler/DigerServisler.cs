@@ -1,6 +1,7 @@
 using Microsoft.EntityFrameworkCore;
 using OgrenciDanismanlik.Application.Soyutlamalar;
 using OgrenciDanismanlik.Application.Sozlesme;
+using OgrenciDanismanlik.Domain.Burslar;
 using OgrenciDanismanlik.Domain.Danismanlik;
 using OgrenciDanismanlik.Domain.Kisiler;
 using OgrenciDanismanlik.Domain.Ortak;
@@ -73,12 +74,27 @@ public sealed class OturumServisi(IUygulamaVeritabani db, Baglam b)
 }
 
 // Danışmanın öğrencileri, öğrenci hakkındaki kalıcı notu ve görüşme kayıtları.
-public sealed class DanismanServisi(IUygulamaVeritabani db, Baglam b)
+public sealed class DanismanServisi(IUygulamaVeritabani db, Baglam b, BursServisi burs)
 {
     private async Task DanismanOlmali(CancellationToken ct, string mesaj = "Bu işlem danışmana özeldir.")
     {
         if (b.Kullanici.Rol != Rol.Danisman) throw new YetkiHatasi(mesaj);
         await b.Hazirla(ct);
+    }
+
+    // Bölüm başkanı bölümündeki bütün öğrencileri ve her birinin danışmanını görür. Yalnız kimlik,
+    // sınıf, statü ve danışman döner; kaydı kapananlar listede yoktur. Başkan olmayan danışmana 403.
+    public async Task<IReadOnlyList<BolumOgrencisiDto>> BolumOgrencileri(CancellationToken ct)
+    {
+        await DanismanOlmali(ct);
+        if (b.Ben is not { Aktif: true, BolumBaskani: true } ben) throw new YetkiHatasi("Bu liste yalnızca bölüm başkanına açık.");
+        var bolum = b.HocaBolumu(ben);
+        return b.Ogrenciler.Where(o => !o.KayitKapali && o.Bolum == bolum).OrderBy(o => o.Ad, StringComparer.Ordinal)
+            .Select(o =>
+            {
+                var h = b.HocaBul(o.DanismanId);
+                return new BolumOgrencisiDto(o.No, o.Ad, o.Bolum, o.Sinif, o.Statu, h?.Id, h?.TamAd, b.AktifVekil(o.DanismanId)?.TamAd);
+            }).ToList();
     }
 
     // Ders kaydı durumu ve kayıtlı AKTS OBİS'ten okunur; son görüşme, kaydedilen görüşme
@@ -96,6 +112,7 @@ public sealed class DanismanServisi(IUygulamaVeritabani db, Baglam b)
                 .Select(t => t.OgrenciNo).ToListAsync(ct))
             .GroupBy(x => x).ToDictionary(g => g.Key, g => g.Count());
         var simdi = b.Simdi;
+        var kriterler = (await burs.Kriterler(ct)).Kriterler;
 
         return danisanlar.Select(o =>
         {
@@ -120,6 +137,10 @@ public sealed class DanismanServisi(IUygulamaVeritabani db, Baglam b)
                 TakipBekleyen = benim.Sum(g => g.AcikTakipSayisi),
                 // Vekil, asıl danışmanın kişisel notlarını görmez.
                 DanismanNotu = notGorur && notlar.TryGetValue(o.No, out var n) ? n.Dto() : null,
+                // Beyan bilgileri, burslar ve burs puanı da vekile açılmaz (özel nitelikli veri içerir).
+                Profil = notGorur ? o.Profil ?? new OgrenciProfili() : null,
+                Burslar = notGorur ? o.Burslar : null,
+                BursPuani = notGorur ? BursKurallari.Hesapla(kriterler, o.Profil, o.Burslar, o.Gano) : null,
             };
         }).ToList();
     }
@@ -133,7 +154,13 @@ public sealed class DanismanServisi(IUygulamaVeritabani db, Baglam b)
         metin ??= "";
         if (metin.Length > 4000) throw new IsKuraliHatasi("Not en fazla 4000 karakter olabilir.");
         var mevcut = await db.DanismanNotlari.FirstOrDefaultAsync(n => n.OgrenciNo == ogrenciNo, ct);
-        if (string.IsNullOrWhiteSpace(metin))
+        // Notu başka bir danışman yazdıysa (danışman değişti) eski metin yazarının adıyla saklanır;
+        // yeni danışman üzerine yazsa da silse de kaybolmaz.
+        var yazan = b.KullaniciAdi;
+        var oncekiler = mevcut?.Oncekiler.ToList() ?? [];
+        if (mevcut is { Yazan: { Length: > 0 } eskiYazan } && eskiYazan != yazan && mevcut.Metin.Length > 0)
+            oncekiler.Insert(0, new EskiNot(mevcut.Metin, mevcut.Guncelleme, eskiYazan));
+        if (string.IsNullOrWhiteSpace(metin) && oncekiler.Count == 0)
         {
             if (mevcut is not null) db.DanismanNotlari.Remove(mevcut);
             await db.SaveChangesAsync(ct);
@@ -142,6 +169,8 @@ public sealed class DanismanServisi(IUygulamaVeritabani db, Baglam b)
         if (mevcut is null) { mevcut = new DanismanNotu { OgrenciNo = ogrenciNo }; db.DanismanNotlari.Add(mevcut); }
         mevcut.Metin = metin.Trim();
         mevcut.Guncelleme = b.Simdi;
+        mevcut.Yazan = yazan;
+        mevcut.Oncekiler = oncekiler;
         await db.SaveChangesAsync(ct);
         return mevcut.Dto();
     }

@@ -98,6 +98,28 @@ namespace OgrenciDanismanlik.Infrastructure.Veritabani.Gocler
                     b.ToTable("Basvurular");
                 });
 
+            modelBuilder.Entity("OgrenciDanismanlik.Domain.Burslar.BursKriterSeti", b =>
+                {
+                    b.Property<string>("Id")
+                        .HasMaxLength(16)
+                        .HasColumnType("TEXT");
+
+                    b.Property<long>("Guncelleme")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<string>("Guncelleyen")
+                        .IsRequired()
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("Kriterler")
+                        .IsRequired()
+                        .HasColumnType("TEXT");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("BursKriterSetleri");
+                });
+
             modelBuilder.Entity("OgrenciDanismanlik.Domain.Danismanlik.AtamaKaydi", b =>
                 {
                     b.Property<string>("Id")
@@ -194,6 +216,13 @@ namespace OgrenciDanismanlik.Infrastructure.Veritabani.Gocler
 
                     b.Property<string>("Metin")
                         .IsRequired()
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("Oncekiler")
+                        .IsRequired()
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("Yazan")
                         .HasColumnType("TEXT");
 
                     b.HasKey("OgrenciNo");
@@ -503,6 +532,10 @@ namespace OgrenciDanismanlik.Infrastructure.Veritabani.Gocler
                         .IsRequired()
                         .HasColumnType("TEXT");
 
+                    b.Property<string>("Burslar")
+                        .IsRequired()
+                        .HasColumnType("TEXT");
+
                     b.Property<string>("DanismanId")
                         .IsRequired()
                         .HasColumnType("TEXT");
@@ -529,6 +562,9 @@ namespace OgrenciDanismanlik.Infrastructure.Veritabani.Gocler
 
                     b.Property<int>("KayitliAkts")
                         .HasColumnType("INTEGER");
+
+                    b.Property<string>("Profil")
+                        .HasColumnType("TEXT");
 
                     b.Property<int>("Sinif")
                         .HasColumnType("INTEGER");
