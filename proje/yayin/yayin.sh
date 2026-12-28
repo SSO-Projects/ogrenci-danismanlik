@@ -1,8 +1,8 @@
 #!/bin/zsh
 # Mock verili demoyu derler ve Cloudflare Pages'e yükler (danismanlik.tahayerdekalmazer.com).
 # Kullanım: proje/yayin/yayin.sh          (derle + yükle)
-#           proje/yayin/yayin.sh --yerel  (derle + yerelde şifreli önizleme, :8789)
-# Şifre ve imza sırrı Pages gizli değişkenlerindedir; yerel kopya ~/.config/ogrenci-danismanlik/demo.env
+#           proje/yayin/yayin.sh --yerel  (derle + yerelde önizleme, :8789)
+# Şifre yoktur; karşılama sayfasındaki düğmeyle girilir (functions/_middleware.js).
 set -e
 cd "${0:A:h}"
 (cd ../frontend && npm run build:demo)
