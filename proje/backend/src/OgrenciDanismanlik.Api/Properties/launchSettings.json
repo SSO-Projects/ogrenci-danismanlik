@@ -4,9 +4,23 @@
     "http": {
       "commandName": "Project",
       "launchBrowser": false,
-      "applicationUrl": "http://localhost:5080",
+      "applicationUrl": "http://localhost:5270",
       "environmentVariables": {
         "ASPNETCORE_ENVIRONMENT": "Development"
+      }
+    },
+    "teksifre": {
+      "commandName": "Project",
+      "launchBrowser": false,
+      "applicationUrl": "http://localhost:5270",
+      "environmentVariables": {
+        "ASPNETCORE_ENVIRONMENT": "Development",
+        "Demo__Etkin": "false",
+        "ConnectionStrings__Veritabani": "Data Source=odm-teksifre.db",
+        "TekSifre__Authority": "http://localhost:5000",
+        "TekSifre__ClientId": "ogrenci-danismanlik",
+        "TekSifre__ClientSecret": "yalnizca-yerel-ogrenci-danismanlik-sirri",
+        "KurumApi__Adres": "https://tf.selcuk.edu.tr/testapi"
       }
     }
   }

@@ -13,7 +13,7 @@ namespace OgrenciDanismanlik.Tests;
 
 // Uygulamanın tamamını (gerçek Program.cs, EF Core, SQLite, çerez oturumu) bellekte
 // ayağa kaldırıp HTTP üzerinden test eder. Her test kendi geçici veritabanını kullanır.
-public sealed class TestUygulamasi : WebApplicationFactory<Program>
+public sealed class TestUygulamasi(Action<IWebHostBuilder>? ek = null) : WebApplicationFactory<Program>
 {
     private readonly string _dosya = Path.Combine(Path.GetTempPath(), $"odm-test-{Guid.NewGuid():N}.db");
 
@@ -22,6 +22,8 @@ public sealed class TestUygulamasi : WebApplicationFactory<Program>
         b.UseEnvironment("Development");
         b.UseSetting("ConnectionStrings:Veritabani", $"Data Source={_dosya}");
         b.UseSetting("Demo:Etkin", "true");
+        b.UseSetting("Isletim:ArkaplanEtkin", "false"); // zamanlanmış işler testte elle çağrılır
+        ek?.Invoke(b);
     }
 
     protected override void Dispose(bool disposing)

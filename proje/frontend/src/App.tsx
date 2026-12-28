@@ -8,7 +8,8 @@ import { Navigate, Route, Routes, useParams } from 'react-router';
 import { oturumHaric, useOturum } from '@/hooks/sorgular';
 import { UygulamaKabugu } from '@/components/UygulamaKabugu';
 import { HataKutusu, Iskelet } from '@/components/GeriBildirim';
-import { TasarimSecici } from '@/components/TasarimSecici';
+import { TasarimSecici as Secici } from '@/components/TasarimSecici';
+import { API } from '@/config';
 
 const Giris = lazy(() => import('@/pages/Giris'));
 // Öğrenci
@@ -37,10 +38,15 @@ const AkademikBirimler = lazy(() => import('@/pages/yonetim/AkademikBirimler'));
 const DanismanDegisikligi = lazy(() => import('@/pages/yonetim/DanismanDegisikligi'));
 const BursKriterleri = lazy(() => import('@/pages/yonetim/BursKriterleri'));
 // Ortak
+const Icerik = lazy(() => import('@/pages/yonetim/Icerik'));
+const Esitleme = lazy(() => import('@/pages/yonetim/Esitleme'));
+const ErisimKayitlari = lazy(() => import('@/pages/yonetim/ErisimKayitlari'));
 const BasvuruDetay = lazy(() => import('@/pages/BasvuruDetay'));
 const Rehber = lazy(() => import('@/pages/Rehber'));
 const Bulunamadi = lazy(() => import('@/pages/Bulunamadi'));
 
+// Tasarım karşılaştırması yalnızca demoda; gerçek sistemde tek tasarım var.
+const TasarimSecici = () => (API.mod === 'mock' ? <Secici /> : null);
 const Yukleniyor = () => <div className="kap sayfa-govde"><Iskelet satir={6} /></div>;
 const S = ({ children }: { children: React.ReactNode }) => <Suspense fallback={<Yukleniyor />}>{children}</Suspense>;
 
@@ -79,7 +85,11 @@ export default function App() {
           <Route path="birimler" element={<S><AkademikBirimler /></S>} />
           <Route path="danisman-degisikligi" element={<S><DanismanDegisikligi /></S>} />
           <Route path="burs-kriterleri" element={<S><BursKriterleri /></S>} />
+          <Route path="icerik" element={<S><Icerik /></S>} />
+          <Route path="esitleme" element={<S><Esitleme /></S>} />
+          <Route path="erisim-kayitlari" element={<S><ErisimKayitlari /></S>} />
           <Route path="basvurular/:no" element={<S><BasvuruDetay /></S>} />
+          <Route path="giris-yapilamadi" element={<Navigate replace to="/" />} />
           <Route path="*" element={<S><Bulunamadi /></S>} />
         </Route>
       </Routes>
@@ -119,6 +129,7 @@ export default function App() {
           </>
         )}
         <Route path="basvurular/:no" element={<S><BasvuruDetay /></S>} />
+        <Route path="giris-yapilamadi" element={<Navigate replace to="/" />} />
         <Route path="rehber" element={<S><Rehber /></S>} />
         <Route path="*" element={<S><Bulunamadi /></S>} />
       </Route>

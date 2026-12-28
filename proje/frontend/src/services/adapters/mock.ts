@@ -14,7 +14,7 @@ import {
 import { AKADEMIK_BIRIMLER } from '@/data/akademikBirimler';
 import {
   DANISMAN_DEGISIKLIGI_FORMU, STATULER, YONETICI_FORMLARI, bolumAdi, hocaDogrula, hocaGirdisiniTemizle, hocadanDanisman,
-  statuKapaliMi, vekaletAktifMi, vekaletHatasi,
+  statuKapaliMi, vekaletAktifMi, vekaletHatasi, ofisSaatleriHatasi,
 } from '@/domain/yonetim';
 import { acikTakipler } from '@/domain/danisman';
 import { bursKriterleriHatasi, bursKriterleriniTemizle, bursPuaniHesapla, burslariKur, ozelAlanDoluMu, profilHatasi, profilTemizle } from '@/domain/burs';
@@ -26,8 +26,9 @@ import {
   eksikEkler, geriCek, kararUygula, oncekiAdimiOnayladiMi, sonTarihHesapla, yenidenGonder,
 } from '@/domain/form';
 import { normallestir } from '@/core/metin';
+import { tarihSaat } from '@/core/format';
 import type {
-  AtamaKaydi, AtamaNedeni, Basvuru, BasvuruKanali, Danisman, DanismanlikApi, DanismanlikIliskisi, FormDegerleri, Gorusme, Hoca,
+  AtamaKaydi, AtamaNedeni, Duyuru, DuyuruGirdisi, ErisimKaydi, Kategori, KategoriGirdisi, Sss, SssGirdisi, Basvuru, BasvuruKanali, Danisman, DanismanlikApi, DanismanlikIliskisi, FormDegerleri, Gorusme, Hoca,
   KararSifati, Ogrenci, OgrenciBilgileri, Oturum, Rol, Talep,
 } from '@/domain/tipler';
 import { ApiHatasi } from '../hata';
@@ -148,6 +149,21 @@ function bildir(d: MockDurum, alici: string, b: Pick<MockBildirim, 'baslik' | 'm
   d.bildirimler = [{ ...b, alici, id: `B${Date.now().toString(36)}${Math.random().toString(36).slice(2, 6)}`, zaman: simdiIso(), okundu: false }, ...(d.bildirimler ?? [])];
 }
 
+// Öğrencinin bugünkü muhatabına (danışmanı izindeyse vekiline).
+const danismanaBildir = (d: MockDurum, o: Ogrenci, b: Pick<MockBildirim, 'baslik' | 'metin' | 'baglanti'>) => bildir(d, `danisman:${bugunkuDanisman(d, o).id}`, b);
+// Gizli talebin başlığı bildirime yazılmaz.
+const talepBildir = (d: MockDurum, t: Talep, baslik: string, metin: string) =>
+  bildir(d, `ogrenci:${t.ogrenciNo}`, { baslik, metin: `${t.id}${t.gizli ? '' : ` · ${t.baslik}`}: ${metin}`, baglanti: `/talepler/${t.id}` });
+
+// ---------- Katalog: kodla gelen içerik + yöneticinin değişiklikleri ----------
+const kategoriler = (d: MockDurum): Kategori[] => KATEGORILER.map((k) => ({ ...k, ...d.kategoriAyarlari?.[k.id], birimBagli: !!d.birimEpostalari?.[k.birim] }));
+const sssListesi = (d: MockDurum): Sss[] => d.sss ?? SSS;
+const birimListesi = (d: MockDurum) => [...new Set(KATEGORILER.map((k) => k.birim))].map((birim) => ({ birim, ...(d.birimEpostalari?.[birim] ? { eposta: d.birimEpostalari[birim] } : {}) }));
+const yeniKimlik = (onek: string) => `${onek}${Date.now().toString(36)}${Math.random().toString(36).slice(2, 5)}`;
+const duyuruHatasi = (g: DuyuruGirdisi) => (g.baslik.trim().length < 5 ? 'Başlık en az 5 karakter olmalı.' : g.ozet.trim().length < 5 ? 'Duyuru metnini yaz.' : !g.tarih ? 'Tarih seç.' : null);
+const sssHatasi = (g: SssGirdisi) => (!KATEGORILER.some((k) => k.id === g.kategoriId) ? 'Konu seç.' : g.soru.trim().length < 5 ? 'Soruyu yaz.' : g.cevap.trim().length < 5 ? 'Cevabı yaz.' : null);
+const kategoriHatasi = (g: KategoriGirdisi) => (!(g.slaGun >= 1 && g.slaGun <= 30) ? 'Yanıt süresi 1 ile 30 iş günü arasında olmalı.' : g.ozet.trim().length < 5 ? 'Konunun özetini yaz.' : null);
+
 // ---------- Danışman ataması: tek yol ----------
 // Elle atama da danışman değişikliği başvurusunun onayı da buradan geçer: atama değişir,
 // geçmişe (denetim kaydı) yazılır, öğrenci + yeni danışman + eski danışman bilgilendirilir.
@@ -202,6 +218,20 @@ const kriterler = (d: MockDurum) => d.bursKriterleri ?? ornekBursKriterleri();
 
 // ---------- Başvuru yardımcıları (.NET BasvuruServisi'nin davranış şartnamesi) ----------
 const kullaniciKimligi = (d: MockDurum) => (d.rol === 'danisman' ? d.danisman.id : d.rol === 'yonetici' ? hocaYoneticisi(d).id : d.aktifOgrenciNo);
+// Sıradaki adımı işleyecek kişiye haber: danışman adımında danışman (izindeyse vekili), bölüm adımında bölüm başkanı.
+function siradakineBildir(d: MockDurum, b: Basvuru, baslik: string) {
+  const adim = aktifAdim(b);
+  if (b.durum !== 'onayda' || !adim || YONETICI_FORMLARI.includes(b.formId)) return;
+  const metin = `${b.ogrenci.ad} (${b.ogrenci.no}) · ${b.formAd}: onayın bekleniyor.`;
+  const sorumlu = basvuruDanismani(d, b);
+  let kisi = aktifVekil(d, sorumlu)?.id ?? sorumlu;
+  if (adim.rol !== 'danisman' && adim.ad === BOLUM_ADIMI) {
+    const { bb, cakisma } = bolumAdimiDurumu(d, b);
+    if (cakisma) { bildir(d, 'yonetici:*', { baslik, metin, baglanti: `/basvurular/${b.no}` }); return; }
+    if (bb) kisi = bb.id;
+  }
+  if (kisi && !(d.rol === 'danisman' && kisi === d.danisman.id)) bildir(d, `danisman:${kisi}`, { baslik, metin, baglanti: `/basvurular/${b.no}` });
+}
 const kullaniciAdi = (d: MockDurum) => (d.rol === 'danisman' ? d.danisman.ad : d.rol === 'yonetici' ? hocaYoneticisi(d).ad : aktifOgrenci(d).ad);
 // Başvurunun danışman adımını işleyecek danışman (eski kayıtlarda öğrencinin ana danışmanı).
 const basvuruDanismani = (d: MockDurum, b: Basvuru) => b.danismanId ?? ogrenciBul(d, b.ogrenci.no)?.danismanId;
@@ -305,13 +335,15 @@ async function sha256(blob: Blob) {
   return [...new Uint8Array(ozet)].map((b) => b.toString(16).padStart(2, '0')).join('');
 }
 
-export const mockApi: DanismanlikApi = {
+const kaynakApi: DanismanlikApi = {
   // ---------- Oturum ----------
   oturum() {
     const d = durum();
     if (!d.girisYapti) return bekle(null);
     return bekle(oturumKur(d));
   },
+  girisAyarlari: () => bekle({ sso: false, demo: true }),
+  gorevDegistir: () => hata(403, 'Görev değiştirilemez.'),
   girisSecenekleri() {
     const d = durum();
     return bekle({
@@ -358,9 +390,9 @@ export const mockApi: DanismanlikApi = {
   },
 
   // ---------- Katalog ----------
-  kategoriler: () => bekle(KATEGORILER),
-  sss: () => bekle(SSS),
-  duyurular: () => bekle(durum().duyurular),
+  kategoriler: () => bekle(kategoriler(durum())),
+  sss: () => bekle(sssListesi(durum())),
+  duyurular: () => bekle([...durum().duyurular].sort((a, b) => +new Date(b.tarih) - +new Date(a.tarih))),
 
   // ---------- Talepler ----------
   talepListele(filtre = {}) {
@@ -389,11 +421,18 @@ export const mockApi: DanismanlikApi = {
 
   talepOlustur(girdi) {
     const d = durum();
-    const kat = KATEGORILER.find((k) => k.id === girdi.kategoriId);
+    const kat = kategoriler(d).find((k) => k.id === girdi.kategoriId);
     if (!kat) return hata(400, 'Geçersiz kategori.');
     if (!girdi.baslik.trim() || !girdi.aciklama.trim()) return hata(400, 'Başlık ve açıklama zorunludur.');
     const ogr = aktifOgrenci(d);
     if (statuKapaliMi(ogr.statu)) return hata(403, 'Kaydın kapalı olduğu için yeni talep açılamaz.');
+    // Ekler önce dosyaYukle ile yüklenir; ad, boyut ve tür dosya kaydından alınır.
+    const ekler: Talep['ekler'] = [];
+    for (const e of girdi.ekler) {
+      const f = d.dosyalar.find((x) => x.id === e.dosyaId && x.yukleyen === ogr.no);
+      if (!f) return hata(400, 'Eklenen dosya bulunamadı; yeniden yükle.');
+      ekler.push({ ad: f.ad, boyut: f.boyut, tur: f.tur, dosyaId: f.id });
+    }
     const simdi = simdiIso();
     d.sonTalepSira += 1;
     const talep: Talep = {
@@ -403,7 +442,7 @@ export const mockApi: DanismanlikApi = {
       baslik: girdi.baslik.trim(), aciklama: girdi.aciklama.trim(),
       oncelik: girdi.oncelik, durum: 'alindi',
       gizli: !!kat.gizli || girdi.gizli,
-      iletisim: girdi.iletisim, ekler: girdi.ekler,
+      iletisim: girdi.iletisim, ekler,
       atananBirim: kat.birim,
       olusturma: simdi, guncelleme: simdi,
       slaBitis: slaBitisHesapla(simdi, kat.slaGun, girdi.oncelik).toISOString(),
@@ -411,6 +450,8 @@ export const mockApi: DanismanlikApi = {
       mesajlar: [],
     };
     d.talepler.unshift(talep);
+    // Gizli talep danışmana değil birimin e-posta adresine haber verilir (içeriği yazılmadan; sahte backend e-posta göndermez).
+    if (!talep.gizli) danismanaBildir(d, ogr, { baslik: 'Yeni talep', metin: `${ogr.ad} (${ogr.no}): ${talep.baslik}`, baglanti: '/' });
     yaz(d);
     return bekle(talep);
   },
@@ -434,6 +475,8 @@ export const mockApi: DanismanlikApi = {
       t.gecmis.push({ zaman: simdi, tur: 'durum', durum: 'inceleniyor', metin: 'Öğrenci yanıt verdi.', yazar: t.ogrenciAd });
     }
     t.guncelleme = simdi;
+    if (danisman) talepBildir(d, t, 'Danışmanın yanıt yazdı', 'yanıtı görmek için aç.');
+    else if (!t.gizli) danismanaBildir(d, aktifOgrenci(d), { baslik: 'Öğrenci yanıt yazdı', metin: `${t.ogrenciAd} (${t.ogrenciNo}) · ${t.baslik}`, baglanti: '/' });
     yaz(d);
     return bekle(t);
   },
@@ -450,6 +493,7 @@ export const mockApi: DanismanlikApi = {
       yazar: d.rol === 'danisman' ? d.danisman.ad : t.ogrenciAd,
     });
     t.guncelleme = simdi;
+    if (d.rol === 'danisman') talepBildir(d, t, 'Talebinin durumu değişti', `yeni durum ${DURUMLAR[yeniDurum].ad}.`);
     yaz(d);
     return bekle(t);
   },
@@ -463,6 +507,7 @@ export const mockApi: DanismanlikApi = {
     t.durum = 'yonlendirildi';
     t.gecmis.push({ zaman: simdi, tur: 'yonlendirme', durum: 'yonlendirildi', metin: `${birim} birimine yönlendirildi.`, yazar: d.danisman.ad });
     t.guncelleme = simdi;
+    talepBildir(d, t, 'Talebin yönlendirildi', `${birim} birimine iletildi.`);
     yaz(d);
     return bekle(t);
   },
@@ -488,6 +533,7 @@ export const mockApi: DanismanlikApi = {
       ...girdi, sureDk: 20, durum: 'onaylandi' as const, olusturma: simdiIso(),
     };
     d.randevular.push(r);
+    bildir(d, `danisman:${dn.id}`, { baslik: 'Yeni randevu', metin: `${ogr.ad} (${ogr.no}): ${tarihSaat(r.bas)}.`, baglanti: '/randevularim' });
     yaz(d);
     return bekle(r);
   },
@@ -505,6 +551,10 @@ export const mockApi: DanismanlikApi = {
     const r = d.randevular.find((x) => x.id === id);
     if (!r) return hata(404, 'Randevu bulunamadı.');
     r.durum = 'iptal';
+    if (+new Date(r.bas) > Date.now()) {
+      if (d.rol === 'ogrenci') bildir(d, `danisman:${r.danismanId}`, { baslik: 'Randevu iptal edildi', metin: `${r.ogrenciAd} (${r.ogrenciNo}) ${tarihSaat(r.bas)} randevusunu iptal etti.`, baglanti: '/randevularim' });
+      else bildir(d, `ogrenci:${r.ogrenciNo}`, { baslik: 'Randevun iptal edildi', metin: `Danışmanın ${tarihSaat(r.bas)} randevusunu iptal etti. Uygun başka bir saat seçebilirsin.`, baglanti: '/randevu' });
+    }
     yaz(d);
     return bekle(r);
   },
@@ -528,7 +578,7 @@ export const mockApi: DanismanlikApi = {
         iliski: rol,
         ...(rol === 'vekil' && asil?.vekalet ? { vekaletBit: asil.vekalet.bit } : {}),
         ...(rol !== 'asil' && asil ? { asilDanismanAd: hocaAdi(asil) } : {}),
-        sonGorusmeGun: Math.min(o.sonGorusmeGun, sonGun),
+        sonGorusmeGun: sonGun == null ? undefined : Math.min(o.sonGorusmeGun ?? sonGun, sonGun),
         acikTalep: d.talepler.filter((t) => t.ogrenciNo === o.no && ACIK_DURUMLAR.includes(t.durum) && !t.gizli).length,
         dersKaydi: dk.durum,
         kayitliAkts: dk.akts,
@@ -539,6 +589,33 @@ export const mockApi: DanismanlikApi = {
         ...(notGorur ? { ...bilgiler(d, o.no), bursPuani: bursPuaniHesapla(kriterler(d).kriterler, d.profiller?.[o.no], d.burslar?.[o.no], o.gano) } : {}),
       };
     }));
+  },
+
+  // Seçilen danışanları görüşmeye çağırır; öğrenci randevuyu kendisi seçer.
+  ogrencileriDavetEt({ ogrenciNolar, mesaj = '' }) {
+    const d = durum();
+    if (d.rol !== 'danisman') return hata(403, 'Bu işlem danışmana özeldir.');
+    const nolar = [...new Set(ogrenciNolar)];
+    if (!nolar.length) return hata(400, 'En az bir öğrenci seç.');
+    if (nolar.some((no) => !danisanimMi(d, no))) return hata(404, 'Seçilenler arasında danışanın olmayan bir öğrenci var.');
+    for (const no of nolar) bildir(d, `ogrenci:${no}`, { baslik: 'Danışmanın seni görüşmeye çağırıyor', metin: `${d.danisman.ad} seninle görüşmek istiyor.${mesaj.trim() ? ` Mesajı: ${mesaj.trim()}` : ''} Ofis saatlerinden sana uyanı seç.`, baglanti: '/randevu' });
+    yaz(d);
+    return bekle({ gonderilen: nolar.length });
+  },
+
+  ofisGuncelle({ ofis, ofisSaatleri }) {
+    const d = durum();
+    const ben = d.rol === 'danisman' ? hocaBul(d, d.danisman.id) : undefined;
+    if (!ben) return hata(403, 'Bu işlem danışmana özeldir.');
+    if (ofis.trim().length < 2) return hata(400, 'Ofis bilgisini yaz (blok, oda).');
+    const saatler = [...ofisSaatleri].sort((a, b) => a.gun - b.gun || a.bas.localeCompare(b.bas));
+    const h = ofisSaatleriHatasi(saatler, ben.danismanlik);
+    if (h) return hata(400, h);
+    ben.ofis = ofis.trim();
+    ben.ofisSaatleri = saatler;
+    d.danisman = hocadanDanisman(ben, AKADEMIK_BIRIMLER);
+    yaz(d);
+    return bekle(d.danisman);
   },
 
   // Bölüm başkanı bölümündeki bütün öğrencileri ve her birinin danışmanını görür. Yalnız kimlik,
@@ -748,7 +825,7 @@ export const mockApi: DanismanlikApi = {
       const { bb, cakisma } = bolumAdimiDurumu(d, b);
       if (bb && !cakisma) bildir(d, `danisman:${bb.id}`, { baslik: 'Danışman değişikliği talebi', metin: `${ogrenci.ad} (${ogrenci.no}) danışman değişikliği istedi; bölüm başkanlığı görüşün bekleniyor.`, baglanti: `/basvurular/${b.no}` });
       bildir(d, 'yonetici:*', { baslik: 'Yeni danışman değişikliği talebi', metin: `${ogrenci.ad} (${ogrenci.no}) danışman değişikliği istedi.`, baglanti: '/danisman-degisikligi' });
-    }
+    } else if (!danisman) siradakineBildir(d, b, 'Yeni dilekçe');
     yaz(d);
     return bekle(basvuruCikti(d, b));
   },
@@ -762,6 +839,7 @@ export const mockApi: DanismanlikApi = {
     const s = basvuruDenetle(d, b.formId, girdi.degerler, girdi.ekler, 'sistem');
     if ('hata' in s) return hata(400, s.hata!);
     const guncel = yenidenGonder({ ...b, degerler: girdi.degerler, ekler: s.ekListe, sonTarih: sonTarihHesapla(s.form, girdi.degerler) }, simdiIso(), kullaniciAdi(d));
+    siradakineBildir(d, guncel, 'Dilekçe düzeltildi');
     return basvuruYaz(d, guncel);
   },
 
@@ -797,6 +875,13 @@ export const mockApi: DanismanlikApi = {
       const yeniAd = hocadanDanisman(h, AKADEMIK_BIRIMLER).ad;
       sonuc = { ...sonuc, gecmis: [...sonuc.gecmis, { zaman: simdiIso(), yazar: 'Sistem', metin: `Yeni danışman: ${yeniAd}. Atama güncellendi.` }] };
     }
+    // Kararın gerekçesi bildirime yazılmaz; öğrenci başvurunun sayfasında okur.
+    const [baslik, metin] = sonuc.durum === 'onaylandi' ? ['Başvurun onaylandı', 'bütün onaylar tamamlandı.']
+      : sonuc.durum === 'reddedildi' ? ['Başvurun reddedildi', 'gerekçesi başvurunun sayfasında.']
+      : sonuc.durum === 'duzeltme' ? ['Başvurun düzeltme için geri gönderildi', 'istenen düzeltmeyi yapıp yeniden gönder.']
+      : ['Başvurun ilerledi', `${adim!.ad} onayladı; sırada ${aktifAdim(sonuc)?.ad} var.`];
+    bildir(d, `ogrenci:${b.ogrenci.no}`, { baslik, metin: `${b.no} · ${b.formAd}: ${metin}`, baglanti: `/basvurular/${b.no}` });
+    siradakineBildir(d, sonuc, 'Onayını bekleyen dilekçe');
     return basvuruYaz(d, sonuc);
   },
 
@@ -854,7 +939,8 @@ export const mockApi: DanismanlikApi = {
   dosyaIndir(id) {
     const d = durum();
     const kayit = d.dosyalar.find((f) => f.id === id);
-    const gorur = kayit && (kayit.yukleyen === kullaniciKimligi(d) || erisilebilir(d).some((b) => b.ekler.some((e) => e.dosya.id === id)));
+    const gorur = kayit && (kayit.yukleyen === kullaniciKimligi(d) || erisilebilir(d).some((b) => b.ekler.some((e) => e.dosya.id === id))
+      || (d.rol === 'danisman' && d.talepler.some((t) => !t.gizli && danisanimMi(d, t.ogrenciNo) && t.ekler.some((e) => e.dosyaId === id))));
     if (!kayit || !gorur) return hata(404, 'Dosya bulunamadı.');
     const blob = icerikler.get(id) ?? (id.startsWith(DEMO_DOSYA_ON_EKI) ? new Blob([ornekPdf(kayit.ad) as BlobPart], { type: 'application/pdf' }) : null);
     if (!blob) return hata(410, 'Demo modunda yüklenen dosyaların içeriği sayfa yenilenince silinir.');
@@ -1023,6 +1109,112 @@ export const mockApi: DanismanlikApi = {
     return yoneticiDegil(d) ?? bekle((d.atamalar ?? []).filter((a) => !ogrenciNo || a.ogrenciNo === ogrenciNo));
   },
 
+  // ---------- İçerik (süper yönetici) ----------
+  duyuruEkle(g) {
+    const d = durum();
+    const yetki = yoneticiDegil(d);
+    if (yetki) return yetki;
+    const h = duyuruHatasi(g);
+    if (h) return hata(400, h);
+    const yeni: Duyuru = { ...g, id: yeniKimlik('n'), baslik: g.baslik.trim(), ozet: g.ozet.trim() };
+    d.duyurular = [yeni, ...d.duyurular];
+    yaz(d);
+    return bekle(yeni);
+  },
+  duyuruGuncelle(id, g) {
+    const d = durum();
+    const yetki = yoneticiDegil(d);
+    if (yetki) return yetki;
+    const h = duyuruHatasi(g);
+    if (h) return hata(400, h);
+    if (!d.duyurular.some((x) => x.id === id)) return hata(404, 'Duyuru bulunamadı.');
+    const yeni: Duyuru = { ...g, id, baslik: g.baslik.trim(), ozet: g.ozet.trim() };
+    d.duyurular = d.duyurular.map((x) => (x.id === id ? yeni : x));
+    yaz(d);
+    return bekle(yeni);
+  },
+  duyuruSil(id) {
+    const d = durum();
+    const yetki = yoneticiDegil(d);
+    if (yetki) return yetki;
+    d.duyurular = d.duyurular.filter((x) => x.id !== id);
+    yaz(d);
+    return bekle(undefined);
+  },
+  sssEkle(g) {
+    const d = durum();
+    const h = sssHatasi(g);
+    const yetki = yoneticiDegil(d);
+    if (yetki) return yetki;
+    if (h) return hata(400, h);
+    const yeni: Sss = { id: yeniKimlik('s'), kategoriId: g.kategoriId, soru: g.soru.trim(), cevap: g.cevap.trim() };
+    d.sss = [...sssListesi(d), yeni];
+    yaz(d);
+    return bekle(yeni);
+  },
+  sssGuncelle(id, g) {
+    const d = durum();
+    const yetki = yoneticiDegil(d);
+    if (yetki) return yetki;
+    const h = sssHatasi(g);
+    if (h) return hata(400, h);
+    if (!sssListesi(d).some((x) => x.id === id)) return hata(404, 'Soru bulunamadı.');
+    const yeni: Sss = { id, kategoriId: g.kategoriId, soru: g.soru.trim(), cevap: g.cevap.trim() };
+    d.sss = sssListesi(d).map((x) => (x.id === id ? yeni : x));
+    yaz(d);
+    return bekle(yeni);
+  },
+  sssSil(id) {
+    const d = durum();
+    const yetki = yoneticiDegil(d);
+    if (yetki) return yetki;
+    d.sss = sssListesi(d).filter((x) => x.id !== id);
+    yaz(d);
+    return bekle(undefined);
+  },
+  kategoriGuncelle(id, g) {
+    const d = durum();
+    const yetki = yoneticiDegil(d);
+    if (yetki) return yetki;
+    const h = kategoriHatasi(g);
+    if (h) return hata(400, h);
+    if (!KATEGORILER.some((k) => k.id === id)) return hata(404, 'Konu bulunamadı.');
+    d.kategoriAyarlari = { ...d.kategoriAyarlari, [id]: { slaGun: g.slaGun, ozet: g.ozet.trim() } };
+    yaz(d);
+    return bekle(kategoriler(d).find((k) => k.id === id)!);
+  },
+  birimIletisimleri() {
+    const d = durum();
+    return yoneticiDegil(d) ?? bekle(birimListesi(d));
+  },
+  birimIletisimKaydet({ birim, eposta }) {
+    const d = durum();
+    const yetki = yoneticiDegil(d);
+    if (yetki) return yetki;
+    const e = (eposta ?? '').trim().toLowerCase();
+    if (e && !/^[^\s@]+@([a-z0-9-]+\.)*selcuk\.edu\.tr$/.test(e)) return hata(400, 'Birimin selcuk.edu.tr uzantılı adresini yaz.');
+    const { [birim]: _eski, ...kalan } = d.birimEpostalari ?? {};
+    void _eski;
+    d.birimEpostalari = e ? { ...kalan, [birim]: e } : kalan;
+    yaz(d);
+    return bekle(birimListesi(d));
+  },
+
+  // ---------- Eşitleme ve erişim kayıtları (süper yönetici) ----------
+  // Sahte backend'in dış bağlantısı yoktur: eşitleme ve e-posta kapalı görünür.
+  esitlemeDurumu() {
+    return yoneticiDegil(durum()) ?? bekle({ etkin: false, aralikDakika: 360, calisiyor: false, epostaEtkin: false, epostaBekleyen: 0, epostaBasarisiz: 0, kayitlar: [] });
+  },
+  esitlemeCalistir() {
+    return yoneticiDegil(durum()) ?? hata(400, "Öğrenci API'si bağlı değil.");
+  },
+  erisimKayitlari({ ogrenciNo, kisi } = {}) {
+    const d = durum();
+    const q = normallestir(kisi ?? '');
+    return yoneticiDegil(d) ?? bekle((d.erisimKayitlari ?? [])
+      .filter((x) => (!ogrenciNo?.trim() || x.ogrenciNo === ogrenciNo.trim()) && (!q || normallestir(x.kullaniciAd).includes(q))).slice(0, 300));
+  },
+
   // ---------- Bildirimler ----------
   bildirimler() {
     const d = durum();
@@ -1049,3 +1241,53 @@ export const mockApi: DanismanlikApi = {
     return bekle(true);
   },
 };
+
+// ---------- Erişim kaydı (KVKK) ----------
+// .NET'teki [Denetim] niteliğinin karşılığı: danışman ve yöneticinin gördüğü kişisel veri ve yaptığı
+// işlem yazılır; aynı okuma 10 dakikada bir kez, her değişiklik ayrı ayrı.
+type Hedef = { ogrenciNo?: string; nesne?: string };
+type Denetlenen = { [K in keyof DanismanlikApi]?: { islem: string; okuma?: boolean; hedef?: (sonuc: Awaited<ReturnType<DanismanlikApi[K]>>, ilk: Parameters<DanismanlikApi[K]>[0]) => Hedef } };
+const talepHedefi = (t: Talep): Hedef => ({ ogrenciNo: t.ogrenciNo, nesne: t.id });
+const basvuruHedefi = (b: Basvuru): Hedef => ({ ogrenciNo: b.ogrenci.no, nesne: b.no });
+const DENETIM: Denetlenen = {
+  talepGetir: { islem: 'Talebi görüntüledi', okuma: true, hedef: talepHedefi },
+  talepMesajEkle: { islem: 'Talebe yanıt yazdı', hedef: talepHedefi },
+  talepDurumGuncelle: { islem: 'Talebin durumunu değiştirdi', hedef: talepHedefi },
+  talepYonlendir: { islem: 'Talebi yönlendirdi', hedef: talepHedefi },
+  danismanOgrencileri: { islem: 'Danışan listesini görüntüledi', okuma: true },
+  bolumOgrencileri: { islem: 'Bölüm öğrencilerini görüntüledi', okuma: true },
+  ogrencileriDavetEt: { islem: 'Öğrencileri görüşmeye çağırdı' },
+  danismanNotuKaydet: { islem: 'Danışman notunu değiştirdi', hedef: (_s, no) => ({ ogrenciNo: no }) },
+  gorusmeListele: { islem: 'Görüşme kayıtlarını görüntüledi', okuma: true, hedef: (_s, f) => ({ ogrenciNo: f?.ogrenciNo }) },
+  gorusmeEkle: { islem: 'Görüşme kaydı ekledi', hedef: (g) => ({ ogrenciNo: g.ogrenciNo }) },
+  gorusmeGuncelle: { islem: 'Görüşme kaydını güncelledi', hedef: (g) => ({ ogrenciNo: g.ogrenciNo }) },
+  basvuruGetir: { islem: 'Başvuruyu görüntüledi', okuma: true, hedef: basvuruHedefi },
+  basvuruOlustur: { islem: 'Öğrenci adına başvuru açtı', hedef: basvuruHedefi },
+  basvuruKarar: { islem: 'Başvuruya karar verdi', hedef: basvuruHedefi },
+  basvuruIceAktar: { islem: 'Toplu başvuru aktardı' },
+  dosyaIndir: { islem: 'Dosya indirdi', okuma: true, hedef: (_s, id) => ({ nesne: id }) },
+  yonetimOgrencileri: { islem: 'Öğrenci listesini görüntüledi', okuma: true },
+  danismanAta: { islem: 'Danışman atadı' },
+  ogrenciStatusuGuncelle: { islem: 'Öğrenci statüsünü değiştirdi', hedef: (o) => ({ ogrenciNo: o.no }) },
+  ekDanismanlarGuncelle: { islem: 'ÇAP/yan dal danışmanını değiştirdi', hedef: (o) => ({ ogrenciNo: o.no }) },
+};
+
+function erisimYaz(islem: string, okuma: boolean, h: Hedef) {
+  const d = durum();
+  if (!d.girisYapti || d.rol === 'ogrenci') return;
+  const kayit: ErisimKaydi = { id: yeniKimlik('E'), zaman: simdiIso(), kullaniciAd: kullaniciAdi(d), kullaniciRol: d.rol, islem, ...(h.ogrenciNo ? { ogrenciNo: h.ogrenciNo } : {}), ...(h.nesne ? { nesne: h.nesne } : {}) };
+  const ayni = (x: ErisimKaydi) => x.kullaniciAd === kayit.kullaniciAd && x.islem === islem && x.ogrenciNo === kayit.ogrenciNo && x.nesne === kayit.nesne && Date.now() - +new Date(x.zaman) < 600e3;
+  if (okuma && d.erisimKayitlari?.some(ayni)) return;
+  d.erisimKayitlari = [kayit, ...(d.erisimKayitlari ?? [])].slice(0, 500);
+  yaz(d);
+}
+
+export const mockApi: DanismanlikApi = { ...kaynakApi };
+for (const [ad, { islem, okuma = false, hedef }] of Object.entries(DENETIM) as [keyof DanismanlikApi, { islem: string; okuma?: boolean; hedef?: (s: unknown, ilk: unknown) => Hedef }][]) {
+  const asil = kaynakApi[ad] as (...a: unknown[]) => Promise<unknown>;
+  (mockApi as unknown as Record<string, unknown>)[ad] = async (...a: unknown[]) => {
+    const sonuc = await asil(...a);
+    erisimYaz(islem, okuma, hedef?.(sonuc, a[0]) ?? {});
+    return sonuc;
+  };
+}

@@ -3,6 +3,7 @@ using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Options;
 using OgrenciDanismanlik.Application.Soyutlamalar;
+using OgrenciDanismanlik.Infrastructure.Dis;
 using OgrenciDanismanlik.Infrastructure.Tohum;
 using OgrenciDanismanlik.Infrastructure.Veritabani;
 
@@ -20,6 +21,15 @@ public static class DependencyInjection
                 x => x.UseQuerySplittingBehavior(QuerySplittingBehavior.SplitQuery)));
         s.AddScoped<IUygulamaVeritabani>(sp => sp.GetRequiredService<UygulamaDbContext>());
         s.AddSingleton<ISabitKatalog, SabitKatalog>();
+        s.AddHttpClient<IKurumKaynagi, SelcukApiKaynagi>((sp, h) =>
+        {
+            var a = sp.GetRequiredService<IOptions<KurumApiAyarlari>>().Value;
+            if (a.Etkin) h.BaseAddress = new Uri(a.Adres.TrimEnd('/') + "/");
+            h.Timeout = TimeSpan.FromSeconds(a.ZamanAsimiSaniye);
+            foreach (var (ad, deger) in a.Basliklar) h.DefaultRequestHeaders.TryAddWithoutValidation(ad, deger);
+        });
+        s.AddScoped<IEpostaGonderici, SmtpGonderici>();
+        s.AddHostedService<ArkaplanIsleri>();
         return s;
     }
 

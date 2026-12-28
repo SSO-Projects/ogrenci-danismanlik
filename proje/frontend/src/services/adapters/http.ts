@@ -5,7 +5,8 @@
 //  - JSON camelCase (ASP.NET Core varsayılanı) → TS tipleriyle birebir.
 //  - Hatalar RFC 9457 ProblemDetails ({ title, detail, status, errors }) olarak okunur;
 //    [ApiController] doğrulama hataları `errors` alanından alan bazlı gösterilir.
-//  - Kimlik doğrulama çerezle (credentials: 'include'); SSO/OBS girişi backend'de.
+//  - Kimlik doğrulama HttpOnly çerezle; giriş TekSifre'de, /api/auth/login üzerinden.
+//  - X-Requested-With: TekSifre paketi yazma isteklerinde bu başlığı zorunlu tutar (CSRF).
 
 import { API } from '@/config';
 import type { DanismanlikApi } from '@/domain/tipler';
@@ -32,7 +33,7 @@ async function ham(yol: string, { method = 'GET', govde, sorgu, form }: IstekSec
       method,
       credentials: 'include',
       // FormData'da Content-Type'ı tarayıcı (multipart sınırıyla birlikte) kendisi yazar.
-      headers: { Accept: 'application/json', ...(govde !== undefined ? { 'Content-Type': 'application/json' } : {}) },
+      headers: { Accept: 'application/json', 'X-Requested-With': 'XMLHttpRequest', ...(govde !== undefined ? { 'Content-Type': 'application/json' } : {}) },
       body: form ?? (govde !== undefined ? JSON.stringify(govde) : undefined),
     });
   } catch {
@@ -61,9 +62,11 @@ export const httpApi: DanismanlikApi = {
     try { return await istek('/oturum'); }
     catch (e) { if (e instanceof ApiHatasi && e.durum === 401) return null; throw e; }
   },
+  girisAyarlari: () => istek('/oturum/giris-ayarlari'),
   girisSecenekleri: () => istek('/oturum/demo-hesaplar'),
   giris: (girdi) => istek('/oturum/giris', { method: 'POST', govde: girdi }),
   cikis: async () => { await istek('/oturum/cikis', { method: 'POST' }); },
+  gorevDegistir: (rol) => istek('/oturum/gorev', { method: 'POST', govde: { rol } }),
   rolDegistir: (rol) => istek('/oturum/rol', { method: 'POST', govde: { rol } }),
 
   kategoriler: () => istek('/kategoriler'),
@@ -84,6 +87,8 @@ export const httpApi: DanismanlikApi = {
 
   danismanOgrencileri: () => istek('/danisman/ogrenciler'),
   bolumOgrencileri: () => istek('/danisman/bolum-ogrencileri'),
+  ogrencileriDavetEt: (girdi) => istek('/danisman/ogrenciler/davet', { method: 'POST', govde: girdi }),
+  ofisGuncelle: (girdi) => istek('/danisman/ofis', { method: 'PUT', govde: girdi }),
   danismanNotuKaydet: (no, metin) => istek(`/danisman/ogrenciler/${encodeURIComponent(no)}/not`, { method: 'PUT', govde: { metin } }),
   gorusmeListele: (filtre = {}) => istek('/danisman/gorusmeler', { sorgu: filtre }),
   gorusmeEkle: (girdi) => istek('/danisman/gorusmeler', { method: 'POST', govde: girdi }),
@@ -119,6 +124,18 @@ export const httpApi: DanismanlikApi = {
   atamaGecmisi: (filtre = {}) => istek('/yonetim/atama-gecmisi', { sorgu: filtre }),
   ogrenciStatusuGuncelle: (no, girdi) => istek(`/yonetim/ogrenciler/${kodla(no)}/statu`, { method: 'PUT', govde: girdi }),
   ekDanismanlarGuncelle: (no, ekDanismanlar) => istek(`/yonetim/ogrenciler/${kodla(no)}/ek-danismanlar`, { method: 'PUT', govde: { ekDanismanlar } }),
+  duyuruEkle: (girdi) => istek('/yonetim/duyurular', { method: 'POST', govde: girdi }),
+  duyuruGuncelle: (id, girdi) => istek(`/yonetim/duyurular/${kodla(id)}`, { method: 'PUT', govde: girdi }),
+  duyuruSil: async (id) => { await istek(`/yonetim/duyurular/${kodla(id)}`, { method: 'DELETE' }); },
+  sssEkle: (girdi) => istek('/yonetim/sss', { method: 'POST', govde: girdi }),
+  sssGuncelle: (id, girdi) => istek(`/yonetim/sss/${kodla(id)}`, { method: 'PUT', govde: girdi }),
+  sssSil: async (id) => { await istek(`/yonetim/sss/${kodla(id)}`, { method: 'DELETE' }); },
+  kategoriGuncelle: (id, girdi) => istek(`/yonetim/kategoriler/${kodla(id)}`, { method: 'PUT', govde: girdi }),
+  birimIletisimleri: () => istek('/yonetim/birim-iletisim'),
+  birimIletisimKaydet: (girdi) => istek('/yonetim/birim-iletisim', { method: 'PUT', govde: girdi }),
+  esitlemeDurumu: () => istek('/yonetim/esitleme'),
+  esitlemeCalistir: () => istek('/yonetim/esitleme', { method: 'POST' }),
+  erisimKayitlari: (filtre = {}) => istek('/yonetim/erisim-kayitlari', { sorgu: filtre }),
   bildirimler: () => istek('/bildirimler'),
   bildirimleriOku: async (idler) => { await istek('/bildirimler/okundu', { method: 'POST', govde: { idler } }); },
 

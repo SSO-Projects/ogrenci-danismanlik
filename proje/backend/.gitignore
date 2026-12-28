@@ -5,3 +5,6 @@ obj/
 *.db-wal
 # frontend derlemesi (npm run build:backend) — kaynak değil, üretilir
 src/OgrenciDanismanlik.Api/wwwroot/
+
+# oturum çerezi anahtarları (canlı ortamda oluşur)
+**/anahtarlar/

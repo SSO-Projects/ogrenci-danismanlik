@@ -1,0 +1,10 @@
+**/node_modules
+**/bin
+**/obj
+**/*.db
+**/*.db-*
+**/anahtarlar
+frontend/dist*
+backend/src/OgrenciDanismanlik.Api/wwwroot
+arsiv
+yayin

@@ -3,6 +3,9 @@
 import { useState, type FormEvent, type ReactNode } from 'react';
 import { gorece, tarihSaat } from '@/core/format';
 import type { Kategori, Talep, TalepDurumu } from '@/domain/tipler';
+import { hataMesaji } from '@/services/hata';
+import { dosyaIndir } from './BasvuruParcalari';
+import { useToast } from './Toast';
 import { Ikon } from './Ikon';
 import { DurumRozeti, OncelikRozeti, SlaRozeti } from './GeriBildirim';
 
@@ -35,6 +38,7 @@ export function ZamanCizelgesi({ t }: { t: Talep }) {
 
 // ben: kendi mesajlarını sağa hizalamak için
 export function MesajAkisi({ t, ben }: { t: Talep; ben: 'ogrenci' | 'danisman' }) {
+  const toast = useToast();
   const liste = [
     { id: 'ilk', yazar: 'ogrenci' as const, yazarAd: t.ogrenciAd, zaman: t.olusturma, metin: t.aciklama, ilk: true },
     ...t.mesajlar.map((m) => ({ ...m, ilk: false })),
@@ -51,7 +55,10 @@ export function MesajAkisi({ t, ben }: { t: Talep; ben: 'ogrenci' | 'danisman' }
       </div>
       {t.ekler.length ? (
         <ul className="ek-liste" style={{ marginTop: 14 }}>
-          {t.ekler.map((e) => <li key={e.ad}><Ikon ad="atac" />{e.ad}</li>)}
+          {t.ekler.map((e, i) => (
+            <li key={e.dosyaId ?? i}><Ikon ad="atac" />{e.ad}
+              {e.dosyaId ? <button type="button" aria-label={`${e.ad} indir`} onClick={() => dosyaIndir({ id: e.dosyaId!, ad: e.ad }).catch((x) => toast(hataMesaji(x), 'hata'))}>İndir</button> : null}</li>
+          ))}
         </ul>
       ) : null}
     </>

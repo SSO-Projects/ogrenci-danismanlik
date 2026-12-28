@@ -9,7 +9,7 @@ import { Bos } from './GeriBildirim';
 
 // Uygulama kabuğunun içinde sade sayfa başlığı. (kirinti parametresi eski sayfalarla uyum için kalır.)
 export function SayfaBasligi({ baslik, aciklama, geri }: { baslik: string; aciklama?: string; kirinti?: string; geri?: { yol: string; ad: string } }) {
-  return <div className="kap"><SayfaUst baslik={baslik} aciklama={aciklama} geri={geri} /></div>;
+  return <div className="kap sayfa-ust-kap"><SayfaUst baslik={baslik} aciklama={aciklama} geri={geri} /></div>;
 }
 
 // Sayfa yalnızca bir role açıksa diğer role açıklama gösterir (menüde zaten görünmez; doğrudan

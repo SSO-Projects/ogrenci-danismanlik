@@ -8,6 +8,7 @@ import { api } from '@/services/api';
 import type {
   BursGirdisi, BursKriteri, ProfilGirdisi,
   DanismanAtamaGirdisi, EkDanisman, HocaGirdisi, HocaGuncelleGirdisi, StatuGirdisi,
+  BirimIletisim, DuyuruGirdisi, KategoriGirdisi, OfisSaati, SssGirdisi,
   GirisGirdisi, GorusmeGirdisi, GorusmeGuncelleGirdisi,
   BasvuruFiltresi, BasvuruGuncelleGirdisi, BasvuruOlusturGirdisi, IceAktarimSatiri, KararGirdisi,
   RandevuOlusturGirdisi, Rol, TalepDurumu, TalepFiltresi, TalepOlusturGirdisi,
@@ -38,6 +39,9 @@ export const anahtar = {
   yonetimOgrencileri: ['yonetim', 'ogrenciler'] as const,
   atamaGecmisi: (ogrenciNo?: string) => ['yonetim', 'atama-gecmisi', ogrenciNo ?? 'tumu'] as const,
   bildirimler: ['bildirimler'] as const,
+  birimIletisim: ['yonetim', 'birim-iletisim'] as const,
+  esitleme: ['yonetim', 'esitleme'] as const,
+  erisimKayitlari: (f: { ogrenciNo?: string; kisi?: string }) => ['yonetim', 'erisim-kayitlari', f] as const,
   bilgilerim: ['ogrenci', 'bilgiler'] as const,
   bursKriterleri: ['burs-kriterleri'] as const,
 };
@@ -46,7 +50,8 @@ const SABIT = { staleTime: Infinity }; // katalog verisi oturum boyunca değişm
 
 // ---------- Okuma ----------
 export const useOturum = () => useQuery({ queryKey: anahtar.oturum, queryFn: api.oturum, ...SABIT });
-export const useGirisSecenekleri = () => useQuery({ queryKey: ['giris-secenekleri'], queryFn: api.girisSecenekleri, ...SABIT });
+export const useGirisAyarlari = () => useQuery({ queryKey: ['giris-secenekleri', 'ayarlar'], queryFn: api.girisAyarlari, ...SABIT });
+export const useGirisSecenekleri = (etkin = true) => useQuery({ queryKey: ['giris-secenekleri'], queryFn: api.girisSecenekleri, enabled: etkin, ...SABIT });
 
 // Giriş ve çıkışta önceki kullanıcının bütün verisi önbellekten silinir; yeni kullanıcı
 // başka birinin talebini bir an bile görmemeli. Oturum sorgusu silinmez, güncellenir
@@ -58,6 +63,15 @@ export function useGiris() {
   return useMutation({
     mutationFn: (g: GirisGirdisi) => api.giris(g),
     onSuccess: (oturum) => { qc.removeQueries(oturumHaric); qc.setQueryData(anahtar.oturum, oturum); },
+  });
+}
+
+// Öğretim elemanı + yönetici olan kişi diğer görevine geçer; önceki görevin verisi önbellekten silinir.
+export function useGorevDegistir() {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: (rol: Rol) => api.gorevDegistir(rol),
+    onSuccess: (oturum) => { qc.setQueryData(anahtar.oturum, oturum); qc.removeQueries({ ...oturumHaric, type: 'inactive' }); void qc.invalidateQueries({ ...oturumHaric, refetchType: 'none' }); },
   });
 }
 
@@ -300,3 +314,30 @@ export function useBursKriterleriKaydet() {
     onSuccess: (v) => { qc.setQueryData(anahtar.bursKriterleri, v); void qc.invalidateQueries({ queryKey: anahtar.danismanOgrencileri }); },
   });
 }
+
+// ---------- Danışman: görüşmeye çağırma ve ofis saatleri ----------
+export const useDavetEt = () => useMutation({ mutationFn: (g: { ogrenciNolar: string[]; mesaj?: string }) => api.ogrencileriDavetEt(g) });
+export function useOfisGuncelle() {
+  const qc = useQueryClient();
+  return useMutation({ mutationFn: (g: { ofis: string; ofisSaatleri: OfisSaati[] }) => api.ofisGuncelle(g), onSuccess: () => qc.invalidateQueries({ queryKey: anahtar.oturum }) });
+}
+
+// ---------- İçerik, eşitleme ve erişim kayıtları (süper yönetici) ----------
+function useKatalogYazma<G, S>(yaz: (g: G) => Promise<S>, ...anahtarlar: (readonly string[])[]) {
+  const qc = useQueryClient();
+  return useMutation({ mutationFn: yaz, onSuccess: () => Promise.all(anahtarlar.map((k) => qc.invalidateQueries({ queryKey: k }))) });
+}
+// id yoksa ekler, varsa günceller.
+export const useDuyuruKaydet = () => useKatalogYazma(({ id, ...g }: DuyuruGirdisi & { id?: string }) => (id ? api.duyuruGuncelle(id, g) : api.duyuruEkle(g)), anahtar.duyurular);
+export const useDuyuruSil = () => useKatalogYazma((id: string) => api.duyuruSil(id), anahtar.duyurular);
+export const useSssKaydet = () => useKatalogYazma(({ id, ...g }: SssGirdisi & { id?: string }) => (id ? api.sssGuncelle(id, g) : api.sssEkle(g)), anahtar.sss);
+export const useSssSil = () => useKatalogYazma((id: string) => api.sssSil(id), anahtar.sss);
+export const useKategoriKaydet = () => useKatalogYazma(({ id, ...g }: KategoriGirdisi & { id: string }) => api.kategoriGuncelle(id, g), anahtar.kategoriler);
+export const useBirimIletisimleri = () => useQuery({ queryKey: anahtar.birimIletisim, queryFn: api.birimIletisimleri });
+export const useBirimIletisimKaydet = () => useKatalogYazma((g: BirimIletisim) => api.birimIletisimKaydet(g), anahtar.birimIletisim, anahtar.kategoriler);
+export const useEsitleme = () => useQuery({ queryKey: anahtar.esitleme, queryFn: api.esitlemeDurumu, refetchInterval: (q) => (q.state.data?.calisiyor ? 3_000 : 60_000) });
+export function useEsitlemeCalistir() {
+  const qc = useQueryClient();
+  return useMutation({ mutationFn: () => api.esitlemeCalistir(), onSettled: () => qc.invalidateQueries({ queryKey: ['yonetim'] }) });
+}
+export const useErisimKayitlari = (f: { ogrenciNo?: string; kisi?: string }) => useQuery({ queryKey: anahtar.erisimKayitlari(f), queryFn: () => api.erisimKayitlari(f), placeholderData: (o) => o });

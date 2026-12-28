@@ -10,8 +10,8 @@ test('giriş: oturum yoksa giriş ekranı açılır, danışman hesabıyla giril
   const k = userEvent.setup();
   uygulamayiAc('/', { girisYok: true });
   expect(await screen.findByRole('heading', { name: 'Giriş yap' })).toBeInTheDocument();
-  expect(screen.getByRole('button', { name: /Selçuk Merkezi Giriş/ })).toBeDisabled(); // demo: SSO bağlı değil
-  await k.click(screen.getByRole('tab', { name: /Danışman/ }));
+  expect(screen.getByRole('button', { name: /TekSifre ile giriş yap/ })).toBeDisabled(); // demo: TekSifre bağlı değil
+  await k.click(await screen.findByRole('tab', { name: /Danışman/ }));
   await k.click(await screen.findByRole('button', { name: /Dr\. Öğr\. Üyesi Murat Demir/ }));
   expect(await screen.findByRole('heading', { name: 'Merhaba Murat Hocam' })).toBeInTheDocument();
   expect(screen.getByRole('link', { name: /İş kuyruğu/ })).toBeInTheDocument();

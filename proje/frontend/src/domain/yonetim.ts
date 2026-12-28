@@ -90,7 +90,7 @@ export function hocaDogrula(g: HocaGirdisi, birimler: AkademikBirim[], digerEpos
   return h;
 }
 
-function ofisSaatleriHatasi(saatler: OfisSaati[], danismanlik: boolean): string | null {
+export function ofisSaatleriHatasi(saatler: OfisSaati[], danismanlik: boolean): string | null {
   if (danismanlik && !saatler.length) return 'Danışmanlık yapan öğretim elemanı için en az bir ofis saati gir; öğrenciler randevuyu bu saatlerden alır.';
   for (const s of saatler) {
     if (!GUN_ADLARI[s.gun]) return 'Ofis saati günü hafta içi olmalı.';

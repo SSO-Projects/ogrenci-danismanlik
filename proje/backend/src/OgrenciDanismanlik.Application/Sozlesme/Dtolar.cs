@@ -3,6 +3,7 @@ using System.Text.Json;
 using OgrenciDanismanlik.Domain.Basvurular;
 using OgrenciDanismanlik.Domain.Burslar;
 using OgrenciDanismanlik.Domain.Danismanlik;
+using OgrenciDanismanlik.Domain.Isletim;
 using OgrenciDanismanlik.Domain.Kisiler;
 using OgrenciDanismanlik.Domain.Ortak;
 
@@ -22,7 +23,7 @@ public sealed record BaglantiDto(string Ad, string Url);
 
 public sealed record KategoriDto(string Id, string Ad, string Ikon, string Birim, int SlaGun, string Ozet,
     IReadOnlyList<string> Anahtar, IReadOnlyList<string> Adimlar, IReadOnlyList<string> Belgeler, bool Gizli, string? SelfServis,
-    IReadOnlyList<BaglantiDto> Baglantilar);
+    IReadOnlyList<BaglantiDto> Baglantilar, bool? BirimBagli = null);
 
 public sealed record SssDto(string Id, string KategoriId, string Soru, string Cevap);
 
@@ -37,12 +38,13 @@ public record OgrenciDto
     public int Sinif { get; init; }
     public decimal Gano { get; init; }
     public int Akts { get; init; }
-    public int BasarisizDers { get; init; }
-    public int DevamsizlikUyari { get; init; }
-    public int SonGorusmeGun { get; init; }
+    public int? BasarisizDers { get; init; }
+    public int? DevamsizlikUyari { get; init; }
+    public int? SonGorusmeGun { get; init; }
     public required string DanismanId { get; init; }
     public required string Eposta { get; init; }
     public OgrenciStatusu Statu { get; init; }
+    public string? ObisDurumu { get; init; }
     public IReadOnlyList<EkDanisman>? EkDanismanlar { get; init; }
 }
 
@@ -71,8 +73,8 @@ public sealed record DanisanOgrenciDto : OgrenciDto
     public DateOnly? VekaletBit { get; init; }
     public string? AsilDanismanAd { get; init; }
     public int AcikTalep { get; init; }
-    public DersKaydiDurumu DersKaydi { get; init; }
-    public int KayitliAkts { get; init; }
+    public DersKaydiDurumu? DersKaydi { get; init; }
+    public int? KayitliAkts { get; init; }
     public int TakipBekleyen { get; init; }
     public DanismanNotuDto? DanismanNotu { get; init; }
     // Öğrencinin beyanı, bursları ve güncel kriterlerle hesaplanan burs puanı; vekile dönmez.
@@ -104,7 +106,15 @@ public sealed record VekaletOzetiDto(string AsilId, string AsilAd, DateOnly Bit)
 public sealed record DanismanGorevleriDto(bool BolumBaskani, IReadOnlyList<VekaletOzetiDto> Vekaletler);
 
 public sealed record OturumDto(Rol Rol, OgrenciDto? Ogrenci, DanismanDto? Danisman, YoneticiDto? Yonetici = null,
-    DanismanGorevleriDto? Gorevler = null, VekilDanismanDto? VekilDanisman = null);
+    DanismanGorevleriDto? Gorevler = null, VekilDanismanDto? VekilDanisman = null)
+{
+    // Hesabın sahip olduğu görevler (birden fazlaysa arayüz geçiş düğmesi gösterir).
+    public IReadOnlyList<Rol>? Roller { get; init; }
+    // Doluysa çıkış bu adrese form POST'uyla yapılır (TekSifre oturumu da kapanır).
+    public string? CikisAdresi { get; init; }
+}
+
+public sealed record GirisAyarlariDto(bool Sso, bool Demo);
 
 public sealed record GirisOgrencisiDto(string No, string Ad, string Bolum, int Sinif);
 
@@ -120,7 +130,8 @@ public sealed record RolGirdisi([Required] Rol? Rol);
 public sealed record EkDto(
     [Required, MaxLength(255)] string Ad,
     [Range(0, 10 * 1024 * 1024, ErrorMessage = "Dosya en fazla 10 MB olabilir.")] long Boyut,
-    string? Tur);
+    string? Tur,
+    string? DosyaId = null);
 
 public sealed record GecmisKaydiDto(DateTimeOffset Zaman, GecmisTuru Tur, TalepDurumu? Durum, string Metin, string Yazar);
 
@@ -173,6 +184,14 @@ public sealed record GorusmeGirdisi(string? OgrenciNo, DateTimeOffset? Tarih, [R
 public sealed record GorusmeGuncelleGirdisi(bool? TakipTamam, [MaxLength(1000)] string? YonlendirmeSonuc);
 
 public sealed record NotGirdisi(string? Metin);
+
+public sealed record DavetGirdisi(
+    [MaxLength(500, ErrorMessage = "Tek seferde en fazla 500 öğrenci çağrılabilir.")] IReadOnlyList<string>? OgrenciNolar,
+    [MaxLength(300, ErrorMessage = "Mesaj en fazla 300 karakter olabilir.")] string? Mesaj);
+
+public sealed record DavetSonucuDto(int Gonderilen);
+
+public sealed record OfisGirdisi([MaxLength(200)] string? Ofis, IReadOnlyList<OfisSaati>? OfisSaatleri);
 
 // ---------- İstatistik ----------
 public sealed record IstatistiklerDto(int ToplamTalep, int Cozulen, int AcikTalep, int OrtIlkYanitSaat,
@@ -245,3 +264,23 @@ public sealed record EkDanismanlarGirdisi(IReadOnlyList<EkDanisman>? EkDanismanl
 public sealed record BildirimDto(string Id, DateTimeOffset Zaman, string Baslik, string Metin, string? Baglanti, bool Okundu);
 
 public sealed record BildirimOkuGirdisi(IReadOnlyList<string>? Idler);
+
+// ---------- İçerik yönetimi (süper yönetici) ----------
+public sealed record DuyuruGirdisi(DuyuruTuru Tur, [Required(ErrorMessage = "Tarih seç.")] DateTimeOffset? Tarih,
+    [MaxLength(160, ErrorMessage = "Başlık en fazla 160 karakter olabilir.")] string? Baslik, [MaxLength(600, ErrorMessage = "Özet en fazla 600 karakter olabilir.")] string? Ozet);
+
+public sealed record SssGirdisi(string? KategoriId, [MaxLength(300, ErrorMessage = "Soru en fazla 300 karakter olabilir.")] string? Soru,
+    [MaxLength(3000, ErrorMessage = "Cevap en fazla 3000 karakter olabilir.")] string? Cevap);
+
+// Kategorinin değiştirilebilen alanları; konu kimliği ve onay kuralları kodla gelir.
+public sealed record KategoriGirdisi(int SlaGun, [MaxLength(300, ErrorMessage = "Özet en fazla 300 karakter olabilir.")] string? Ozet);
+
+public sealed record BirimIletisimDto(string Birim, string? Eposta);
+
+// ---------- Eşitleme ve erişim kayıtları (süper yönetici) ----------
+public sealed record EsitlemeKaydiDto(string Id, DateTimeOffset Baslangic, DateTimeOffset Bitis, bool Basarili, string Tetikleyen, EsitlemeOzeti Ozet, string? Hata);
+
+public sealed record EsitlemeDurumuDto(bool Etkin, string? Kaynak, int AralikDakika, bool Calisiyor, bool EpostaEtkin, int EpostaBekleyen, int EpostaBasarisiz,
+    IReadOnlyList<EsitlemeKaydiDto> Kayitlar);
+
+public sealed record ErisimKaydiDto(string Id, DateTimeOffset Zaman, string KullaniciAd, string KullaniciRol, string Islem, string? OgrenciNo, string? Nesne);

@@ -138,5 +138,5 @@ public sealed record GecmisKaydi(int Sira, DateTimeOffset Zaman, GecmisTuru Tur,
 
 public sealed record Mesaj(string Id, int Sira, DateTimeOffset Zaman, MesajYazari Yazar, string YazarAd, string Metin);
 
-// Şimdilik yalnızca üst veri; dosyanın kendisi ileride nesne depolamaya yüklenecek.
-public sealed record Ek(string Ad, long Boyut, string? Tur);
+// DosyaId: yüklenen dosyanın kimliği (Dosyalar tablosu). Eski demo taleplerinde yoktur.
+public sealed record Ek(string Ad, long Boyut, string? Tur, string? DosyaId = null);

@@ -11,12 +11,13 @@ import { normallestir } from '@/core/metin';
 import { csvOlustur, indir, tarihliAd } from '@/core/disaAktar';
 import { siradaBendeMi } from '@/domain/form';
 import { STATULER, takipEdilirMi } from '@/domain/yonetim';
-import { RISK_DUZEYLERI, riskHesapla, type RiskDuzeyi } from '@/domain/risk';
+import { RISK_DUZEYLERI, ganoYok, riskHesapla, type RiskDuzeyi } from '@/domain/risk';
 import { DERS_KAYDI } from '@/domain/danisman';
 import { AILE_DURUMLARI, BARINMA, ENGEL_DURUMLARI, KAN_GRUPLARI, aylikBursToplami } from '@/domain/burs';
 import { ozellikUyuyor, suzgecSayisi, type OzellikSuzgeci } from '@/domain/ogrenciSuzgeci';
 import type { Basvuru, DanismanlikIliskisi, DersKaydiDurumu, KanGrubu } from '@/domain/tipler';
-import { useBasvurular, useDanismanOgrencileri } from '@/hooks/sorgular';
+import { useBasvurular, useDanismanOgrencileri, useDavetEt } from '@/hooks/sorgular';
+import { hataMesaji } from '@/services/hata';
 import { Ikon } from '@/components/Ikon';
 import { RolKapisi, SayfaBasligi } from '@/components/Sayfa';
 import { Bos, HataKutusu, Iskelet, Rozet } from '@/components/GeriBildirim';
@@ -50,6 +51,7 @@ function Liste() {
   const ogrenciler = useDanismanOgrencileri();
   const basvurular = useBasvurular();
   const navigate = useNavigate();
+  const davet = useDavetEt();
   const toast = useToast();
   const [params] = useSearchParams();
   const [arama, setArama] = useState('');
@@ -86,7 +88,7 @@ function Liste() {
     .filter((s) => !q || normallestir(`${s.o.ad} ${s.o.no} ${s.o.eposta} ${s.o.danismanNotu?.metin ?? ''}`).includes(q))
     .sort((a, b) => siralama === 'ad' ? a.o.ad.localeCompare(b.o.ad, 'tr')
       : siralama === 'gano' ? a.o.gano - b.o.gano
-      : siralama === 'gorusme' ? b.o.sonGorusmeGun - a.o.sonGorusmeGun
+      : siralama === 'gorusme' ? (b.o.sonGorusmeGun ?? Infinity) === (a.o.sonGorusmeGun ?? Infinity) ? 0 : (b.o.sonGorusmeGun ?? Infinity) - (a.o.sonGorusmeGun ?? Infinity)
       : (b.takip ? b.risk.puan : -1) - (a.takip ? a.risk.puan : -1) || a.o.ad.localeCompare(b.o.ad, 'tr')),
   [satirlar, sinif, risk, dk, q, siralama, ozellik]);
 
@@ -96,7 +98,8 @@ function Liste() {
   const siniflar = [...new Set(ogrenciler.data.map((o) => o.sinif))].sort();
   const iller = (alan: 'dogumYeri' | 'aileIli') => [...new Set(ogrenciler.data.map((o) => o.profil?.[alan]).filter((x): x is string => !!x))].sort((a, b) => a.localeCompare(b, 'tr'));
   const aktifSuzgec = suzgecSayisi(ozellik);
-  const ortGano = ogrenciler.data.length ? ogrenciler.data.reduce((a, o) => a + o.gano, 0) / ogrenciler.data.length : 0;
+  const notlu = ogrenciler.data.filter((o) => !ganoYok(o));
+  const ortGano = notlu.length ? notlu.reduce((a, o) => a + o.gano, 0) / notlu.length : 0;
   const yuksek = satirlar.filter((s) => s.takip && s.risk.duzey === 'yuksek').length;
   const bekleyen = satirlar.reduce((a, s) => a + s.onayimda, 0);
 
@@ -104,14 +107,20 @@ function Liste() {
   const hepsiSecili = liste.length > 0 && secilenler.length === liste.length;
   // Toplu e-posta: kullanıcının kendi e-posta istemcisi açılır, alıcılar gizli (BCC).
   const topluEposta = `mailto:?bcc=${secilenler.map((s) => s.o.eposta).join(',')}&subject=${encodeURIComponent('Akademik danışmanlık')}`;
-  // Gerçek sistemde .NET e-posta/bildirim gönderir (POST /danisman/ogrenciler/davet).
-  const topluDavet = () => { setDavetEdilen((d) => new Set([...d, ...secilenler.map((s) => s.o.no)])); toast(`${secilenler.length} öğrenci görüşmeye davet edildi`); setSecili(new Set()); };
+  // Öğrenciye bildirim ve e-posta gider; randevuyu kendisi seçer.
+  const topluDavet = () => {
+    const nolar = secilenler.map((s) => s.o.no);
+    davet.mutate({ ogrenciNolar: nolar }, {
+      onSuccess: ({ gonderilen }) => { setDavetEdilen((d) => new Set([...d, ...nolar])); toast(`${gonderilen} öğrenci görüşmeye davet edildi`); setSecili(new Set()); },
+      onError: (e) => toast(hataMesaji(e), 'hata'),
+    });
+  };
   const csv = () => indir(csvOlustur([
     ['Öğrenci No', 'Ad Soyad', 'Bölüm', 'Sınıf', 'GANO', 'AKTS', 'Başarısız ders', 'Devamsızlık uyarısı', 'Son görüşme (gün)', 'Ders kaydı', 'Kayıtlı AKTS', 'Açık talep', 'Onay bekleyen başvuru', 'Risk', 'Risk nedenleri', 'E-posta', 'Telefon', 'Danışman notu',
       'Doğum yeri', 'Ailenin ili', 'Kan grubu', 'Şehit/gazi yakını', 'Engel durumu', 'Barınma', 'Aile durumu', 'Hane geliri (TL)', 'Hanedeki kişi', 'Öğrenim gören kardeş',
       'Burs alıyor', 'Burslar', 'Aylık burs toplamı (TL)', 'Burs puanı'],
-    ...(secilenler.length ? secilenler : liste).map((s) => [s.o.no, s.o.ad, s.o.bolum, s.o.sinif, ondalik(s.o.gano), s.o.akts, s.o.basarisizDers, s.o.devamsizlikUyari, s.o.sonGorusmeGun,
-      DERS_KAYDI[s.o.dersKaydi].ad, s.o.kayitliAkts, s.o.acikTalep, s.onayimda, RISK_DUZEYLERI[s.risk.duzey].ad, s.risk.nedenler.join('; '), s.o.eposta, s.telefon ?? '', s.o.danismanNotu?.metin ?? '',
+    ...(secilenler.length ? secilenler : liste).map((s) => [s.o.no, s.o.ad, s.o.bolum, s.o.sinif, ganoYok(s.o) ? '' : ondalik(s.o.gano), s.o.akts, s.o.basarisizDers ?? '', s.o.devamsizlikUyari ?? '', s.o.sonGorusmeGun ?? '',
+      s.o.dersKaydi ? DERS_KAYDI[s.o.dersKaydi].ad : '', s.o.kayitliAkts ?? '', s.o.acikTalep, s.onayimda, RISK_DUZEYLERI[s.risk.duzey].ad, s.risk.nedenler.join('; '), s.o.eposta, s.telefon ?? '', s.o.danismanNotu?.metin ?? '',
       ...(() => { const p = s.o.profil ?? {}; const b = s.o.burslar; return [
         p.dogumYeri ?? '', p.aileIli ?? '', p.kanGrubu ?? '', p.sehitGaziYakini === undefined ? '' : p.sehitGaziYakini ? 'Evet' : 'Hayır', p.engel ? ENGEL_DURUMLARI[p.engel] : '',
         p.barinma ? BARINMA[p.barinma] : '', p.aileDurumu ? AILE_DURUMLARI[p.aileDurumu] : '', p.haneGeliri ?? '', p.haneKisi ?? '', p.okuyanKardes ?? '',
@@ -199,7 +208,7 @@ function Liste() {
           <div className="secim-cubugu" role="region" aria-label="Seçili öğrenciler">
             <span>{secilenler.length} öğrenci seçili</span>
             <a className="btn btn--mavi btn--sm" href={topluEposta}><Ikon ad="eposta" /> Toplu e-posta yaz</a>
-            <button type="button" className="btn btn--cizgi btn--sm" onClick={topluDavet}><Ikon ad="takvim" /> Görüşmeye çağır</button>
+            <button type="button" className="btn btn--cizgi btn--sm" onClick={topluDavet} disabled={davet.isPending}><Ikon ad="takvim" /> Görüşmeye çağır</button>
             <span className="secim-cubugu__bosluk" />
             <button type="button" className="btn-baglanti" onClick={() => setSecili(new Set())}>Seçimi kaldır</button>
           </div>
@@ -226,10 +235,10 @@ function Liste() {
                     ) : null}
                     {o.danismanNotu ? <div className="tablo-not" title={o.danismanNotu.metin}><Ikon ad="dosya" /><span>{o.danismanNotu.metin}</span></div> : null}</td>
                   <td>{o.sinif}</td>
-                  <td className={o.gano < 2 ? 'tehlike-metin' : undefined} style={{ fontVariantNumeric: 'tabular-nums' }}>{ondalik(o.gano)}</td>
+                  <td className={o.gano < 2 && !ganoYok(o) ? 'tehlike-metin' : undefined} style={{ fontVariantNumeric: 'tabular-nums' }}>{ganoYok(o) ? <span className="soluk-metin">Henüz yok</span> : ondalik(o.gano)}</td>
                   <td>{o.akts}{o.basarisizDers ? <div className="tablo__alt tehlike-metin">{o.basarisizDers} başarısız</div> : null}</td>
-                  <td><Rozet ton={DERS_KAYDI[o.dersKaydi].ton} duz>{DERS_KAYDI[o.dersKaydi].ad}</Rozet>{o.kayitliAkts ? <div className="tablo__alt">{o.kayitliAkts} AKTS</div> : null}</td>
-                  <td className={o.sonGorusmeGun > 90 ? 'tehlike-metin' : undefined}>{o.sonGorusmeGun} gün</td>
+                  <td>{o.dersKaydi ? <Rozet ton={DERS_KAYDI[o.dersKaydi].ton} duz>{DERS_KAYDI[o.dersKaydi].ad}</Rozet> : <span className="soluk-metin">Bilinmiyor</span>}{o.kayitliAkts ? <div className="tablo__alt">{o.kayitliAkts} AKTS</div> : null}</td>
+                  <td className={(o.sonGorusmeGun ?? 0) > 90 ? 'tehlike-metin' : undefined}>{o.sonGorusmeGun == null ? <span className="soluk-metin">Kayıt yok</span> : `${o.sonGorusmeGun} gün`}</td>
                   <td>
                     <div className="bekleyen-rozetler">
                       {onayimda ? <Rozet ton="uyari" duz>{onayimda} başvuru</Rozet> : null}

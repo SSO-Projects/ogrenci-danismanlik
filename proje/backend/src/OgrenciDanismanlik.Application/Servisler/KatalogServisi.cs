@@ -9,7 +9,14 @@ namespace OgrenciDanismanlik.Application.Servisler;
 public sealed class KatalogServisi(IUygulamaVeritabani db, ISabitKatalog sabit)
 {
     public async Task<IReadOnlyList<KategoriDto>> Kategoriler(CancellationToken ct) =>
-        (await db.Kategoriler.AsNoTracking().OrderBy(k => k.Sira).ToListAsync(ct)).Select(k => k.Dto()).ToList();
+        await BagliBirimlerle(await db.Kategoriler.AsNoTracking().OrderBy(k => k.Sira).ToListAsync(ct), ct);
+
+    // BirimBagli yalnızca gizli konularda anlamlı: birimin adresi yoksa öğrenci doğrudan başvuruya yönlendirilir.
+    private async Task<IReadOnlyList<KategoriDto>> BagliBirimlerle(List<Domain.Katalog.Kategori> liste, CancellationToken ct)
+    {
+        var bagli = (await db.BirimIletisimleri.AsNoTracking().Select(x => x.Birim).ToListAsync(ct)).ToHashSet();
+        return liste.Select(k => k.Dto(bagli.Contains(k.Birim))).ToList();
+    }
 
     public async Task<IReadOnlyList<SssDto>> Sss(CancellationToken ct) =>
         (await db.Sss.AsNoTracking().OrderBy(s => s.Sira).ToListAsync(ct)).Select(s => s.Dto()).ToList();

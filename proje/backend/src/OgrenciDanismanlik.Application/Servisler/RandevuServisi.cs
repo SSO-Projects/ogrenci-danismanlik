@@ -56,6 +56,7 @@ public sealed class RandevuServisi(IUygulamaVeritabani db, IAktifKullanici kulla
 
         var r = Randevu.Olustur(d.Id, o, bas, g.KategoriId, g.Not, g.Tur, saat.GetUtcNow());
         db.Randevular.Add(r);
+        baglam.Bildir($"danisman:{d.Id}", "Yeni randevu", $"{o.Ad} ({o.No}): {baglam.TarihSaat(bas)}.", "/randevularim");
         try
         {
             await db.SaveChangesAsync(ct);
@@ -81,9 +82,15 @@ public sealed class RandevuServisi(IUygulamaVeritabani db, IAktifKullanici kulla
     public async Task<RandevuDto> Iptal(string id, CancellationToken ct)
     {
         var r = await db.Randevular.FirstOrDefaultAsync(x => x.Id == id, ct);
-        var yetkili = r is not null && (kullanici.Rol == Rol.Ogrenci ? r.OgrenciNo == kullanici.OgrenciNo : r.DanismanId == kullanici.DanismanId);
+        var yetkili = r is not null && (kullanici.Rol == Rol.Ogrenci ? r.OgrenciNo == kullanici.OgrenciNo : kullanici.Rol == Rol.Danisman && r.DanismanId == kullanici.DanismanId);
         if (!yetkili) throw new BulunamadiHatasi("Randevu bulunamadı.");
         r!.Iptal();
+        // Karşı tarafa haber verilir; geçmiş randevunun iptali kimseyi ilgilendirmez.
+        if (r.Bas > saat.GetUtcNow())
+        {
+            if (kullanici.Rol == Rol.Ogrenci) baglam.Bildir($"danisman:{r.DanismanId}", "Randevu iptal edildi", $"{r.OgrenciAd} ({r.OgrenciNo}) {baglam.TarihSaat(r.Bas)} randevusunu iptal etti.", "/randevularim");
+            else baglam.Bildir($"ogrenci:{r.OgrenciNo}", "Randevun iptal edildi", $"Danışmanın {baglam.TarihSaat(r.Bas)} randevusunu iptal etti. Uygun başka bir saat seçebilirsin.", "/randevu");
+        }
         await db.SaveChangesAsync(ct);
         return r.Dto();
     }

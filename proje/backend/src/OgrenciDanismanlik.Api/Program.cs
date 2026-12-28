@@ -4,6 +4,7 @@ using OgrenciDanismanlik.Application;
 using OgrenciDanismanlik.Application.Ortak;
 using OgrenciDanismanlik.Application.Soyutlamalar;
 using OgrenciDanismanlik.Infrastructure;
+using OgrenciDanismanlik.Infrastructure.Veritabani;
 
 var builder = WebApplication.CreateBuilder(args);
 var s = builder.Services;
@@ -23,40 +24,46 @@ s.AddControllers(o => o.SuppressImplicitRequiredAttributeForNonNullableReference
 s.AddProblemDetails();
 s.AddExceptionHandler<HataIsleyici>();
 
-// Kimlik: HttpOnly çerez. API olduğu için giriş sayfasına yönlendirme yerine 401/403 döner.
+// Kimlik: TekSifre (OpenID Connect) + HttpOnly çerez. API oturumsuz isteğe yönlendirme yerine 401/403 döner.
 s.AddHttpContextAccessor();
 s.AddScoped<IAktifKullanici, HttpAktifKullanici>();
-s.AddAuthentication(Kimlik.Sema).AddCookie(Kimlik.Sema, o =>
-{
-    o.Cookie.Name = "odm.oturum";
-    o.Cookie.HttpOnly = true;
-    o.Cookie.SameSite = SameSiteMode.Lax;          // başka sitelerden gelen POST'larda çerez gönderilmez
-    o.Cookie.SecurePolicy = CookieSecurePolicy.SameAsRequest; // üretimde HTTPS arkasında Secure olur
-    o.ExpireTimeSpan = TimeSpan.FromHours(8);
-    o.SlidingExpiration = true;
-    o.Events.OnRedirectToLogin = c => { c.Response.StatusCode = StatusCodes.Status401Unauthorized; return Task.CompletedTask; };
-    o.Events.OnRedirectToAccessDenied = c => { c.Response.StatusCode = StatusCodes.Status403Forbidden; return Task.CompletedTask; };
-});
-s.AddAuthorization();
+s.AddGiris(builder.Configuration);
+s.AddMemoryCache();
+builder.AddGuvenlik();
 
 s.AddOpenApi();
-s.AddHealthChecks();
+s.AddHealthChecks().AddDbContextCheck<UygulamaDbContext>();
 
 var app = builder.Build();
 
 var demo = builder.Configuration.GetValue<bool>("Demo:Etkin");
+if (app.Environment.IsProduction())
+{
+    // Demo girişi parolasızdır; canlıda açık kalırsa herkes herkesin verisini görür.
+    if (demo) throw new InvalidOperationException("Demo:Etkin canlı ortamda açılamaz.");
+    if (!builder.Configuration.TekSifreEtkin()) throw new InvalidOperationException("Canlı ortamda giriş için TekSifre:ClientId, TekSifre:Authority ve TekSifre:ClientSecret gerekir (bkz. proje/KURULUM.md).");
+}
 await app.Services.VeritabaniniHazirla(demo);
 
+app.UseForwardedHeaders();
+if (!app.Environment.IsDevelopment()) app.UseHsts();
+app.UseGuvenlikBasliklari();
 app.UseExceptionHandler();
 app.UseStatusCodePages(); // gövdesiz 401/403/404'ler de ProblemDetails olsun
 if (app.Environment.IsDevelopment()) app.MapOpenApi(); // /openapi/v1.json
 
 // Frontend derlemesi (frontend/dist) wwwroot'a kopyalanırsa tek sunucudan yayınlanır.
 app.UseDefaultFiles();
-app.UseStaticFiles();
+app.UseStaticFiles(new StaticFileOptions
+{
+    // Vite dosya adına içerik özeti yazar: /assets kalıcı önbelleklenir, index.html her seferinde sorulur.
+    OnPrepareResponse = c => c.Context.Response.Headers.CacheControl =
+        c.Context.Request.Path.StartsWithSegments("/assets") ? "public, max-age=31536000, immutable" : "no-cache",
+});
 
-app.UseAuthentication();
-app.UseAuthorization();
+app.UseRouting();
+app.UseGiris();
+app.UseRateLimiter(); // girişten sonra: sınır kişi başına
 
 app.MapControllers();
 app.MapHealthChecks("/saglik");

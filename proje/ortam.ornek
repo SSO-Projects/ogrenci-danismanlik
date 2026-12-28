@@ -1,0 +1,14 @@
+# Canlı ayarlar. Kopyasını canli.env adıyla sunucuda tut; depoya koyma.
+TekSifre__Authority=https://<teksifre adresi>
+TekSifre__ClientId=ogrenci-danismanlik
+TekSifre__ClientSecret=
+KurumApi__Adres=https://tf.selcuk.edu.tr/api
+# Gerekirse API anahtarı başlığı: KurumApi__Basliklar__X-Api-Key=
+Eposta__Etkin=false
+Eposta__Sunucu=
+Eposta__Port=587
+Eposta__Kullanici=
+Eposta__Sifre=
+Eposta__Gonderen=
+Eposta__SiteAdresi=https://<sitenin adresi>
+# Vekil başka makinedeyse ya da Docker'da: Isletim__GuvenilenVekiller__0=<vekilin IP'si>

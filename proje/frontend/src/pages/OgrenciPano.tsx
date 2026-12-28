@@ -137,11 +137,11 @@ function DanismanKarti() {
         <div><small>Danışmanın</small><b>{d.ad}</b></div>
       </div>
       <ul className="danisman-mini__bilgi">
-        <li><Ikon ad="konum" />{d.ofis}</li>
-        <li><Ikon ad="saat" />{d.ofisSaatleri.map((x) => `${gunler[x.gun]} ${x.bas}–${x.bit}`).join(' · ')}</li>
+        <li><Ikon ad="konum" />{d.ofis || 'Ofis bilgisi girilmedi'}</li>
+        {d.ofisSaatleri.length ? <li><Ikon ad="saat" />{d.ofisSaatleri.map((x) => `${gunler[x.gun]} ${x.bas}–${x.bit}`).join(' · ')}</li> : null}
       </ul>
       {data?.vekilDanisman ? (
-        <p className="danisman-mini__vekil"><Ikon ad="bilgi" /> Danışmanın {data.vekilDanisman.bit.split('-').reverse().join('.')} tarihine kadar izinde. Bu sürede onaylar ve randevular için muhatabın <b>{data.vekilDanisman.ad}</b> ({data.vekilDanisman.ofis}).</p>
+        <p className="danisman-mini__vekil"><Ikon ad="bilgi" /> Danışmanın {data.vekilDanisman.bit.split('-').reverse().join('.')} tarihine kadar izinde. Bu sürede onaylar ve randevular için muhatabın <b>{data.vekilDanisman.ad}</b> ({data.vekilDanisman.ofis || data.vekilDanisman.eposta}).</p>
       ) : null}
       <div className="danisman-mini__aksiyon">
         <a className="btn btn--cizgi btn--sm" href={`mailto:${d.eposta}`}><Ikon ad="eposta" /> E-posta gönder</a>

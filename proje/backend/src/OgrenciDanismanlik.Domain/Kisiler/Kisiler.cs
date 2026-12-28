@@ -4,8 +4,9 @@ using OgrenciDanismanlik.Domain.Ortak;
 
 namespace OgrenciDanismanlik.Domain.Kisiler;
 
-// Öğrenci bilgisi gerçek sistemde OBİS'ten eşitlenir; burada yalnızca danışmanlık için gereken
-// alanlar tutulur. Danışman ataması pilotta bu sistemde yapılır (OBİS bağlanınca OBİS kazanır).
+// Öğrenci bilgisi üniversitenin öğrenci API'sinden eşitlenir (EsitlemeServisi); burada yalnızca
+// danışmanlık için gereken alanlar tutulur. Null olabilen alanları API vermez: bilinmiyorsa
+// arayüzde "bilinmiyor" görünür, sıfır ya da varsayılan yazılmaz.
 public sealed class Ogrenci
 {
     public string No { get; set; } = "";
@@ -14,17 +15,21 @@ public sealed class Ogrenci
     public int Sinif { get; set; }
     public decimal Gano { get; set; }
     public int Akts { get; set; }
-    public int BasarisizDers { get; set; }
-    public int DevamsizlikUyari { get; set; }
-    public int SonGorusmeGun { get; set; }
+    public int? BasarisizDers { get; set; }
+    public int? DevamsizlikUyari { get; set; }
+    public int? SonGorusmeGun { get; set; }
     public string DanismanId { get; set; } = "";
     public string Eposta { get; set; } = "";
     public OgrenciStatusu Statu { get; set; } = OgrenciStatusu.Aktif;
     // Çift ana dal / yan dal: her program için ayrı danışman (Yönerge Md. 6).
     public List<EkDanisman> EkDanismanlar { get; set; } = [];
     // OBİS'ten okunan bu dönemin ders kaydı durumu ve kayıtlı AKTS.
-    public DersKaydiDurumu DersKaydi { get; set; } = DersKaydiDurumu.Onayli;
-    public int KayitliAkts { get; set; } = 30;
+    public DersKaydiDurumu? DersKaydi { get; set; }
+    public int? KayitliAkts { get; set; }
+    // Kaynağın en son bildirdiği değerler. Eşitleme yalnızca kaynaktaki değer DEĞİŞİNCE uygular;
+    // burada onaylanan bir danışman değişikliği OBİS'e işlenene kadar geri alınmaz.
+    public string? KaynakDanismanEposta { get; set; }
+    public string? KaynakDurum { get; set; } // OBİS'teki öğrenim durumu, olduğu gibi (ör. "OKUYOR")
     // Öğrencinin kendi beyanı ve aldığı burslar. Öğrenci DTO'suna girmez (oturum ve yönetim uçlarına
     // sızmaz); yalnızca öğrencinin kendisine ve asıl/program danışmanına ayrı uçlardan döner.
     public OgrenciProfili? Profil { get; set; }
@@ -69,7 +74,7 @@ public sealed class Hoca
     public Vekalet? Vekalet { get; set; }
     public DateTimeOffset Olusturma { get; set; }
 
-    public string TamAd => $"{Unvan} {Ad} {Soyad}";
+    public string TamAd => $"{Unvan} {Ad} {Soyad}".Trim();
     // Giriş: aktif ve (danışmanlık yapan ya da bölüm başkanı)
     public bool GirisYapabilir => Aktif && (Danismanlik || BolumBaskani);
 }
@@ -79,4 +84,19 @@ public sealed class Yonetici
     public string Id { get; set; } = "";
     public string Ad { get; set; } = "";
     public string Gorev { get; set; } = "";
+    public string? Eposta { get; set; }
+    public bool Aktif { get; set; } = true; // yönetici rolü TekSifre'de kaldırılınca kapanır
+}
+
+// TekSifre hesabı ↔ sistemdeki kişi. Eşleşme TekSifre'nin değişmeyen kimliğiyle (sub) yapılır; e-posta
+// ve numara yalnızca ilk girişte kişiyi bulmak için kullanılır. Bir hesabın iki görevi olabilir
+// (öğretim elemanı + yönetici); SonRol en son hangi görevle çalıştığıdır.
+public sealed class Hesap
+{
+    public string Sub { get; set; } = "";
+    public string? OgrenciNo { get; set; }
+    public string? HocaId { get; set; }
+    public string? YoneticiId { get; set; }
+    public Rol SonRol { get; set; }
+    public DateTimeOffset SonGiris { get; set; }
 }

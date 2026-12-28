@@ -18,15 +18,15 @@ public sealed class DemoAyarlari
     public string YoneticiId { get; set; } = "y1";
 }
 
-// Oturum. Gerçek sistemde giriş kurumun SSO'su (OpenID Connect) ile yapılır; bu denetleyici
-// GET /oturum (giriş yoksa 401 → arayüz giriş ekranını gösterir) ve POST /oturum/cikis sunar.
-// Demo modunda (yalnızca geliştirme), SSO bağlanana kadar:
+// Oturum. Giriş TekSifre ile yapılır (/api/auth/login, /api/auth/logout uçlarını paket sağlar); bu denetleyici
+// GET /oturum (giriş yoksa 401 → arayüz giriş ekranını gösterir) ve POST /oturum/gorev sunar.
+// Demo modunda (yalnızca geliştirme):
 //  - GET /oturum/demo-hesaplar : giriş ekranındaki hazır hesaplar,
 //  - POST /oturum/giris        : seçilen öğrenci, danışman ya da yönetici olarak giriş,
 //  - POST /oturum/rol          : o rolün varsayılan hesabıyla giriş (testler için).
 [ApiController]
 [Route("api/v1/oturum")]
-public sealed class OturumController(OturumServisi oturum, IOptions<DemoAyarlari> demo) : ControllerBase
+public sealed class OturumController(OturumServisi oturum, HesapServisi hesap, IOptions<DemoAyarlari> demo, IConfiguration yapilandirma) : ControllerBase
 {
     [HttpGet, AllowAnonymous]
     public async Task<ActionResult<OturumDto>> Getir(CancellationToken ct)
@@ -34,7 +34,7 @@ public sealed class OturumController(OturumServisi oturum, IOptions<DemoAyarlari
         if (User.Identity?.IsAuthenticated != true) return Unauthorized();
         try
         {
-            return await oturum.Getir(ct);
+            return await OturumGetir(ct);
         }
         catch (KimlikHatasi)
         {
@@ -42,6 +42,25 @@ public sealed class OturumController(OturumServisi oturum, IOptions<DemoAyarlari
             await HttpContext.SignOutAsync(Kimlik.Sema);
             return Unauthorized();
         }
+    }
+
+    // TekSifre oturumunda hesabın bütün görevleri ve çıkış adresi de döner.
+    private async Task<OturumDto> OturumGetir(CancellationToken ct)
+    {
+        var o = await oturum.Getir(ct);
+        if (User.FindFirst(Kimlik.SubClaim)?.Value is not { } sub) return o;
+        return o with { Roller = (await hesap.Gorevler(sub, ct))?.Select(g => g.Rol).ToList(), CikisAdresi = "/api/auth/logout" };
+    }
+
+    // Giriş ekranı hangi düğmeleri gösterecek?
+    [HttpGet("giris-ayarlari"), AllowAnonymous]
+    public GirisAyarlariDto GirisAyarlari() => new(yapilandirma.TekSifreEtkin(), demo.Value.Etkin);
+
+    [HttpPost("gorev"), Authorize]
+    public async Task<ActionResult<OturumDto>> GorevDegistir(RolGirdisi girdi, CancellationToken ct)
+    {
+        await Kimlik.GorevDegistir(HttpContext, await hesap.GorevDegistir(User.FindFirst(Kimlik.SubClaim)?.Value, girdi.Rol!.Value, ct));
+        return await OturumGetir(ct);
     }
 
     [HttpGet("demo-hesaplar"), AllowAnonymous]

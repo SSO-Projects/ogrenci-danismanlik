@@ -2,13 +2,15 @@
 // Form durumu tek bir reducer'da; doğrulama saf fonksiyon (formuDogrula) olarak ayrı,
 // böylece testte doğrudan çağrılabilir. Gönderilmemiş taslak sessionStorage'da tutulur.
 
-import { useEffect, useMemo, useReducer, useRef, type ChangeEvent, type FormEvent } from 'react';
+import { useEffect, useMemo, useReducer, useRef, useState, type ChangeEvent, type FormEvent } from 'react';
 import { Link, useSearchParams } from 'react-router';
 import { tarihSaat } from '@/core/format';
+import { KVKK_URL } from '@/config';
+import { DOSYA_EN_FAZLA, DOSYA_TURLERI } from '@/domain/form';
 import { yonlendir } from '@/domain/yonlendirme';
 import { ONCELIKLER, oncelikOner, slaBitisHesapla } from '@/domain/talep';
 import type { Ek, IletisimTercihi, Kategori, Oncelik, Talep } from '@/domain/tipler';
-import { useKategoriler, useTalepOlustur } from '@/hooks/sorgular';
+import { useDosyaYukle, useKategoriler, useTalepOlustur } from '@/hooks/sorgular';
 import { hataMesaji } from '@/services/hata';
 import { Ikon } from '@/components/Ikon';
 import { RolKapisi, SayfaBasligi } from '@/components/Sayfa';
@@ -21,7 +23,6 @@ const TASLAK = 'odm:talep-taslak';
 const ADIMLAR = ['Konu', 'Ayrıntılar', 'Özet ve onay'];
 const ILETISIM: Record<IletisimTercihi, string> = { sistem: 'Yalnızca sistem bildirimi', eposta: 'Kurumsal e-posta', telefon: 'Telefon' };
 const MAKS_EK = 5;
-const MAKS_BOYUT = 10 * 1024 * 1024;
 
 export interface FormDurumu {
   adim: 1 | 2 | 3;
@@ -82,7 +83,10 @@ function azalt(d: FormDurumu, e: Eylem): FormDurumu {
 }
 
 function taslakOku(): Partial<FormDurumu> {
-  try { return JSON.parse(sessionStorage.getItem(TASLAK) ?? '{}') as Partial<FormDurumu>; } catch { return {}; }
+  try {
+    const t = JSON.parse(sessionStorage.getItem(TASLAK) ?? '{}') as Partial<FormDurumu>;
+    return { ...t, ekler: (t.ekler ?? []).filter((e) => e.dosyaId) };
+  } catch { return {}; }
 }
 const taslakYaz = (d: FormDurumu) => { try { sessionStorage.setItem(TASLAK, JSON.stringify({ ...d, hatalar: {} })); } catch { /* yok say */ } };
 const taslakSil = () => { try { sessionStorage.removeItem(TASLAK); } catch { /* yok say */ } };
@@ -225,13 +229,24 @@ function oncelikIpucu(o: Oncelik) {
 
 function Adim2({ d, gonder, kategori, kategoriler }: AdimOzellik & { kategori: Kategori; kategoriler: Kategori[] }) {
   const toast = useToast();
-  const dosyaSec = (e: ChangeEvent<HTMLInputElement>) => {
-    // Dosyanın kendisi .NET'e multipart/form-data ile yüklenecek; şimdilik üst veri tutulur.
+  const yukle = useDosyaYukle();
+  const [yukleniyor, setYukleniyor] = useState(false);
+  // Dosya seçilince hemen yüklenir; talebe yalnızca yüklenen dosyanın kimliği eklenir.
+  const dosyaSec = async (e: ChangeEvent<HTMLInputElement>) => {
     const secilen = [...(e.target.files ?? [])];
-    const uygun = secilen.filter((f) => f.size <= MAKS_BOYUT);
-    if (uygun.length < secilen.length) toast('10 MB üzerindeki dosyalar eklenmedi', 'hata');
-    gonder({ tur: 'ekEkle', ekler: uygun.map((f) => ({ ad: f.name, boyut: f.size, tur: f.type })) });
     e.target.value = '';
+    const yer = MAKS_EK - d.ekler.length;
+    if (secilen.length > yer) toast(`En fazla ${MAKS_EK} dosya eklenebilir`, 'hata');
+    setYukleniyor(true);
+    for (const f of secilen.slice(0, yer)) {
+      if (f.size > DOSYA_EN_FAZLA) { toast(`${f.name}: 10 MB'tan büyük`, 'hata'); continue; }
+      if (!DOSYA_TURLERI.includes(f.type)) { toast(`${f.name}: yalnızca PDF, JPG ve PNG`, 'hata'); continue; }
+      try {
+        const y = await yukle.mutateAsync(f);
+        gonder({ tur: 'ekEkle', ekler: [{ ad: y.ad, boyut: y.boyut, tur: y.tur, dosyaId: y.id }] });
+      } catch (err) { toast(`${f.name}: ${hataMesaji(err)}`, 'hata'); }
+    }
+    setYukleniyor(false);
   };
   return (
     <>
@@ -277,7 +292,8 @@ function Adim2({ d, gonder, kategori, kategoriler }: AdimOzellik & { kategori: K
       </div>
       <div className="alan">
         <label htmlFor="ekler">Belge ekle <span style={{ fontWeight: 400, color: 'var(--metin-ince)' }}>(isteğe bağlı · PDF, JPG, PNG · en fazla {MAKS_EK} dosya)</span></label>
-        <input className="girdi" type="file" id="ekler" multiple accept=".pdf,.jpg,.jpeg,.png" onChange={dosyaSec} disabled={d.ekler.length >= MAKS_EK} />
+        <input className="girdi" type="file" id="ekler" multiple accept=".pdf,.jpg,.jpeg,.png" onChange={dosyaSec} disabled={yukleniyor || d.ekler.length >= MAKS_EK} />
+        {yukleniyor ? <span className="alan__ipucu" role="status">Yükleniyor…</span> : null}
         {d.ekler.length ? (
           <ul className="ek-liste">
             {d.ekler.map((e, i) => (
@@ -291,11 +307,24 @@ function Adim2({ d, gonder, kategori, kategoriler }: AdimOzellik & { kategori: K
         <input type="checkbox" checked={d.gizli || !!kategori.gizli} disabled={!!kategori.gizli} onChange={(e) => gonder({ tur: 'isaret', alan: 'gizli', deger: e.target.checked })} />
         <span><b>Gizli talep</b> — yalnızca yetkili birim görsün.{kategori.gizli ? ' Bu konu zaten gizlilik esaslıdır.' : ''}</span>
       </label>
+      {d.gizli || kategori.gizli ? <BirimUyarisi kategori={kategori} /> : null}
       <div className="form-alt">
         <button type="button" className="btn btn--cizgi" onClick={() => gonder({ tur: 'geri' })}><Ikon ad="sol" /> Geri</button>
-        <button type="submit" className="btn btn--mavi">Özeti gör <Ikon ad="ok" /></button>
+        <button type="submit" className="btn btn--mavi" disabled={yukleniyor}>Özeti gör <Ikon ad="ok" /></button>
       </div>
     </>
+  );
+}
+
+// Gizli talebi yalnızca birim görür. Birim sisteme bağlı değilse talebi kimse okumaz: öğrenci
+// gönderdiğini sanıp beklemesin diye açıkça söylenir ve birimin kendi sayfasına yönlendirilir.
+function BirimUyarisi({ kategori: k }: { kategori: Kategori }) {
+  if (k.birimBagli) return null;
+  const sayfa = k.baglantilar?.[0];
+  return (
+    <NotKutusu tur="sari" ikon="uyari">
+      <b>{k.birim} henüz bu sisteme bağlı değil.</b> Gizli talebin kaydedilir ama birime kendiliğinden ulaşmaz. Beklemeden birime doğrudan başvur{sayfa ? <>: <a href={sayfa.url} target="_blank" rel="noreferrer">{sayfa.ad}</a></> : null}.
+    </NotKutusu>
   );
 }
 
@@ -318,8 +347,9 @@ function Adim3({ d, gonder, kategori, gonderiliyor }: AdimOzellik & { kategori: 
       <table className="ozet-tablo"><tbody>{satirlar.map(([k, v]) => <tr key={k}><th>{k}</th><td>{v}</td></tr>)}</tbody></table>
       <label className="onay" style={{ marginTop: 20 }}>
         <input type="checkbox" checked={d.kvkk} onChange={(e) => gonder({ tur: 'isaret', alan: 'kvkk', deger: e.target.checked })} aria-invalid={!!d.hatalar.kvkk} aria-describedby="kvkk-hata" />
-        <span>Talebimin çözümü amacıyla kişisel verilerimin yetkili birimlerle paylaşılmasını kabul ediyorum. (<a href="#">KVKK Aydınlatma Metni</a>)</span>
+        <span>Talebimin çözümü amacıyla kişisel verilerimin yetkili birimlerle paylaşılmasını kabul ediyorum. (<a href={KVKK_URL} target="_blank" rel="noreferrer">KVKK Aydınlatma Metni</a>)</span>
       </label>
+      {d.gizli || kategori.gizli ? <BirimUyarisi kategori={kategori} /> : null}
       <AlanHatasi id="kvkk-hata" mesaj={d.hatalar.kvkk} />
       <div className="form-alt">
         <button type="button" className="btn btn--cizgi" onClick={() => gonder({ tur: 'geri' })}><Ikon ad="sol" /> Düzenle</button>
@@ -377,8 +407,9 @@ function BasariEkrani({ talep, kategori }: { talep: Talep; kategori: Kategori })
       <p>Takip numaran:</p>
       <div className="talep-no">{talep.id}</div>
       <p style={{ maxWidth: '52ch', marginInline: 'auto' }}>
-        Talebin <b>{kategori.birim}</b> birimine iletildi. En geç <b>{tarihSaat(talep.slaBitis)}</b> tarihine kadar yanıt alacaksın. Her durum değişikliğinde bildirim gönderilir.
+        {talep.gizli && !kategori.birimBagli ? 'Talebin kaydedildi.' : <>Talebin <b>{kategori.birim}</b> birimine iletildi. En geç <b>{tarihSaat(talep.slaBitis)}</b> tarihine kadar yanıt alacaksın. Her durum değişikliğinde bildirim gönderilir.</>}
       </p>
+      {talep.gizli ? <BirimUyarisi kategori={kategori} /> : null}
       <div className="sonuc-aksiyon" style={{ justifyContent: 'center' }}>
         <Link className="btn btn--mavi" to={`/talepler/${talep.id}`}>Talebimi takip et</Link>
         {!kategori.gizli ? <Link className="btn btn--cizgi" to={`/randevu?k=${kategori.id}`}>Danışmanla randevu al</Link> : null}

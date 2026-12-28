@@ -227,8 +227,8 @@ WCAG AA kontrast; sarı odak halkası; "İçeriğe atla"; sekmeler `role="tab"`,
 | Biçim | Komutlar | Adres | Ne zaman |
 |---|---|---|---|
 | **Yalnız arayüz (mock)** | `cd frontend && npm run dev` | http://localhost:8890 | Tasarım/arayüz işi; backend gerekmez |
-| **Arayüz + gerçek API** | `cd backend && dotnet run --project src/OgrenciDanismanlik.Api` <br> `cd frontend && npm run dev:api` | http://localhost:8890 (API :5080) | Günlük geliştirme; Vite `/api`'yi .NET'e vekil eder, CORS yok |
-| **Tek sunucu (yayına en yakın)** | `cd frontend && npm run build:backend` <br> `cd backend && dotnet run --project src/OgrenciDanismanlik.Api` | http://localhost:5080 | React derlemesi .NET'in `wwwroot`'undan sunulur |
+| **Arayüz + gerçek API** | `cd backend && dotnet run --project src/OgrenciDanismanlik.Api` <br> `cd frontend && npm run dev:api` | http://localhost:8890 (API :5270) | Günlük geliştirme; Vite `/api`'yi .NET'e vekil eder, CORS yok |
+| **Tek sunucu (yayına en yakın)** | `cd frontend && npm run build:backend` <br> `cd backend && dotnet run --project src/OgrenciDanismanlik.Api` | http://localhost:5270 | React derlemesi .NET'in `wwwroot`'undan sunulur |
 
 ```bash
 # Testler
@@ -377,16 +377,11 @@ backend/
 - Tek sunucu, tek alan adı → CORS ve üçüncü taraf çerez sorunu yok. Arayüz ayrı sunulacaksa .NET'te CORS + `SameSite=None; Secure` gerekir.
 - Üretimde: `ASPNETCORE_ENVIRONMENT=Production` (demo kapalı), gerçek veritabanı bağlantı dizesi, HTTPS arkasında çalıştırma.
 
-### 12.7 Henüz yapılmayanlar (sıradaki adımlar)
-- **Kurum SSO girişi** (OpenID Connect / CAS) — demo girişinin yerine.
-- **Dosya yükleme:** `ekler` şu an yalnızca üst veri (ad, boyut, tür); `multipart/form-data` + tür/boyut kontrolü + virüs taraması + nesne depolama.
-- **Bildirim:** durum değişince öğrencinin iletişim tercihine göre e-posta/SMS. Danışmanın "Görüşmeye çağır" (Öğrencilerim'de toplu) düğmesi şu an yalnızca arayüzde onay gösteriyor (`POST /danisman/ogrenciler/davet` eklenmeli). Toplu e-posta kullanıcının e-posta istemcisini BCC ile açar.
-- **SLA zamanlayıcısı:** `BackgroundService` / Hangfire ile süre dolmadan hatırlatma, dolunca eskalasyon.
-- **Denetim kaydı ve KVKK:** kim hangi talebi ne zaman gördü; saklama süresi sonunda anonimleştirme.
-- **OBS entegrasyonu:** öğrenci/danışman bilgileri, GANO, devamsızlık şu an tohum verisinden geliyor.
-- **Yönetim ekranı:** kategoriler, SSS ve duyurular veritabanında; düzenleme arayüzü yok.
-- **Risk puanı ve akıllı yönlendirme** bilinçli olarak arayüzde kaldı (sunucuya gerek yok, kişisel veri dışarı çıkmıyor); istenirse aynı kurallar C#'a taşınabilir.
-- **Ölçek:** istatistik uç noktası ve talep araması şu an ilgili kayıtları belleğe alıyor; binlerce talepte veritabanı tarafı toplamaya/aramaya çevrilmeli.
+### 12.7 Bilinen sınırlar
+- **Ölçek:** kişiler istek başına belleğe alınır, SQLite tek kopya çalışır. Tek fakülte için yeterli; bütün üniversiteye açılırken `Baglam` sorguları daraltılmalı ve sunuculu veritabanına geçilmeli.
+- **OBİS'in vermediği alanlar:** başarısız ders, devamsızlık, ders kaydı ve kayıtlı AKTS öğrenci API'sinde yok. "Bilinmiyor" gösterilir, risk puanına katılmaz.
+- **Dosyalarda virüs taraması yok.** Tür, boyut ve dosya imzası denetlenir.
+- **Risk puanı ve akıllı yönlendirme** bilinçli olarak arayüzde (kişisel veri dışarı çıkmaz).
 
 ## 13. Özelleştirme rehberi
 
@@ -404,7 +399,7 @@ backend/
 | Acil hatlar | `frontend/src/config.ts → ACIL_HATLAR` |
 | Risk ağırlıkları | `frontend/src/domain/risk.ts` |
 | Hazır yanıtlar | `frontend/src/domain/talep.ts → YANIT_SABLONLARI` |
-| Portlar | Arayüz `frontend/vite.config.ts` (8890), API `backend/.../Api/Properties/launchSettings.json` (5080) |
+| Portlar | Arayüz `frontend/vite.config.ts` (mock 8890, gerçek API 5271), API `backend/.../Api/Properties/launchSettings.json` (5270) |
 
 ## 14. Kurallar
 
@@ -500,7 +495,7 @@ Bu uçlar .NET'te de var (bkz. §16.3); davranış şartnamesi `services/adapter
 - **Katmanlar:** Domain'de `Basvuru` durum makinesi, `FormKurallari`, `YonetimKurallari` ve `IsTakvimi` var. Application'daki `Baglam`, istek başına ilişki, vekâlet, karar yetkisi ve erişim kurallarını tutar (mock'un yardımcılarıyla birebir). Servisler: Basvuru, Dosya, Danisman, Yonetim, Bildirim.
 - **Kalıcılık:** SQLite. İç içe değer nesneleri (onay adımları, form değerleri, ofis saatleri, vekâlet, ek danışmanlar) JSON sütunlarında tutulur. Dosya içerikleri ayrı tabloda. Şema tek göç: `Pilot`.
 - **Pilot basitleştirmesi:** hocalar ve öğrenciler istek başına belleğe alınır (tek fakülte ölçeği). Büyüyünce `Baglam` sorguları daraltılır, kurallar değişmez.
-- **Hâlâ dışarıda (üniversite erişimi gerekir):** OBİS eşitlemesi (öğrenci, statü, atama), Selçuk SSO, e-posta bildirimi.
+- OBİS eşitlemesi, TekSifre girişi ve e-posta sonradan eklendi (bkz. §17).
 
 ### 16.4 Öğrenci beyan bilgileri, burslar ve burs puanı (27 Kasım 2026)
 
@@ -512,3 +507,16 @@ Bu uçlar .NET'te de var (bkz. §16.3); davranış şartnamesi `services/adapter
 - **Not devri:** görüşme kayıtları ve danışman notu öğrenciye bağlıdır; danışman değişince yeni danışman görür. Her kayıt yazan danışmanın adını taşır; yeni danışman notu değiştirse de eski danışmanın metni silinmez.
 - Göç: `BeyanVeBurs` (Ogrenciler.Profil/Burslar, DanismanNotlari.Yazan/Oncekiler, BursKriterSetleri). Testler: `src/test/burs.test.tsx`, `BursTestleri.cs`.
 
+## 17. Canlı kullanıma hazırlık (25 Aralık 2026)
+
+- **Giriş (TekSifre):** `Api/Altyapi/Giris.cs`, `HesapServisi`. Öğrenci numarayla, danışman doğrulanmış e-postayla bir kez eşleşir; sonrasında kimlik `sub`'dır. Hesap her istekte veritabanından doğrulanır, pasife alınanın açık oturumu düşer. İki görevi olan kişi üst çubuktan görev değiştirir. Ayrıntı `docs/teksifre-entegrasyonu.md`.
+- **Eşitleme:** `EsitlemeServisi` + `Dis/SelcukApiKaynagi`. Kaynak yalnızca **değiştiğinde** uygulanır; burada yapılan atama ve statü değişikliği ezilmez, farklılık uyarı olarak yazılır. Kaynak hata verirse ya da öğrenci sayısı belirgin düşerse hiçbir şey değişmez. Kaynakta görünmeyen öğrenci kapatılmaz. "ÖĞRENCİLİK HAKKI YOK" statüyü değiştirmez (anlamı üniversiteye sorulacak).
+- **E-posta:** bildirimle aynı işlemde kuyruğa yazılır, arka planda gönderilir, gönderilemezse yeniden denenir. Öğrencinin iletişim tercihine uyar. Gizli taleplerde birime giden ileti içerik taşımaz.
+- **Hatırlatma:** yanıt süresi ve dilekçe son günleri için, her olaya bir kez (`GonderilenHatirlatma`).
+- **Gizli talepler:** birimin e-postası tanımlı değilse öğrenciye talebin birime ulaşmayacağı açıkça söylenir (`Kategori.birimBagli`).
+- **Erişim kaydı (KVKK):** danışman ve yöneticinin öğrenci verisine her erişimi `[Denetim]` ile yazılır; aynı kaydın yeniden okunması 10 dakikada bir. Saklama süreleri `Isletim` ayarlarında.
+- **Talep ekleri gerçek dosya:** sahibi, türü ve imzası sunucuda denetlenir. Gizli talebin eki danışmana kapalıdır.
+- **Yönetim:** İçerik (duyuru, SSS, yanıt süresi, birim adresi), OBİS eşitleme, Erişim kayıtları sayfaları. Danışman ofis saatini kendisi düzenler ve öğrencisini görüşmeye çağırır.
+- **Güvenlik:** CSP ve diğer başlıklar, kişi başına istek sınırı, HSTS, kalıcı oturum anahtarları. Canlıda demo açıksa ya da TekSifre ayarı yoksa uygulama başlamaz.
+- **Tasarım:** gerçek sistemde yalnızca OBİS tasarımı; tasarım seçici ve eski sürümler yalnızca demoda.
+- **Kurulum:** `KURULUM.md`, `yayin/paketle.sh`, `Dockerfile`, `.github/workflows/test.yml`.

@@ -12,7 +12,7 @@ import { adimlariKur, basvuruNoUret, kararUygula, sonTarihHesapla } from '@/doma
 import { PILOT_BIRIM_ID } from './akademikBirimler';
 import type {
   Basvuru, BasvuruEki, Danisman, Dosya, Duyuru, FormDegerleri, GecmisKaydi, Mesaj, Ogrenci, Oncelik, Randevu, Rol, Talep, TalepDurumu,
-  Gorusme, DersKaydiDurumu, DanismanNotu, Hoca, Yonetici, AtamaKaydi, Bildirim, BursKaydi, BursKriterleri, OgrenciProfili,
+  Gorusme, DersKaydiDurumu, DanismanNotu, Hoca, Yonetici, AtamaKaydi, Bildirim, BursKaydi, BursKriterleri, OgrenciProfili, ErisimKaydi, KategoriGirdisi, Sss,
 } from '@/domain/tipler';
 import { STANDART_BURSLAR, VARSAYILAN_BURS_KRITERLERI } from './burs';
 
@@ -48,6 +48,11 @@ export interface MockDurum {
   profiller?: Record<string, OgrenciProfili>;
   burslar?: Record<string, BursKaydi[]>;
   bursKriterleri?: BursKriterleri;
+  // Yöneticinin değiştirdiği içerik; yoksa kodla gelen katalog geçerlidir.
+  sss?: Sss[];
+  kategoriAyarlari?: Record<string, KategoriGirdisi>;
+  birimEpostalari?: Record<string, string>;
+  erisimKayitlari?: ErisimKaydi[];
 }
 
 const saatOnce = (simdi: Date, s: number) => new Date(simdi.getTime() - s * 3600e3).toISOString();

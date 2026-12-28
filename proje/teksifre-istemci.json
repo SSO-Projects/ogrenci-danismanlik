@@ -1,0 +1,73 @@
+{
+  "$schema": "https://raw.githubusercontent.com/SSO-Projects/teksifre-kit/v0.4.0/sema/teksifre-istemci.schema.json",
+  "istemci": {
+    "clientId": "ogrenci-danismanlik",
+    "ad": "Öğrenci Danışmanlık Merkezi",
+    "aciklama": "Dilekçe, danışmana soru ve randevu.",
+    "ikon": "mortarboard",
+    "tur": "gizli",
+    "sir": "yalnizca-yerel-ogrenci-danismanlik-sirri",
+    "anaSayfa": "http://localhost:5271/",
+    "girisDonusAdresleri": [
+      "http://localhost:5270/signin-oidc",
+      "http://localhost:5271/signin-oidc"
+    ],
+    "cikisDonusAdresleri": [
+      "http://localhost:5270/signout-callback-oidc",
+      "http://localhost:5271/signout-callback-oidc"
+    ],
+    "backchannelAdresi": "http://localhost:5270/api/auth/backchannel-logout",
+    "rolSorguAdresi": "http://localhost:5270/api/auth/roles",
+    "kapsamlar": "openid profile email roles kurum",
+    "izinliRoller": [
+      "Ogrenci",
+      "AkademikPersonel",
+      "DanismanlikYoneticisi"
+    ]
+  },
+  "yeniRoller": [
+    {
+      "kod": "DanismanlikYoneticisi",
+      "ad": "Öğrenci Danışmanlık yöneticisi",
+      "aciklama": "Danışman atama, içerik ve eşitleme yönetimi"
+    }
+  ],
+  "demoKullanicilar": [
+    {
+      "kullaniciAdi": "danisman-bilgin",
+      "ad": "Abdullah",
+      "soyad": "Bilgin",
+      "unvan": "Doç. Dr.",
+      "eposta": "abilgin@selcuk.edu.tr",
+      "tur": "AkademikPersonel",
+      "roller": [
+        "AkademikPersonel",
+        "DanismanlikYoneticisi"
+      ],
+      "bolum": "BM",
+      "personelNo": "D-1001"
+    },
+    {
+      "kullaniciAdi": "danisman-ogrenci",
+      "ad": "Begüm",
+      "soyad": "Korkmaz",
+      "eposta": "233301938@ogr.selcuk.edu.tr",
+      "tur": "Ogrenci",
+      "roller": [
+        "Ogrenci"
+      ],
+      "bolum": "BM",
+      "ogrenciNo": "233301938"
+    }
+  ],
+  "test": {
+    "girisAdresi": "http://localhost:5270/api/auth/login",
+    "oturumAdresi": "http://localhost:5270/api/auth/me",
+    "cikis": {
+      "adres": "http://localhost:5270/api/auth/logout",
+      "yontem": "POST"
+    },
+    "kullanici": "danisman-bilgin",
+    "izinsizKullanici": "idari1"
+  }
+}

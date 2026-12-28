@@ -28,6 +28,7 @@ export interface Kategori {
   adimlar: string[];
   belgeler: string[];
   gizli?: boolean;
+  birimBagli?: boolean; // birimin haber alacağı e-posta adresi tanımlı mı (gizli taleplerde önemli)
   selfServis?: string;
   baglantilar?: Baglanti[]; // konuyla ilgili resmî üniversite sayfaları / sistemleri
 }
@@ -61,12 +62,14 @@ export interface Ogrenci {
   sinif: number;
   gano: number;
   akts: number;
-  basarisizDers: number;
-  devamsizlikUyari: number;
-  sonGorusmeGun: number;
+  // Öğrenci API'si bu üç alanı vermez; bilinmiyorsa alan yoktur ve ekranda "bilinmiyor" yazar.
+  basarisizDers?: number;
+  devamsizlikUyari?: number;
+  sonGorusmeGun?: number;
   danismanId: string;
   eposta: string;
   statu?: OgrenciStatusu;
+  obisDurumu?: string; // OBİS'teki öğrenim durumu, olduğu gibi (ör. "OKUYOR")
   ekDanismanlar?: EkDanisman[];
 }
 
@@ -82,8 +85,8 @@ export interface DanisanOgrenci extends Ogrenci {
   vekaletBit?: string; // iliski = 'vekil' ise vekâletin son günü (YYYY-MM-DD)
   asilDanismanAd?: string; // vekil ya da ÇAP danışmanı için öğrencinin ana danışmanı
   acikTalep: number;
-  dersKaydi: DersKaydiDurumu;
-  kayitliAkts: number;      // bu dönem kayıtlı AKTS (OBİS)
+  dersKaydi?: DersKaydiDurumu; // kaynak bildirmiyorsa yok
+  kayitliAkts?: number;     // bu dönem kayıtlı AKTS (OBİS)
   takipBekleyen: number;    // tamamlanmamış görüşme takibi ve sonuçlanmamış yönlendirme sayısı
   danismanNotu?: DanismanNotu; // danışmanın öğrenci hakkındaki kalıcı notu (yalnızca danışman görür)
   // Öğrencinin kendi beyanı; asıl ve program danışmanı görür, vekil görmez.
@@ -245,7 +248,7 @@ export interface Yonetici { id: string; ad: string; gorev: string }
 export interface DanismanAtamaGirdisi { ogrenciNolar: string[]; hocaId: string; aciklama: string }
 
 // Danışman atama geçmişi (denetim kaydı). Silinmez, düzenlenmez.
-export type AtamaNedeni = 'yonetici' | 'danisman-degisikligi';
+export type AtamaNedeni = 'yonetici' | 'danisman-degisikligi' | 'obis';
 export interface AtamaKaydi {
   id: string;
   zaman: string;
@@ -315,12 +318,18 @@ export interface Oturum {
   gorevler?: DanismanGorevleri; // yalnızca danışman oturumunda
   // Öğrencide: danışmanı izindeyse vekili (randevu ve onaylar vekilden yürür)
   vekilDanisman?: Danisman & { bit: string };
+  roller?: Rol[];       // hesabın bütün görevleri (birden fazlaysa geçiş düğmesi çıkar)
+  cikisAdresi?: string; // doluysa çıkış bu adrese form POST'uyla yapılır (TekSifre oturumu da kapanır)
 }
+
+// Giriş ekranında hangi yollar açık? sso: TekSifre, demo: hazır hesaplar (yalnızca geliştirme).
+export interface GirisAyarlari { sso: boolean; demo: boolean }
 
 export interface Ek {
   ad: string;
   boyut: number;
   tur?: string;
+  dosyaId?: string; // yüklenen dosya; eski örnek taleplerde yok
 }
 
 export interface GecmisKaydi {
@@ -609,13 +618,35 @@ export interface IceAktarimSonucu {
   hatalar: { satir: number; mesaj: string }[];
 }
 
+// ---------- İçerik, eşitleme ve erişim kayıtları (süper yönetici) ----------
+export type DuyuruGirdisi = Omit<Duyuru, 'id'>;
+export type SssGirdisi = Omit<Sss, 'id'>;
+export interface KategoriGirdisi { slaGun: number; ozet: string }
+export interface BirimIletisim { birim: string; eposta?: string }
+
+export interface EsitlemeOzeti {
+  ogrenci: number; danisman: number; yeniOgrenci: number; guncellenenOgrenci: number;
+  yeniDanisman: number; danismaniDegisen: number; statusuDegisen: number; uyarilar: string[];
+}
+export interface EsitlemeKaydi { id: string; baslangic: string; bitis: string; basarili: boolean; tetikleyen: string; ozet: EsitlemeOzeti; hata?: string }
+export interface EsitlemeDurumu {
+  etkin: boolean; kaynak?: string; aralikDakika: number; calisiyor: boolean;
+  epostaEtkin: boolean; epostaBekleyen: number; epostaBasarisiz: number;
+  kayitlar: EsitlemeKaydi[];
+}
+
+// KVKK: danışman ve yöneticinin kişisel veriye erişimi ve yaptığı işlemler.
+export interface ErisimKaydi { id: string; zaman: string; kullaniciAd: string; kullaniciRol: 'danisman' | 'yonetici'; islem: string; ogrenciNo?: string; nesne?: string }
+
 // Arayüzün veri kaynağından beklediği her şey. mock ve http adaptörleri bu
 // arayüzü uygular; TypeScript eksik ya da yanlış imzalı fonksiyonu derlemede yakalar.
 export interface DanismanlikApi {
   oturum(): Promise<Oturum | null>; // null: giriş yapılmamış
-  girisSecenekleri(): Promise<GirisSecenekleri>;
+  girisAyarlari(): Promise<GirisAyarlari>;
+  girisSecenekleri(): Promise<GirisSecenekleri>; // yalnızca demo
   giris(girdi: GirisGirdisi): Promise<Oturum>;
   cikis(): Promise<void>;
+  gorevDegistir(rol: Rol): Promise<Oturum>; // aynı kişinin diğer görevi (öğretim elemanı + yönetici)
   rolDegistir(rol: Rol): Promise<{ rol: Rol }>; // yalnızca demo ve testler: o rolün varsayılan hesabıyla giriş
   kategoriler(): Promise<Kategori[]>;
   sss(): Promise<Sss[]>;
@@ -632,6 +663,8 @@ export interface DanismanlikApi {
   randevuIptal(id: string): Promise<Randevu>;
   danismanOgrencileri(): Promise<DanisanOgrenci[]>;
   bolumOgrencileri(): Promise<BolumOgrencisi[]>;
+  ogrencileriDavetEt(girdi: { ogrenciNolar: string[]; mesaj?: string }): Promise<{ gonderilen: number }>;
+  ofisGuncelle(girdi: { ofis: string; ofisSaatleri: OfisSaati[] }): Promise<Danisman>;
   danismanNotuKaydet(ogrenciNo: string, metin: string): Promise<DanismanNotu | null>; // boş metin notu siler
   gorusmeListele(filtre?: { ogrenciNo?: string }): Promise<Gorusme[]>;
   gorusmeEkle(girdi: GorusmeGirdisi): Promise<Gorusme>;
@@ -664,6 +697,18 @@ export interface DanismanlikApi {
   atamaGecmisi(filtre?: { ogrenciNo?: string }): Promise<AtamaKaydi[]>;
   ogrenciStatusuGuncelle(ogrenciNo: string, girdi: StatuGirdisi): Promise<Ogrenci>;
   ekDanismanlarGuncelle(ogrenciNo: string, ekDanismanlar: EkDanisman[]): Promise<Ogrenci>;
+  duyuruEkle(girdi: DuyuruGirdisi): Promise<Duyuru>;
+  duyuruGuncelle(id: string, girdi: DuyuruGirdisi): Promise<Duyuru>;
+  duyuruSil(id: string): Promise<void>;
+  sssEkle(girdi: SssGirdisi): Promise<Sss>;
+  sssGuncelle(id: string, girdi: SssGirdisi): Promise<Sss>;
+  sssSil(id: string): Promise<void>;
+  kategoriGuncelle(id: string, girdi: KategoriGirdisi): Promise<Kategori>;
+  birimIletisimleri(): Promise<BirimIletisim[]>;
+  birimIletisimKaydet(girdi: BirimIletisim): Promise<BirimIletisim[]>; // boş e-posta adresi kaldırır
+  esitlemeDurumu(): Promise<EsitlemeDurumu>;
+  esitlemeCalistir(): Promise<EsitlemeKaydi>;
+  erisimKayitlari(filtre?: { ogrenciNo?: string; kisi?: string }): Promise<ErisimKaydi[]>;
   // Bildirimler (her rol yalnızca kendisininkini görür)
   bildirimler(): Promise<Bildirim[]>;
   bildirimleriOku(idler?: string[]): Promise<void>; // idler yoksa hepsi

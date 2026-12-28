@@ -8,6 +8,7 @@ using OgrenciDanismanlik.Application.Soyutlamalar;
 using OgrenciDanismanlik.Domain.Basvurular;
 using OgrenciDanismanlik.Domain.Burslar;
 using OgrenciDanismanlik.Domain.Danismanlik;
+using OgrenciDanismanlik.Domain.Isletim;
 using OgrenciDanismanlik.Domain.Katalog;
 using OgrenciDanismanlik.Domain.Kisiler;
 using OgrenciDanismanlik.Domain.Ortak;
@@ -37,6 +38,12 @@ public sealed class UygulamaDbContext(DbContextOptions<UygulamaDbContext> secene
     public DbSet<Sayac> Sayaclar => Set<Sayac>();
     public DbSet<BursKriterSeti> BursKriterSetleri => Set<BursKriterSeti>();
 
+    public DbSet<Hesap> Hesaplar => Set<Hesap>();
+    public DbSet<EsitlemeKaydi> EsitlemeKayitlari => Set<EsitlemeKaydi>();
+    public DbSet<ErisimKaydi> ErisimKayitlari => Set<ErisimKaydi>();
+    public DbSet<GonderilenHatirlatma> GonderilenHatirlatmalar => Set<GonderilenHatirlatma>();
+    public DbSet<BirimIletisim> BirimIletisimleri => Set<BirimIletisim>();
+
     public void IzlemeyiTemizle() => ChangeTracker.Clear();
 
     protected override void ConfigureConventions(ModelConfigurationBuilder k)
@@ -61,6 +68,8 @@ public sealed class UygulamaDbContext(DbContextOptions<UygulamaDbContext> secene
         k.Properties<BasvuruDurumu>().HaveConversion<string>().HaveMaxLength(16);
         k.Properties<BasvuruKanali>().HaveConversion<string>().HaveMaxLength(16);
         k.Properties<GorusmeKanali>().HaveConversion<string>().HaveMaxLength(16);
+        k.Properties<Rol>().HaveConversion<string>().HaveMaxLength(16);
+        k.Properties<EpostaDurumu>().HaveConversion<string>().HaveMaxLength(16);
         k.Properties<AtamaNedeni>().HaveConversion<string>().HaveMaxLength(32);
     }
 
@@ -103,7 +112,11 @@ public sealed class UygulamaDbContext(DbContextOptions<UygulamaDbContext> secene
             b.Property(x => x.Vekalet).Json();
         });
 
-        m.Entity<Yonetici>(b => b.HasKey(x => x.Id));
+        m.Entity<Yonetici>(b =>
+        {
+            b.HasKey(x => x.Id);
+            b.Property(x => x.Aktif).HasDefaultValue(true).HasSentinel(true);
+        });
 
         m.Entity<Talep>(b =>
         {
@@ -210,7 +223,33 @@ public sealed class UygulamaDbContext(DbContextOptions<UygulamaDbContext> secene
         {
             b.HasKey(x => x.Id);
             b.HasIndex(x => x.Alici);
+            b.HasIndex(x => x.Eposta);
+            b.Property(x => x.Eposta).HasDefaultValue(EpostaDurumu.Yok);
         });
+
+        // Bir öğrenci ya da öğretim elemanı en fazla bir TekSifre hesabına bağlanır.
+        m.Entity<Hesap>(b =>
+        {
+            b.HasKey(x => x.Sub);
+            b.Property(x => x.Sub).HasMaxLength(200);
+            b.HasIndex(x => x.OgrenciNo).IsUnique();
+            b.HasIndex(x => x.HocaId).IsUnique();
+            b.HasIndex(x => x.YoneticiId).IsUnique();
+        });
+        m.Entity<EsitlemeKaydi>(b =>
+        {
+            b.HasKey(x => x.Id);
+            b.HasIndex(x => x.Baslangic);
+            b.Property(x => x.Ozet).Json();
+        });
+        m.Entity<ErisimKaydi>(b =>
+        {
+            b.HasKey(x => x.Id);
+            b.HasIndex(x => x.OgrenciNo);
+            b.HasIndex(x => x.Zaman);
+        });
+        m.Entity<GonderilenHatirlatma>(b => b.HasKey(x => x.Anahtar));
+        m.Entity<BirimIletisim>(b => b.HasKey(x => x.Birim));
     }
 }
 

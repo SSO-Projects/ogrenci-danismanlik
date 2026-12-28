@@ -3,6 +3,7 @@ using Microsoft.Extensions.Options;
 using OgrenciDanismanlik.Application.Ortak;
 using OgrenciDanismanlik.Application.Soyutlamalar;
 using OgrenciDanismanlik.Application.Sozlesme;
+using OgrenciDanismanlik.Domain.Kisiler;
 using OgrenciDanismanlik.Domain.Ortak;
 using OgrenciDanismanlik.Domain.Talepler;
 
@@ -67,7 +68,9 @@ public sealed class TalepServisi(IUygulamaVeritabani db, IAktifKullanici kullani
         if (ogrenci.KayitKapali) throw new YetkiHatasi("Kaydın kapalı olduğu için yeni talep açılamaz.");
         var kategori = await db.Kategoriler.FirstOrDefaultAsync(k => k.Id == g.KategoriId, ct) ?? throw new IsKuraliHatasi("Geçersiz kategori.");
         var dilim = kurum.Value.Dilim();
-        var ekler = (g.Ekler ?? []).Select(e => new Ek(e.Ad, e.Boyut, e.Tur)).ToList();
+        var ekler = await EkleriOku(g.Ekler ?? [], ct);
+        var birimAdresi = await db.BirimIletisimleri.AsNoTracking().AnyAsync(x => x.Birim == kategori.Birim, ct);
+        await baglam.Hazirla(ct);
 
         // Talep numarası yıllık sayaçtan alınır. İki öğrenci aynı anda gönderirse biri
         // eşzamanlılık hatası alır ve yeni numarayla yeniden dener.
@@ -82,6 +85,9 @@ public sealed class TalepServisi(IUygulamaVeritabani db, IAktifKullanici kullani
             var talep = Talep.Olustur(TalepKurallari.TalepNo(yil, sayac.SonSira), ogrenci, kategori, g.Baslik, g.Aciklama,
                 g.Oncelik, g.Iletisim, g.Gizli, ekler, simdi, dilim);
             db.Talepler.Add(talep);
+            // Gizli talep danışmana değil, ilgili birimin e-posta adresine haber verilir (içeriği yazılmadan).
+            if (!talep.Gizli) baglam.DanismanaBildir(ogrenci, "Yeni talep", $"{ogrenci.Ad} ({ogrenci.No}): {talep.Baslik}", "/");
+            else if (birimAdresi) BirimeBildir(talep, ogrenci);
             try
             {
                 await db.SaveChangesAsync(ct);
@@ -96,11 +102,32 @@ public sealed class TalepServisi(IUygulamaVeritabani db, IAktifKullanici kullani
         }
     }
 
+    // Ekler önce /dosyalar ucuna yüklenir; burada dosyanın bu öğrenciye ait olduğu doğrulanır ve
+    // ad/boyut/tür istemciden değil dosya kaydından alınır.
+    private async Task<List<Ek>> EkleriOku(IReadOnlyList<EkDto> girdiler, CancellationToken ct)
+    {
+        var idler = girdiler.Select(e => e.DosyaId ?? "").ToList();
+        var dosyalar = await db.Dosyalar.AsNoTracking().Where(d => idler.Contains(d.Id) && d.Yukleyen == kullanici.OgrenciNo).ToDictionaryAsync(d => d.Id, ct);
+        return idler.Select(id => dosyalar.TryGetValue(id, out var d) ? new Ek(d.Ad, d.Boyut, d.Tur, d.Id)
+            : throw new IsKuraliHatasi("Eklenen dosya bulunamadı; yeniden yükle.")).ToList();
+    }
+
+    private void BirimeBildir(Talep t, Ogrenci o) =>
+        baglam.Bildir($"birim:{t.AtananBirim}", t.Gizli ? $"Gizli talep: {t.Id}" : $"Yönlendirilen talep: {t.Id}",
+            $"{t.Id} numaralı talep birimine iletildi. Öğrenci: {o.Ad} ({o.No}), {o.Eposta}. Talebin içeriği gizlilik nedeniyle e-postada yer almaz; öğrenciyle doğrudan iletişime geç.");
+
+    // Öğrenciye haber: "yalnızca sistem bildirimi" seçtiyse e-posta gönderilmez. Gizli talebin başlığı yazılmaz.
+    private void OgrenciyeBildir(Talep t, string baslik, string metin) =>
+        baglam.Bildir($"ogrenci:{t.OgrenciNo}", baslik, $"{t.Id}{(t.Gizli ? "" : $" · {t.Baslik}")}: {metin}", $"/talepler/{t.Id}", t.Iletisim != IletisimTercihi.Sistem);
+
     public async Task<TalepDto> MesajEkle(string id, MesajGirdisi g, CancellationToken ct)
     {
         var t = await Bul(id, ct);
         var yazar = kullanici.Rol == Rol.Danisman ? MesajYazari.Danisman : MesajYazari.Ogrenci;
         t.MesajEkle(yazar, kullanici.Ad, g.Metin, Simdi);
+        await baglam.Hazirla(ct);
+        if (yazar == MesajYazari.Danisman) OgrenciyeBildir(t, "Danışmanın yanıt yazdı", "yanıtı görmek için aç.");
+        else if (!t.Gizli && baglam.OgrenciBul(t.OgrenciNo) is { } o) baglam.DanismanaBildir(o, "Öğrenci yanıt yazdı", $"{o.Ad} ({o.No}) · {t.Baslik}", "/");
         await db.SaveChangesAsync(ct);
         return t.Dto();
     }
@@ -113,6 +140,7 @@ public sealed class TalepServisi(IUygulamaVeritabani db, IAktifKullanici kullani
         if (kullanici.Rol == Rol.Ogrenci && durum != TalepDurumu.Cozuldu)
             throw new YetkiHatasi("Öğrenci talebi yalnızca çözüldü olarak işaretleyebilir.");
         t.DurumGuncelle(durum, kullanici.Ad, g.Not, Simdi);
+        if (kullanici.Rol == Rol.Danisman) OgrenciyeBildir(t, "Talebinin durumu değişti", $"yeni durum {Talep.DurumAdi(durum)}.");
         await db.SaveChangesAsync(ct);
         return t.Dto();
     }
@@ -124,6 +152,8 @@ public sealed class TalepServisi(IUygulamaVeritabani db, IAktifKullanici kullani
         var birimVar = await db.Kategoriler.AnyAsync(k => k.Birim == g.Birim, ct);
         if (!birimVar) throw new IsKuraliHatasi("Tanımsız birim.");
         t.Yonlendir(g.Birim, kullanici.Ad, Simdi);
+        OgrenciyeBildir(t, "Talebin yönlendirildi", $"{g.Birim} birimine iletildi.");
+        if (baglam.OgrenciBul(t.OgrenciNo) is { } o && await db.BirimIletisimleri.AsNoTracking().AnyAsync(x => x.Birim == g.Birim, ct)) BirimeBildir(t, o);
         await db.SaveChangesAsync(ct);
         return t.Dto();
     }

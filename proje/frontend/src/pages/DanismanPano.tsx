@@ -107,6 +107,7 @@ function Pano() {
   const geciken = ogeler.filter((x) => x.sekme === 'sende' && x.gecikti).length;
   const yuksekRisk = (ogrenciler.data ?? []).filter((o) => takipEdilirMi(o.statu) && riskHesapla(o).duzey === 'yuksek').length;
   const gorevler = oturum.data?.gorevler;
+  const ben = oturum.data?.danisman;
   const haftaRandevu = (randevular.data ?? []).filter((r) => { const z = +new Date(r.bas) - Date.now(); return z > 0 && z < 7 * 86400e3; }).length;
   const ac = (o: KuyrukOgesi | null) => setParams(o ? { ac: `${o.tur}:${o.id}` } : {}, { replace: true });
   const ad = oturum.data?.danisman?.ad.split(' ').at(-2) ?? '';
@@ -122,6 +123,9 @@ function Pano() {
         aciklama={say('sende') ? `Sıranda ${say('sende')} iş var${geciken ? `, ${geciken} tanesinin süresi geçti` : ''}.` : 'Sıranda bekleyen iş yok.'}
         aksiyon={<button type="button" className="btn btn--mavi" onClick={() => setNotPenceresi({})} disabled={!ogrenciler.data || !kategoriler.data}><Ikon ad="mesaj" /> Görüşme notu ekle</button>} />
 
+      {ben && !ben.ofisSaatleri.length ? (
+        <NotKutusu tur="sari" ikon="saat" style={{ marginBottom: 16 }}>Ofis saatin tanımlı değil; öğrencilerin senden randevu alamaz. <Link to="/randevularim">Ofis saatlerini gir</Link></NotKutusu>
+      ) : null}
       {gorevler?.vekaletler.length ? (
         <NotKutusu tur="sari" ikon="kisiler" style={{ marginBottom: 16 }}>
           <b>Vekâlet:</b> {gorevler.vekaletler.map((v) => `${v.asilAd} (${v.bit.split('-').reverse().join('.')} tarihine kadar)`).join(', ')} yerine danışmanlık yürütüyorsun. Bu öğrencilerin onayları ve soruları kuyruğuna düşer; görüşme notlarını göremezsin.
@@ -249,7 +253,9 @@ function BugunKutusu({ randevular, kategoriler, gorusmeVar, onNot }: { randevula
 }
 
 // OBİS'teki ders kaydı onay durumu: dönem başında danışmanın en yoğun işi.
-function DersKaydiKutusu({ ogrenciler }: { ogrenciler: DanisanOgrenci[] }) {
+function DersKaydiKutusu({ ogrenciler: hepsi }: { ogrenciler: DanisanOgrenci[] }) {
+  const ogrenciler = hepsi.filter((o) => o.dersKaydi); // kaynak ders kaydını bildirmiyorsa kutu görünmez
+  if (!ogrenciler.length) return null;
   const bekleyen = ogrenciler.filter((o) => o.dersKaydi === 'onay-bekliyor');
   const yok = ogrenciler.filter((o) => o.dersKaydi === 'kayit-yok');
   const onayli = ogrenciler.length - bekleyen.length - yok.length;

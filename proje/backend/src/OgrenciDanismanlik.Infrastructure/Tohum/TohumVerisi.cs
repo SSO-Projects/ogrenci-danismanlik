@@ -51,7 +51,9 @@ public sealed class SabitKatalog : ISabitKatalog
 //  - Katalog (kategoriler.json, sss.json): üretimde de gerekir.
 //  - Demo verisi (demo.json; kurgusal hocalar, öğrenciler, talepler, başvurular…): yalnızca
 //    Demo:Etkin=true iken. Frontend'in mock adaptörüyle aynı veridir; tarihler üretim anına göre
-//    olduğundan yüklenirken tam hafta katları kadar ileri kaydırılır (gün ve saat korunur).
+//    olduğundan yüklenirken tam hafta katları kadar ileri kaydırılır (gün ve saat korunur). Üretim anına
+//    göre geçmişte kalan kayıt aşağı, gelecekte olan yukarı yuvarlanır: demo hangi gün açılırsa açılsın
+//    yaklaşan randevu gelecekte, eski talep geçmişte kalır.
 public static partial class TohumVerisi
 {
     public static async Task KatalogYukle(UygulamaDbContext db, CancellationToken ct = default)
@@ -80,8 +82,10 @@ public static partial class TohumVerisi
     [GeneratedRegex(@"^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(\.\d+)?(Z|[+-]\d{2}:\d{2})$")] private static partial Regex ZamanDeseni();
     [GeneratedRegex(@"^\d{4}-\d{2}-\d{2}$")] private static partial Regex GunDeseni();
 
-    // JSON ağacındaki her tarih/zaman metnini "gun" kadar ileri kaydırır.
-    private static void Kaydir(JsonNode? dugum, int gun)
+    private readonly record struct Kayma(DateTimeOffset Uretim, int Gecmis, int Gelecek);
+
+    // JSON ağacındaki her tarih/zaman metnini ileri kaydırır.
+    private static void Kaydir(JsonNode? dugum, Kayma gun)
     {
         switch (dugum)
         {
@@ -102,12 +106,12 @@ public static partial class TohumVerisi
         }
     }
 
-    private static string? Kaydirilmis(string s, int gun)
+    private static string? Kaydirilmis(string s, Kayma k)
     {
         if (ZamanDeseni().IsMatch(s) && DateTimeOffset.TryParse(s, CultureInfo.InvariantCulture, DateTimeStyles.None, out var z))
-            return z.AddDays(gun).ToString("O", CultureInfo.InvariantCulture);
+            return z.AddDays(z > k.Uretim ? k.Gelecek : k.Gecmis).ToString("O", CultureInfo.InvariantCulture);
         if (GunDeseni().IsMatch(s) && DateOnly.TryParseExact(s, "yyyy-MM-dd", CultureInfo.InvariantCulture, DateTimeStyles.None, out var d))
-            return d.AddDays(gun).ToString("yyyy-MM-dd", CultureInfo.InvariantCulture);
+            return d.AddDays(d > DateOnly.FromDateTime(k.Uretim.UtcDateTime) ? k.Gelecek : k.Gecmis).ToString("yyyy-MM-dd", CultureInfo.InvariantCulture);
         return null;
     }
 
@@ -128,8 +132,8 @@ public static partial class TohumVerisi
 
         var agac = Kaynak.Agac("demo.json");
         var uretim = DateTimeOffset.Parse(agac["uretim"]!.GetValue<string>(), CultureInfo.InvariantCulture);
-        var gun = (int)Math.Floor((simdi - uretim).TotalDays / 7) * 7;
-        if (gun > 0) Kaydir(agac, gun);
+        var hafta = Math.Max(0, (simdi - uretim).TotalDays / 7);
+        Kaydir(agac, new Kayma(uretim, (int)Math.Floor(hafta) * 7, (int)Math.Ceiling(hafta) * 7));
         T Bolum<T>(string ad) => agac[ad].Deserialize<T>(JsonAyarlari.Secenekler)!;
 
         db.Hocalar.AddRange(Bolum<List<Hoca>>("hocalar"));

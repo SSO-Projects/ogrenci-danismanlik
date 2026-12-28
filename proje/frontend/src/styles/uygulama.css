@@ -21,6 +21,7 @@
 .giris__erisim { display: inline-flex; align-items: center; gap: 6px; border: 1px solid var(--cizgi); background: var(--kart); color: var(--metin-soluk); border-radius: 99px; padding: 6px 12px; font: inherit; font-size: var(--fs-xs); font-weight: 600; cursor: pointer; }
 .giris__erisim:hover { border-color: var(--mavi); color: var(--mavi); }
 .giris__erisim .ikon { width: 15px; height: 15px; }
+.giris__kart > .not-kutu { margin-top: 16px; }
 .giris__kart h2 { font-size: var(--fs-xl); margin: 0 0 6px; color: var(--mavi-koyu); }
 .giris__sso { margin-top: 20px; min-height: 50px; }
 .giris__sso[disabled] { opacity: .55; }
@@ -43,7 +44,7 @@
 .giris__oneri { font-size: .6875rem; font-weight: 600; color: #7a5a00; background: var(--sari-acik); border: 1px solid #f5d77a; padding: 1px 8px; border-radius: 99px; white-space: nowrap; }
 .giris__kvkk { font-size: var(--fs-xs); color: var(--metin-ince); margin: 16px 0 0; }
 @media (max-width: 900px) {
-  .giris { grid-template-columns: 1fr; }
+  .giris { grid-template-columns: minmax(0, 1fr); }
   .giris__tanitim { border-right: 0; border-bottom: 4px solid var(--sari); position: static; height: auto; }
   .giris__maddeler { display: none; }
   .giris__tanitim h1 { margin-bottom: 0; }
@@ -341,6 +342,8 @@ dialog.cekmece .cekmece__govde > .detay-ust__durum { margin-bottom: 4px; }
 .mezuniyet li .ikon { width: 14px; height: 14px; flex: none; }
 .mezuniyet li[data-ok] { color: var(--basari); }
 .mezuniyet li:not([data-ok]) { color: var(--tehlike); }
+.mezuniyet li[data-notr] { color: var(--metin-soluk); }
+.not-kutu + .gun-seritleri { margin-top: 16px; }
 
 .secim-cubugu { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; padding: 10px 20px; background: var(--mavi-acik); border-bottom: 1px solid var(--cizgi); font-size: var(--fs-sm); font-weight: 600; }
 .secim-cubugu__bosluk { flex: 1; }

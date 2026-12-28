@@ -14,6 +14,7 @@ import { hataMesaji } from '@/services/hata';
 import { Bos, HataKutusu, Iskelet, NotKutusu, Rozet } from '@/components/GeriBildirim';
 import { Cekmece } from '@/components/Katman';
 import { Ikon } from '@/components/Ikon';
+import { OfisSaatleri } from '@/components/OfisSaatleri';
 import { useToast } from '@/components/Toast';
 import { YonetimSayfasi } from './ortak';
 
@@ -133,7 +134,6 @@ function HocaFormu({ birimler, hocalar, hoca, varsayilanBolum = '', onBitti }: F
     setG((x) => ({ ...x, [alan]: deger }));
     setHatalar(({ [alan as keyof HocaHatalari]: _, ...kalan }) => { void _; return kalan; });
   };
-  const saatDegis = (i: number, s: Partial<OfisSaati>) => degis('ofisSaatleri', g.ofisSaatleri.map((x, j) => (j === i ? { ...x, ...s } : x)));
   const bolumler = birimler.find((b) => b.id === g.birimId)?.bolumler ?? [];
   const vekilAdaylari = hocalar.filter((x) => x.id !== hoca?.id && x.aktif && x.danismanlik);
   const mevcutBaskan = hocalar.find((x) => x.id !== hoca?.id && x.aktif && x.bolumBaskani && x.birimId === g.birimId && x.bolumId === g.bolumId);
@@ -208,25 +208,7 @@ function HocaFormu({ birimler, hocalar, hoca, varsayilanBolum = '', onBitti }: F
           <input type="checkbox" checked={g.danismanlik} onChange={(e) => degis('danismanlik', e.target.checked)} />
           <span><b>Akademik danışmanlık yapar.</b> Öğrenci atanabilir, giriş ekranında danışman olarak görünür, öğrenciler ofis saatlerinden randevu alır.</span>
         </label>
-        <div className="ofis-saatleri" id="hf-ofisSaatleri" tabIndex={-1} aria-describedby={hatalar.ofisSaatleri ? 'hf-ofisSaatleri-hata' : undefined}>
-          <span className="ofis-saatleri__baslik">Ofis saatleri</span>
-          {g.ofisSaatleri.map((s, i) => (
-            <div className="ofis-saatleri__satir" key={i}>
-              <label className="gizli-metin" htmlFor={`hf-gun-${i}`}>{i + 1}. ofis saati günü</label>
-              <select className="secim" id={`hf-gun-${i}`} value={s.gun} onChange={(e) => saatDegis(i, { gun: Number(e.target.value) })}>
-                {Object.entries(GUN_ADLARI).map(([n, ad]) => <option key={n} value={n}>{ad}</option>)}
-              </select>
-              <label className="gizli-metin" htmlFor={`hf-bas-${i}`}>{i + 1}. ofis saati başlangıç</label>
-              <input className="girdi" type="time" id={`hf-bas-${i}`} value={s.bas} step={600} onChange={(e) => saatDegis(i, { bas: e.target.value })} />
-              <span aria-hidden="true">–</span>
-              <label className="gizli-metin" htmlFor={`hf-bit-${i}`}>{i + 1}. ofis saati bitiş</label>
-              <input className="girdi" type="time" id={`hf-bit-${i}`} value={s.bit} step={600} onChange={(e) => saatDegis(i, { bit: e.target.value })} />
-              <button type="button" className="kapat" aria-label={`${i + 1}. ofis saatini sil`} onClick={() => degis('ofisSaatleri', g.ofisSaatleri.filter((_, j) => j !== i))}><Ikon ad="kapat" /></button>
-            </div>
-          ))}
-          <button type="button" className="btn btn--cizgi btn--sm" onClick={() => degis('ofisSaatleri', [...g.ofisSaatleri, { gun: 1, bas: '10:00', bit: '11:00' }])}><Ikon ad="arti" /> Ofis saati ekle</button>
-          <Hata id="ofisSaatleri" />
-        </div>
+        <OfisSaatleri onek="hf" saatler={g.ofisSaatleri} onDegis={(x) => degis('ofisSaatleri', x)} hata={hatalar.ofisSaatleri} />
       </fieldset>
 
       <fieldset className="hoca-form__bolum">

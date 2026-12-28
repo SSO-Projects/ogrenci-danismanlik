@@ -48,7 +48,7 @@ public sealed class TaleplerController(TalepServisi talepler) : ControllerBase
     public Task<IReadOnlyList<TalepDto>> Listele([FromQuery] string? durum, [FromQuery] string? kategoriId, [FromQuery] string? arama, CancellationToken ct) =>
         talepler.Listele(durum, kategoriId, arama, ct);
 
-    [HttpGet("{id}")]
+    [HttpGet("{id}"), Denetim("Talebi görüntüledi")]
     public Task<TalepDto> Getir(string id, CancellationToken ct) => talepler.Getir(id, ct);
 
     [HttpPost, Authorize(Roles = Kimlik.OgrenciRolu)]
@@ -58,13 +58,13 @@ public sealed class TaleplerController(TalepServisi talepler) : ControllerBase
         return CreatedAtAction(nameof(Getir), new { id = t.Id }, t);
     }
 
-    [HttpPost("{id}/mesajlar")]
+    [HttpPost("{id}/mesajlar"), Denetim("Talebe yanıt yazdı")]
     public Task<TalepDto> MesajEkle(string id, MesajGirdisi girdi, CancellationToken ct) => talepler.MesajEkle(id, girdi, ct);
 
-    [HttpPatch("{id}/durum")]
+    [HttpPatch("{id}/durum"), Denetim("Talebin durumunu değiştirdi")]
     public Task<TalepDto> DurumGuncelle(string id, DurumGirdisi girdi, CancellationToken ct) => talepler.DurumGuncelle(id, girdi, ct);
 
-    [HttpPost("{id}/yonlendir"), Authorize(Roles = Kimlik.DanismanRolu)]
+    [HttpPost("{id}/yonlendir"), Authorize(Roles = Kimlik.DanismanRolu), Denetim("Talebi yönlendirdi")]
     public Task<TalepDto> Yonlendir(string id, YonlendirGirdisi girdi, CancellationToken ct) => talepler.Yonlendir(id, girdi, ct);
 }
 
@@ -93,25 +93,31 @@ public sealed class RandevularController(RandevuServisi randevular) : Controller
 [Route("api/v1/danisman")]
 public sealed class DanismanController(DanismanServisi danisman) : ControllerBase
 {
-    [HttpGet("ogrenciler")]
+    [HttpGet("ogrenciler"), Denetim("Danışan listesini görüntüledi")]
     public Task<IReadOnlyList<DanisanOgrenciDto>> Ogrenciler(CancellationToken ct) => danisman.Ogrenciler(ct);
 
     // Yalnız bölüm başkanı: bölümün bütün öğrencileri ve danışmanları (kimlik, sınıf, statü).
-    [HttpGet("bolum-ogrencileri")]
+    [HttpGet("bolum-ogrencileri"), Denetim("Bölüm öğrencilerini görüntüledi")]
     public Task<IReadOnlyList<BolumOgrencisiDto>> BolumOgrencileri(CancellationToken ct) => danisman.BolumOgrencileri(ct);
 
     // Boş metin notu siler; yanıt 204 (gövdesiz).
-    [HttpPut("ogrenciler/{no}/not")]
+    [HttpPut("ogrenciler/{no}/not"), Denetim("Danışman notunu değiştirdi")]
     public Task<DanismanNotuDto?> NotKaydet(string no, NotGirdisi girdi, CancellationToken ct) => danisman.NotKaydet(no, girdi.Metin, ct);
 
-    [HttpGet("gorusmeler")]
+    [HttpPost("ogrenciler/davet"), Denetim("Öğrencileri görüşmeye çağırdı")]
+    public Task<DavetSonucuDto> DavetEt(DavetGirdisi girdi, CancellationToken ct) => danisman.DavetEt(girdi, ct);
+
+    [HttpPut("ofis"), Denetim("Ofis saatlerini değiştirdi")]
+    public Task<DanismanDto> OfisGuncelle(OfisGirdisi girdi, CancellationToken ct) => danisman.OfisGuncelle(girdi, ct);
+
+    [HttpGet("gorusmeler"), Denetim("Görüşme kayıtlarını görüntüledi")]
     public Task<IReadOnlyList<GorusmeDto>> Gorusmeler([FromQuery] string? ogrenciNo, CancellationToken ct) => danisman.Gorusmeler(ogrenciNo, ct);
 
-    [HttpPost("gorusmeler")]
+    [HttpPost("gorusmeler"), Denetim("Görüşme kaydı ekledi")]
     public async Task<ActionResult<GorusmeDto>> GorusmeEkle(GorusmeGirdisi girdi, CancellationToken ct) =>
         StatusCode(StatusCodes.Status201Created, await danisman.GorusmeEkle(girdi, ct));
 
-    [HttpPatch("gorusmeler/{id}")]
+    [HttpPatch("gorusmeler/{id}"), Denetim("Görüşme kaydını güncelledi")]
     public Task<GorusmeDto> GorusmeGuncelle(string id, GorusmeGuncelleGirdisi girdi, CancellationToken ct) => danisman.GorusmeGuncelle(id, girdi, ct);
 }
 
@@ -132,7 +138,7 @@ public sealed class BursController(BursServisi burs) : ControllerBase
     [HttpGet("burs-kriterleri")]
     public Task<BursKriterleriDto> Kriterler(CancellationToken ct) => burs.Kriterler(ct);
 
-    [HttpPut("yonetim/burs-kriterleri")]
+    [HttpPut("yonetim/burs-kriterleri"), Denetim("Burs kriterlerini değiştirdi")]
     public Task<BursKriterleriDto> KriterleriKaydet(BursKriterleriGirdisi girdi, CancellationToken ct) => burs.KriterleriKaydet(girdi.Kriterler, ct);
 }
 
@@ -144,10 +150,10 @@ public sealed class BasvurularController(BasvuruServisi basvurular) : Controller
     public Task<IReadOnlyList<BasvuruDto>> Listele([FromQuery] string? durum, [FromQuery] string? ogrenciNo, CancellationToken ct) =>
         basvurular.Listele(durum, ogrenciNo, ct);
 
-    [HttpGet("{no}")]
+    [HttpGet("{no}"), Denetim("Başvuruyu görüntüledi")]
     public Task<BasvuruDto> Getir(string no, CancellationToken ct) => basvurular.Getir(no, ct);
 
-    [HttpPost]
+    [HttpPost, Denetim("Öğrenci adına başvuru açtı")]
     public async Task<ActionResult<BasvuruDto>> Olustur(BasvuruOlusturGirdisi girdi, CancellationToken ct)
     {
         var b = await basvurular.Olustur(girdi, ct);
@@ -157,13 +163,13 @@ public sealed class BasvurularController(BasvuruServisi basvurular) : Controller
     [HttpPut("{no}")]
     public Task<BasvuruDto> Guncelle(string no, BasvuruGuncelleGirdisi girdi, CancellationToken ct) => basvurular.Guncelle(no, girdi, ct);
 
-    [HttpPost("{no}/karar")]
+    [HttpPost("{no}/karar"), Denetim("Başvuruya karar verdi")]
     public Task<BasvuruDto> Karar(string no, KararGirdisi girdi, CancellationToken ct) => basvurular.Karar(no, girdi, ct);
 
     [HttpPost("{no}/geri-cek")]
     public Task<BasvuruDto> GeriCek(string no, CancellationToken ct) => basvurular.GeriCek(no, ct);
 
-    [HttpPost("ice-aktar"), Authorize(Roles = Kimlik.DanismanRolu)]
+    [HttpPost("ice-aktar"), Authorize(Roles = Kimlik.DanismanRolu), Denetim("Toplu başvuru aktardı")]
     public Task<IceAktarimSonucuDto> IceAktar(IceAktarimGirdisi girdi, CancellationToken ct) => basvurular.IceAktar(girdi.Satirlar ?? [], ct);
 }
 
@@ -179,7 +185,7 @@ public sealed class DosyalarController(DosyaServisi dosyalar) : ControllerBase
         return StatusCode(StatusCodes.Status201Created, await dosyalar.Yukle(dosya.FileName, dosya.ContentType, dosya.Length, akis, ct));
     }
 
-    [HttpGet("{id}")]
+    [HttpGet("{id}"), Denetim("Dosya indirdi")]
     public async Task<IActionResult> Indir(string id, CancellationToken ct)
     {
         var d = await dosyalar.Indir(id, ct);
@@ -195,26 +201,26 @@ public sealed class YonetimController(YonetimServisi yonetim) : ControllerBase
     [HttpGet("yonetim/hocalar"), Authorize(Roles = Kimlik.YoneticiRolu)]
     public Task<IReadOnlyList<HocaDto>> Hocalar(CancellationToken ct) => yonetim.Hocalar(ct);
 
-    [HttpPost("yonetim/hocalar"), Authorize(Roles = Kimlik.YoneticiRolu)]
+    [HttpPost("yonetim/hocalar"), Authorize(Roles = Kimlik.YoneticiRolu), Denetim("Öğretim elemanı ekledi")]
     public async Task<ActionResult<HocaDto>> HocaEkle(HocaGirdisi girdi, CancellationToken ct) =>
         StatusCode(StatusCodes.Status201Created, await yonetim.HocaEkle(girdi, ct));
 
-    [HttpPut("yonetim/hocalar/{id}"), Authorize(Roles = Kimlik.YoneticiRolu)]
+    [HttpPut("yonetim/hocalar/{id}"), Authorize(Roles = Kimlik.YoneticiRolu), Denetim("Öğretim elemanını güncelledi")]
     public Task<HocaDto> HocaGuncelle(string id, HocaGuncelleGirdisi girdi, CancellationToken ct) => yonetim.HocaGuncelle(id, girdi, ct);
 
-    [HttpGet("yonetim/ogrenciler"), Authorize(Roles = Kimlik.YoneticiRolu)]
+    [HttpGet("yonetim/ogrenciler"), Authorize(Roles = Kimlik.YoneticiRolu), Denetim("Öğrenci listesini görüntüledi")]
     public Task<IReadOnlyList<OgrenciDto>> Ogrenciler(CancellationToken ct) => yonetim.Ogrenciler(ct);
 
-    [HttpPost("yonetim/danisman-atama"), Authorize(Roles = Kimlik.YoneticiRolu)]
+    [HttpPost("yonetim/danisman-atama"), Authorize(Roles = Kimlik.YoneticiRolu), Denetim("Danışman atadı")]
     public Task<AtamaSonucuDto> DanismanAta(DanismanAtamaGirdisi girdi, CancellationToken ct) => yonetim.DanismanAta(girdi, ct);
 
     [HttpGet("yonetim/atama-gecmisi"), Authorize(Roles = Kimlik.YoneticiRolu)]
     public Task<IReadOnlyList<AtamaKaydiDto>> AtamaGecmisi([FromQuery] string? ogrenciNo, CancellationToken ct) => yonetim.AtamaGecmisi(ogrenciNo, ct);
 
-    [HttpPut("yonetim/ogrenciler/{no}/statu"), Authorize(Roles = Kimlik.YoneticiRolu)]
+    [HttpPut("yonetim/ogrenciler/{no}/statu"), Authorize(Roles = Kimlik.YoneticiRolu), Denetim("Öğrenci statüsünü değiştirdi")]
     public Task<OgrenciDto> StatuGuncelle(string no, StatuGirdisi girdi, CancellationToken ct) => yonetim.StatuGuncelle(no, girdi, ct);
 
-    [HttpPut("yonetim/ogrenciler/{no}/ek-danismanlar"), Authorize(Roles = Kimlik.YoneticiRolu)]
+    [HttpPut("yonetim/ogrenciler/{no}/ek-danismanlar"), Authorize(Roles = Kimlik.YoneticiRolu), Denetim("ÇAP/yan dal danışmanını değiştirdi")]
     public Task<OgrenciDto> EkDanismanlar(string no, EkDanismanlarGirdisi girdi, CancellationToken ct) =>
         yonetim.EkDanismanlarGuncelle(no, girdi.EkDanismanlar ?? [], ct);
 }

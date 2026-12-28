@@ -4,11 +4,8 @@ using Microsoft.EntityFrameworkCore;
 using OgrenciDanismanlik.Application.Ortak;
 using OgrenciDanismanlik.Application.Soyutlamalar;
 using OgrenciDanismanlik.Application.Sozlesme;
-using OgrenciDanismanlik.Domain.Basvurular;
 using OgrenciDanismanlik.Domain.Kisiler;
 using OgrenciDanismanlik.Domain.Ortak;
-using OgrenciDanismanlik.Domain.Randevular;
-using OgrenciDanismanlik.Domain.Talepler;
 
 namespace OgrenciDanismanlik.Application.Servisler;
 
@@ -147,22 +144,7 @@ public sealed class YonetimServisi(IUygulamaVeritabani db, Baglam b)
         var statu = g.Statu!.Value;
         if (!Enum.IsDefined(statu)) throw new IsKuraliHatasi("Geçersiz statü.");
         if ((g.Aciklama?.Trim().Length ?? 0) < 3) throw new IsKuraliHatasi("Statü değişikliğinin gerekçesini ya da karar bilgisini yaz.");
-        var eski = o.Statu;
-        if (eski == statu) return o.Dto();
-        o.Statu = statu;
-        var simdi = b.Simdi;
-        if (YonetimKurallari.StatuKapaliMi(statu))
-        {
-            var metin = $"Öğrencinin kaydı kapandı ({YonetimKurallari.StatuAdi(statu)}); açık işlem sistem tarafından kapatıldı.";
-            foreach (var x in await db.Basvurular.Where(x => x.OgrenciNo == no && (x.Durum == BasvuruDurumu.Onayda || x.Durum == BasvuruDurumu.Duzeltme)).ToListAsync(ct))
-                x.SistemceKapat(simdi, metin);
-            foreach (var t in (await db.Talepler.Where(t => t.OgrenciNo == no).ToListAsync(ct)).Where(t => t.AcikMi))
-                t.DurumGuncelle(TalepDurumu.Kapandi, "Sistem", metin, simdi);
-            foreach (var r in await db.Randevular.Where(r => r.OgrenciNo == no && r.Durum == RandevuDurumu.Onaylandi && r.Bas > simdi).ToListAsync(ct))
-                r.Iptal();
-        }
-        foreach (var id in o.EkDanismanlar.Select(e => e.DanismanId).Prepend(o.DanismanId))
-            b.Bildir($"danisman:{id}", "Öğrenci statüsü değişti", $"{o.Ad} ({o.No}): {YonetimKurallari.StatuAdi(eski)} → {YonetimKurallari.StatuAdi(statu)}.");
+        await b.StatuUygula(o, statu, ct);
         await db.SaveChangesAsync(ct);
         return o.Dto();
     }

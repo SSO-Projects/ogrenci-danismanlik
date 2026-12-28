@@ -18,3 +18,7 @@ proje/frontend/dist-demo/
 
 # eski veritabanı yedekleri
 *.db.eski-*
+
+# canlı ayarlar ve kurulum paketi
+canli.env
+proje/paket/

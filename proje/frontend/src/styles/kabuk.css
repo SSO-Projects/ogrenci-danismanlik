@@ -5,6 +5,8 @@
 .uygulama { min-height: 100vh; background: var(--uyg-zemin); color: var(--metin); }
 .uygulama .kap { max-width: var(--uyg-genislik); padding-inline: clamp(16px, 3vw, 32px); }
 .uygulama .sayfa-govde { padding-top: 24px; padding-bottom: 56px; }
+.sayfa-ust-kap { padding-top: 24px; }
+.uygulama .sayfa-ust-kap + .sayfa-govde { padding-top: 0; }
 .uygulama__govde { min-height: 100vh; display: flex; flex-direction: column; }
 .uygulama__icerik { flex: 1; }
 
@@ -226,3 +228,10 @@
   .ust .arac { padding: 0 8px; }
 }
 @media (prefers-reduced-motion: reduce) { .kenar { transition: none; } }
+
+.cikis-formu { display: contents; }
+
+/* Üst çubuktaki zil sayacı: simgenin köşesinde durur, düğmenin genişliğine yayılmaz. */
+.ust .bildirim-zili { position: relative; }
+.ust .arac span.bildirim-zili__sayi { display: grid; position: absolute; top: 0; left: 20px; right: auto; width: auto; }
+@media (max-width: 1360px) { .sekme-menu__link { padding-left: 10px; padding-right: 10px; min-width: 80px; } }

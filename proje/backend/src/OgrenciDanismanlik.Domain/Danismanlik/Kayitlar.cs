@@ -67,6 +67,10 @@ public sealed class Bildirim
     public string Metin { get; set; } = "";
     public string? Baglanti { get; set; }
     public bool Okundu { get; set; }
+    // E-posta kopyası: bildirimle aynı işlemde yazılır, arka plan işi gönderir (bildirim varsa e-posta kaybolmaz).
+    public EpostaDurumu Eposta { get; set; }
+    public int EpostaDeneme { get; set; }
+    public DateTimeOffset? EpostaSonraki { get; set; }
 }
 
 // Yüklenen dosya. İçerik ayrı tabloda (listelemede taşınmasın). Dosyayı yalnızca yükleyen

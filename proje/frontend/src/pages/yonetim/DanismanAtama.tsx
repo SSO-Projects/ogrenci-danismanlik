@@ -184,7 +184,7 @@ function OgrenciCekmecesi({ o, danismanlar, hocaAd }: { o: Ogrenci; danismanlar:
     <div className="cekmece-bolumler">
       <section aria-labelledby="oc-statu">
         <h3 id="oc-statu">Kayıt statüsü</h3>
-        <p className="soluk-metin">Şu an: <Rozet ton={STATULER[mevcut].ton} duz>{STATULER[mevcut].ad}</Rozet>. Gerçek sistemde statü OBİS'ten okunur.</p>
+        <p className="soluk-metin">Şu an: <Rozet ton={STATULER[mevcut].ton} duz>{STATULER[mevcut].ad}</Rozet>.{o.obisDurumu ? ` OBİS'teki durumu: ${o.obisDurumu}.` : ''} OBİS'teki durum değişince statü eşitlemeyle güncellenir.</p>
         <div className="alan">
           <label htmlFor="oc-statu-sec">Yeni statü</label>
           <select className="secim" id="oc-statu-sec" value={statu} onChange={(e) => setStatu(e.target.value as OgrenciStatusu)}>
@@ -277,7 +277,7 @@ function AtamaGecmisi() {
                   <td><span className="tablo__ana">{a.ogrenciAd}</span><div className="tablo__alt">{a.ogrenciNo}</div></td>
                   <td>{a.eskiDanismanAd ?? 'Atanmamış'} <Ikon ad="ok" /> <b>{a.yeniDanismanAd}</b></td>
                   <td>
-                    {a.neden === 'danisman-degisikligi' ? <Rozet ton="mor" duz>Öğrenci başvurusu {a.basvuruNo}</Rozet> : <Rozet ton="bilgi" duz>Yönetici ataması</Rozet>}
+                    {a.neden === 'danisman-degisikligi' ? <Rozet ton="mor" duz>Öğrenci başvurusu {a.basvuruNo}</Rozet> : a.neden === 'obis' ? <Rozet ton="notr" duz>OBİS</Rozet> : <Rozet ton="bilgi" duz>Yönetici ataması</Rozet>}
                     <div className="tablo__alt">{a.aciklama}</div>
                   </td>
                   <td>{a.yapan}</td>

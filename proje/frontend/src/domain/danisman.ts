@@ -1,6 +1,7 @@
 // Danışmanın günlük işine yardımcı saf fonksiyonlar: görüşme kanalları, ders kaydı
 // durumu etiketleri, mezuniyet denetimi ve açık takiplerin listesi.
 
+import { ganoYok } from './risk';
 import type { DanisanOgrenci, DersKaydiDurumu, Gorusme, GorusmeKanali } from './tipler';
 import type { Ton } from './talep';
 
@@ -23,8 +24,8 @@ export function mezuniyetDurumu(o: Pick<DanisanOgrenci, 'akts' | 'gano' | 'basar
   const beklenen = Math.min(MEZUNIYET_AKTS, (o.sinif - 1) * 60 + 30);
   const geride = Math.max(0, beklenen - o.akts);
   const engeller: string[] = [];
-  if (o.gano < 2) engeller.push('GANO 2,00 altında');
-  if (o.basarisizDers > 0) engeller.push(`${o.basarisizDers} başarısız ders`);
+  if (o.gano < 2 && !ganoYok(o)) engeller.push('GANO 2,00 altında');
+  if (o.basarisizDers) engeller.push(`${o.basarisizDers} başarısız ders`);
   if (geride >= 30) engeller.push(`Beklenenden ${geride} AKTS geride`);
   return { kalan, yuzde, geride, engeller, yolunda: engeller.length === 0 };
 }

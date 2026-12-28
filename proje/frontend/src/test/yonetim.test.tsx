@@ -152,7 +152,9 @@ test('son onayda yeni danışman seçilir; atama değişir, geçmişe ve bildiri
   // Öğrenci: yeni danışman ve bildirim
   await mockApi.giris({ rol: 'ogrenci', kimlik: '2023010112' });
   expect((await mockApi.oturum())?.danisman?.id).toBe('d2');
-  expect((await mockApi.bildirimler())[0]).toMatchObject({ baslik: 'Danışmanın değişti', okundu: false });
+  const gelen = await mockApi.bildirimler();
+  expect(gelen.find((x) => x.baslik === 'Danışmanın değişti')).toMatchObject({ okundu: false });
+  expect(gelen.some((x) => x.baslik === 'Başvurun onaylandı')).toBe(true);
 
   // Yeni danışman: öğrenci listesinde + bildirim
   await mockApi.giris({ rol: 'danisman', kimlik: 'd2' });

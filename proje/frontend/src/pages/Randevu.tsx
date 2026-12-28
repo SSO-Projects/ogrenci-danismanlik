@@ -53,12 +53,13 @@ function RandevuDuzeni() {
           <div>
             <b style={{ color: 'var(--metin)', display: 'block' }}>{d.ad}</b>
             <span style={{ fontSize: 'var(--fs-sm)' }}>{d.bolum} · Akademik Danışman</span>
-            <div className="meta" style={{ marginTop: 6 }}><span><Ikon ad="konum" />{d.ofis}</span><span><Ikon ad="eposta" />{d.eposta}</span></div>
+            <div className="meta" style={{ marginTop: 6 }}><span><Ikon ad="konum" />{d.ofis || 'Ofis bilgisi girilmedi'}</span><span><Ikon ad="eposta" />{d.eposta}</span></div>
           </div>
         </div></div>
         <div className="kart">
           <div className="kart__bas"><h2>Uygun saatler</h2><span style={{ fontSize: 'var(--fs-xs)', color: 'var(--metin-ince)' }}>20 dakikalık görüşmeler</span></div>
           <div className="kart__govde">
+            {!d.ofisSaatleri.length ? <NotKutusu tur="sari" ikon="bilgi">Danışmanın henüz ofis saati girmedi. Şimdilik {d.eposta} adresine yaz ya da soru sor.</NotKutusu> : null}
             <div className="gun-seritleri">
               {slotlar.data.gunler.map((g) => (
                 <div className="gun" key={g.tarih}>

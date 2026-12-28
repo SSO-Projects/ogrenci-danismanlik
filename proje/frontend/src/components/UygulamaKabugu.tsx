@@ -2,7 +2,7 @@
 // kurar (core/tasarim.ts): klasik üst menü, sol menü, OBİS sekmeleri, simge şeridi, hap menü.
 // Menü öğeleri, kullanıcı kutusu ve çıkış her yerleşimde aynı parçalardan gelir.
 
-import { useEffect, useState, type ReactNode } from 'react';
+import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { Link, NavLink, Outlet, useLocation, useNavigate } from 'react-router';
 import { API, KURUM, KVKK_URL } from '@/config';
 import { basHarfler } from '@/core/metin';
@@ -10,10 +10,11 @@ import { useTasarim } from '@/core/tasarim';
 import { acikBasvuruMu, siradaBendeMi } from '@/domain/form';
 import { acikMi } from '@/domain/talep';
 import { basvuruOzeti, talepOzeti } from '@/domain/durum';
-import type { Oturum } from '@/domain/tipler';
-import { useBasvurular, useCikis, useDemoSifirla, useTalepler } from '@/hooks/sorgular';
+import type { Oturum, Rol } from '@/domain/tipler';
+import { useBasvurular, useCikis, useDemoSifirla, useGorevDegistir, useTalepler } from '@/hooks/sorgular';
 import { Ikon } from './Ikon';
 import { useToast } from './Toast';
+import { hataMesaji } from '@/services/hata';
 import { DisBaglanti } from './Baglantilar';
 import { DesenSeridi } from './DesenSeridi';
 import { ErisilebilirlikMenusu, erisilebilirlikAc } from './Erisilebilirlik';
@@ -39,6 +40,9 @@ function useMenu(oturum: Oturum): MenuOgesi[] {
       { yol: '/danisman-degisikligi', ad: 'Değişiklik talepleri', ikon: 'donus', sayi: bekleyen, vurgu: bekleyen > 0 },
       { yol: '/birimler', ad: 'Akademik birimler', ikon: 'katman' },
       { yol: '/burs-kriterleri', ad: 'Burs kriterleri', ikon: 'cuzdan' },
+      { yol: '/icerik', ad: 'İçerik', ikon: 'dosya' },
+      { yol: '/esitleme', ad: 'OBİS eşitleme', ikon: 'yenile' },
+      { yol: '/erisim-kayitlari', ad: 'Erişim kayıtları', ikon: 'kalkan' },
     ];
   }
   if (ogrenci) {
@@ -78,8 +82,15 @@ function kullanici(oturum: Oturum) {
 
 // Menü bağlantıları: her yerleşim kendi sınıf önekini verir (ör. "sekme-menu" → .sekme-menu__link).
 function MenuLinkleri({ menu, onek }: { menu: MenuOgesi[]; onek: string }) {
+  // Dar ekranda menü yana kayar: açık sayfanın sekmesi görünür alana getirilir.
+  const liste = useRef<HTMLUListElement>(null);
+  const { pathname } = useLocation();
+  useEffect(() => {
+    const l = liste.current, a = l?.querySelector<HTMLElement>('[aria-current="page"]');
+    if (l && a) l.scrollLeft = a.offsetLeft - l.offsetLeft - (l.clientWidth - a.offsetWidth) / 2;
+  }, [pathname]);
   return (
-    <ul className={`${onek}__liste`}>
+    <ul className={`${onek}__liste`} ref={liste}>
       {menu.map((m) => (
         <li key={m.yol}>
           <NavLink to={m.yol} end={m.yol === '/'} className={`${onek}__link`}>
@@ -95,9 +106,29 @@ function MenuLinkleri({ menu, onek }: { menu: MenuOgesi[]; onek: string }) {
   );
 }
 
-function CikisDugmesi({ className }: { className: string }) {
+// Hem öğretim elemanı hem yönetici olan kişi görevleri arasında geçer.
+const GOREV_ADI: Record<Rol, string> = { ogrenci: 'Öğrenci', danisman: 'Danışman', yonetici: 'Yönetici' };
+function GorevDegistir({ oturum }: { oturum: Oturum }) {
+  const degistir = useGorevDegistir();
+  const navigate = useNavigate();
+  const toast = useToast();
+  return (oturum.roller ?? []).filter((r) => r !== oturum.rol).map((r) => (
+    <button key={r} type="button" className="arac" disabled={degistir.isPending}
+      onClick={() => degistir.mutate(r, { onSuccess: () => navigate('/', { replace: true }), onError: (e) => toast(hataMesaji(e), 'hata') })}>
+      <Ikon ad="donus" /><span>{GOREV_ADI[r]} görevine geç</span>
+    </button>
+  ));
+}
+
+function CikisDugmesi({ className, adres }: { className: string; adres?: string }) {
   const cikis = useCikis();
   const navigate = useNavigate();
+  // TekSifre çıkışı form POST'uyla: tarayıcı üniversitenin çıkış sayfasına gider, oradaki oturum da kapanır.
+  if (adres) return (
+    <form method="post" action={adres} className="cikis-formu">
+      <button type="submit" className={className} aria-label="Çıkış yap" title="Çıkış yap"><Ikon ad="cikis" /></button>
+    </form>
+  );
   return (
     <button type="button" className={className} disabled={cikis.isPending} aria-label="Çıkış yap" title="Çıkış yap"
       onClick={() => cikis.mutate(undefined, { onSuccess: () => navigate('/', { replace: true }) })}>
@@ -112,14 +143,15 @@ function KullaniciKutusu({ oturum, className = 'kisi-kutu' }: { oturum: Oturum; 
     <div className={className}>
       <span className="kisi-kutu__avatar" aria-hidden="true">{basHarfler(ad)}</span>
       <span className="kisi-kutu__ad"><b>{ad}</b><small>{alt}</small></span>
-      <CikisDugmesi className="kisi-kutu__cikis" />
+      <CikisDugmesi className="kisi-kutu__cikis" adres={oturum.cikisAdresi} />
     </div>
   );
 }
 
-function Araclar() {
+function Araclar({ oturum }: { oturum: Oturum }) {
   return (
     <>
+      <GorevDegistir oturum={oturum} />
       <BildirimZili />
       <DisBaglanti url="https://obis.selcuk.edu.tr" className="arac"><Ikon ad="ekran" /><span>OBİS</span></DisBaglanti>
       <button type="button" className="arac" onClick={erisilebilirlikAc} aria-label="Erişilebilirlik"><Ikon ad="erisim" /><span>Erişilebilirlik</span></button>
@@ -162,7 +194,7 @@ export function UygulamaKabugu({ oturum }: { oturum: Oturum }) {
           <div className="klasik-ust__bar">
             <div className="klasik-ust__ic">
               <DisBaglanti url={KURUM.webSitesi} className="klasik-ust__kurum">{KURUM.universite}</DisBaglanti>
-              <span className="klasik-ust__araclar"><Araclar /><KullaniciKutusu oturum={oturum} className="kisi-kutu kisi-kutu--duz" /></span>
+              <span className="klasik-ust__araclar"><Araclar oturum={oturum} /><KullaniciKutusu oturum={oturum} className="kisi-kutu kisi-kutu--duz" /></span>
             </div>
           </div>
           <nav className="klasik-nav" aria-label="Ana menü">
@@ -179,7 +211,7 @@ export function UygulamaKabugu({ oturum }: { oturum: Oturum }) {
           <header className="ust">
             <div className="ust__ic">
               <Amblem />
-              <div className="ust__sag"><Araclar /><KullaniciKutusu oturum={oturum} /></div>
+              <div className="ust__sag"><Araclar oturum={oturum} /><KullaniciKutusu oturum={oturum} /></div>
             </div>
           </header>
           <nav className="sekme-menu" aria-label="Ana menü"><MenuLinkleri menu={menu} onek="sekme-menu" /></nav>
@@ -191,7 +223,7 @@ export function UygulamaKabugu({ oturum }: { oturum: Oturum }) {
           <div className="hap-ust__ic">
             <Amblem />
             <nav className="hap-menu" aria-label="Ana menü"><MenuLinkleri menu={menu} onek="hap-menu" /></nav>
-            <div className="hap-ust__sag"><Araclar /><KullaniciKutusu oturum={oturum} /></div>
+            <div className="hap-ust__sag"><Araclar oturum={oturum} /><KullaniciKutusu oturum={oturum} /></div>
           </div>
         </header>
       ) : null}
@@ -207,7 +239,7 @@ export function UygulamaKabugu({ oturum }: { oturum: Oturum }) {
             </div>
             <MenuLinkleri menu={menu} onek="kenar" />
             <div className="kenar__alt">
-              <Araclar />
+              <Araclar oturum={oturum} />
               <KullaniciKutusu oturum={oturum} />
             </div>
           </nav>
@@ -225,7 +257,7 @@ export function UygulamaKabugu({ oturum }: { oturum: Oturum }) {
         {yerlesim === 'ray' ? (
           <header className="ray-ust">
             <div className="ray-ust__yazi"><small>{KURUM.universite}</small><b>{KURUM.merkez}</b></div>
-            <div className="ray-ust__sag"><Araclar /><KullaniciKutusu oturum={oturum} /></div>
+            <div className="ray-ust__sag"><Araclar oturum={oturum} /><KullaniciKutusu oturum={oturum} /></div>
           </header>
         ) : null}
         <main id="icerik" className="uygulama__icerik"><Outlet /></main>

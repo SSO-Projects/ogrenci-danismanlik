@@ -107,8 +107,24 @@ public sealed class BasvuruServisi(IUygulamaVeritabani db, Baglam b)
                 b.Bildir($"danisman:{bb.Id}", "Danışman değişikliği talebi", $"{ogrenci.Ad} ({ogrenci.No}) danışman değişikliği istedi; bölüm başkanlığı görüşün bekleniyor.", $"/basvurular/{no}");
             b.Bildir("yonetici:*", "Yeni danışman değişikliği talebi", $"{ogrenci.Ad} ({ogrenci.No}) danışman değişikliği istedi.", "/danisman-degisikligi");
         }
+        else if (!danisman) SiradakineBildir(basvuru, "Yeni dilekçe");
         await Kaydet(ct);
         return b.BasvuruDto(basvuru);
+    }
+
+    // Sıradaki adımı işleyecek kişiye haber: danışman adımında danışman (izindeyse vekili), bölüm adımında bölüm başkanı.
+    private void SiradakineBildir(Basvuru x, string baslik)
+    {
+        if (x.Durum != BasvuruDurumu.Onayda || x.AktifAdim is not { } adim || YonetimKurallari.YoneticiFormlari.Contains(x.FormId)) return;
+        var metin = $"{x.Ogrenci.Ad} ({x.OgrenciNo}) · {x.FormAd}: onayın bekleniyor.";
+        var sorumlu = b.BasvuruDanismani(x);
+        var kisi = b.AktifVekil(sorumlu)?.Id ?? sorumlu;
+        if (adim.Rol != OnayRolu.Danisman && adim.Ad == YonetimKurallari.BolumAdimi && b.BolumAdimiDurumu(x) is { Baskan: { } bb } durum)
+        {
+            if (durum.Cakisma) { b.Bildir("yonetici:*", baslik, metin, $"/basvurular/{x.No}"); return; }
+            kisi = bb.Id;
+        }
+        if (kisi is not null && kisi != b.Kullanici.DanismanId) b.Bildir($"danisman:{kisi}", baslik, metin, $"/basvurular/{x.No}");
     }
 
     public async Task<BasvuruDto> Guncelle(string no, BasvuruGuncelleGirdisi g, CancellationToken ct)
@@ -120,6 +136,7 @@ public sealed class BasvuruServisi(IUygulamaVeritabani db, Baglam b)
         var degerler = g.Degerler ?? [];
         var (form, ekler) = await Denetle(basvuru.FormId, degerler, g.Ekler ?? [], BasvuruKanali.Sistem, ct);
         basvuru.YenidenGonder(form, degerler, ekler, b.Simdi, b.KullaniciAdi);
+        SiradakineBildir(basvuru, "Dilekçe düzeltildi");
         await Kaydet(ct);
         return b.BasvuruDto(basvuru);
     }
@@ -158,6 +175,16 @@ public sealed class BasvuruServisi(IUygulamaVeritabani db, Baglam b)
             await b.AtamaYap([ogr], h, AtamaNedeni.DanismanDegisikligi, $"{basvuru.No} numaralı danışman değişikliği başvurusu onaylandı.", kaydeden, basvuru.No, ct);
             basvuru.GecmiseYaz(b.Simdi, $"Yeni danışman: {h.TamAd}. Atama güncellendi.", "Sistem");
         }
+        // Kararın gerekçesi e-postaya yazılmaz; öğrenci başvurunun sayfasında okur.
+        var (baslik, sonuc) = basvuru.Durum switch
+        {
+            BasvuruDurumu.Onaylandi => ("Başvurun onaylandı", "bütün onaylar tamamlandı."),
+            BasvuruDurumu.Reddedildi => ("Başvurun reddedildi", "gerekçesi başvurunun sayfasında."),
+            BasvuruDurumu.Duzeltme => ("Başvurun düzeltme için geri gönderildi", "istenen düzeltmeyi yapıp yeniden gönder."),
+            _ => ("Başvurun ilerledi", $"{adim!.Ad} onayladı; sırada {basvuru.AktifAdim?.Ad} var."),
+        };
+        b.Bildir($"ogrenci:{basvuru.OgrenciNo}", baslik, $"{basvuru.No} · {basvuru.FormAd}: {sonuc}", $"/basvurular/{basvuru.No}");
+        SiradakineBildir(basvuru, "Onayını bekleyen dilekçe");
         await Kaydet(ct);
         return b.BasvuruDto(basvuru);
     }
@@ -213,6 +240,7 @@ public sealed class DosyaServisi(IUygulamaVeritabani db, Baglam b)
         await icerik.CopyToAsync(bellek, ct);
         var baytlar = bellek.ToArray();
         if (baytlar.LongLength > FormKurallari.DosyaEnFazla) throw new IsKuraliHatasi("Dosya en fazla 10 MB olabilir.");
+        if (!ImzaUyuyor(tur, baytlar)) throw new IsKuraliHatasi("Dosya bozuk ya da türü uzantısıyla uyuşmuyor. PDF, JPG ya da PNG yükle.");
         var kayit = new Dosya
         {
             Id = $"f{Guid.CreateVersion7():N}", Ad = Path.GetFileName(ad), Boyut = baytlar.LongLength, Tur = tur,
@@ -224,13 +252,31 @@ public sealed class DosyaServisi(IUygulamaVeritabani db, Baglam b)
         return kayit.Ozet();
     }
 
+    // Talep ekini talebi gören danışman açar; gizli talebin eki danışmana kapalıdır.
+    private async Task<bool> TalepEkiniGorur(string dosyaId, CancellationToken ct)
+    {
+        if (b.Kullanici.Rol != Rol.Danisman) return false;
+        var t = await db.Talepler.AsNoTracking().FirstOrDefaultAsync(x => !x.Gizli && x.Ekler.Any(e => e.DosyaId == dosyaId), ct);
+        return t is not null && b.DanisanimMi(t.OgrenciNo);
+    }
+
+    // Tarayıcının bildirdiği türe güvenilmez: dosyanın ilk baytları da o türde olmalı.
+    private static bool ImzaUyuyor(string tur, ReadOnlySpan<byte> b) => tur switch
+    {
+        "application/pdf" => b[..Math.Min(b.Length, 1024)].IndexOf("%PDF-"u8) >= 0,
+        "image/jpeg" => b.StartsWith((ReadOnlySpan<byte>)[0xFF, 0xD8, 0xFF]),
+        "image/png" => b.StartsWith((ReadOnlySpan<byte>)[0x89, 0x50, 0x4E, 0x47, 0x0D, 0x0A, 0x1A, 0x0A]),
+        _ => false,
+    };
+
     // Dosyayı yükleyen ve eklendiği başvuruya erişimi olan görür; diğerlerine 404.
     public async Task<DosyaIndirme> Indir(string id, CancellationToken ct)
     {
         await b.Hazirla(ct);
         var kayit = await db.Dosyalar.AsNoTracking().FirstOrDefaultAsync(d => d.Id == id, ct);
         var gorur = kayit is not null && (kayit.Yukleyen == b.KullaniciKimligi
-            || (await b.ErisilebilirBasvurular(ct)).Any(x => x.Ekler.Any(e => e.Dosya.Id == id)));
+            || (await b.ErisilebilirBasvurular(ct)).Any(x => x.Ekler.Any(e => e.Dosya.Id == id))
+            || await TalepEkiniGorur(id, ct));
         if (!gorur) throw new BulunamadiHatasi("Dosya bulunamadı.");
         var icerik = await db.DosyaIcerikleri.AsNoTracking().FirstOrDefaultAsync(d => d.DosyaId == id, ct) ?? throw new BulunamadiHatasi("Dosyanın içeriği bulunamadı.");
         return new DosyaIndirme(kayit!.Ad, kayit.Tur, icerik.Icerik);

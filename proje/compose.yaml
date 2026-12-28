@@ -1,0 +1,10 @@
+# docker compose --env-file canli.env up -d --build   (canli.env örneği: ortam.ornek)
+services:
+  uygulama:
+    build: .
+    restart: unless-stopped
+    ports: ["127.0.0.1:8080:8080"] # dışarıya HTTPS'i sonlandıran vekil sunar
+    env_file: canli.env
+    volumes: ["veri:/veri"]
+volumes:
+  veri:

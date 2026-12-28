@@ -50,6 +50,16 @@ public static partial class YonetimKurallari
     public static string BolumAdi(IEnumerable<AkademikBirim> birimler, string birimId, string bolumId) =>
         birimler.FirstOrDefault(b => b.Id == birimId)?.Bolumler.FirstOrDefault(b => b.Id == bolumId)?.Ad ?? "";
 
+    // "Dr. Öğr. Üyesi Ayşe Nur Demir" → unvan, ad, soyad. Tanınmayan unvan ada karışmasın diye boş döner.
+    public static (string Unvan, string Ad, string Soyad) AdiAyir(string unvanAdSoyad)
+    {
+        var tam = string.Join(' ', unvanAdSoyad.Split(' ', StringSplitOptions.RemoveEmptyEntries));
+        var unvan = Unvanlar.OrderByDescending(u => u.Length).FirstOrDefault(u => tam.StartsWith(u + " ", StringComparison.OrdinalIgnoreCase)) ?? "";
+        var ad = tam[unvan.Length..].Trim();
+        var son = ad.LastIndexOf(' ');
+        return son < 0 ? (unvan, ad, "") : (unvan, ad[..son], ad[(son + 1)..]);
+    }
+
     [GeneratedRegex(@"^([01]\d|2[0-3]):[0-5]\d$")] private static partial Regex SaatDeseni();
     [GeneratedRegex(@"^[^\s@]+@[^\s@]+\.edu\.tr$", RegexOptions.IgnoreCase)] private static partial Regex EpostaDeseni();
     [GeneratedRegex(@"^[\d\s()+-]{7,20}$")] private static partial Regex TelefonDeseni();
@@ -83,7 +93,7 @@ public static partial class YonetimKurallari
         return OfisSaatleriHatasi(g.OfisSaatleri, g.Danismanlik);
     }
 
-    private static string? OfisSaatleriHatasi(IReadOnlyList<OfisSaati> saatler, bool danismanlik)
+    public static string? OfisSaatleriHatasi(IReadOnlyList<OfisSaati> saatler, bool danismanlik)
     {
         if (danismanlik && saatler.Count == 0)
             return "Danışmanlık yapan öğretim elemanı için en az bir ofis saati gir; öğrenciler randevuyu bu saatlerden alır.";

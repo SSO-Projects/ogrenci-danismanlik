@@ -20,7 +20,7 @@ public sealed class OturumServisi(IUygulamaVeritabani db, Baglam b)
         switch (b.Kullanici.Rol)
         {
             case Rol.Yonetici:
-                var y = b.Yonetici ?? throw new KimlikHatasi("Yönetici hesabı bulunamadı.");
+                var y = (b.Yonetici is { Aktif: true } ? b.Yonetici : null) ?? throw new KimlikHatasi("Yönetici hesabı bulunamadı.");
                 return new OturumDto(Rol.Yonetici, null, null, y.Dto());
             case Rol.Danisman:
                 var ben = b.Ben;
@@ -50,7 +50,7 @@ public sealed class OturumServisi(IUygulamaVeritabani db, Baglam b)
             .Select(o => new GirisOgrencisiDto(o.No, o.Ad, o.Bolum, o.Sinif)).ToList();
         var danismanlar = b.Hocalar.Where(h => h.GirisYapabilir).OrderBy(h => h.Olusturma).ThenBy(h => h.Id, StringComparer.Ordinal)
             .Select(h => new GirisDanismaniDto(h.Id, h.TamAd, b.HocaBolumu(h), b.DanisanSayisi(h.Id), h.BolumBaskani)).ToList();
-        var yoneticiler = await db.Yoneticiler.AsNoTracking().OrderBy(y => y.Id).Select(y => new YoneticiDto(y.Id, y.Ad, y.Gorev)).ToListAsync(ct);
+        var yoneticiler = await db.Yoneticiler.AsNoTracking().Where(y => y.Aktif).OrderBy(y => y.Id).Select(y => new YoneticiDto(y.Id, y.Ad, y.Gorev)).ToListAsync(ct);
         return new GirisSecenekleriDto(ogrenciler, danismanlar, yoneticiler);
     }
 
@@ -67,7 +67,7 @@ public sealed class OturumServisi(IUygulamaVeritabani db, Baglam b)
                 if (h is null || !h.GirisYapabilir) throw new KimlikHatasi("Danışman bulunamadı ya da hesabı pasif.");
                 return new GirisBilgisi(rol, h.TamAd, null, h.Id, null);
             default:
-                var y = await db.Yoneticiler.AsNoTracking().FirstOrDefaultAsync(x => x.Id == kimlik, ct) ?? throw new KimlikHatasi("Yönetici bulunamadı.");
+                var y = await db.Yoneticiler.AsNoTracking().FirstOrDefaultAsync(x => x.Id == kimlik && x.Aktif, ct) ?? throw new KimlikHatasi("Yönetici bulunamadı.");
                 return new GirisBilgisi(rol, y.Ad, null, null, y.Id);
         }
     }
@@ -119,7 +119,7 @@ public sealed class DanismanServisi(IUygulamaVeritabani db, Baglam b, BursServis
             var iliski = b.Iliski(o)!.Value;
             var notGorur = iliski != DanismanlikIliskisi.Vekil;
             var benim = notGorur ? gorusmeler.Where(g => g.OgrenciNo == o.No).ToList() : [];
-            var sonGun = benim.Count > 0 ? Math.Max(0, (int)Math.Floor((simdi - benim.Max(g => g.Tarih)).TotalDays)) : o.SonGorusmeGun;
+            var sonGun = benim.Count > 0 ? Math.Max(0, (int)Math.Floor((simdi - benim.Max(g => g.Tarih)).TotalDays)) : (int?)null;
             var asil = b.HocaBul(o.DanismanId);
             var temel = o.Dto();
             return new DanisanOgrenciDto
@@ -127,7 +127,8 @@ public sealed class DanismanServisi(IUygulamaVeritabani db, Baglam b, BursServis
                 No = temel.No, Ad = temel.Ad, Bolum = temel.Bolum, Sinif = temel.Sinif, Gano = temel.Gano, Akts = temel.Akts,
                 BasarisizDers = temel.BasarisizDers, DevamsizlikUyari = temel.DevamsizlikUyari, DanismanId = temel.DanismanId,
                 Eposta = temel.Eposta, Statu = temel.Statu, EkDanismanlar = temel.EkDanismanlar,
-                SonGorusmeGun = Math.Min(o.SonGorusmeGun, sonGun),
+                SonGorusmeGun = sonGun is { } a && o.SonGorusmeGun is { } c ? Math.Min(a, c) : sonGun ?? o.SonGorusmeGun,
+                ObisDurumu = temel.ObisDurumu,
                 Iliski = iliski,
                 VekaletBit = iliski == DanismanlikIliskisi.Vekil ? asil?.Vekalet?.Bit : null,
                 AsilDanismanAd = iliski != DanismanlikIliskisi.Asil ? asil?.TamAd : null,
@@ -143,6 +144,35 @@ public sealed class DanismanServisi(IUygulamaVeritabani db, Baglam b, BursServis
                 BursPuani = notGorur ? BursKurallari.Hesapla(kriterler, o.Profil, o.Burslar, o.Gano) : null,
             };
         }).ToList();
+    }
+
+    // Seçilen danışanları görüşmeye çağırır: öğrenci bildirim ve e-posta alır, randevuyu kendisi seçer.
+    public async Task<DavetSonucuDto> DavetEt(DavetGirdisi g, CancellationToken ct)
+    {
+        await DanismanOlmali(ct);
+        var nolar = (g.OgrenciNolar ?? []).Distinct().ToList();
+        if (nolar.Count == 0) throw new IsKuraliHatasi("En az bir öğrenci seç.");
+        if (nolar.Any(no => !b.DanisanimMi(no))) throw new BulunamadiHatasi("Seçilenler arasında danışanın olmayan bir öğrenci var.");
+        var mesaj = g.Mesaj?.Trim() ?? "";
+        foreach (var no in nolar)
+            b.Bildir($"ogrenci:{no}", "Danışmanın seni görüşmeye çağırıyor", $"{b.KullaniciAdi} seninle görüşmek istiyor.{(mesaj.Length > 0 ? $" Mesajı: {mesaj}" : "")} Ofis saatlerinden sana uyanı seç.", "/randevu");
+        await db.SaveChangesAsync(ct);
+        return new DavetSonucuDto(nolar.Count);
+    }
+
+    // Danışman kendi ofisini ve ofis saatlerini günceller (kaynak API bu bilgiyi vermez).
+    public async Task<DanismanDto> OfisGuncelle(OfisGirdisi g, CancellationToken ct)
+    {
+        await DanismanOlmali(ct);
+        var ben = b.Ben ?? throw new YetkiHatasi();
+        var ofis = g.Ofis?.Trim() ?? "";
+        if (ofis.Length < 2) throw new IsKuraliHatasi("Ofis bilgisini yaz (blok, oda).");
+        var saatler = (g.OfisSaatleri ?? []).OrderBy(s => s.Gun).ThenBy(s => s.Bas, StringComparer.Ordinal).ToList();
+        if (YonetimKurallari.OfisSaatleriHatasi(saatler, ben.Danismanlik) is { } hata) throw new IsKuraliHatasi(hata);
+        ben.Ofis = ofis;
+        ben.OfisSaatleri = saatler;
+        await db.SaveChangesAsync(ct);
+        return b.DanismanGorunumu(ben);
     }
 
     // Danışmanın öğrenci hakkındaki kalıcı notu; öğrenciye hiçbir uçta dönmez. Boş metin notu siler.

@@ -7,6 +7,7 @@ using OgrenciDanismanlik.Domain.Danismanlik;
 using OgrenciDanismanlik.Domain.Kisiler;
 using OgrenciDanismanlik.Domain.Ortak;
 using OgrenciDanismanlik.Domain.Randevular;
+using OgrenciDanismanlik.Domain.Talepler;
 
 namespace OgrenciDanismanlik.Application.Servisler;
 
@@ -17,7 +18,7 @@ namespace OgrenciDanismanlik.Application.Servisler;
 // Pilot ölçeğinde (tek fakülte, birkaç yüz öğrenci) hocalar ve öğrenciler istek başına bir kez
 // belleğe alınır ve izlenir; ilişki hesapları bellekte yapılır, değişiklikler SaveChanges ile yazılır.
 // Ölçek büyüyünce bu sınıfın sorguları daraltılır, kurallar değişmez.
-public sealed class Baglam(IUygulamaVeritabani db, IAktifKullanici kullanici, TimeProvider saat, IOptions<KurumAyarlari> kurum, ISabitKatalog katalog)
+public sealed class Baglam(IUygulamaVeritabani db, IAktifKullanici kullanici, TimeProvider saat, IOptions<KurumAyarlari> kurum, IOptions<EpostaAyarlari> eposta, ISabitKatalog katalog)
 {
     private List<Hoca>? _hocalar;
     private List<Ogrenci>? _ogrenciler;
@@ -44,6 +45,16 @@ public sealed class Baglam(IUygulamaVeritabani db, IAktifKullanici kullanici, Ti
     {
         db.Hocalar.Add(h);
         _hocalar?.Add(h);
+    }
+
+    // Bildirim metinlerindeki tarih: "28 Aralık Pazartesi 10:20" (kurum saatiyle)
+    public string TarihSaat(DateTimeOffset z) =>
+        TimeZoneInfo.ConvertTime(z, Dilim).ToString("d MMMM dddd HH:mm", System.Globalization.CultureInfo.GetCultureInfo("tr-TR"));
+
+    public void OgrenciEkle(Ogrenci o)
+    {
+        db.Ogrenciler.Add(o);
+        _ogrenciler?.Add(o);
     }
 
     // ---------- Kişiler ----------
@@ -206,11 +217,41 @@ public sealed class Baglam(IUygulamaVeritabani db, IAktifKullanici kullanici, Ti
         _ => $"ogrenci:{kullanici.OgrenciNo}",
     };
 
-    public void Bildir(string alici, string baslik, string metin, string? baglanti = null) =>
+    // E-posta kopyası da istenir (öğrenci "yalnızca sistem bildirimi" dediyse epostaGonder: false).
+    // Metinler e-postayla da gittiği için gizli içerik, not ya da gerekçe yazılmaz.
+    public void Bildir(string alici, string baslik, string metin, string? baglanti = null, bool epostaGonder = true) =>
         db.Bildirimler.Add(new Bildirim
         {
             Id = $"B{Guid.CreateVersion7():N}", Alici = alici, Zaman = Simdi, Baslik = baslik, Metin = metin, Baglanti = baglanti,
+            Eposta = epostaGonder && eposta.Value.Etkin ? EpostaDurumu.Bekliyor : EpostaDurumu.Yok,
         });
+
+    // Öğrencinin bugünkü muhatabına (danışmanı izindeyse vekiline).
+    public void DanismanaBildir(Ogrenci o, string baslik, string metin, string? baglanti = null)
+    {
+        if (BugunkuDanisman(o) is { } h) Bildir($"danisman:{h.Id}", baslik, metin, baglanti);
+    }
+
+    // Statü değişikliği: elle ya da eşitlemeyle. Kaydı kapanan öğrencinin açık işleri kapanır.
+    public async Task StatuUygula(Ogrenci o, OgrenciStatusu statu, CancellationToken ct)
+    {
+        var eski = o.Statu;
+        if (eski == statu) return;
+        o.Statu = statu;
+        var simdi = Simdi;
+        if (YonetimKurallari.StatuKapaliMi(statu))
+        {
+            var metin = $"Öğrencinin kaydı kapandı ({YonetimKurallari.StatuAdi(statu)}); açık işlem sistem tarafından kapatıldı.";
+            foreach (var x in await db.Basvurular.Where(x => x.OgrenciNo == o.No && (x.Durum == BasvuruDurumu.Onayda || x.Durum == BasvuruDurumu.Duzeltme)).ToListAsync(ct))
+                x.SistemceKapat(simdi, metin);
+            foreach (var t in (await db.Talepler.Where(t => t.OgrenciNo == o.No).ToListAsync(ct)).Where(t => t.AcikMi))
+                t.DurumGuncelle(TalepDurumu.Kapandi, "Sistem", metin, simdi);
+            foreach (var r in await db.Randevular.Where(r => r.OgrenciNo == o.No && r.Durum == RandevuDurumu.Onaylandi && r.Bas > simdi).ToListAsync(ct))
+                r.Iptal();
+        }
+        foreach (var id in o.EkDanismanlar.Select(e => e.DanismanId).Prepend(o.DanismanId))
+            Bildir($"danisman:{id}", "Öğrenci statüsü değişti", $"{o.Ad} ({o.No}): {YonetimKurallari.StatuAdi(eski)} → {YonetimKurallari.StatuAdi(statu)}.");
+    }
 
     // ---------- Danışman ataması: tek yol ----------
     // Elle atama da danışman değişikliği başvurusunun onayı da buradan geçer: atama değişir, açık
@@ -243,7 +284,7 @@ public sealed class Baglam(IUygulamaVeritabani db, IAktifKullanici kullanici, Ti
                 Neden = neden, Aciklama = aciklama, Yapan = yapan, BasvuruNo = basvuruNo,
             });
             var iptalMetni = iptal.Count > 0 ? $" Eski danışmanınla alınmış {iptal.Count} randevun iptal edildi;" : "";
-            Bildir($"ogrenci:{o.No}", "Danışmanın değişti", $"Yeni akademik danışmanın {yeni.Ad}. Ofis: {yeni.Ofis}.{iptalMetni} Randevu sayfasından yeni ofis saatlerini görebilirsin.", "/randevu");
+            Bildir($"ogrenci:{o.No}", "Danışmanın değişti", $"Yeni akademik danışmanın {yeni.Ad}.{(yeni.Ofis.Length > 0 ? $" Ofis: {yeni.Ofis}." : "")}{iptalMetni} Randevu sayfasından yeni ofis saatlerini görebilirsin.", "/randevu");
             Bildir($"danisman:{h.Id}", "Yeni danışan", $"{o.Ad} ({o.No}) danışanlarına eklendi.", $"/ogrenci/{o.No}");
             if (eski is not null) Bildir($"danisman:{eski.Id}", "Danışmanlık ataması değişti", $"{o.Ad} ({o.No}) artık başka bir danışmana atandı.");
         }

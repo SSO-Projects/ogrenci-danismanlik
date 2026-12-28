@@ -12,7 +12,7 @@ import { basHarfler } from '@/core/metin';
 import { indir, tarihliAd } from '@/core/disaAktar';
 import { acikBasvuruMu, aktifAdim, sureUyarisi } from '@/domain/form';
 import { acikMi } from '@/domain/talep';
-import { RISK_DUZEYLERI, riskHesapla } from '@/domain/risk';
+import { RISK_DUZEYLERI, ganoYok, riskHesapla } from '@/domain/risk';
 import { GORUSME_TURLERI } from '@/domain/randevu';
 import type { Basvuru, Danisman, DanisanOgrenci, FormTanimi, Gorusme, Kategori, Ogrenci, Randevu, Talep } from '@/domain/tipler';
 import { DERS_KAYDI, MEZUNIYET_AKTS, mezuniyetDurumu } from '@/domain/danisman';
@@ -191,9 +191,9 @@ function ProfilBasligi({ veri, ben }: { veri: ProfilVerisi; ben: boolean }) {
           <div className="meta"><span><Ikon ad="eposta" />{o.eposta}</span></div>
         </div>
         <dl className="profil-gosterge">
-          <div><dt>GANO</dt><dd className={o.gano < 2 ? 'tehlike-metin' : undefined}>{ondalik(o.gano)}</dd></div>
+          <div><dt>GANO</dt><dd className={o.gano < 2 && !ganoYok(o) ? 'tehlike-metin' : undefined}>{ganoYok(o) ? '—' : ondalik(o.gano)}</dd></div>
           <div><dt>AKTS</dt><dd>{o.akts}</dd></div>
-          <div><dt>Başarısız ders</dt><dd>{o.basarisizDers}</dd></div>
+          <div><dt>Başarısız ders</dt><dd>{o.basarisizDers ?? '—'}</dd></div>
           {risk ? <div><dt>Risk</dt><dd><Rozet ton={RISK_DUZEYLERI[risk.duzey].ton}>{RISK_DUZEYLERI[risk.duzey].ad}</Rozet></dd></div> : null}
         </dl>
         <p className="profil-kaynak"><Ikon ad="ekran" /> Kimlik ve akademik bilgiler OBİS'ten gelir; burada değiştirilmez.</p>
@@ -204,7 +204,7 @@ function ProfilBasligi({ veri, ben }: { veri: ProfilVerisi; ben: boolean }) {
             <span className="profil-danisman__etiket">Akademik danışmanın</span>
             <b>{d.ad}</b>
             <div className="meta" style={{ flexDirection: 'column', gap: 6 }}>
-              <span><Ikon ad="konum" />{d.ofis}</span>
+              <span><Ikon ad="konum" />{d.ofis || 'Ofis bilgisi girilmedi'}</span>
               <span><Ikon ad="saat" />{ofis}</span>
               <span><Ikon ad="eposta" />{d.eposta}</span>
             </div>
@@ -217,7 +217,7 @@ function ProfilBasligi({ veri, ben }: { veri: ProfilVerisi; ben: boolean }) {
           <>
             <span className="profil-danisman__etiket">Erken uyarı</span>
             {risk?.nedenler.length ? <ul className="risk-nedenler risk-nedenler--dikey">{risk.nedenler.map((n) => <li key={n}>{n}</li>)}</ul> : <p className="soluk-metin">Risk göstergesi yok.</p>}
-            <span className="soluk-metin">Son görüşme {o.sonGorusmeGun} gün önce{danisan ? <> · Ders kaydı: <b>{DERS_KAYDI[danisan.dersKaydi].ad}</b></> : null}</span>
+            <span className="soluk-metin">{o.sonGorusmeGun == null ? 'Görüşme kaydı yok' : `Son görüşme ${o.sonGorusmeGun} gün önce`}{danisan?.dersKaydi ? <> · Ders kaydı: <b>{DERS_KAYDI[danisan.dersKaydi].ad}</b></> : null}</span>
             {danisan ? <DanismanAksiyonlari danisan={danisan} kategoriler={veri.kategoriler} /> : null}
           </>
         )}
@@ -264,11 +264,11 @@ function MezuniyetKarti({ o }: { o: DanisanOgrenci }) {
     <section className="kart">
       <div className="kart__bas"><h3>Mezuniyet denetimi</h3><Rozet ton={m.yolunda ? 'basari' : 'uyari'}>{m.yolunda ? 'Yolunda' : 'Dikkat'}</Rozet></div>
       <div className="kart__govde mezuniyet">
-        <div className="mezuniyet__ust"><span><b>{o.akts}</b> / {MEZUNIYET_AKTS} AKTS</span><span className="soluk-metin">{m.kalan} AKTS kaldı · bu dönem {o.kayitliAkts} AKTS kayıtlı</span></div>
+        <div className="mezuniyet__ust"><span><b>{o.akts}</b> / {MEZUNIYET_AKTS} AKTS</span><span className="soluk-metin">{m.kalan} AKTS kaldı{o.kayitliAkts == null ? '' : ` · bu dönem ${o.kayitliAkts} AKTS kayıtlı`}</span></div>
         <div className="ilerleme" role="img" aria-label={`Mezuniyet için gereken AKTS'nin yüzde ${m.yuzde}'i tamam`}><span style={{ width: `${m.yuzde}%` }} /></div>
         <ul>
-          <li data-ok={o.gano >= 2 || undefined}><Ikon ad={o.gano >= 2 ? 'tik' : 'uyari'} /> GANO {ondalik(o.gano)} {o.gano >= 2 ? '(en az 2,00 sağlanıyor)' : '(mezuniyet için en az 2,00 gerekir)'}</li>
-          <li data-ok={o.basarisizDers === 0 || undefined}><Ikon ad={o.basarisizDers === 0 ? 'tik' : 'uyari'} /> {o.basarisizDers === 0 ? 'Başarısız ders yok' : `${o.basarisizDers} başarısız ders tekrar edilmeli`}</li>
+          {ganoYok(o) ? <li data-notr><Ikon ad="bilgi" /> GANO henüz oluşmadı</li> : <li data-ok={o.gano >= 2 || undefined}><Ikon ad={o.gano >= 2 ? 'tik' : 'uyari'} /> GANO {ondalik(o.gano)} {o.gano >= 2 ? '(en az 2,00 sağlanıyor)' : '(mezuniyet için en az 2,00 gerekir)'}</li>}
+          <li data-ok={o.basarisizDers === 0 || undefined} data-notr={o.basarisizDers == null || undefined}><Ikon ad={o.basarisizDers === 0 ? 'tik' : o.basarisizDers == null ? 'bilgi' : 'uyari'} /> {o.basarisizDers == null ? 'Başarısız ders bilgisi yok; OBİS transkriptinden bak' : o.basarisizDers === 0 ? 'Başarısız ders yok' : `${o.basarisizDers} başarısız ders tekrar edilmeli`}</li>
           <li data-ok={m.geride < 30 || undefined}><Ikon ad={m.geride < 30 ? 'tik' : 'uyari'} /> {m.geride < 30 ? 'AKTS ilerlemesi sınıfına uygun' : `Sınıfına göre ${m.geride} AKTS geride`}</li>
         </ul>
       </div>
@@ -371,13 +371,14 @@ function Bilgiler({ veri, ben }: { veri: ProfilVerisi; ben: boolean }) {
             {satir('Öğrenci No', o.no)}
             {satir('Bölüm', o.bolum)}
             {satir('Sınıf', `${o.sinif}. sınıf`)}
-            {satir('GANO', ondalik(o.gano))}
+            {satir('GANO', ganoYok(o) ? 'Henüz yok' : ondalik(o.gano))}
             {satir('Tamamlanan AKTS', o.akts)}
-            {satir('Başarısız ders', o.basarisizDers)}
-            {satir('Devamsızlık uyarısı', `${o.devamsizlikUyari} ders`)}
+            {satir('Başarısız ders', o.basarisizDers ?? 'Bilinmiyor')}
+            {satir('Devamsızlık uyarısı', o.devamsizlikUyari == null ? 'Bilinmiyor' : `${o.devamsizlikUyari} ders`)}
             {satir('Kurumsal e-posta', <a href={`mailto:${o.eposta}`}>{o.eposta}</a>)}
             {satir('Akademik danışman', d.ad)}
-            {satir('Son danışman görüşmesi', `${o.sonGorusmeGun} gün önce`)}
+            {satir('Son danışman görüşmesi', o.sonGorusmeGun == null ? 'Kayıt yok' : `${o.sonGorusmeGun} gün önce`)}
+            {o.obisDurumu ? satir('Öğrenim durumu', o.obisDurumu) : null}
           </dl>
           <p className="profil-kaynak"><Ikon ad="ekran" /> Bu bilgiler OBİS'ten okunur. Hata varsa Öğrenci İşleri'ne bildirilir.</p>
         </div>

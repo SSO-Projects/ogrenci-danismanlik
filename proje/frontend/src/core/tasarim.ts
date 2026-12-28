@@ -3,6 +3,7 @@
 // Tercih tarayıcıda saklanır; ?tasarim=<id> adresiyle de açılabilir.
 
 import { useSyncExternalStore } from 'react';
+import { API } from '@/config';
 
 export type Yerlesim = 'klasik' | 'kenar' | 'sekme' | 'ray' | 'hap';
 
@@ -53,6 +54,7 @@ export const VARSAYILAN = 'obis';
 const dinleyiciler = new Set<() => void>();
 
 function oku(): string {
+  if (API.mod === 'http') return VARSAYILAN; // gerçek sistemde tek tasarım
   try {
     const url = new URLSearchParams(window.location.search).get('tasarim');
     if (url && TASARIMLAR.some((t) => t.id === url)) return url;

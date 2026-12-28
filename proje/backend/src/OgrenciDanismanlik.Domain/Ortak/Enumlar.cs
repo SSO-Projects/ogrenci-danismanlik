@@ -35,7 +35,11 @@ public enum GorusmeKanali { YuzYuze, Cevrimici, Telefon, Eposta }
 
 public enum YonlendirmeDurumu { Bekliyor, Sonuclandi }
 
-public enum AtamaNedeni { Yonetici, DanismanDegisikligi }
+// Obis: danışman OBİS'te değişti, eşitleme aktardı.
+public enum AtamaNedeni { Yonetici, DanismanDegisikligi, Obis }
+
+// Uygulama içi bildirimin e-posta kopyası. Yok: e-posta gönderilmeyecek.
+public enum EpostaDurumu { Yok, Bekliyor, Gonderildi, Basarisiz }
 
 // ---------- Öğrenci beyan bilgileri ve burs kriterleri ----------
 // Resmi: sağlık kurulu raporu var. Beyan: raporu yok, kendi beyanı.

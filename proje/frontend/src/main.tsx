@@ -1,7 +1,7 @@
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
 import { BrowserRouter } from 'react-router';
-import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
+import { QueryCache, QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { ToastSaglayici } from '@/components/Toast';
 import { ApiHatasi } from '@/services/hata';
 import { tasarimUygula } from '@/core/tasarim';
@@ -10,7 +10,11 @@ import './styles/main.css';
 
 tasarimUygula();
 
-const sorguIstemcisi = new QueryClient({
+const sorguIstemcisi: QueryClient = new QueryClient({
+  // Oturum süresi dolduysa ya da yetki kalktıysa sunucu 401 döner: giriş ekranı açılır.
+  queryCache: new QueryCache({
+    onError: (hata) => { if (hata instanceof ApiHatasi && hata.durum === 401) sorguIstemcisi.setQueryData(['oturum'], null); },
+  }),
   defaultOptions: {
     queries: {
       staleTime: 30_000,
